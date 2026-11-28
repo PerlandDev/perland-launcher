@@ -46,6 +46,8 @@ The 2026-11-11 design rejected opt-in because the counts would only describe the
 - **Reading an existing file** (no `anonymousData` key): the old key `shareAnonymousData: false` → `DontShare`; `true` or missing → `Ask`. A file that has `anonymousData` ignores the old key.
 - **Writing:** the file also keeps the old key `shareAnonymousData`, set to `true` only for `Share`. An older launcher (a downgrade, a beta switched back) then reads "off" for anyone who hasn't said yes, and its own default (on) can never apply.
 - Damaged settings still mean defaults, so the answer is `Ask` and the player is asked again. Asking again is safe. Sharing without an answer is not.
+- **The migration is written at the first start** of this version (when the file was read without damage and had no `anonymousData`), not only at the next save. So a player who updates and then downgrades before any save has `shareAnonymousData: false` on disk and the older launcher shares nothing.
+- **Round trip through an older launcher** (my call): an older launcher that saves the file drops `anonymousData` and keeps only the legacy key. Coming back, `Ask` therefore reads as `DontShare` (the player isn't asked again) and `Share` reads as `Ask` (asked again). Both outcomes fail towards not sharing, which is the side this design must fail on. A marker an older launcher can't erase would need a second file, and that is the problem approach 1 avoids.
 
 ### Collecting (`launcher-app::telemetry`)
 
@@ -53,7 +55,7 @@ The 2026-11-11 design rejected opt-in because the counts would only describe the
 - **At start**, if the answer is not `Share`, the reports and counters already in `telemetry.json` are deleted (`clear_collected`, as turning the switch off does today). This throws away what was queued under the old default, which the player never agreed to. `installWeek` and `lastPing` stay, so a later Yes doesn't count the install as new.
 - **A Yes during a run** (first run, the Home dialog, or the Settings switch) starts collecting at once. It also runs, in the background, what a start would have run: learning the names on disk (so reports can be recorded) and today's ping. It sets `installWeek` if there is none.
 - **A No or switching off** stops at once and deletes what was not sent, as today.
-- Dev builds, `PERLAND_LAUNCHER_TELEMETRY=0` and scratch roots still never send, whatever the answer.
+- Dev builds, `PERLAND_LAUNCHER_TELEMETRY=0` and scratch roots still never send, whatever the answer. **They still ask** (my call): the answer is an ordinary setting, kept and honoured if the build or variable later allows sending. The first run is the same 5 steps everywhere, and developers see the real screens in `pnpm tauri dev`. The cost is that a player who set the variable to 0 is asked, and their Yes sends nothing while the variable is set.
 
 ### The consent screen (UI)
 
@@ -61,9 +63,9 @@ One component, `DataSharingChoice`, used in two places, with the copy below. Lay
 
 **First run (new players).** A new step right after the language pick (welcome → language → **data sharing** → account → instance; the step count becomes 5). My call: after language, so the player reads it in the language they just chose. It is still before signing in or creating anything, the first thing they *do* in the launcher. The one-line mention on the welcome screen is removed. The answer is saved to the settings at once (not at the end of the first run), so the first sign-in and first instance count if they said yes. Going back to this step isn't needed (the first run has no Back today).
 
-**Home (existing players).** When the first run is done and the answer is `Ask`, a modal dialog opens on Home with the same content plus one opening line saying what changed. It follows What's new's timing (wait for the first screen to settle, only on Home, no other dialog open, no game starting). If the moment is wrong, it tries again on the next launch. It opens before What's new, and What's new already stays shut while another dialog is open, so the two never stack. It has only the two buttons: no close button, and Escape does nothing (`role="alertdialog"`). My call: it is one click either way, and a dismiss would either nag next launch or be a silent No.
+**Home (existing players).** When the first run is done and the answer is `Ask`, a modal dialog opens on Home with the same content plus one opening line saying what changed. It follows What's new's timing (wait for the first screen to settle, only on Home, no other dialog open, no game starting). If the moment is wrong, it tries again on the next launch. The two never stack: the choice opens first, and once it is answered, What's new opens right after in the same launch if it has something to show (my call, so the player sees this release's note about the change while it is fresh). In practice this means one launch-time owner decides the order (choice, then What's new), rather than two components racing on a timer. It has only the two buttons: no close button, and Escape does nothing (`role="alertdialog"`). My call: it is one click either way, and a dismiss would either nag next launch or be a silent No.
 
-The forced `anonymous-data` What's new note (`PRIVACY_NOTE`, `withNote` for it, `telemetryNoticeDue`) is removed. The old note stays in the release notes history as it was.
+The forced `anonymous-data` What's new note (`PRIVACY_NOTE`, `withNote` for it, `telemetryNoticeDue`) is removed. The old note's text ("now sends… turn it off in Settings") is no longer true, so it **never opens on launch** any more, even for a player who skipped its release. It stays in the full list (Settings → Launcher updates → What's new), as an accurate record of what that release did.
 
 **Settings → Privacy.** The switch stays. On = `Share`, off = `DontShare`, and `Ask` shows as off. Flipping it sets the answer. The hint gets the short version of the why.
 
@@ -100,7 +102,8 @@ Spanish (`es.json`, neutral Latin American, "tú"):
 
 ## Tests (TDD)
 
-- `launcher-core` settings: the migration table (old true / false / missing, new key wins, unknown value → ask), the legacy key written only for share, damaged → ask.
+- `launcher-core` settings: the migration table (old true / false / missing, new key wins, unknown value → ask), the legacy key written only for share, damaged → ask, the migration written at first start but never over a damaged file, and the round trip through a file with only the legacy key.
+- What's new: `anonymous-data` never opens on launch but is in the full list; after the choice is answered, What's new opens in the same launch.
 - `launcher-app` telemetry: nothing recorded or sent under ask or dontShare; queued data under the old default is deleted at start when not share; a Yes mid-run records at once, learns names and pings once; a No deletes; dev mode never sends whatever the answer.
 - UI (Vitest + Testing Library): the first-run step appears after language, saves the answer at once, and both buttons have the same variant; the Home dialog opens only for first-run-done + ask, can't be dismissed without an answer, and What's new doesn't open over it; the Settings switch maps to share / dontShare and shows ask as off; both locales have every key.
 
