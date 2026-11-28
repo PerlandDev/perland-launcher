@@ -82,9 +82,6 @@ pub struct State {
     version: u32,
     /// The ISO week of this install's first run with the feature, `YYYY-Www`.
     install_week: Option<String>,
-    /// The UTC day the player was shown that the launcher shares anonymous data. Until there
-    /// is one, nothing is collected.
-    notice_shown: Option<Day>,
     /// The UTC day of the last ping the Engine took.
     last_ping: Option<Day>,
     /// Sums since that ping.
@@ -115,7 +112,6 @@ impl State {
         let mut state = State {
             version: 1,
             install_week: field::<String>(&read, "installWeek").filter(|w| is_install_week(w)),
-            notice_shown: field(&read, "noticeShown"),
             last_ping: field(&read, "lastPing"),
             counters: BTreeMap::new(),
             reports: Vec::new(),
@@ -161,23 +157,6 @@ impl State {
     }
     pub fn last_ping(&self) -> Option<Day> {
         self.last_ping
-    }
-    pub fn notice_shown(&self) -> Option<Day> {
-        self.notice_shown
-    }
-
-    /// The notice is due again. `true` when that changed something.
-    pub fn forget_notice(&mut self) -> bool {
-        self.notice_shown.take().is_some()
-    }
-
-    /// The player has been shown the notice. `true` when this is the first time.
-    pub fn note_notice(&mut self, today: Day) -> bool {
-        if self.notice_shown.is_some() {
-            return false;
-        }
-        self.notice_shown = Some(today);
-        true
     }
     pub fn counters(&self) -> &BTreeMap<String, u32> {
         &self.counters
@@ -518,7 +497,6 @@ mod tests {
     fn turning_sharing_off_keeps_only_the_dates() {
         let mut state = State::default();
         state.note_install(day("2026-11-11"));
-        state.note_notice(day("2026-11-11"));
         state.ping_delivered(day("2026-11-11"), &BTreeMap::new());
         state.push(report(0));
         state.count(Counter::GameLaunches);
@@ -527,8 +505,6 @@ mod tests {
         assert!(state.is_empty());
         assert_eq!(state.install_week(), Some("2026-W46"));
         assert_eq!(state.last_ping(), Some(day("2026-11-11")));
-        // And that the player was told: turning it back on is not a surprise.
-        assert_eq!(state.notice_shown(), Some(day("2026-11-11")));
     }
 
     #[test]
@@ -545,8 +521,6 @@ mod tests {
         let path = tmp.path().join(STATE_FILE);
         let mut state = State::default();
         state.note_install(day("2026-11-11"));
-        assert!(state.note_notice(day("2026-11-11")));
-        assert!(!state.note_notice(day("2026-11-13")));
         state.ping_delivered(day("2026-11-12"), &BTreeMap::new());
         state.count(Counter::GameLaunches);
         state.push(report(0));
@@ -562,16 +536,8 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            [
-                "counters",
-                "installWeek",
-                "lastPing",
-                "noticeShown",
-                "reports",
-                "version"
-            ]
+            ["counters", "installWeek", "lastPing", "reports", "version"]
         );
-        assert_eq!(raw["noticeShown"], "2026-11-11");
         assert_eq!(raw["installWeek"], "2026-W46");
         assert_eq!(raw["lastPing"], "2026-11-12");
         assert_eq!(raw["counters"], serde_json::json!({ "game_launches": 1 }));
@@ -601,12 +567,11 @@ mod tests {
         // One bad field costs only itself.
         std::fs::write(
             &path,
-            br#"{"lastPing":"tomorrow","noticeShown":"2026-11-11","installWeek":"2026-W46","counters":"x","reports":[{"kind":"from_the_future","message":"m"},{"kind":"panic","message":"kept"},7]}"#,
+            br#"{"lastPing":"tomorrow","installWeek":"2026-W46","counters":"x","reports":[{"kind":"from_the_future","message":"m"},{"kind":"panic","message":"kept"},7]}"#,
         )
         .unwrap();
         let partly = State::load(&path);
         assert_eq!(partly.last_ping(), None);
-        assert_eq!(partly.notice_shown(), Some(day("2026-11-11")));
         assert_eq!(partly.install_week(), Some("2026-W46"));
         assert_eq!(partly.reports().len(), 1);
         assert_eq!(partly.reports()[0].message(), "kept");

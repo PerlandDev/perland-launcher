@@ -115,12 +115,8 @@ pub struct Telemetry {
     /// The names already on disk were learned (`names_ready`). Until then no report is
     /// recorded: a scrubber that knows no account, instance or server must not write one.
     names_ready: AtomicBool,
-    /// `arm_from_disk` ran: it decides once per run of the launcher.
-    begun: AtomicBool,
-    /// The player was shown the notice before this run of the launcher started. A notice
-    /// shown during this run counts from the next start, so a player who reads it and turns
-    /// the switch off has sent nothing.
-    armed: AtomicBool,
+    /// `take_start` gave this run its start.
+    started: AtomicBool,
     /// Read from the file on first use.
     state: Mutex<Option<State>>,
     /// Everything the launcher knows that must never leave: names, addresses, tokens.
@@ -160,8 +156,7 @@ impl Telemetry {
             invites: InviteClient::new(config.http),
             sharing: AtomicBool::new(false),
             names_ready: AtomicBool::new(false),
-            begun: AtomicBool::new(false),
-            armed: AtomicBool::new(false),
+            started: AtomicBool::new(false),
             state: Mutex::new(None),
             names: Mutex::new(BTreeSet::new()),
             scrubber: RwLock::new(Arc::new(scrubber)),
@@ -185,11 +180,10 @@ impl Telemetry {
         })
     }
 
-    /// Sharing on and the notice long shown, for tests of everything after that.
+    /// Sharing on, for tests of everything after that.
     #[cfg(test)]
     pub(crate) fn force_on(&self) {
         self.sharing.store(true, Ordering::SeqCst);
-        self.armed.store(true, Ordering::SeqCst);
         self.names_ready.store(true, Ordering::SeqCst);
     }
 
@@ -201,9 +195,10 @@ impl Telemetry {
             .clone()
     }
 
-    /// Is anything being collected right now?
+    /// Is anything being collected right now? Only when this build can send and the player
+    /// said yes.
     pub fn is_on(&self) -> bool {
-        self.wanted() && self.armed.load(Ordering::SeqCst)
+        self.mode != Mode::Off && self.sharing.load(Ordering::SeqCst)
     }
 
     /// Whether a report (an error, a panic) would be recorded right now: collecting is on and
@@ -217,77 +212,16 @@ impl Telemetry {
         self.names_ready.store(true, Ordering::SeqCst);
     }
 
-    /// Sharing is possible in this build and the player's switch is on. Whether anything is
-    /// collected also depends on the notice (`is_on`).
-    fn wanted(&self) -> bool {
-        self.mode != Mode::Off && self.sharing.load(Ordering::SeqCst)
-    }
-
-    /// Once, when the launcher starts and after the switch is read: collecting is allowed
-    /// from now if the player was shown the notice in an earlier run.
-    pub fn arm_from_disk(&self) {
-        // Once per run: a notice shown later in this run can't arm it, whoever calls again.
-        if !self.wanted() || self.begun.swap(true, Ordering::SeqCst) {
-            return;
-        }
-        let mut guard = lock(&self.state);
-        let state = guard.get_or_insert_with(|| State::load(&self.path));
-        self.armed
-            .store(state.notice_shown().is_some(), Ordering::SeqCst);
-    }
-
-    /// Does the player still have to be shown that the launcher shares anonymous data? Never
-    /// when nothing would be shared anyway (the switch is off, a dev build).
-    pub fn notice_due(&self) -> bool {
-        if !self.wanted() {
-            return false;
-        }
-        let mut guard = lock(&self.state);
-        guard
-            .get_or_insert_with(|| State::load(&self.path))
-            .notice_shown()
-            .is_none()
-    }
-
-    /// The switch can't be trusted any more (the settings couldn't be read): sharing is off,
-    /// and the player has to be shown the notice again before anything is collected, even
-    /// if the settings are later saved with sharing on.
-    pub fn distrust(&self) {
-        self.sharing.store(false, Ordering::SeqCst);
-        self.armed.store(false, Ordering::SeqCst);
-        self.begun.store(true, Ordering::SeqCst);
-        if self.mode == Mode::Off || !self.path.is_file() {
-            return;
-        }
-        let mut guard = lock(&self.state);
-        let state = guard.get_or_insert_with(|| State::load(&self.path));
-        let forgot = state.forget_notice();
-        if forgot || !state.is_empty() {
-            state.clear_collected();
-            self.save(state);
-        }
+    /// Gives this run its one start: `true` the first time it is asked while collecting is
+    /// on, `false` after that. Asked while off, it keeps the start for a later yes.
+    pub fn take_start(&self) -> bool {
+        self.is_on() && !self.started.swap(true, Ordering::SeqCst)
     }
 
     /// A new run of the launcher, for tests that play several on one `Telemetry`.
     #[cfg(test)]
     pub(crate) fn restart(&self) {
-        self.begun.store(false, Ordering::SeqCst);
-        self.armed.store(false, Ordering::SeqCst);
-    }
-
-    /// The player has now been shown it (What's new, the first run, or by turning the switch
-    /// on themselves). Remembered on disk; collecting starts with the launcher's next start.
-    pub fn notice_shown(&self) {
-        if !self.wanted() {
-            return;
-        }
-        let today = self.today();
-        let mut guard = lock(&self.state);
-        let state = guard.get_or_insert_with(|| State::load(&self.path));
-        // Also the week this install counts from.
-        if state.note_notice(today) | state.note_install(today) {
-            self.save(state);
-        }
+        self.started.store(false, Ordering::SeqCst);
     }
 
     /// The player's switch. Turning it off stops everything at once and deletes the reports
@@ -915,14 +849,10 @@ pub(crate) mod tests {
         // Mode off (a dev build, the switch, a scratch folder), with the player's switch on.
         let off = with_mode(Mode::Off, tmp.path());
         off.force_on();
-        off.notice_shown();
-        assert!(!off.notice_due());
         // The player's switch off, with a mode that would send.
         let unshared = with_mode(Mode::Engine(url(&server.uri())), tmp.path());
         unshared.force_on();
         unshared.set_sharing(false);
-        unshared.notice_shown();
-        assert!(!unshared.notice_due());
         // Before the settings were read at all.
         let unread = with_mode(Mode::Engine(url(&server.uri())), tmp.path());
         for telemetry in [off, unshared, unread] {
@@ -942,11 +872,10 @@ pub(crate) mod tests {
         assert!(std::fs::read_dir(tmp.path()).unwrap().next().is_none());
     }
 
-    /// A launcher start: a new `Telemetry` on the same folder, the switch read, armed from disk.
+    /// A launcher start: a new `Telemetry` on the same folder, the switch read.
     fn started(server: &MockServer, root: &std::path::Path, share: bool) -> Arc<Telemetry> {
         let telemetry = with_mode(Mode::Engine(url(&server.uri())), root);
         telemetry.set_sharing(share);
-        telemetry.arm_from_disk();
         telemetry.names_ready();
         telemetry
     }
@@ -965,68 +894,111 @@ pub(crate) mod tests {
     }
 
     #[tokio::test]
-    async fn nothing_is_collected_until_the_player_was_shown_the_notice_in_an_earlier_run() {
+    async fn nothing_is_collected_without_a_yes() {
         let server = engine(202, 202).await;
         let tmp = tempfile::tempdir().unwrap();
-
-        // Updated into this version, the notice not shown yet: nothing, however long it runs.
-        let first = started(&server, tmp.path(), true);
-        assert!(first.notice_due());
-        assert!(!first.is_on());
-        use_everything(&first).await;
-        assert_eq!(file(tmp.path()), None);
-
-        // Shown during this run: remembered, but this run still collects and sends nothing.
-        set_today(&first, "2026-11-11");
-        first.notice_shown();
-        assert!(!first.notice_due());
-        assert!(!first.is_on());
-        use_everything(&first).await;
-        assert_eq!(
-            file(tmp.path()).unwrap(),
-            json!({
-                "version": 1,
-                "installWeek": "2026-W46",
-                "noticeShown": "2026-11-11",
-                "lastPing": null,
-                "counters": {},
-                "reports": []
-            })
-        );
+        let telemetry = started(&server, tmp.path(), false);
+        assert!(!telemetry.is_on());
+        assert!(!telemetry.take_start());
+        use_everything(&telemetry).await;
         assert!(server.received_requests().await.unwrap().is_empty());
-
-        // The next start, with the notice shown in an earlier run: now it collects and sends.
-        let next = started(&server, tmp.path(), true);
-        assert!(!next.notice_due());
-        assert!(next.is_on());
-        set_today(&next, "2026-11-11");
-        use_everything(&next).await;
-        assert_eq!(bodies(&server, PING).await.len(), 1);
-        assert_eq!(bodies(&server, PING).await[0]["firstEver"], true);
-        assert!(!bodies(&server, ERRORS).await.is_empty());
+        assert_eq!(file(tmp.path()), None);
     }
 
     #[tokio::test]
-    async fn reading_the_notice_and_turning_the_switch_off_sends_nothing_ever() {
+    async fn a_yes_collects_at_once_and_starts_once_per_run() {
         let server = engine(202, 202).await;
         let tmp = tempfile::tempdir().unwrap();
-        let first = started(&server, tmp.path(), true);
-        first.notice_shown();
-        // The player reads it, opens Settings and turns sharing off, in the same run.
-        first.set_sharing(false);
-        use_everything(&first).await;
-        // Later starts read the switch as off.
-        for _ in 0..2 {
-            let later = started(&server, tmp.path(), false);
-            assert!(!later.is_on());
-            assert!(!later.notice_due(), "no notice for what is not shared");
-            use_everything(&later).await;
+        let telemetry = with_mode(Mode::Engine(url(&server.uri())), tmp.path());
+        telemetry.names_ready();
+        telemetry.set_sharing(true);
+        assert!(telemetry.is_on());
+        assert!(telemetry.take_start());
+        assert!(!telemetry.take_start(), "once per run");
+        set_today(&telemetry, "2026-11-11");
+        use_everything(&telemetry).await;
+        let pings = bodies(&server, PING).await;
+        assert_eq!(pings.len(), 1);
+        assert_eq!(pings[0]["firstEver"], true);
+        assert!(!bodies(&server, ERRORS).await.is_empty());
+        telemetry.restart();
+        assert!(telemetry.take_start());
+    }
+
+    #[test]
+    fn take_start_while_off_keeps_the_runs_start() {
+        let tmp = tempfile::tempdir().unwrap();
+        let telemetry = with_mode(Mode::Engine(url("http://127.0.0.1:9/")), tmp.path());
+        telemetry.set_sharing(false);
+        assert!(!telemetry.take_start());
+        telemetry.set_sharing(true);
+        assert!(telemetry.take_start());
+        // A build that can't send never gives a start.
+        let off = with_mode(Mode::Off, tmp.path());
+        off.set_sharing(true);
+        assert!(!off.take_start());
+    }
+
+    #[tokio::test]
+    async fn a_no_during_a_background_start_sends_nothing_after_it() {
+        let server = engine(202, 202).await;
+        Mock::given(method("GET"))
+            .and(path("/config.json"))
+            .respond_with(
+                ResponseTemplate::new(200)
+                    .set_body_json(json!({ "engineUrl": server.uri() }))
+                    .set_delay(Duration::from_millis(300)),
+            )
+            .mount(&server)
+            .await;
+        let tmp = tempfile::tempdir().unwrap();
+        let telemetry = with_mode(Mode::Site(url(&server.uri())), tmp.path());
+        telemetry.names_ready();
+        telemetry.set_sharing(true);
+        telemetry.set_locale("es");
+        let running = {
+            let telemetry = telemetry.clone();
+            tokio::spawn(async move { telemetry.start(false, PingChannel::Stable).await })
+        };
+        // Wait until the start is waiting on the Engine lookup, then say no.
+        for _ in 0..200 {
+            let asked = server
+                .received_requests()
+                .await
+                .unwrap()
+                .iter()
+                .any(|r| r.url.path() == "/config.json");
+            if asked {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(5)).await;
         }
-        assert!(server.received_requests().await.unwrap().is_empty());
+        telemetry.set_sharing(false);
+        running.await.unwrap();
+        assert!(bodies(&server, PING).await.is_empty());
+        assert!(bodies(&server, ERRORS).await.is_empty());
         let state = file(tmp.path()).unwrap();
-        assert_eq!(state["reports"], json!([]));
-        assert_eq!(state["counters"], json!({}));
         assert_eq!(state["lastPing"], Value::Null);
+        assert_eq!(state["counters"], json!({}));
+        assert_eq!(state["reports"], json!([]));
+    }
+
+    #[tokio::test]
+    async fn an_old_notice_date_is_ignored_and_dropped() {
+        let server = engine(202, 202).await;
+        let tmp = tempfile::tempdir().unwrap();
+        std::fs::write(
+            tmp.path().join(STATE_FILE),
+            br#"{"version":1,"installWeek":"2026-W46","noticeShown":"2026-11-11"}"#,
+        )
+        .unwrap();
+        let telemetry = started(&server, tmp.path(), true);
+        assert!(telemetry.is_on());
+        set_today(&telemetry, "2026-11-12");
+        telemetry.count(Counter::GameLaunches);
+        let state = file(tmp.path()).unwrap();
+        assert!(state.get("noticeShown").is_none());
+        assert_eq!(state["counters"], json!({ "game_launches": 1 }));
     }
 
     #[tokio::test]
@@ -1206,7 +1178,6 @@ pub(crate) mod tests {
             json!({
                 "version": 1,
                 "installWeek": "2026-W46",
-                "noticeShown": null,
                 "lastPing": "2026-11-11",
                 "counters": {},
                 "reports": []
@@ -1595,12 +1566,9 @@ pub(crate) mod tests {
     async fn no_report_is_recorded_until_the_names_on_disk_are_known() {
         let server = engine(500, 500).await;
         let tmp = tempfile::tempdir().unwrap();
-        let earlier = started(&server, tmp.path(), true);
-        earlier.notice_shown();
-        // This start: armed, sharing on, but the accounts and instances not read yet.
+        // Sharing on, but the accounts and instances not read yet.
         let telemetry = with_mode(Mode::Engine(url(&server.uri())), tmp.path());
         telemetry.set_sharing(true);
-        telemetry.arm_from_disk();
         assert!(telemetry.is_on() && !telemetry.records_reports());
         telemetry.report_ui(
             "exception",
@@ -1628,47 +1596,6 @@ pub(crate) mod tests {
             state["reports"][0]["message"],
             "<redacted> can't open <redacted>"
         );
-    }
-
-    #[tokio::test]
-    async fn arming_is_decided_once_per_run() {
-        let server = engine(202, 202).await;
-        let tmp = tempfile::tempdir().unwrap();
-        let telemetry = started(&server, tmp.path(), true);
-        telemetry.notice_shown();
-        // Whoever reads the switch again in this run doesn't start it.
-        telemetry.set_sharing(true);
-        telemetry.arm_from_disk();
-        assert!(!telemetry.is_on());
-        use_everything(&telemetry).await;
-        assert!(server.received_requests().await.unwrap().is_empty());
-    }
-
-    #[tokio::test]
-    async fn settings_that_cannot_be_trusted_make_the_notice_due_again() {
-        let server = engine(500, 500).await;
-        let tmp = tempfile::tempdir().unwrap();
-        let earlier = started(&server, tmp.path(), true);
-        earlier.notice_shown();
-        let running = started(&server, tmp.path(), true);
-        running.report_error(&disk_error(), None);
-        assert!(running.is_on());
-
-        // A start where the settings couldn't be read.
-        let damaged = with_mode(Mode::Engine(url(&server.uri())), tmp.path());
-        damaged.distrust();
-        assert!(!damaged.is_on());
-        let state = file(tmp.path()).unwrap();
-        assert_eq!(state["noticeShown"], Value::Null);
-        assert_eq!(state["reports"], json!([]));
-        // The defaults (share on) get saved later: still nothing until a new notice and
-        // the start after it.
-        damaged.set_sharing(true);
-        damaged.arm_from_disk();
-        assert!(!damaged.is_on());
-        let next = started(&server, tmp.path(), true);
-        assert!(next.notice_due());
-        assert!(!next.is_on());
     }
 
     #[tokio::test]

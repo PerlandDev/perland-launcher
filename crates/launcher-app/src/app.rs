@@ -434,17 +434,11 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         let (before, _) = store.load().await;
         store.save(&settings).await?;
         drop(store);
-        // Off stops sending at once and deletes what was collected.
-        let telemetry = &self.config.telemetry;
-        telemetry.set_sharing(settings.anonymous_data.shares());
-        // The player was told that anonymous data is shared when they finish the first run
-        // (its welcome step says so), and when they turn the switch on themselves. Sharing
-        // then starts with the launcher's next start.
-        let finished_first_run = settings.first_run_done && !before.first_run_done;
-        let turned_on = settings.anonymous_data.shares() && !before.anonymous_data.shares();
-        if finished_first_run || turned_on {
-            telemetry.notice_shown();
-        }
+        // A yes collects from now, and the window then calls `telemetry_start` for this run's
+        // start. A no stops sending at once and deletes what was collected.
+        self.config
+            .telemetry
+            .set_sharing(settings.anonymous_data.shares());
         if settings.theme != before.theme {
             self.medals_note(crate::medals::MedalEvent::ThemeSaved(settings.theme))
                 .await;
@@ -469,22 +463,24 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         result
     }
 
-    /// Reads the player's switch and whether they were shown the notice in an earlier run.
-    /// Quick and local: call it once, before anything can be reported. Until then nothing
-    /// is collected.
+    /// Reads the player's answer. An older settings file that never answered is rewritten as
+    /// asking (or as no, if it said no), and what it had collected is deleted: only a yes
+    /// collects. Quick and local: call it once, before anything can be reported. Until then
+    /// nothing is collected.
     pub async fn telemetry_begin(&self) {
+        let store = self.settings.lock().await;
         // Not `settings_get`: its one-time damaged-settings warning is for the UI's first read.
-        let (settings, damaged) = self.settings.lock().await.load().await;
-        let telemetry = &self.config.telemetry;
-        // Settings that can't be read say nothing about the switch: a player who turned it
-        // off must not be opted back in by a damaged file, now or when the defaults are
-        // saved over it. The notice is due again.
-        if damaged.is_some() {
-            telemetry.distrust();
-        } else {
-            telemetry.set_sharing(settings.anonymous_data.shares());
-            telemetry.arm_from_disk();
+        let (settings, damaged) = store.load().await;
+        if damaged.is_none() {
+            // An older file is rewritten with its answer (its parse already reads it as ask or no).
+            if let Err(e) = store.migrate().await {
+                tracing::debug!(code = ?e.code, "couldn't update the settings file");
+            }
         }
+        drop(store);
+        // Damaged settings are the defaults, which ask: nothing is shared.
+        let telemetry = &self.config.telemetry;
+        telemetry.set_sharing(settings.anonymous_data.shares());
         let locale = match settings.language {
             Some(launcher_core::settings::Lang::En) => "en".to_string(),
             Some(launcher_core::settings::Lang::Es) => "es".to_string(),
@@ -510,11 +506,13 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         telemetry.names_ready();
     }
 
-    /// Today's ping, if none went out yet, then the reports left from earlier runs. Slow (it
-    /// talks to the network) and silent: run it on a background task.
+    /// Today's ping, if none went out yet, then the reports left from earlier runs. Does
+    /// nothing unless collecting is on, and only once per run: call it at launch and after
+    /// every save of the settings. Slow (it talks to the network) and silent: run it on a
+    /// background task.
     pub async fn telemetry_start(&self) {
         let telemetry = &self.config.telemetry;
-        if !telemetry.is_on() {
+        if !telemetry.take_start() {
             return;
         }
         self.telemetry_learn_names().await;
@@ -530,17 +528,6 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         // The marker file says a Perland session exists; the credential store isn't read.
         let signed_in = self.config.dirs.root().join(ACCOUNT_MARKER).is_file();
         telemetry.start(signed_in, channel).await;
-    }
-
-    /// Whether the window still has to show the player the note about anonymous data (in
-    /// What's new) before any is collected.
-    pub fn telemetry_notice_due(&self) -> bool {
-        self.config.telemetry.notice_due()
-    }
-
-    /// The window has shown it. Collecting starts with the launcher's next start.
-    pub fn telemetry_notice_shown(&self) {
-        self.config.telemetry.notice_shown();
     }
 
     /// The instance's names, folder, server and invite are masked in every report from now.
@@ -1184,196 +1171,135 @@ pub(crate) mod tests {
         }
     }
 
-    /// The first run finishing is the notice; the next start (here: reading the switch again)
-    /// is when sharing begins.
-    async fn finish_first_run_and_restart(core: &TestCore) {
+    /// The player says yes in Settings, and the window starts collecting for this run.
+    async fn say_yes(core: &TestCore) {
         let settings = Settings {
-            first_run_done: true,
             anonymous_data: launcher_core::settings::DataSharing::Share,
             ..core.settings_get().await
         };
         core.settings_set(settings).await.unwrap();
-        restart(core).await;
+        core.telemetry_start().await;
     }
 
-    /// The launcher closed and started again.
-    async fn restart(core: &TestCore) {
-        core.telemetry().restart();
-        core.telemetry_begin().await;
-        core.telemetry_learn_names().await;
+    fn read_json(path: &std::path::Path) -> serde_json::Value {
+        serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap()
     }
 
     #[tokio::test]
-    async fn a_fresh_install_shares_nothing_until_the_start_after_the_first_run() {
+    async fn an_install_that_never_answered_shares_nothing() {
         let (core, _runner, _host, tmp) = core(BuildKind::Release);
-        let state_file = tmp.path().join(launcher_core::telemetry::STATE_FILE);
-        std::fs::write(
-            tmp.path().join("settings.json"),
-            r#"{"anonymousData": "share"}"#,
-        )
-        .unwrap();
-        // Nothing is collected before the settings are read, or during the first run.
-        core.instance_create(vanilla("Before")).await.unwrap();
         core.telemetry_begin().await;
-        assert!(!core.telemetry().is_on());
-        assert!(core.telemetry_notice_due());
-        core.instance_create(vanilla("During")).await.unwrap();
+        core.instance_create(vanilla("Alpha")).await.unwrap();
         core.telemetry_report("exception", "boom", None);
-        assert!(!state_file.exists());
+        core.telemetry_start().await;
+        assert!(!core.telemetry().is_on());
+        assert!(!tmp
+            .path()
+            .join(launcher_core::telemetry::STATE_FILE)
+            .exists());
+        assert!(!tmp.path().join("settings.json").exists());
+    }
 
-        // Finishing the first run (its welcome step says what is shared) is the notice. The
-        // rest of this run still collects nothing.
+    #[tokio::test]
+    async fn a_yes_starts_sharing_in_the_same_run() {
+        let (core, _runner, _host, _tmp) = core(BuildKind::Release);
+        core.telemetry_begin().await;
+        core.instance_create(vanilla("Servidor de Pedro"))
+            .await
+            .unwrap();
+        assert!(!core.telemetry().is_on());
         let settings = Settings {
-            first_run_done: true,
+            anonymous_data: launcher_core::settings::DataSharing::Share,
             ..core.settings_get().await
         };
-        core.settings_set(settings.clone()).await.unwrap();
-        assert!(!core.telemetry_notice_due());
-        assert!(!core.telemetry().is_on());
-        core.instance_create(vanilla("After")).await.unwrap();
-        core.telemetry_start().await;
-        assert!(core.telemetry().snapshot().is_empty());
-        // Saving the settings again is not a second notice, and starts nothing.
         core.settings_set(settings).await.unwrap();
-        assert!(!core.telemetry().is_on());
-
-        // The next start.
-        restart(&core).await;
         assert!(core.telemetry().is_on());
-        core.instance_create(vanilla("Alpha")).await.unwrap();
-        assert!(core.instance_create(vanilla("  ")).await.is_err());
-        assert_eq!(
-            core.telemetry().snapshot().counters()["instances_created"],
-            1
-        );
+        // Names are learned when the run starts: until then no report is recorded.
+        core.telemetry_report("exception", "early", None);
+        assert!(core.telemetry().snapshot().reports().is_empty());
+        core.telemetry_start().await;
+        core.telemetry_report("exception", "Servidor de Pedro broke", None);
+        let reports = core.telemetry().snapshot().reports().to_vec();
+        assert_eq!(reports.len(), 1);
+        assert_eq!(reports[0].message(), "<redacted> broke");
+        // The start is spent: a second one does nothing, and the run can't get another.
+        core.telemetry_start().await;
+        assert!(!core.telemetry().take_start());
     }
 
     #[tokio::test]
-    async fn an_updated_install_shares_nothing_until_the_start_after_whats_new_showed_the_note() {
+    async fn an_older_settings_file_is_asked_and_its_old_data_deleted() {
         let (core, _runner, _host, tmp) = core(BuildKind::Release);
+        let settings_file = tmp.path().join("settings.json");
         let state_file = tmp.path().join(launcher_core::telemetry::STATE_FILE);
-        // An install from before this version: the first run was done long ago.
         std::fs::write(
-            tmp.path().join("settings.json"),
-            r#"{"firstRunDone": true, "anonymousData": "share"}"#,
+            &settings_file,
+            r#"{"firstRunDone": true, "shareAnonymousData": true}"#,
         )
         .unwrap();
-        for _start in 0..2 {
-            restart(&core).await;
-            assert!(!core.telemetry().is_on());
-            assert!(core.telemetry_notice_due());
-            core.instance_create(vanilla("Quiet")).await.unwrap();
-            // Settings saved for any other reason are not the notice.
-            let settings = Settings {
-                rail_expanded: true,
-                ..core.settings_get().await
-            };
-            core.settings_set(settings).await.unwrap();
-            core.telemetry_start().await;
-            assert!(!state_file.exists());
-        }
-        // What's new shows the note.
-        core.telemetry_notice_shown();
-        assert!(!core.telemetry_notice_due());
+        std::fs::write(
+            &state_file,
+            r#"{"version":1,"installWeek":"2026-W46","counters":{"game_launches":2},"reports":[{"kind":"panic","message":"old"}]}"#,
+        )
+        .unwrap();
+        core.telemetry_begin().await;
         assert!(!core.telemetry().is_on());
-        core.instance_create(vanilla("Still quiet")).await.unwrap();
-        assert!(core.telemetry().snapshot().is_empty());
-        // The next start.
-        restart(&core).await;
-        assert!(core.telemetry().is_on());
+        let settings = read_json(&settings_file);
+        assert_eq!(settings["anonymousData"], "ask");
+        assert_eq!(settings["shareAnonymousData"], false);
+        let state = read_json(&state_file);
+        assert_eq!(state["reports"], serde_json::json!([]));
+        assert_eq!(state["counters"], serde_json::json!({}));
+        assert_eq!(state["installWeek"], "2026-W46");
     }
 
     #[tokio::test]
-    async fn turning_sharing_off_deletes_what_was_collected_and_on_again_is_its_own_notice() {
+    async fn an_older_file_that_said_no_stays_no() {
+        let (core, _runner, _host, tmp) = core(BuildKind::Release);
+        let settings_file = tmp.path().join("settings.json");
+        std::fs::write(&settings_file, r#"{"shareAnonymousData": false}"#).unwrap();
+        core.telemetry_begin().await;
+        assert!(!core.telemetry().is_on());
+        assert_eq!(read_json(&settings_file)["anonymousData"], "dontShare");
+    }
+
+    #[tokio::test]
+    async fn damaged_settings_never_turn_sharing_on() {
+        let (core, _runner, _host, tmp) = core(BuildKind::Release);
+        let settings_file = tmp.path().join("settings.json");
+        std::fs::write(&settings_file, b"{not json").unwrap();
+        core.telemetry_begin().await;
+        core.telemetry_start().await;
+        assert!(!core.telemetry().is_on());
+        assert_eq!(std::fs::read(&settings_file).unwrap(), b"{not json");
+        core.instance_create(vanilla("Quiet")).await.unwrap();
+        assert!(core.telemetry().snapshot().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_no_stops_at_once_and_deletes() {
         let (core, _runner, _host, tmp) = core(BuildKind::Release);
         let state_file = tmp.path().join(launcher_core::telemetry::STATE_FILE);
-        finish_first_run_and_restart(&core).await;
+        core.telemetry_begin().await;
+        say_yes(&core).await;
         core.instance_create(vanilla("Alpha")).await.unwrap();
         core.telemetry()
             .report_error(&busy("alpha"), Some("instance_update"));
         assert_eq!(core.telemetry().snapshot().reports().len(), 1);
+        assert!(!core.telemetry().snapshot().counters().is_empty());
 
-        // Off: at once, and what was collected is gone from the disk too.
         let settings = Settings {
             anonymous_data: launcher_core::settings::DataSharing::DontShare,
             ..core.settings_get().await
         };
-        core.settings_set(settings.clone()).await.unwrap();
+        core.settings_set(settings).await.unwrap();
         assert!(!core.telemetry().is_on());
-        let saved: serde_json::Value =
-            serde_json::from_slice(&std::fs::read(&state_file).unwrap()).unwrap();
+        let saved = read_json(&state_file);
         assert_eq!(saved["reports"], serde_json::json!([]));
         assert_eq!(saved["counters"], serde_json::json!({}));
         core.instance_create(vanilla("Beta")).await.unwrap();
         core.telemetry_report("exception", "boom", None);
         assert!(core.telemetry().snapshot().is_empty());
-
-        // A later start reads the switch as off, and asks for no notice.
-        restart(&core).await;
-        core.telemetry_start().await;
-        assert!(!core.telemetry().is_on());
-        assert!(!core.telemetry_notice_due());
-
-        // And back on: from the next start, as after any notice.
-        core.settings_set(Settings {
-            anonymous_data: launcher_core::settings::DataSharing::Share,
-            ..settings
-        })
-        .await
-        .unwrap();
-        assert!(!core.telemetry().is_on());
-        restart(&core).await;
-        assert!(core.telemetry().is_on());
-    }
-
-    #[tokio::test]
-    async fn a_player_who_turns_sharing_on_themselves_needs_no_other_notice() {
-        let (core, _runner, _host, tmp) = core(BuildKind::Release);
-        std::fs::write(
-            tmp.path().join("settings.json"),
-            r#"{"firstRunDone": true, "shareAnonymousData": false}"#,
-        )
-        .unwrap();
-        core.telemetry_begin().await;
-        assert!(!core.telemetry_notice_due(), "nothing is shared: no notice");
-        let settings = Settings {
-            anonymous_data: launcher_core::settings::DataSharing::Share,
-            ..core.settings_get().await
-        };
-        core.settings_set(settings).await.unwrap();
-        assert!(!core.telemetry_notice_due());
-        assert!(!core.telemetry().is_on(), "from the next start");
-        restart(&core).await;
-        assert!(core.telemetry().is_on());
-    }
-
-    #[tokio::test]
-    async fn settings_that_cannot_be_read_never_turn_sharing_on() {
-        let (core, _runner, _host, tmp) = core(BuildKind::Release);
-        finish_first_run_and_restart(&core).await;
-        assert!(core.telemetry().is_on());
-        // The file is damaged: whatever the switch said is unknown.
-        std::fs::write(tmp.path().join("settings.json"), b"{not json").unwrap();
-        restart(&core).await;
-        assert!(!core.telemetry().is_on());
-        core.instance_create(vanilla("Quiet")).await.unwrap();
-        assert!(core.telemetry().snapshot().is_empty());
-        let state_file = tmp.path().join(launcher_core::telemetry::STATE_FILE);
-        let state: serde_json::Value =
-            serde_json::from_slice(&std::fs::read(&state_file).unwrap()).unwrap();
-        assert_eq!(state["noticeShown"], serde_json::Value::Null);
-        // With the defaults in use the first run shows again, and its welcome step is the
-        // notice: the player, who may have had sharing off, is told before anything starts.
-        core.settings_set(Settings {
-            first_run_done: true,
-            anonymous_data: launcher_core::settings::DataSharing::Share,
-            ..Settings::default()
-        })
-        .await
-        .unwrap();
-        assert!(!core.telemetry().is_on());
-        restart(&core).await;
-        assert!(core.telemetry().is_on());
     }
 
     #[tokio::test]
@@ -1383,7 +1309,8 @@ pub(crate) mod tests {
         core.instance_create(vanilla("Servidor de Pedro"))
             .await
             .unwrap();
-        finish_first_run_and_restart(&core).await;
+        core.telemetry_begin().await;
+        say_yes(&core).await;
         // Made after the start: learned as they are made.
         core.instance_create(vanilla("Mundo de Luis"))
             .await
