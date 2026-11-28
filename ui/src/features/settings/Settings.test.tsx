@@ -211,17 +211,18 @@ it('keeps the way back while the settings fail to load', async () => {
   expect(routeSnapshot()).toEqual({ name: 'home', id: null });
 });
 
-it('shares anonymous data by default, and the switch turns it off', async () => {
-  const { user, calls } = renderApp(<Settings />);
+it("the privacy switch records share or don't share, and shows ask as off", async () => {
+  const { user, calls } = renderApp(<Settings />, { dataSharing: 'ask' });
   const privacy = await screen.findByRole('region', { name: 'Privacy' });
   const share = within(privacy).getByRole('switch', { name: 'Share anonymous data' });
-  expect(share).toBeChecked();
+  expect(share).not.toBeChecked();
   expect(within(privacy).getByText(/Nothing in them says who you are\./)).toBeInTheDocument();
   await user.click(share);
-  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { shareAnonymousData: false } }));
-  await waitFor(() => expect(share).not.toBeChecked());
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { anonymousData: 'share' } }));
+  await waitFor(() => expect(share).toBeChecked());
   await user.click(share);
-  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { shareAnonymousData: true } }));
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { anonymousData: 'dontShare' } }));
+  await waitFor(() => expect(share).not.toBeChecked());
 });
 
 it('links to the list of what is sent', async () => {

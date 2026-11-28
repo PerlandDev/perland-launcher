@@ -14,7 +14,7 @@
     "buttons": "#c58cff"
   },
   "font": "system",
-  "shareAnonymousData": true,
+  "anonymousData": "dontShare",
   "graphicsCard": "automatic",
   "transitions": "stepped"
 }

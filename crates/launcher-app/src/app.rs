@@ -436,12 +436,12 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         drop(store);
         // Off stops sending at once and deletes what was collected.
         let telemetry = &self.config.telemetry;
-        telemetry.set_sharing(settings.share_anonymous_data);
+        telemetry.set_sharing(settings.anonymous_data.shares());
         // The player was told that anonymous data is shared when they finish the first run
         // (its welcome step says so), and when they turn the switch on themselves. Sharing
         // then starts with the launcher's next start.
         let finished_first_run = settings.first_run_done && !before.first_run_done;
-        let turned_on = settings.share_anonymous_data && !before.share_anonymous_data;
+        let turned_on = settings.anonymous_data.shares() && !before.anonymous_data.shares();
         if finished_first_run || turned_on {
             telemetry.notice_shown();
         }
@@ -482,7 +482,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         if damaged.is_some() {
             telemetry.distrust();
         } else {
-            telemetry.set_sharing(settings.share_anonymous_data);
+            telemetry.set_sharing(settings.anonymous_data.shares());
             telemetry.arm_from_disk();
         }
         let locale = match settings.language {
@@ -1189,6 +1189,7 @@ pub(crate) mod tests {
     async fn finish_first_run_and_restart(core: &TestCore) {
         let settings = Settings {
             first_run_done: true,
+            anonymous_data: launcher_core::settings::DataSharing::Share,
             ..core.settings_get().await
         };
         core.settings_set(settings).await.unwrap();
@@ -1206,6 +1207,11 @@ pub(crate) mod tests {
     async fn a_fresh_install_shares_nothing_until_the_start_after_the_first_run() {
         let (core, _runner, _host, tmp) = core(BuildKind::Release);
         let state_file = tmp.path().join(launcher_core::telemetry::STATE_FILE);
+        std::fs::write(
+            tmp.path().join("settings.json"),
+            r#"{"anonymousData": "share"}"#,
+        )
+        .unwrap();
         // Nothing is collected before the settings are read, or during the first run.
         core.instance_create(vanilla("Before")).await.unwrap();
         core.telemetry_begin().await;
@@ -1249,7 +1255,7 @@ pub(crate) mod tests {
         // An install from before this version: the first run was done long ago.
         std::fs::write(
             tmp.path().join("settings.json"),
-            r#"{"firstRunDone": true}"#,
+            r#"{"firstRunDone": true, "anonymousData": "share"}"#,
         )
         .unwrap();
         for _start in 0..2 {
@@ -1289,7 +1295,7 @@ pub(crate) mod tests {
 
         // Off: at once, and what was collected is gone from the disk too.
         let settings = Settings {
-            share_anonymous_data: false,
+            anonymous_data: launcher_core::settings::DataSharing::DontShare,
             ..core.settings_get().await
         };
         core.settings_set(settings.clone()).await.unwrap();
@@ -1310,7 +1316,7 @@ pub(crate) mod tests {
 
         // And back on: from the next start, as after any notice.
         core.settings_set(Settings {
-            share_anonymous_data: true,
+            anonymous_data: launcher_core::settings::DataSharing::Share,
             ..settings
         })
         .await
@@ -1331,7 +1337,7 @@ pub(crate) mod tests {
         core.telemetry_begin().await;
         assert!(!core.telemetry_notice_due(), "nothing is shared: no notice");
         let settings = Settings {
-            share_anonymous_data: true,
+            anonymous_data: launcher_core::settings::DataSharing::Share,
             ..core.settings_get().await
         };
         core.settings_set(settings).await.unwrap();
@@ -1360,6 +1366,7 @@ pub(crate) mod tests {
         // notice: the player, who may have had sharing off, is told before anything starts.
         core.settings_set(Settings {
             first_run_done: true,
+            anonymous_data: launcher_core::settings::DataSharing::Share,
             ..Settings::default()
         })
         .await

@@ -59,7 +59,9 @@ use launcher_core::{
     },
     public_list::{Facets, ListQuery, ListSort},
     restore::{Change, PointKind},
-    settings::{Accent, CustomRoom, IconShape, Lang, Settings, Theme, Transitions, UiFont},
+    settings::{
+        Accent, CustomRoom, DataSharing, IconShape, Lang, Settings, Theme, Transitions, UiFont,
+    },
     shader_mods::{ShaderMod, ShaderSupport},
     share::{Category, CategoryCount, ShareChoice},
     sync::{origin::FileOrigin, plan::FileChange, ManualFile},
@@ -1059,6 +1061,7 @@ fn contract_fixtures_are_current() {
             },
             font: UiFont::System,
             transitions: Transitions::Stepped,
+            anonymous_data: DataSharing::DontShare,
             ..Settings::default()
         },
     );

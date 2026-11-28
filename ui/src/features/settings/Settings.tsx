@@ -177,9 +177,9 @@ export function Settings() {
               </button>
             </div>
             <Toggle
-              checked={data.shareAnonymousData}
+              checked={data.anonymousData === 'share'}
               label={t('settings.privacy.share')}
-              onChange={(shareAnonymousData) => edit({ shareAnonymousData })}
+              onChange={(on) => edit({ anonymousData: on ? 'share' : 'dontShare' })}
             />
           </div>
         </section>

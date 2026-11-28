@@ -134,6 +134,27 @@ pub enum Transitions {
     Smooth,
 }
 
+/// Whether the player lets the launcher send anonymous error reports and usage counts (see
+/// `telemetry`). Nothing is sent until the player has said yes.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DataSharing {
+    Share,
+    DontShare,
+    /// Not answered yet. Also what an unknown value from a newer launcher loads as.
+    /// (`serde(other)` must be the last variant.)
+    #[default]
+    #[serde(other)]
+    Ask,
+}
+
+impl DataSharing {
+    /// True only once the player has said yes.
+    pub fn shares(self) -> bool {
+        self == DataSharing::Share
+    }
+}
+
 /// Which graphics card the game is started on (see `graphics`).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -191,8 +212,8 @@ pub struct Settings {
     pub custom_room: CustomRoom,
     /// The body text font.
     pub font: UiFont,
-    /// Send anonymous error reports and usage counts (see `telemetry`).
-    pub share_anonymous_data: bool,
+    /// Whether anonymous error reports and usage counts may be sent (see `telemetry`).
+    pub anonymous_data: DataSharing,
     /// The graphics card games start on.
     pub graphics_card: GraphicsCard,
     /// How screens come in.
@@ -214,7 +235,7 @@ impl Default for Settings {
             accent: Accent::Room,
             custom_room: CustomRoom::default(),
             font: UiFont::Hyperlegible,
-            share_anonymous_data: crate::telemetry::SHARE_BY_DEFAULT,
+            anonymous_data: DataSharing::Ask,
             graphics_card: GraphicsCard::Automatic,
             transitions: Transitions::Smooth,
         }
@@ -248,8 +269,8 @@ impl SettingsStore {
             }
             Err(e) => return (Settings::default(), Some(damaged(e))),
         };
-        match serde_json::from_slice::<Settings>(&bytes) {
-            Ok(settings) => (settings.sanitized(), None),
+        match parse(&bytes) {
+            Ok(settings) => (settings, None),
             Err(e) => (Settings::default(), Some(damaged(e))),
         }
     }
@@ -257,13 +278,60 @@ impl SettingsStore {
     pub async fn save(&self, settings: &Settings) -> Result<()> {
         validate_memory(settings.default_memory_mb)?;
         let settings = settings.clone().sanitized();
-        let bytes = serde_json::to_vec_pretty(&settings).map_err(|e| {
+        let bytes = serialize(&settings).map_err(|e| {
             LauncherError::disk(ErrorCode::DiskWriteFailed, "Couldn't save settings")
                 .with_param("item", "settings")
                 .with_detail(e)
         })?;
         write_atomic(&self.path, &bytes).await
     }
+
+    /// Writes a file from before `anonymousData` back with both keys, once. A missing file, or
+    /// one that won't parse, is left alone. Returns whether it wrote.
+    pub async fn migrate(&self) -> Result<bool> {
+        let Ok(bytes) = tokio::fs::read(&self.path).await else {
+            return Ok(false);
+        };
+        let Ok(value) = serde_json::from_slice::<serde_json::Value>(&bytes) else {
+            return Ok(false);
+        };
+        if value.get("anonymousData").is_some() {
+            return Ok(false);
+        }
+        let Ok(settings) = parse(&bytes) else {
+            return Ok(false);
+        };
+        self.save(&settings).await?;
+        Ok(true)
+    }
+}
+
+/// Parses the file once as a value, then as `Settings`. A file without `anonymousData` takes
+/// its answer from the legacy `shareAnonymousData`: yes was the old default, not an answer, so
+/// it asks again; an explicit no stays no.
+fn parse(bytes: &[u8]) -> serde_json::Result<Settings> {
+    let value: serde_json::Value = serde_json::from_slice(bytes)?;
+    let mut settings: Settings = serde_json::from_value(value.clone())?;
+    if value.get("anonymousData").is_none() {
+        settings.anonymous_data = match value.get("shareAnonymousData") {
+            Some(serde_json::Value::Bool(false)) => DataSharing::DontShare,
+            _ => DataSharing::Ask,
+        };
+    }
+    Ok(settings.sanitized())
+}
+
+/// The file's JSON. It also carries `shareAnonymousData`, which only an older launcher reads:
+/// it is on only for an explicit yes, so a downgrade never shares without one.
+fn serialize(settings: &Settings) -> serde_json::Result<Vec<u8>> {
+    let mut value = serde_json::to_value(settings)?;
+    if let Some(map) = value.as_object_mut() {
+        map.insert(
+            "shareAnonymousData".into(),
+            settings.anonymous_data.shares().into(),
+        );
+    }
+    serde_json::to_vec_pretty(&value)
 }
 
 fn damaged(e: impl std::fmt::Display) -> LauncherError {
@@ -527,30 +595,118 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn sharing_anonymous_data_follows_the_one_default_and_round_trips() {
-        assert_eq!(
-            Settings::default().share_anonymous_data,
-            crate::telemetry::SHARE_BY_DEFAULT
-        );
+    async fn data_sharing_defaults_to_ask_and_round_trips() {
+        assert_eq!(Settings::default().anonymous_data, DataSharing::Ask);
         let tmp = tempfile::tempdir().unwrap();
         let path = tmp.path().join("settings.json");
-        // A file from before the switch gets the default.
-        std::fs::write(&path, r#"{"firstRunDone": true}"#).unwrap();
         let store = SettingsStore::new(&path);
-        let (settings, warning) = store.load().await;
-        assert!(warning.is_none());
-        assert_eq!(
-            settings.share_anonymous_data,
-            crate::telemetry::SHARE_BY_DEFAULT
-        );
-        let off = Settings {
-            share_anonymous_data: false,
-            ..settings
-        };
-        store.save(&off).await.unwrap();
+        for (choice, word, legacy) in [
+            (DataSharing::Ask, "ask", false),
+            (DataSharing::Share, "share", true),
+            (DataSharing::DontShare, "dontShare", false),
+        ] {
+            let chosen = Settings {
+                anonymous_data: choice,
+                ..Settings::default()
+            };
+            store.save(&chosen).await.unwrap();
+            let raw = std::fs::read_to_string(&path).unwrap();
+            assert!(
+                raw.contains(&format!("\"anonymousData\": \"{word}\"")),
+                "{raw}"
+            );
+            assert!(
+                raw.contains(&format!("\"shareAnonymousData\": {legacy}")),
+                "{raw}"
+            );
+            assert_eq!(store.load().await, (chosen, None));
+        }
+    }
+
+    #[tokio::test]
+    async fn an_older_file_migrates_by_the_legacy_switch() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        let store = SettingsStore::new(&path);
+        for (json, expected) in [
+            (r#"{"shareAnonymousData": true}"#, DataSharing::Ask),
+            (r#"{"shareAnonymousData": false}"#, DataSharing::DontShare),
+            (r#"{"firstRunDone": true}"#, DataSharing::Ask),
+            (
+                r#"{"anonymousData": "share", "shareAnonymousData": false}"#,
+                DataSharing::Share,
+            ),
+            (r#"{"anonymousData": "maybe"}"#, DataSharing::Ask),
+        ] {
+            std::fs::write(&path, json).unwrap();
+            let (settings, warning) = store.load().await;
+            assert!(warning.is_none(), "{json}: {warning:?}");
+            assert_eq!(settings.anonymous_data, expected, "{json}");
+        }
+    }
+
+    #[tokio::test]
+    async fn damaged_settings_ask_again() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        std::fs::write(&path, "{not json").unwrap();
+        let (settings, warning) = SettingsStore::new(&path).load().await;
+        assert_eq!(settings.anonymous_data, DataSharing::Ask);
+        assert_eq!(warning.unwrap().code, ErrorCode::SettingsDamaged);
+    }
+
+    #[tokio::test]
+    async fn migrate_writes_an_older_file_once_and_never_a_missing_or_damaged_one() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        let store = SettingsStore::new(&path);
+
+        assert!(!store.migrate().await.unwrap());
+        assert!(!path.exists());
+
+        std::fs::write(
+            &path,
+            r#"{"shareAnonymousData": true, "firstRunDone": true}"#,
+        )
+        .unwrap();
+        assert!(store.migrate().await.unwrap());
         let raw = std::fs::read_to_string(&path).unwrap();
+        assert!(raw.contains("\"anonymousData\": \"ask\""), "{raw}");
         assert!(raw.contains("\"shareAnonymousData\": false"), "{raw}");
-        assert_eq!(store.load().await, (off, None));
+        assert!(raw.contains("\"firstRunDone\": true"), "{raw}");
+        assert!(!store.migrate().await.unwrap());
+
+        std::fs::write(&path, "{not json").unwrap();
+        assert!(!store.migrate().await.unwrap());
+        assert_eq!(std::fs::read(&path).unwrap(), b"{not json");
+    }
+
+    #[tokio::test]
+    async fn an_older_launcher_round_trip_never_shares() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        let store = SettingsStore::new(&path);
+        for (saved, expected) in [
+            (DataSharing::Ask, DataSharing::DontShare),
+            (DataSharing::Share, DataSharing::Ask),
+        ] {
+            let settings = Settings {
+                anonymous_data: saved,
+                ..Settings::default()
+            };
+            store.save(&settings).await.unwrap();
+            let legacy =
+                serde_json::from_slice::<serde_json::Value>(&std::fs::read(&path).unwrap())
+                    .unwrap()["shareAnonymousData"]
+                    .clone();
+            // What an older launcher writes back: only the legacy key.
+            std::fs::write(
+                &path,
+                serde_json::json!({ "shareAnonymousData": legacy }).to_string(),
+            )
+            .unwrap();
+            assert_eq!(store.load().await.0.anonymous_data, expected);
+        }
     }
 
     #[tokio::test]

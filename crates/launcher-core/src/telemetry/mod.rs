@@ -17,6 +17,3 @@ pub use payload::{report_for_error, Client, ErrorBatch, Ping, PingChannel, Repor
 pub use scrub::Scrubber;
 pub use send::{Outcome, Sender};
 pub use state::{Counter, PingFlags, State, QUEUE_CAP, STATE_FILE};
-
-/// What a player who never touched the switch shares. The one place to flip it to opt-in.
-pub const SHARE_BY_DEFAULT: bool = true;
