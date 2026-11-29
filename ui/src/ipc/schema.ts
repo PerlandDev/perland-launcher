@@ -563,6 +563,9 @@ export const uiFont = z.enum(['hyperlegible', 'system']);
 export const transitions = z.enum(['smooth', 'stepped', 'off']);
 /** The graphics card games start on: the system's pick, the high-performance card or the power-saving one. */
 export const graphicsCard = z.enum(['automatic', 'dedicated', 'integrated']);
+/** Whether anonymous error reports and usage counts may be sent; `ask` until the player answers. */
+export const dataSharing = z.enum(['ask', 'share', 'dontShare']);
+export type DataSharing = z.infer<typeof dataSharing>;
 export const settings = z.strictObject({
   version: z.number().int(),
   language: lang.nullable(),
@@ -576,7 +579,7 @@ export const settings = z.strictObject({
   accent,
   customRoom,
   font: uiFont,
-  shareAnonymousData: z.boolean(),
+  anonymousData: dataSharing,
   graphicsCard,
   transitions,
 });

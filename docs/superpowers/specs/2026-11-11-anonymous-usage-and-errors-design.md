@@ -1,5 +1,7 @@
 # Anonymous usage counts and error reports (design, 2026-11-11)
 
+Superseded in part by `2026-11-28-telemetry-consent-design.md`: sharing is now opt-in.
+
 ## Why
 
 Perland has no idea how many people use the launcher, which versions and systems they run, or what goes wrong for them: logs stay in a file on the player's computer. Earlier specs said "no telemetry in v1". This design replaces that with the smallest thing that answers those questions without identifying anyone.

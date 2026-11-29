@@ -133,9 +133,7 @@ Releases come from the manual **Release** workflow (Actions → **Release** → 
 
 The launcher sends Perland two small things, so we know how many people use it and what breaks: **error reports** and one **usage ping a day**. Neither says who you are. There is no install ID, account ID or any other identifier, in what is sent or on your computer, and the server keeps totals only: no row per ping and no IP address.
 
-**To turn it off:** Settings → Privacy → **Share anonymous data**. It is on by default. Off takes effect at once and deletes the reports and counts not sent yet. Setting the environment variable `PERLAND_LAUNCHER_TELEMETRY=0` turns it off too, whatever the switch says.
-
-**You are told first.** Nothing is collected or sent until you have been shown that the launcher does this: on the first run's welcome screen for a new install, or in What's new after the update that brings it. Sharing then starts the next time the launcher starts, not before, so if you turn the switch off when you read about it, nothing was ever sent.
+**Off until you say yes.** Nothing is collected or sent until you answer. New installs are asked on the first run, right after picking a language. If you already used the launcher and had not turned sharing off, you are asked once on Home after updating; if you had turned it off, it stays off and you are not asked. A No is never asked again. **Share anonymous data** in Settings → Privacy changes your answer at any time: a Yes starts sharing right away, and a No (or switching it off) stops at once and deletes the reports and counts not sent yet. Setting the environment variable `PERLAND_LAUNCHER_TELEMETRY=0` turns it off too, whatever your answer.
 
 **Where it goes:** to Perland's own server (the Engine behind `play.perland.online`, the one the public server list comes from), over HTTPS, with no account or token attached. To find that server the launcher first reads `config.json` from `play.perland.online`, as it does for the server list. No third party is involved.
 
@@ -143,7 +141,7 @@ The launcher sends Perland two small things, so we know how many people use it a
 
 ### The daily ping
 
-Sent at most once per UTC day, the first time the launcher starts that day (`POST /api/v1/telemetry/launcher/ping`):
+Sent at most once per UTC day, and at most once each time the launcher runs: when it starts with sharing on, or right after you say yes (if no ping went out today yet) (`POST /api/v1/telemetry/launcher/ping`):
 
 | Field | What it is |
 |---|---|
@@ -153,7 +151,7 @@ Sent at most once per UTC day, the first time the launcher starts that day (`POS
 | `locale` | The launcher's language (`en` or `es`), or the system's language tag (such as `es-MX`) if you never picked one. |
 | `signedIn` | Whether a Perland account is signed in: yes or no, nothing about the account. |
 | `firstEver`, `firstThisWeek`, `firstThisMonth` | Whether this is the launcher's first ping ever, this week and this month. The launcher works this out from the date of its last ping, so the server can count weekly and monthly players without telling installs apart. |
-| `installWeek` | The week the launcher first ran with this feature, such as `2026-W46`. |
+| `installWeek` | The week sharing first started on this install, such as `2026-W46`. |
 | `counters` | How many times each thing below happened since the last ping. |
 
 The counters say how often something happened, never which server, modpack, skin or account it happened with:
@@ -210,11 +208,11 @@ What the cleaning cannot promise: it recognises shapes (a path, an address, a to
 
 ### What stays on your computer
 
-One small file, `telemetry.json` in the launcher's data folder: the week of the first run, the day you were shown the notice, the date of the last ping, the counters, and the reports not sent yet. With sharing off, the reports and counters in it are deleted and nothing new is written.
+One small file, `telemetry.json` in the launcher's data folder: the week sharing first started on this install, the date of the last ping, the counters, and the reports not sent yet. With sharing off, the reports and counters in it are deleted and nothing new is written.
 
 ### For developers
 
-A development build never sends anything, and neither does a launcher pointed at a scratch data folder with `PERLAND_LAUNCHER_ROOT`. To test against an Engine of your own, set `PERLAND_LAUNCHER_TELEMETRY_URL` to its address (https, or http on this computer); that is the only way either of those sends. The code is in `crates/launcher-core/src/telemetry` and `crates/launcher-app/src/telemetry.rs`, and the design in `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md`.
+A development build never sends anything, and neither does a launcher pointed at a scratch data folder with `PERLAND_LAUNCHER_ROOT`. To test against an Engine of your own, set `PERLAND_LAUNCHER_TELEMETRY_URL` to its address (https, or http on this computer); that is the only way either of those sends. The code is in `crates/launcher-core/src/telemetry` and `crates/launcher-app/src/telemetry.rs`, and the design in `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md` and, for asking first, `docs/superpowers/specs/2026-11-28-telemetry-consent-design.md`.
 
 ## License
 

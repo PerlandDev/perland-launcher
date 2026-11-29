@@ -1,26 +1,24 @@
-import { openUrl } from '@tauri-apps/plugin-opener';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Marquee } from '../../art/Marquee';
 import mark from '../../assets/mark.svg';
 import { applyLanguage } from '../../i18n';
-import type { Instance, Lang } from '../../ipc/schema';
+import type { DataSharing, Instance, Lang } from '../../ipc/schema';
 import { useAccountMutations, useAppInfo, useCreateInstance, useSaveSettings, useSettings } from '../../state/queries';
-import { WHAT_IS_SENT } from '../../state/privacy';
 import { navigate } from '../../state/route';
-import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Field } from '../../ui/Field';
 import { Search } from '../../ui/Icon';
 import { useSingleFlight } from '../../ui/useSingleFlight';
+import { DataSharingChoice } from '../data-sharing/DataSharingChoice';
 import { MicrosoftSignIn } from '../accounts/MicrosoftSignIn';
 import { OFFLINE_NAME } from '../accounts/offlineName';
 import { TitleBar } from '../titlebar/TitleBar';
 import { useVersionChoice } from '../new-instance/useVersionChoice';
 import { VersionFields } from '../new-instance/VersionFields';
 
-const STEPS = 4;
+const STEPS = 5;
 
 function Steps({ current }: { current: number }) {
   const { t } = useTranslation();
@@ -52,6 +50,7 @@ export function FirstRun() {
   const nameInput = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
+  const shareOnce = useSingleFlight();
   const continueOnce = useSingleFlight();
   const finishOnce = useSingleFlight();
 
@@ -68,6 +67,14 @@ export function FirstRun() {
     applyLanguage(next);
     setStep(2);
   };
+  // Saved at once, not with the rest at the end, so the first sign-in and first instance count if the answer is yes.
+  const chooseSharing = (answer: Exclude<DataSharing, 'ask'>) => {
+    const current = settings.data;
+    if (!current) return;
+    shareOnce((done) =>
+      saveSettings.mutate({ ...current, anonymousData: answer }, { onSuccess: () => setStep(3), onSettled: done }),
+    );
+  };
   const showInvalid = checked && !OFFLINE_NAME.test(name);
   const submitAccount = (event: FormEvent) => {
     event.preventDefault();
@@ -76,7 +83,7 @@ export function FirstRun() {
       nameInput.current?.focus();
       return;
     }
-    continueOnce((done) => addOffline.mutate(name, { onSuccess: () => setStep(3), onSettled: done }));
+    continueOnce((done) => addOffline.mutate(name, { onSuccess: () => setStep(4), onSettled: done }));
   };
   const finish = () => {
     const { minecraft } = choice.resolved;
@@ -134,16 +141,6 @@ export function FirstRun() {
                 <Button variant="primary" size="lg" onClick={() => setStep(1)}>
                   {t('firstRun.start')}
                 </Button>
-                <p className="text-sm text-ink-dim">
-                  {t('firstRun.privacy')}{' '}
-                  <button
-                    type="button"
-                    className="text-blue-ink underline underline-offset-4"
-                    onClick={() => void openUrl(WHAT_IS_SENT).catch(pushError)}
-                  >
-                    {t('settings.privacy.whatIsSent')}
-                  </button>
-                </p>
               </>
             )}
             {step === 1 && (
@@ -164,6 +161,25 @@ export function FirstRun() {
             {step === 2 && (
               <>
                 <h1 ref={heading} tabIndex={-1} className="font-display text-3xl leading-none outline-none">
+                  {t('dataSharing.title')}
+                </h1>
+                {settings.isError && (
+                  <ErrorCard
+                    error={settings.error}
+                    actions={
+                      <Button disabled={settings.isFetching} onClick={() => void settings.refetch()}>
+                        {t('common.retry')}
+                      </Button>
+                    }
+                  />
+                )}
+                <DataSharingChoice busy={!settings.data || saveSettings.isPending} onChoose={chooseSharing} />
+                {saveSettings.isError && <ErrorCard error={saveSettings.error} />}
+              </>
+            )}
+            {step === 3 && (
+              <>
+                <h1 ref={heading} tabIndex={-1} className="font-display text-3xl leading-none outline-none">
                   {t('firstRun.accountTitle')}
                 </h1>
                 {appInfo.isError && (
@@ -179,7 +195,7 @@ export function FirstRun() {
                 {!appInfo.isError && !appInfo.data && <p className="text-ink-dim">{t('common.loading')}</p>}
                 {appInfo.data?.offlineAllowed && (
                   <>
-                    <MicrosoftSignIn variant="primary" onSignedIn={() => setStep(3)} />
+                    <MicrosoftSignIn variant="primary" onSignedIn={() => setStep(4)} />
                     <section aria-labelledby="first-run-offline" className="grid gap-4">
                       <div className="flex items-center gap-3">
                         <h2 id="first-run-offline" className="text-sm font-bold text-ink-dim">
@@ -213,17 +229,17 @@ export function FirstRun() {
                 )}
                 {appInfo.data && !appInfo.data.offlineAllowed && (
                   <>
-                    <MicrosoftSignIn variant="primary" onSignedIn={() => setStep(3)} />
+                    <MicrosoftSignIn variant="primary" onSignedIn={() => setStep(4)} />
                     <div className="grid justify-items-start gap-2">
                       <p className="text-sm text-ink-dim">{t('firstRun.skipLater')}</p>
-                      <Button onClick={() => setStep(3)}>{t('firstRun.skip')}</Button>
+                      <Button onClick={() => setStep(4)}>{t('firstRun.skip')}</Button>
                     </div>
                   </>
                 )}
                 {addOffline.isError && <ErrorCard error={addOffline.error} />}
               </>
             )}
-            {step === 3 && (
+            {step === 4 && (
               <>
                 <h1 ref={heading} tabIndex={-1} className="font-display text-3xl leading-none outline-none">
                   {t('firstRun.instanceTitle')}

@@ -3,6 +3,9 @@ import type { NoteGroup, ReleaseNotes } from '../../ipc/schema';
 /** When the "last seen" marker moves to the running version: at once, only when the dialog opens, or not at all. */
 export type Mark = 'now' | 'on-open' | 'never';
 
+/** Notes that were true when written but no longer are: the full list keeps them, a launch never opens them. */
+export const RETIRED_ON_LAUNCH: readonly string[] = ['anonymous-data'];
+
 const baseOf = (version: string) => version.replace(/-beta\.\d+$/, '');
 
 /** `YYYY.M.MICRO` or `YYYY.M.MICRO-beta.N` as numbers that sort (a stable after its betas); null for anything else. */
@@ -56,6 +59,7 @@ export function whatsNew({
     .map((group) => ({
       ...group,
       notes: group.notes.filter((note) => {
+        if (RETIRED_ON_LAUNCH.includes(note.id)) return false;
         const at = note.since === null ? -1 : notes.versions.indexOf(note.since);
         if (at === -1 || at > runningAt) return false;
         // No marker, or one from a release these notes never heard of: the running version's own notes.
@@ -64,26 +68,4 @@ export function whatsNew({
     }))
     .filter((group) => group.notes.length > 0);
   return { groups, mark: groups.length > 0 ? 'on-open' : 'now' };
-}
-
-/** The release note that tells players the launcher shares anonymous data (release-notes/anonymous-data.json). */
-export const PRIVACY_NOTE = 'anonymous-data';
-
-/** Does what the dialog shows include the note `id`? */
-export const showsNote = (groups: NoteGroup[], id: string) => groups.some((group) => group.notes.some((note) => note.id === id));
-
-/** `groups` with the released note `id` in them, whatever the marker says: a notice the player must be shown before
- *  it takes effect is news until they have seen it. Unchanged when it is already there, or when this build's notes
- *  don't carry it as released at or before the running version. */
-export function withNote(groups: NoteGroup[], notes: ReleaseNotes, running: string, id: string): NoteGroup[] {
-  if (showsNote(groups, id)) return groups;
-  const runningAt = notes.versions.indexOf(running);
-  for (const group of notes.groups) {
-    const note = group.notes.find((n) => n.id === id);
-    if (!note) continue;
-    const at = note.since === null ? -1 : notes.versions.indexOf(note.since);
-    if (at === -1 || at > runningAt) return groups;
-    return [{ ...group, notes: [note] }, ...groups];
-  }
-  return groups;
 }

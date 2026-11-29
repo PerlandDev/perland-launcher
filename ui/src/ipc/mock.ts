@@ -39,6 +39,7 @@ import type {
   DroppedKind,
   DropResult,
   DropSkipReason,
+  DataSharing,
   DeepLink,
   ExitInfo,
   BannerView,
@@ -118,8 +119,6 @@ export interface MockOptions {
   /** The last version whose release notes the player was shown. Defaults to the running version (nothing new); null is a player
    *  who has not seen any. */
   whatsNewSeen?: string | null;
-  /** The player has not been shown the note about anonymous data yet. */
-  telemetryNoticeDue?: boolean;
   /** The pack's first sync ends with two files the player has to download by hand. */
   manual?: boolean;
   /** The pack has no update on offer. */
@@ -163,6 +162,8 @@ export interface MockOptions {
   font?: UiFont;
   /** How screens come in: `smooth` (default), `stepped` or `off`. */
   transitions?: Transitions;
+  /** The anonymous data answer the settings start with: `share` (default, so no flow opens a consent dialog), `ask` or `dontShare`. */
+  dataSharing?: DataSharing;
   /** Seconds played per instance id. Defaults to 12 h in Asalith Fields (none on first run). */
   playtime?: Record<string, number>;
   /** Where Continue takes the player, per instance id. Defaults to the Asalith Fields server and a Creative Flat world. */
@@ -447,7 +448,7 @@ function mockDropAdd(state: MockState, instance: Instance, paths: string[]): Dro
 function seed(options: MockOptions) {
   const listing = clone(listingFx) as InstanceListing;
   const accounts = clone(accountsFx) as AccountsFile;
-  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', language: null };
+  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', anonymousData: options.dataSharing ?? (options.firstRun ? 'ask' : 'share'), language: null };
   if (options.firstRun) {
     listing.instances = [];
     listing.damaged = [];
@@ -615,7 +616,6 @@ function seed(options: MockOptions) {
     appInfo,
     update,
     whatsNewSeen: options.whatsNewSeen === undefined ? appInfo.version : options.whatsNewSeen,
-    telemetryNoticeDue: options.telemetryNoticeDue ?? false,
     mods,
     packs,
     // The player's own background per instance, as a data URL (the real one is .perland/custom/image.*).
@@ -1039,11 +1039,6 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
       state.whatsNewSeen = state.appInfo.version;
       return null;
     case 'telemetry_report':
-      return null;
-    case 'telemetry_notice_due':
-      return state.telemetryNoticeDue;
-    case 'telemetry_notice_shown':
-      state.telemetryNoticeDue = false;
       return null;
     case 'update_status':
       return state.update;

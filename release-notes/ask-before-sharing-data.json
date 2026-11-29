@@ -1,0 +1,5 @@
+{
+  "kind": "improved",
+  "en": "The launcher now asks before sharing anonymous data, and sends nothing until you say yes; change it in Settings, under Privacy.",
+  "es": "El launcher ahora te pregunta antes de compartir datos anónimos y no envía nada hasta que digas que sí; cámbialo en Configuración."
+}

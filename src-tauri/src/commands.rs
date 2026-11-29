@@ -74,6 +74,9 @@ pub async fn settings_set(
     tauri::async_runtime::spawn(async move {
         updates.set_channel(channel).await;
     });
+    // A no-op unless this save just gave the run its first yes to anonymous data.
+    let core = core.inner().clone();
+    tauri::async_runtime::spawn(async move { core.telemetry_start().await });
     Ok(saved)
 }
 
@@ -98,18 +101,6 @@ pub async fn telemetry_report(
 ) -> Res<()> {
     core.telemetry_report(&kind, &message, stack.as_deref());
     Ok(())
-}
-
-/// Whether What's new still has to show the note about anonymous data.
-#[tauri::command]
-pub fn telemetry_notice_due(core: CoreState<'_>) -> bool {
-    core.telemetry_notice_due()
-}
-
-/// What's new has shown it.
-#[tauri::command]
-pub fn telemetry_notice_shown(core: CoreState<'_>) {
-    core.telemetry_notice_shown();
 }
 
 #[tauri::command]

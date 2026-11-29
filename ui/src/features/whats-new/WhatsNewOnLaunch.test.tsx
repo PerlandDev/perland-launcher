@@ -18,7 +18,7 @@ const SETTLE = 20;
 const settled = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, SETTLE + 80)));
 
 it('opens once the first screen has settled, and marks the notes seen', async () => {
-  const { user, calls, backend } = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, updated);
+  const { user, calls, backend } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="share" notes={notes} settleMs={SETTLE} />, updated);
   expect(await screen.findByRole('dialog', { name: "What's new" })).toBeInTheDocument();
   expect(screen.getByText('You can draw your own skin.')).toBeInTheDocument();
   expect(sent(calls, 'whats_new_mark')).toHaveLength(1);
@@ -32,7 +32,7 @@ it('waits for the next launch when another dialog is open', async () => {
   other.setAttribute('open', '');
   document.body.append(other);
   try {
-    const { calls, backend } = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, updated);
+    const { calls, backend } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="share" notes={notes} settleMs={SETTLE} />, updated);
     await settled();
     expect(screen.queryByRole('dialog', { name: "What's new" })).not.toBeInTheDocument();
     expect(sent(calls, 'whats_new_mark')).toHaveLength(0);
@@ -43,7 +43,7 @@ it('waits for the next launch when another dialog is open', async () => {
 });
 
 it('waits for the next launch when a link opened another screen', async () => {
-  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, updated);
+  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="share" notes={notes} settleMs={SETTLE} />, updated);
   // What a perland:// link does on launch: a screen, not a dialog.
   act(() => navigate({ name: 'joinServer', invite: 'asalith' }));
   await settled();
@@ -52,7 +52,7 @@ it('waits for the next launch when a link opened another screen', async () => {
 });
 
 it('waits for the next launch when a game is starting', async () => {
-  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, updated);
+  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="share" notes={notes} settleMs={SETTLE} />, updated);
   act(() => runStore.apply({ type: 'run_state', instance: 'asalith-fields', state: 'running', exit: null, update: null }));
   await settled();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -60,25 +60,25 @@ it('waits for the next launch when a game is starting', async () => {
 });
 
 it('counts a fresh install as having seen the running version, and opens nothing', async () => {
-  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone={false} notes={notes} settleMs={SETTLE} />, { ...updated, whatsNewSeen: null });
+  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone={false} anonymousData="share" notes={notes} settleMs={SETTLE} />, { ...updated, whatsNewSeen: null });
   await settled();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(sent(calls, 'whats_new_mark')).toHaveLength(1);
 });
 
 it('does nothing in a dev build', async () => {
-  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, { whatsNewSeen: '0.0.9' });
+  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="share" notes={notes} settleMs={SETTLE} />, { whatsNewSeen: '0.0.9' });
   await settled();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(sent(calls, 'whats_new_mark')).toHaveLength(0);
 });
 
 it('checks once per launch', async () => {
-  const { user, calls, rerender, qc } = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, updated);
+  const { user, calls, rerender, qc } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="share" notes={notes} settleMs={SETTLE} />, updated);
   await user.click(await screen.findByRole('button', { name: 'Got it' }));
   rerender(
     <QueryClientProvider client={qc}>
-      <WhatsNewOnLaunch firstRunDone notes={{ ...notes }} settleMs={SETTLE} />
+      <WhatsNewOnLaunch firstRunDone anonymousData="share" notes={{ ...notes }} settleMs={SETTLE} />
     </QueryClientProvider>,
   );
   await settled();
@@ -86,100 +86,67 @@ it('checks once per launch', async () => {
   expect(sent(calls, 'whats_new_mark')).toHaveLength(1);
 });
 
-// The note that tells players about anonymous data shipped in 0.0.9, which this player's marker says they have seen.
-const withPrivacy: ReleaseNotes = {
-  versions: ['0.0.8', '0.0.9', '0.1.0'],
-  groups: [
-    notes.groups[0]!,
-    {
-      base: '0.0.9',
-      date: '2026-11-12',
-      notes: [
-        { id: 'anonymous-data', kind: 'new', since: '0.0.9', en: 'The launcher now sends anonymous error reports.', es: 'El launcher ahora envía informes anónimos.' },
-        { id: 'other', kind: 'fixed', since: '0.0.9', en: 'An old fix.', es: 'Un arreglo viejo.' },
-      ],
-    },
-  ],
-};
+const asking = { ...updated, dataSharing: 'ask' } as const;
 
-it('shows the anonymous data note until the player has seen it, whatever the marker says', async () => {
-  // Up to date and nothing new: only the notice opens the dialog.
-  const { calls, backend } = renderApp(<WhatsNewOnLaunch firstRunDone notes={withPrivacy} settleMs={SETTLE} />, {
-    release: true,
-    whatsNewSeen: '0.1.0',
-    telemetryNoticeDue: true,
-  });
-  expect(await screen.findByRole('dialog', { name: "What's new" })).toBeInTheDocument();
-  expect(screen.getByText('The launcher now sends anonymous error reports.')).toBeInTheDocument();
-  expect(screen.queryByText('An old fix.')).not.toBeInTheDocument();
-  expect(sent(calls, 'telemetry_notice_shown')).toHaveLength(1);
-  expect(await backend.handle('telemetry_notice_due')).toBe(false);
-  // The marker was already there: it is not moved again.
+it('asks an existing player first, then shows What\'s new in the same launch', async () => {
+  const { user, calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="ask" notes={notes} settleMs={SETTLE} />, asking);
+  expect(await screen.findByRole('alertdialog', { name: 'Help us make Perland better?' })).toBeInTheDocument();
+  expect(screen.queryByRole('dialog', { name: "What's new" })).not.toBeInTheDocument();
   expect(sent(calls, 'whats_new_mark')).toHaveLength(0);
+  await user.click(screen.getByRole('button', { name: 'Share anonymous data' }));
+  expect(await screen.findByRole('dialog', { name: "What's new" })).toBeInTheDocument();
+  expect(screen.getByText('You can draw your own skin.')).toBeInTheDocument();
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  expect(sent(calls, 'whats_new_mark')).toHaveLength(1);
 });
 
-it('says the notice was shown when the usual rule shows the note, and adds it to other news when it would not', async () => {
-  const usual = renderApp(<WhatsNewOnLaunch firstRunDone notes={withPrivacy} settleMs={SETTLE} />, {
-    release: true,
-    whatsNewSeen: '0.0.8',
-    telemetryNoticeDue: true,
-  });
-  expect(await screen.findByText('The launcher now sends anonymous error reports.')).toBeInTheDocument();
-  expect(screen.getByText('An old fix.')).toBeInTheDocument();
-  expect(sent(usual.calls, 'telemetry_notice_shown')).toHaveLength(1);
-  usual.unmount();
-
-  const added = renderApp(<WhatsNewOnLaunch firstRunDone notes={withPrivacy} settleMs={SETTLE} />, { ...updated, telemetryNoticeDue: true });
-  expect(await screen.findByText('You can draw your own skin.')).toBeInTheDocument();
-  expect(screen.getByText('The launcher now sends anonymous error reports.')).toBeInTheDocument();
-  expect(sent(added.calls, 'telemetry_notice_shown')).toHaveLength(1);
-  expect(sent(added.calls, 'whats_new_mark')).toHaveLength(1);
+it.each(['share', 'dontShare'] as const)('does not ask a player who already answered (%s)', async (answer) => {
+  renderApp(<WhatsNewOnLaunch firstRunDone anonymousData={answer} notes={notes} settleMs={SETTLE} />, { ...updated, dataSharing: answer });
+  expect(await screen.findByRole('dialog', { name: "What's new" })).toBeInTheDocument();
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
 });
 
-it('does not say the notice was shown when nothing opened or the note was not in it', async () => {
-  // Another screen took the launch: nothing opens, so the notice is still due at the next start.
-  const blocked = renderApp(<WhatsNewOnLaunch firstRunDone notes={withPrivacy} settleMs={SETTLE} />, {
-    release: true,
-    whatsNewSeen: '0.1.0',
-    telemetryNoticeDue: true,
-  });
+it('does not ask during the first run', async () => {
+  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone={false} anonymousData="ask" notes={notes} settleMs={SETTLE} />, { ...asking, whatsNewSeen: null });
+  await settled();
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  expect(sent(calls, 'settings_set')).toHaveLength(0);
+});
+
+it('waits for the next launch to ask when the moment is wrong', async () => {
+  const other = document.createElement('dialog');
+  other.setAttribute('open', '');
+  document.body.append(other);
+  try {
+    const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="ask" notes={notes} settleMs={SETTLE} />, asking);
+    await settled();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(sent(calls, 'settings_set')).toHaveLength(0);
+  } finally {
+    other.remove();
+  }
+});
+
+it('waits for the next launch to ask when a link opened another screen', async () => {
+  const { calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="ask" notes={notes} settleMs={SETTLE} />, asking);
   act(() => navigate({ name: 'joinServer', invite: 'asalith' }));
   await settled();
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(sent(blocked.calls, 'telemetry_notice_shown')).toHaveLength(0);
-  blocked.unmount();
-  act(() => navigate({ name: 'home', id: null }));
-
-  // Not due (already shown, or sharing is off): the usual dialog, and nothing is said.
-  const usual = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, updated);
-  expect(await screen.findByText('You can draw your own skin.')).toBeInTheDocument();
-  expect(sent(usual.calls, 'telemetry_notice_due')).toHaveLength(1);
-  expect(sent(usual.calls, 'telemetry_notice_shown')).toHaveLength(0);
-  usual.unmount();
-
-  // A build whose notes don't carry the note as released: nothing is forced.
-  const without = renderApp(<WhatsNewOnLaunch firstRunDone notes={notes} settleMs={SETTLE} />, {
-    release: true,
-    whatsNewSeen: '0.1.0',
-    telemetryNoticeDue: true,
-  });
-  await settled();
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(sent(without.calls, 'telemetry_notice_shown')).toHaveLength(0);
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  expect(sent(calls, 'settings_set')).toHaveLength(0);
 });
 
-it('asks nothing about the notice on a fresh install or in a dev build', async () => {
-  const fresh = renderApp(<WhatsNewOnLaunch firstRunDone={false} notes={withPrivacy} settleMs={SETTLE} />, {
-    release: true,
-    whatsNewSeen: null,
-    telemetryNoticeDue: true,
-  });
+it('asks in a dev build too, and shows nothing after', async () => {
+  const { user } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="ask" notes={notes} settleMs={SETTLE} />, { dataSharing: 'ask', whatsNewSeen: '0.0.9' });
+  await user.click(await screen.findByRole('button', { name: "Don't share" }));
   await settled();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(sent(fresh.calls, 'telemetry_notice_due')).toHaveLength(0);
-  fresh.unmount();
-  const dev = renderApp(<WhatsNewOnLaunch firstRunDone notes={withPrivacy} settleMs={SETTLE} />, { whatsNewSeen: '0.0.9', telemetryNoticeDue: true });
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+});
+
+it('asks and opens nothing after when there is nothing new', async () => {
+  const { user, calls } = renderApp(<WhatsNewOnLaunch firstRunDone anonymousData="ask" notes={notes} settleMs={SETTLE} />, { ...asking, whatsNewSeen: '0.1.0' });
+  await user.click(await screen.findByRole('button', { name: "Don't share" }));
   await settled();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(sent(dev.calls, 'telemetry_notice_due')).toHaveLength(0);
+  expect(sent(calls, 'whats_new_mark')).toHaveLength(0);
 });

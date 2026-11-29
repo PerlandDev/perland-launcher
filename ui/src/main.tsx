@@ -5,7 +5,7 @@ import App from "./App";
 import "./i18n";
 import { onAppEvent } from "./ipc/events";
 import type { ServerScenario } from "./ipc/mockServers";
-import { theme, transitions, uiFont } from "./ipc/schema";
+import { dataSharing, theme, transitions, uiFont } from "./ipc/schema";
 import { applyAppearance, readMirror } from "./state/appearance";
 import { handleEvent } from "./state/handleEvent";
 import { hydrateRuns } from "./state/hydrateRuns";
@@ -32,6 +32,7 @@ async function bootstrap() {
     const { teamsScenario } = await import("./ipc/mockTeams");
     const { crashScenario } = await import("./ipc/mockCrash");
     const params = new URLSearchParams(window.location.search);
+    const dataSharingParam = dataSharing.safeParse(params.get("dataSharing"));
     const themeParam = theme.safeParse(params.get("theme"));
     const fontParam = uiFont.safeParse(params.get("font"));
     const transitionsParam = transitions.safeParse(params.get("transitions"));
@@ -47,6 +48,7 @@ async function bootstrap() {
       update: mockUpdateState(params.get("update")),
       manual: params.has("manual"),
       noUpdate: params.has("noUpdate"),
+      dataSharing: dataSharingParam.success ? dataSharingParam.data : undefined,
       link: params.get("link") ?? undefined,
       perland: perlandScenario(params.get("perland")),
       perlandSignIn: perlandSignInOutcome(params.get("perlandSignIn")),

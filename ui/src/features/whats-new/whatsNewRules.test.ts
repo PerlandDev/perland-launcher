@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ReleaseNote, ReleaseNotes } from '../../ipc/schema';
-import { whatsNew } from './whatsNewRules';
+import { RETIRED_ON_LAUNCH, whatsNew } from './whatsNewRules';
 
 const note = (id: string, since: string | null, kind: ReleaseNote['kind'] = 'new'): ReleaseNote => ({ id, kind, since, en: `${id} en`, es: `${id} es` });
 
@@ -86,5 +86,20 @@ describe('whatsNew', () => {
   it('never shows unreleased notes by itself', () => {
     const next: ReleaseNotes = { versions: notes.versions, groups: [{ base: null, date: '2026-11-21', notes: [note('d', null)] }, ...notes.groups] };
     expect(run({ notes: next, seen: '2026.11.5' })).toEqual({ shown: [['2026.11.6', ['c']]], mark: 'on-open' });
+  });
+
+  it('never opens a retired note on launch', () => {
+    const retired = RETIRED_ON_LAUNCH[0]!;
+    const withRetired: ReleaseNotes = { ...notes, groups: [{ base: '2026.11.6', date: '2026-11-20', notes: [note('c', '2026.11.6'), note(retired, '2026.11.6')] }, notes.groups[1]!] };
+    expect(run({ notes: withRetired, seen: '2026.11.4' })).toEqual({
+      shown: [
+        ['2026.11.6', ['c']],
+        ['2026.11.5', ['b', 'a']],
+      ],
+      mark: 'on-open',
+    });
+    const only: ReleaseNotes = { ...notes, groups: [{ base: '2026.11.6', date: '2026-11-20', notes: [note(retired, '2026.11.6')] }] };
+    expect(run({ notes: only, seen: '2026.11.5' })).toEqual({ shown: [], mark: 'now' });
+    expect(only.groups[0]!.notes).toHaveLength(1);
   });
 });
