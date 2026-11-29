@@ -3,7 +3,7 @@ import { useSaveSettings, useSettings } from '../../state/queries';
 import { Dialog } from '../../ui/Dialog';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { useSingleFlight } from '../../ui/useSingleFlight';
-import { DataSharingChoice } from './DataSharingChoice';
+import { DATA_SHARING_CHANGED_ID, DataSharingChoice } from './DataSharingChoice';
 
 /** The question for a player who was here before it existed. It can't be dismissed: only an answer (saved) closes it. */
 export function DataSharingDialog({ open, onAnswered }: { open: boolean; onAnswered: () => void }) {
@@ -19,7 +19,7 @@ export function DataSharingDialog({ open, onAnswered }: { open: boolean; onAnswe
   };
 
   return (
-    <Dialog open={open} role="alertdialog" dismissible={false} title={t('dataSharing.title')} onClose={() => {}}>
+    <Dialog open={open} role="alertdialog" dismissible={false} describedBy={DATA_SHARING_CHANGED_ID} title={t('dataSharing.title')} onClose={() => {}}>
       <div className="grid gap-4">
         <DataSharingChoice changed busy={!settings.data || save.isPending} onChoose={choose} />
         {save.isError && <ErrorCard error={save.error} />}

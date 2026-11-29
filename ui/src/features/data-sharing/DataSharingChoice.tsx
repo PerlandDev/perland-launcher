@@ -9,6 +9,9 @@ import { Button } from '../../ui/Button';
  * While `busy` the buttons are aria-disabled, not disabled, so keyboard focus stays on the one pressed.
  * The caller renders the heading (`dataSharing.title`) and decides what an answer does.
  */
+/** The id of the line that says the rules changed; a dialog around this body points `aria-describedby` at it. */
+export const DATA_SHARING_CHANGED_ID = 'data-sharing-changed';
+
 export function DataSharingChoice({
   changed = false,
   busy = false,
@@ -21,7 +24,7 @@ export function DataSharingChoice({
   const { t } = useTranslation();
   return (
     <div className="grid gap-4">
-      {changed && <p className="font-semibold">{t('dataSharing.changed')}</p>}
+      {changed && <p id={DATA_SHARING_CHANGED_ID} className="font-semibold">{t('dataSharing.changed')}</p>}
       <p className="text-ink-dim">{t('dataSharing.why')}</p>
       <p className="text-ink-dim">{t('dataSharing.removed')}</p>
       <p className="text-ink-dim">{t('dataSharing.choice')}</p>

@@ -1,5 +1,6 @@
 //! Anonymous error reports and usage counts (design:
-//! `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md`).
+//! `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md`; asking first:
+//! `docs/superpowers/specs/2026-11-28-telemetry-consent-design.md`).
 //!
 //! Nothing here identifies a player or a computer: there is no install id, and the only state
 //! kept is calendar dates, a handful of counters and the reports not sent yet. Every text that

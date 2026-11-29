@@ -32,6 +32,12 @@ it('asks with the changed line, and refuses to be cancelled', async () => {
   expect(onAnswered).not.toHaveBeenCalled();
 });
 
+it('is described by the changed line', async () => {
+  renderApp(<DataSharingDialog open onAnswered={() => {}} />, ask);
+  const dialog = await screen.findByRole('alertdialog', { name: 'Help us make Perland better?' });
+  expect(dialog).toHaveAccessibleDescription(/We've changed how this works/);
+});
+
 it('opens again when the browser closes it anyway (a second Escape in Chromium)', async () => {
   const onAnswered = vi.fn();
   renderApp(<DataSharingDialog open onAnswered={onAnswered} />, ask);

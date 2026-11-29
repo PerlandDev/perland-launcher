@@ -208,11 +208,11 @@ What the cleaning cannot promise: it recognises shapes (a path, an address, a to
 
 ### What stays on your computer
 
-One small file, `telemetry.json` in the launcher's data folder: the week of the first run, the date of the last ping, the counters, and the reports not sent yet. With sharing off, the reports and counters in it are deleted and nothing new is written.
+One small file, `telemetry.json` in the launcher's data folder: the week sharing first started on this install, the date of the last ping, the counters, and the reports not sent yet. With sharing off, the reports and counters in it are deleted and nothing new is written.
 
 ### For developers
 
-A development build never sends anything, and neither does a launcher pointed at a scratch data folder with `PERLAND_LAUNCHER_ROOT`. To test against an Engine of your own, set `PERLAND_LAUNCHER_TELEMETRY_URL` to its address (https, or http on this computer); that is the only way either of those sends. The code is in `crates/launcher-core/src/telemetry` and `crates/launcher-app/src/telemetry.rs`, and the design in `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md`.
+A development build never sends anything, and neither does a launcher pointed at a scratch data folder with `PERLAND_LAUNCHER_ROOT`. To test against an Engine of your own, set `PERLAND_LAUNCHER_TELEMETRY_URL` to its address (https, or http on this computer); that is the only way either of those sends. The code is in `crates/launcher-core/src/telemetry` and `crates/launcher-app/src/telemetry.rs`, and the design in `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md` and, for asking first, `docs/superpowers/specs/2026-11-28-telemetry-consent-design.md`.
 
 ## License
 

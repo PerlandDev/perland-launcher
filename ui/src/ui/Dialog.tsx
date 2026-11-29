@@ -10,6 +10,7 @@ export function Dialog({
   children,
   actions,
   description,
+  describedBy,
   back,
   role,
   dismissible = true,
@@ -19,6 +20,8 @@ export function Dialog({
   title: string;
   /** One line under the title that says what the dialog is for; it describes the dialog. */
   description?: string;
+  /** The id of a line inside the body that describes the dialog, when it has no `description` of its own. */
+  describedBy?: string;
   /** A step this dialog came from: a back key leads the title, like a screen's. */
   back?: { label: string; onBack: () => void };
   /** `alertdialog` for one that asks a question and can't be put off. */
@@ -47,7 +50,7 @@ export function Dialog({
       className="dialog"
       role={role}
       aria-labelledby={titleId}
-      aria-describedby={description ? descriptionId : undefined}
+      aria-describedby={description ? descriptionId : describedBy}
       onClose={() => {
         if (!open) return;
         if (!dismissible) {

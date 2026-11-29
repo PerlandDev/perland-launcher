@@ -3,7 +3,8 @@
 //! background. Nothing here can fail towards the player: every problem ends in silence, and
 //! what couldn't be sent waits for the next start.
 //!
-//! Design: `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md`.
+//! Design: `docs/superpowers/specs/2026-11-11-anonymous-usage-and-errors-design.md`; asking
+//! first: `docs/superpowers/specs/2026-11-28-telemetry-consent-design.md`.
 use std::{
     collections::BTreeSet,
     path::PathBuf,
@@ -228,10 +229,8 @@ impl Telemetry {
     /// and counters collected so far.
     pub fn set_sharing(&self, share: bool) {
         self.sharing.store(share, Ordering::SeqCst);
-        if self.mode == Mode::Off {
-            return;
-        }
-        // Only a file that exists is rewritten: off never creates one.
+        // Only a file that exists is rewritten: off never creates one. This holds in `Mode::Off`
+        // too, so data queued under an older default can't survive to be sent after a later yes.
         if !share && self.path.is_file() {
             let mut guard = lock(&self.state);
             let state = guard.get_or_insert_with(|| State::load(&self.path));
@@ -926,6 +925,24 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_no_clears_queued_data_even_when_the_mode_cannot_send() {
+        let tmp = tempfile::tempdir().unwrap();
+        std::fs::write(
+            tmp.path().join(STATE_FILE),
+            br#"{"version":1,"installWeek":"2026-W46","counters":{"game_launches":2}}"#,
+        )
+        .unwrap();
+        let off = with_mode(Mode::Off, tmp.path());
+        off.set_sharing(false);
+        let state = file(tmp.path()).unwrap();
+        assert_eq!(state["counters"], json!({}));
+        // With no file there is nothing to clear, and none is made.
+        let empty = tempfile::tempdir().unwrap();
+        with_mode(Mode::Off, empty.path()).set_sharing(false);
+        assert_eq!(file(empty.path()), None);
+    }
+
+    #[test]
     fn take_start_while_off_keeps_the_runs_start() {
         let tmp = tempfile::tempdir().unwrap();
         let telemetry = with_mode(Mode::Engine(url("http://127.0.0.1:9/")), tmp.path());
@@ -956,13 +973,18 @@ pub(crate) mod tests {
         telemetry.names_ready();
         telemetry.set_sharing(true);
         telemetry.set_locale("es");
+        // Something collected before the start, so what is empty afterwards was deleted.
+        telemetry.count(Counter::GameLaunches);
+        telemetry.report_error(&disk_error(), Some("settings_set"));
+        assert_eq!(telemetry.snapshot().reports().len(), 1);
         let running = {
             let telemetry = telemetry.clone();
             tokio::spawn(async move { telemetry.start(false, PingChannel::Stable).await })
         };
         // Wait until the start is waiting on the Engine lookup, then say no.
+        let mut asked = false;
         for _ in 0..200 {
-            let asked = server
+            asked = server
                 .received_requests()
                 .await
                 .unwrap()
@@ -973,6 +995,7 @@ pub(crate) mod tests {
             }
             tokio::time::sleep(Duration::from_millis(5)).await;
         }
+        assert!(asked, "the start never asked for /config.json");
         telemetry.set_sharing(false);
         running.await.unwrap();
         assert!(bodies(&server, PING).await.is_empty());

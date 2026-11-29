@@ -14,6 +14,7 @@ it('offers share and don\'t share with equal weight', () => {
   expect(share.className).toBe(dont.className);
   for (const button of [share, dont]) {
     expect(button).not.toHaveAttribute('aria-pressed');
+    expect(button).not.toHaveFocus();
   }
 });
 

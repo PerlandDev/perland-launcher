@@ -432,13 +432,18 @@ impl<R: Runner, H: Host> AppCore<R, H> {
     pub async fn settings_set(&self, settings: Settings) -> Result<Settings> {
         let store = self.settings.lock().await;
         let (before, _) = store.load().await;
+        let telemetry = &self.config.telemetry;
+        // Fail towards off: a no stops sharing before the save, so one that can't be saved still
+        // stops it for this run. A yes only counts once it is saved.
+        if !settings.anonymous_data.shares() {
+            telemetry.set_sharing(false);
+        }
         store.save(&settings).await?;
+        telemetry.set_sharing(settings.anonymous_data.shares());
         drop(store);
-        // A yes collects from now, and the window then calls `telemetry_start` for this run's
-        // start. A no stops sending at once and deletes what was collected.
-        self.config
-            .telemetry
-            .set_sharing(settings.anonymous_data.shares());
+        // A yes collects from now, and the `settings_set` command in `src-tauri` then spawns
+        // `telemetry_start` for this run's start. A no stops sending at once and deletes what was
+        // collected.
         if settings.theme != before.theme {
             self.medals_note(crate::medals::MedalEvent::ThemeSaved(settings.theme))
                 .await;
@@ -1300,6 +1305,35 @@ pub(crate) mod tests {
         core.instance_create(vanilla("Beta")).await.unwrap();
         core.telemetry_report("exception", "boom", None);
         assert!(core.telemetry().snapshot().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_no_that_cannot_be_saved_still_stops_sharing() {
+        let (core, _runner, _host, _tmp) = core(BuildKind::Release);
+        core.telemetry_begin().await;
+        say_yes(&core).await;
+        assert!(core.telemetry().is_on());
+        let settings = Settings {
+            anonymous_data: launcher_core::settings::DataSharing::DontShare,
+            default_memory_mb: 64,
+            ..core.settings_get().await
+        };
+        assert!(core.settings_set(settings).await.is_err());
+        assert!(!core.telemetry().is_on());
+    }
+
+    #[tokio::test]
+    async fn a_yes_that_cannot_be_saved_does_not_start_sharing() {
+        let (core, _runner, _host, _tmp) = core(BuildKind::Release);
+        core.telemetry_begin().await;
+        assert!(!core.telemetry().is_on());
+        let settings = Settings {
+            anonymous_data: launcher_core::settings::DataSharing::Share,
+            default_memory_mb: 64,
+            ..core.settings_get().await
+        };
+        assert!(core.settings_set(settings).await.is_err());
+        assert!(!core.telemetry().is_on());
     }
 
     #[tokio::test]

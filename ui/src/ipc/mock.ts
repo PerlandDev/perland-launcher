@@ -39,6 +39,7 @@ import type {
   DroppedKind,
   DropResult,
   DropSkipReason,
+  DataSharing,
   DeepLink,
   ExitInfo,
   BannerView,
@@ -75,7 +76,6 @@ import type {
   ShaderSupport,
   Theme,
   Transitions,
-  DataSharing,
   UiFont,
   SyncSummary,
   UpdateState,
@@ -448,7 +448,7 @@ function mockDropAdd(state: MockState, instance: Instance, paths: string[]): Dro
 function seed(options: MockOptions) {
   const listing = clone(listingFx) as InstanceListing;
   const accounts = clone(accountsFx) as AccountsFile;
-  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', anonymousData: options.dataSharing ?? 'share', language: null };
+  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', anonymousData: options.dataSharing ?? (options.firstRun ? 'ask' : 'share'), language: null };
   if (options.firstRun) {
     listing.instances = [];
     listing.damaged = [];
