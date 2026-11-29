@@ -12,11 +12,11 @@ import { useReceiptPoll } from './useReceiptPoll';
 /** Owner and player names go into a translation as text nodes, bold, never read as markup: `{{a}}` in the
  *  translation is filled with a marker the text is split on. */
 function withNames(text: (marks: Record<string, string>) => string, names: Record<string, string>): ReactNode[] {
-  const marks = Object.fromEntries(Object.keys(names).map((k) => [k, `⁣${k}⁣`]));
+  const marks = Object.fromEntries(Object.keys(names).map((k) => [k, `\u2063${k}\u2063`]));
   return text(marks)
-    .split(/(⁣[a-z]+⁣)/)
+    .split(/(\u2063[a-z]+\u2063)/)
     .map((part, i) => {
-      const key = /^⁣([a-z]+)⁣$/.exec(part)?.[1];
+      const key = /^\u2063([a-z]+)\u2063$/.exec(part)?.[1];
       return key !== undefined && key in names ? <b key={i}>{names[key]}</b> : <Fragment key={i}>{part}</Fragment>;
     });
 }
@@ -78,22 +78,36 @@ function Open({
   const packageName = receipt?.packageName ?? pkg?.name ?? '';
   const price = pkg ? formatPrice(pkg.priceMinor, pkg.currency, i18n.language, pkg.kind, pkg.interval, pkg.durationDays) : null;
 
+  // The key the player pressed to get here (Buy): focus goes back to it when the dialog goes.
+  const opener = useRef<Element | null>(null);
+  // Set while an unmount waits to forget the receipt; a remount of the same dialog (StrictMode) takes it back.
+  const leaving = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
   useEffect(() => {
     const el = dialog.current;
+    opener.current ??= document.activeElement;
     if (el && !el.open) el.showModal();
   }, []);
+  // However the dialog goes (Close, Esc, Play, See my purchases, or the Room closing under it: Alt+Left, a route
+  // change), the launcher forgets the receipt, once. That's its own bookkeeping; the payment on Stripe is untouched.
+  useEffect(() => {
+    clearTimeout(leaving.current);
+    leaving.current = undefined;
+    return () => {
+      leaving.current = setTimeout(() => {
+        void commands.storeForget(receiptKey).catch(() => undefined);
+        const back = opener.current;
+        if (back instanceof HTMLElement && back.isConnected) back.focus();
+      }, 0);
+    };
+  }, [receiptKey]);
   // The heading names where the purchase is; it takes focus when the dialog opens and each time it changes.
   useEffect(() => {
     heading.current?.focus();
   }, [phase]);
 
-  // Leaving the dialog any way forgets the receipt here; that's the launcher's own bookkeeping, the payment on
-  // Stripe is untouched.
-  const leave = (then: () => void) => () => {
-    void commands.storeForget(receiptKey).catch(() => undefined);
-    then();
-  };
-  const close = leave(onClose);
+  // Each way out unmounts the dialog, which forgets the receipt (above).
+  const close = onClose;
   const openAgain = () => void commands.storeReopen(receiptKey).catch(pushError);
 
   const total = receipt ? receipt.deliveries.pending + receipt.deliveries.done + receipt.deliveries.failed : 0;
@@ -123,8 +137,8 @@ function Open({
     );
     actions = (
       <>
-        <Button onClick={leave(onPurchases)}>{t('serverRoom.buy.purchases')}</Button>
-        <Button variant="primary" onClick={leave(onPlay)}>
+        <Button onClick={onPurchases}>{t('serverRoom.buy.purchases')}</Button>
+        <Button variant="primary" onClick={onPlay}>
           {t('serverRoom.buy.play', { server: site.name })}
         </Button>
       </>

@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../../i18n';
@@ -14,23 +14,50 @@ const PAID: ReceiptView = { packageName: 'Blaze rank', playerName: 'Steve', stat
 
 let site: ServerSiteView;
 
-function Harness({ onPlay }: { onPlay: () => void }) {
-  const [key, setKey] = useState<string | null>('mock-receipt-1');
-  return <BuyDialog receiptKey={key} site={site} packageId="blaze" onClose={() => setKey(null)} onPlay={onPlay} onPurchases={() => undefined} />;
+function Harness({ onPlay, onPurchases, shown = true }: { onPlay: () => void; onPurchases: () => void; shown?: boolean }) {
+  const [key, setKey] = useState<string | null>(null);
+  return (
+    <>
+      <button type="button" onClick={() => setKey('mock-receipt-1')}>
+        Buy
+      </button>
+      {shown && (
+        <BuyDialog
+          receiptKey={key}
+          site={site}
+          packageId="blaze"
+          onClose={() => setKey(null)}
+          onPlay={() => {
+            setKey(null);
+            onPlay();
+          }}
+          onPurchases={() => {
+            setKey(null);
+            onPurchases();
+          }}
+        />
+      )}
+    </>
+  );
 }
 
 function renderDialog(receipt: () => ReceiptView = () => PENDING) {
   const calls: string[] = [];
   const onPlay = vi.fn();
-  renderWithProviders(<Harness onPlay={onPlay} />, {
+  const onPurchases = vi.fn();
+  const view = renderWithProviders(<Harness onPlay={onPlay} onPurchases={onPurchases} />, {
     ipc: (cmd) => {
       calls.push(cmd);
       if (cmd === 'store_receipt') return receipt();
       return null;
     },
   });
+  const buy = screen.getByRole('button', { name: 'Buy' });
+  buy.focus();
+  fireEvent.click(buy);
   const count = (cmd: string) => calls.filter((c) => c === cmd).length;
-  return { calls, count, onPlay };
+  const hide = () => view.rerender(<Harness onPlay={onPlay} onPurchases={onPurchases} shown={false} />);
+  return { calls, count, onPlay, onPurchases, buy, hide, unmount: view.unmount };
 }
 
 const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
@@ -43,6 +70,9 @@ describe('BuyDialog', () => {
     vi.useFakeTimers();
   });
   afterEach(() => {
+    // Unmount here, so the dialog's deferred forget runs under this test's fake timers and never in the next test.
+    cleanup();
+    vi.runOnlyPendingTimers();
     vi.useRealTimers();
   });
 
@@ -73,6 +103,7 @@ describe('BuyDialog', () => {
     const before = count('store_receipt');
     await advance(60_000);
     expect(count('store_receipt')).toBe(before);
+    expect(count('store_forget')).toBe(1);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
@@ -100,6 +131,50 @@ describe('BuyDialog', () => {
     expect(count('store_receipt')).toBe(stopped);
     fireEvent.click(play);
     expect(onPlay).toHaveBeenCalled();
+    await advance(0);
+    expect(count('store_forget')).toBe(1);
+  });
+
+  it('See my purchases forgets the receipt once', async () => {
+    const { count, onPurchases } = renderDialog(() => PAID);
+    await advance(0);
+    fireEvent.click(screen.getByRole('button', { name: 'See my purchases' }));
+    await advance(0);
+    expect(onPurchases).toHaveBeenCalled();
+    expect(count('store_forget')).toBe(1);
+  });
+
+  it('Esc closes, forgets the receipt once and gives focus back to Buy', async () => {
+    const { count, buy } = renderDialog();
+    await advance(0);
+    const dialog = document.querySelector('dialog')!;
+    fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    await advance(0);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(count('store_forget')).toBe(1);
+    expect(buy).toHaveFocus();
+    const before = count('store_receipt');
+    await advance(60_000);
+    expect(count('store_receipt')).toBe(before);
+  });
+
+  it('forgets the receipt once when the Room goes with the dialog open', async () => {
+    const { count, hide } = renderDialog();
+    await advance(0);
+    hide();
+    await advance(0);
+    expect(count('store_forget')).toBe(1);
+    const before = count('store_receipt');
+    await advance(60_000);
+    expect(count('store_receipt')).toBe(before);
+  });
+
+  it('forgets the receipt when the whole screen unmounts', async () => {
+    const { calls, unmount } = renderDialog();
+    await advance(0);
+    unmount();
+    await advance(0);
+    expect(calls.filter((c) => c === 'store_forget')).toHaveLength(1);
   });
 
   it('failed delivery is info, not a fault', async () => {
