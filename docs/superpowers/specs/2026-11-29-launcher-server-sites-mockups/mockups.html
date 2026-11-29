@@ -88,7 +88,7 @@ svg.i{width:18px;height:18px;flex:none;fill:currentColor}
 .tabs .t.on{background:var(--g);box-shadow:inset 0 2px 0 #0008,inset 0 0 0 1px var(--l);transform:translateY(4px)}
 .tabs .t.on::before{content:"";width:8px;height:8px;background:var(--lime)}
 /* proposal stamp */
-.stamp{position:fixed;right:10px;bottom:44px;z-index:50;font:700 11px/1 "Atkinson Hyperlegible Next Variable",system-ui;letter-spacing:.08em;text-transform:uppercase;color:#181410;background:#e8e0cc;padding:5px 8px;border-radius:3px;box-shadow:0 2px 0 #0008}
+.stamp{position:fixed;right:10px;bottom:9px;z-index:50;font:700 11px/1 "Atkinson Hyperlegible Next Variable",system-ui;letter-spacing:.08em;text-transform:uppercase;color:#181410;background:#e8e0cc;padding:5px 8px;border-radius:3px;box-shadow:0 2px 0 #0008}
 .stamp b{color:#7a4a2a}
 /* index */
 .index{overflow:auto;height:100vh;padding:32px 40px}
@@ -446,6 +446,118 @@ F.C10=()=>shell(`<div style="height:calc(100% - 36px);overflow:hidden;padding:28
 
 /* narrow window (960 x 600) shots reuse the frames; layout tightens on its own */
 F.C1n=F.C1;F.C1nes=()=>F.C1('es');F.C2n=F.C2;F.C3n=F.C3;
+
+/* ===== Final direction (owner feedback): Room + Companion preview + Lobby moments ===== */
+P.expand='M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z';
+const narrow=()=>innerWidth<1100;
+const lamp='<i style="width:8px;height:8px;background:var(--lime);display:inline-block;flex:none"></i>';
+const GH={name:'Greenhollow',mono:'GH',srv:'#3f7a34',players:'14 / 40'};
+
+/* a server card on the Servers list; a premium one shows its art in the icon slot */
+function card(k,{sel=false,plain=null}={}){const s=plain||SERVERS[k];const prem=!plain;
+ return `<div class="panel" style="padding:14px;display:grid;gap:12px;${sel?'background:var(--g);box-shadow:inset 0 2px 0 #0008,inset 0 0 0 1px var(--l);transform:translateY(4px)':'box-shadow:0 8px 0 var(--dd)'}">
+  <div style="display:flex;gap:12px;align-items:center">
+   ${prem?`<div class="marq" style="width:64px;height:64px;border-radius:4px;corner-shape:notch;flex:none;--srv:${s.srv}"><canvas data-srv="${k}" data-seed="4"></canvas></div>`:`<div class="crest" style="--srv:${s.srv};width:64px;height:64px">${s.mono}</div>`}
+   <div style="min-width:0"><div class="sign" style="font-size:17px;display:flex;gap:8px;align-items:center">${sel?lamp:''}${s.name}</div><div class="dim tab-num" style="font-size:14px">${s.players} playing</div>
+    ${prem?`<div style="font-size:13px;color:var(--blue-ink);display:flex;gap:6px;align-items:center;margin-top:2px">${ic('cal',14)} Event tonight</div>`:''}</div></div>
+  <div style="display:flex;gap:8px"><span class="key sm" style="flex:1">Play</span></div></div>`}
+
+/* D1: the Servers list with the Companion preview open for a premium server */
+F.D1=()=>{const n=narrow();return shell(`<div style="display:grid;grid-template-columns:minmax(0,1fr) ${n?'340px':'400px'};height:calc(100% - 36px)">
+ <div style="padding:24px ${n?20:32}px;overflow:hidden">
+  <h1 class="sign" style="font-size:32px">Servers</h1><p class="dim" style="margin-top:4px">Find a Perland server and press Play.</p>
+  <h2 class="h2" style="margin:20px 0 12px">Your servers</h2>
+  <div style="display:grid;grid-template-columns:repeat(${n?1:2},minmax(0,1fr));gap:14px">
+   ${card('emberfall',{sel:true})}${card('voidlight')}${n?'':card('x',{plain:GH})+card('skyreach')}
+  </div></div>
+ <aside data-room="nether" aria-label="Emberfall preview" style="--srv:${S.srv};background:var(--p);box-shadow:-1px 0 0 var(--l);display:grid;grid-template-rows:${n?150:180}px minmax(0,1fr) auto;min-height:0;height:100%">
+  <div class="marq"><canvas data-srv="emberfall" data-seed="11"></canvas><div class="molding"></div>
+   <span class="key sm" style="position:absolute;right:14px;top:14px;background:var(--r)" aria-label="Close preview">✕</span>
+   <div style="position:absolute;left:20px;right:20px;bottom:14px;display:flex;gap:12px;align-items:flex-end"><div class="crest" style="width:44px;height:44px;font-size:16px">EF</div><div class="srvname" style="font-size:${n?26:30}px">Emberfall</div></div></div>
+  <div style="padding:16px 20px;display:grid;gap:14px;align-content:start;overflow:hidden">
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">${lamp}<span class="tab-num">86 / 200</span> playing</span><span class="pill" lang="en" style="font-weight:600">Factions · PvP</span></div>
+   <p lang="en" style="font-size:15px">Factions on a burning frontier. Season 6 is live.</p>
+   <div class="panel" style="padding:12px 14px;background:var(--r);box-shadow:inset 0 0 0 2px var(--srv)"><b lang="en">Nether siege</b><div class="tab-num" style="font-size:14px;color:var(--blue-ink)">Tonight 8:00 PM · in 2 h 14 min</div></div>
+   <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">From the store</div>
+    <div style="display:grid;gap:6px">${PKGS.slice(0,n?2:3).map(p=>`<div style="display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center">${pkgArt(p,S,36)}<span lang="en" style="font-weight:600;font-size:14px">${p.name}</span><span class="dim tab-num" style="font-size:13px">${p.price}</span></div>`).join('')}</div></div>
+   ${n?'':`<div style="font-size:14px;display:flex;gap:8px">${ic('msg',16)}<span lang="en">Season 6 patch notes</span><span class="dim">· Nov 27</span></div>`}
+  </div>
+  <div style="padding:14px 20px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;box-shadow:0 -1px 0 var(--l)">
+   <span class="key">${ic('expand',16)} Open full site</span><span class="key">Play</span></div>
+ </aside></div>`)};
+F.D1n=F.D1;
+
+/* D2: the same preview for a server without the launcher site: plain, complete, no expand */
+F.D2=()=>shell(`<div style="display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100% - 36px)">
+ <div style="padding:24px 32px;overflow:hidden">
+  <h1 class="sign" style="font-size:32px">Servers</h1><p class="dim" style="margin-top:4px">Find a Perland server and press Play.</p>
+  <h2 class="h2" style="margin:20px 0 12px">Your servers</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">${card('emberfall')}${card('voidlight')}${card('x',{plain:GH,sel:true})}${card('skyreach')}</div></div>
+ <aside aria-label="Greenhollow preview" style="background:var(--p);box-shadow:-1px 0 0 var(--l);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;height:100%">
+  <div style="padding:20px;display:flex;gap:14px;align-items:center"><div class="crest" style="--srv:#3f7a34;width:56px;height:56px">GH</div><div><div class="sign" style="font-size:22px">Greenhollow</div><div class="dim" style="font-size:14px">Vanilla 1.21.1 · Survival</div></div><span class="key sm" style="margin-left:auto">✕</span></div>
+  <div style="padding:0 20px;display:grid;gap:14px;align-content:start">
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">${lamp}<span class="tab-num">14 / 40</span> playing</span><span class="pill" style="font-family:'Atkinson Hyperlegible Mono',monospace;font-weight:400;font-size:13px">greenhollow.perland.world ${ic('copy',14)}</span></div>
+   <p lang="en" style="font-size:15px">A quiet survival server for builders. No grief, no pay-to-win.</p>
+   <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">News</div>${[['Holiday build contest','Dec 1'],['1.21.1 is here','Nov 18']].map(x=>`<div style="font-size:14px;display:flex;gap:8px;margin:4px 0">${ic('msg',16)}<span lang="en">${x[0]}</span><span class="dim">· ${x[1]}</span></div>`).join('')}</div>
+   <div class="panel" style="padding:14px;background:var(--r)"><b>Support Greenhollow</b><p class="dim" style="font-size:14px;margin-top:2px">This server has a store on its web page.</p><span class="link" style="font-size:14px;display:inline-flex;gap:6px;align-items:center">${ic('ext',14)} Open the store</span></div>
+  </div>
+  <div style="padding:14px 20px 16px;display:flex;justify-content:flex-end;box-shadow:0 -1px 0 var(--l)"><span class="key">Play</span></div>
+ </aside></div>`);
+
+/* D4 / D5: adding a server or linking an instance, as a lobby */
+function lobbyJoin(link){const n=narrow();return shell(`<div data-room="nether" style="--srv:${S.srv};height:calc(100% - 36px);overflow:hidden;background:var(--g)">
+ <header class="marq" style="height:${n?150:230}px"><canvas data-srv="emberfall" data-seed="3"></canvas><div class="molding"></div>
+  <div style="position:absolute;left:28px;top:18px"><span class="key sm" style="background:color-mix(in srgb,var(--g) 85%,transparent)">${ic('back',16)} Back</span></div>
+  <div style="position:absolute;left:32px;right:32px;bottom:20px;display:flex;gap:16px;align-items:flex-end"><div class="crest">EF</div><div><div class="plate" style="margin-bottom:10px">${link?'Link an instance to':'You were invited to'}</div><h1 class="srvname" style="font-size:${n?36:52}px">Emberfall</h1></div></div></header>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) ${n?300:340}px;gap:${n?20:28}px;padding:${n?16:22}px ${n?20:32}px">
+  <div style="display:grid;gap:14px;align-content:start;min-width:0">
+   <h2 class="h2">What's waiting for you</h2>
+   <div style="display:grid;grid-template-columns:repeat(${n?1:2},minmax(0,1fr));gap:12px">
+    <div class="panel" style="padding:14px 16px;box-shadow:inset 0 0 0 2px var(--srv)"><div class="dim" style="font-size:13px;font-weight:600">Next event</div><b lang="en">Nether siege</b><div class="tab-num" style="font-size:14px;color:var(--blue-ink)">Tonight 8:00 PM · in 2 h 14 min</div></div>
+    ${n?'':`<div class="panel" style="padding:14px 16px"><div class="dim" style="font-size:13px;font-weight:600">Community</div><b class="tab-num">86 playing now</b><div class="dim" style="font-size:14px">Goal: new nether outpost · 66%</div></div>
+    <div class="panel" style="padding:14px 16px"><div class="dim" style="font-size:13px;font-weight:600">Latest news</div><b lang="en">Season 6 patch notes</b><div class="dim" style="font-size:14px" lang="en">New outposts, a lava rework, faster horses</div></div>
+    <div class="panel" style="padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center">${pkgArt(PKGS[1],S,44)}<div><div class="dim" style="font-size:13px;font-weight:600">In the store</div><b lang="en">Blaze rank</b> <span class="dim tab-num" style="font-size:14px">$9.99 / month</span></div></div>`}
+   </div>
+   <p class="dim" style="font-size:14px">The store, events and community open in the server's site after you ${link?'link':'add'} it. Sold by Ember Collective, not Perland.</p>
+  </div>
+  <aside class="panel" style="display:grid;gap:12px;align-content:start;box-shadow:0 8px 0 var(--dd)">
+   <div class="h3">${link?'Link Survival 1.21':'Add Emberfall'}</div>
+   <div style="font-size:14px;display:grid;gap:6px">
+    <div style="display:flex;justify-content:space-between"><span class="dim">Game</span><span>Minecraft 1.21.1 · Fabric</span></div>
+    <div style="display:flex;justify-content:space-between"><span class="dim">Mods</span><span class="tab-num">58, kept in sync</span></div>
+    <div style="display:flex;justify-content:space-between"><span class="dim">Download</span><span class="tab-num">about 210 MB</span></div></div>
+   ${link?`<p class="info">${ic('info')}<span>Survival 1.21 moves to Minecraft 1.21.1 and Fabric. Your worlds stay.</span></p>`:''}
+   <label style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600">Update mods automatically<span style="width:44px;height:24px;border-radius:3px;background:var(--g);box-shadow:inset 0 0 0 1px var(--l);position:relative"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;background:var(--lime)"></i></span></label>
+   <span class="key lit lg">${link?'Link instance':'Add Emberfall'}</span>
+  </aside></div></div>`,{place:'servers'})}
+F.D4=()=>lobbyJoin(false);F.D4n=F.D4;F.D5=()=>lobbyJoin(true);
+
+/* D6: the linked instance's Home, first visits after adding: the Lobby welcome board */
+F.D6=()=>{const n=narrow();return shell(`<div class="marq" style="position:absolute;inset:0 0 36px 0;--srv:${S.srv}">
+ <canvas data-srv="emberfall" data-seed="3"></canvas><div class="molding"></div>
+ <div style="position:absolute;top:20px;right:24px;display:flex;gap:8px">${['store:Store','cal:Events','users:Community'].map(x=>{const [i,l]=x.split(':');return `<span class="key ${n?'sm':''}" style="background:color-mix(in srgb,var(--r) 92%,transparent)">${ic(i,16)} ${l}</span>`}).join('')}</div>
+ <aside data-room="nether" class="panel" style="position:absolute;top:${n?68:80}px;right:24px;width:${n?300:340}px;box-shadow:0 6px 0 var(--dd);display:grid;gap:12px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="h3">Welcome to Emberfall</div><span class="dim" style="font-size:13px">from the server</span></div>
+  <div style="box-shadow:inset 0 0 0 2px var(--srv);border-radius:4px;corner-shape:notch;padding:10px 12px"><b lang="en">Nether siege</b><div class="tab-num" style="font-size:14px;color:var(--blue-ink)">Tonight 8:00 PM · in 2 h 14 min</div></div>
+  <div><b lang="en">Season 6 patch notes</b><div class="dim" style="font-size:14px">News · Nov 27</div></div>
+  ${n?'':`<div style="display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center">${pkgArt(PKGS[1],S,44)}<div><b lang="en">Blaze rank</b><div class="dim tab-num" style="font-size:14px">$9.99 every month · Sold by Ember Collective</div></div></div>`}
+  <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;box-shadow:0 -1px 0 var(--l);padding-top:12px"><span class="key sm">${ic('expand',14)} Open site</span><span class="key ghost sm">Got it</span></div>
+ </aside>
+ <div style="position:absolute;left:40px;right:40px;bottom:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px">
+  <div><h1 class="srvname" style="font-size:${n?48:72}px">Emberfall</h1><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="plate">Minecraft 1.21.1 · Fabric</span><span class="plate">${lamp} <span class="tab-num">86 / 200</span> playing</span></div></div>
+  <div style="display:flex;gap:12px;align-items:flex-end">${n?'':'<span class="key lg">Mods &amp; packs</span>'}<span class="key lg">⋯</span><div class="play" style="${n?'width:220px;height:76px':''}">Play</div></div>
+ </div></div>`,{place:''})};
+F.D6n=F.D6;
+
+/* D7: the same Home at rest, later: the board folds into one plate under the name */
+F.D7=()=>shell(`<div class="marq" style="position:absolute;inset:0 0 36px 0;--srv:${S.srv}">
+ <canvas data-srv="emberfall" data-seed="3"></canvas><div class="molding"></div>
+ <div style="position:absolute;top:20px;right:24px;display:flex;gap:8px"><span class="key" style="background:color-mix(in srgb,var(--r) 92%,transparent)">${ic('expand',16)} Emberfall site</span><span class="key" style="background:color-mix(in srgb,var(--r) 92%,transparent)">Instance settings</span></div>
+ <div style="position:absolute;left:40px;right:40px;bottom:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px">
+  <div><h1 class="srvname" style="font-size:72px">Emberfall</h1>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="plate">Minecraft 1.21.1 · Fabric · 12 h played</span><span class="plate" style="color:var(--blue-ink)">${ic('cal',14)} <span style="color:var(--ink)">Nether siege</span> in 2 h 14 min</span></div></div>
+  <div style="display:flex;gap:12px;align-items:flex-end"><span class="key lg">Mods &amp; packs</span><span class="key lg">⋯</span><div class="play">Play</div></div>
+ </div></div>`,{place:''});
 
 /* ---------------- render ---------------- */
 const f=new URLSearchParams(location.search).get('f');

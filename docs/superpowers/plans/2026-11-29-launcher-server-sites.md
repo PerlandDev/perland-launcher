@@ -2,10 +2,10 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-> **Status: not to be executed yet.** This plan goes with a proposal the owner
-> has not reviewed yet. It assumes the recommended direction (C, the Server
-> Room) and the engine changes listed in the spec. Re-check both before
-> starting.
+> **Status: not to be executed yet.** The owner chose the final direction on
+> 2026-11-29 (the Server Room, with the Companion as a preview on the Servers
+> list and the Lobby on joining, linking and Home; see the spec's "Final
+> direction"). Execution waits for the engine changes the spec lists.
 
 **Goal:** Premium Perland servers get a Server Room in the launcher: their
 theme carried over, a store with a safe hand-off to the system browser, events
@@ -341,28 +341,87 @@ and news, and community. Every buyer gets Your purchases.
 - [ ] **Step 4:** Run the same command. Expected: PASS.
 - [ ] **Step 5: Commit** `feat(ui): home, events and community in the Server Room`.
 
-### Task 9: Entry points: cards, the unpaid page, while you wait
+### Task 9a: Preview panel on the Servers list, expanding into the Room
 
 **Files:**
-- Modify: `ui/src/features/servers-list/{PublicServerCard.tsx,YourServers.tsx}`,
-  `ui/src/features/servers/ServerPanel.tsx` (the "Support <server>" panel),
-  `ui/src/features/home/*` (the while-you-wait card),
-  `ui/src/state/appearance.ts` (settings `hiddenWhileYouWait: string[]`)
-- Test: the existing tests in those folders, plus
-  `ui/src/features/home/WhileYouWait.test.tsx`
+- Create: `ui/src/features/servers-list/{ServerPreview.tsx,ServerPreview.test.tsx}`
+- Modify: `ui/src/features/servers-list/{ServersScreen.tsx,PublicServerCard.tsx,YourServers.tsx}`,
+  `ui/src/state/route.ts` (`{ name: 'servers'; preview?: string }`, where
+  `preview` is the canonical invite), i18n
+
+**Interfaces:**
+- Consumes: `useServerSite(invite)` (Task 5) and `ServerSiteView` (Task 4).
+- Produces: `<ServerPreview invite onClose onExpand />`. `onExpand` navigates to
+  `{ name: 'server-room', invite, tab: 'home', from: 'servers' }`, and Back from
+  the Room restores `{ name: 'servers', preview: invite }`.
 
 - [ ] **Step 1: Write failing tests:**
-  - `premium card shows Site and opens the Room`.
+  - `selecting a card opens the preview and presses the card with the lime lamp`.
+  - `arrow keys move the selection and the preview follows`.
+  - `Escape closes the preview and focus returns to the card`.
+  - `premium preview shows banner, next event, three packages, Open full site`.
+  - `plain preview has no Open full site and offers Open the store when the server sells`.
+  - `Open full site opens the Room and Back reopens the same preview`.
   - `card order is unchanged by site`.
-  - `store without site shows Open the store and opens the web store`.
-  - `no store shows nothing extra`.
-  - `while-you-wait shows only while preparing`.
-  - `Hide for this server persists`.
-- [ ] **Step 2:** Run `pnpm --filter ui test servers-list servers home`.
+  - `reduced motion: the grow is an instant cut` (no `data-grow` animation
+    attribute).
+- [ ] **Step 2:** Run `pnpm --filter ui test ServerPreview ServersScreen`.
   Expected: FAIL.
-- [ ] **Step 3:** Implement per mockups B1 (card), C7, C9.
+- [ ] **Step 3:** Implement per mockups D1, D1n and D2. The grow is a 180 ms
+  stepped scale of the banner into the Room header (`steps(3)`), with an
+  instant cut under `prefers-reduced-motion`.
 - [ ] **Step 4:** Run the same command. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(ui): reach the Server Room from cards and Home`.
+- [ ] **Step 5: Commit** `feat(ui): server preview on the list that opens the full site`.
+
+### Task 9b: Lobby join and link screens
+
+**Files:**
+- Modify: `ui/src/features/join/{JoinServer.tsx,ServerCard.tsx}`, i18n
+- Create: `ui/src/features/join/{LobbyBoard.tsx,LobbyBoard.test.tsx}`
+
+**Interfaces:**
+- Consumes: `useServerSite(invite)` and the join preview (`useJoinPreview`,
+  unchanged).
+- Produces: `<LobbyBoard site />` ("What's waiting for you": next event,
+  community, latest news, one package).
+
+- [ ] **Step 1: Write failing tests:**
+  - `premium invite shows the server art and What's waiting for you`.
+  - `link flow says Link an instance to and keeps the what-changes info line`.
+  - `Add or Link is the only lit key`.
+  - `non-premium invite shows today's join screen unchanged` (snapshot of the
+    existing `JoinServer` test still passes).
+  - `board names the seller`.
+- [ ] **Step 2:** Run `pnpm --filter ui test JoinServer LobbyBoard`. Expected: FAIL.
+- [ ] **Step 3:** Implement per mockups D4, D4n and D5.
+- [ ] **Step 4:** Run the same command. Expected: PASS.
+- [ ] **Step 5: Commit** `feat(ui): adding or linking a premium server opens its lobby`.
+
+### Task 9c: Lobby Home, at rest, while you wait, and the unpaid page
+
+**Files:**
+- Create: `ui/src/features/home/{WelcomeBoard.tsx,SitePlate.tsx,WhileYouWait.tsx,LobbyHome.test.tsx}`
+- Modify: `ui/src/features/home/*` (Home places the board, plate and keys),
+  `ui/src/features/servers/ServerPanel.tsx` ("Support <server>"),
+  `ui/src/state/appearance.ts` (settings
+  `lobbyWelcome: Record<instanceId, {opens: number, dismissed: boolean, lastEventId?: string}>`
+  and `hiddenWhileYouWait: string[]`), i18n
+
+- [ ] **Step 1: Write failing tests:**
+  - `welcome board shows on the first three opens after adding`.
+  - `Got it hides it for good`.
+  - `a new event brings back one New event line, not the board`.
+  - `Store, Events and Community keys open the Room on that tab`.
+  - `at rest one plate shows the next event and one site key`.
+  - `Play is the only lit key with the board open`.
+  - `at 960 × 600 the board drops the package row`.
+  - `while-you-wait shows only while preparing`, and
+    `Hide for this server persists`.
+  - `store without site shows Open the store and opens the web store`.
+- [ ] **Step 2:** Run `pnpm --filter ui test LobbyHome servers`. Expected: FAIL.
+- [ ] **Step 3:** Implement per mockups D6, D6n, D7, C9 and C7.
+- [ ] **Step 4:** Run the same command. Expected: PASS.
+- [ ] **Step 5: Commit** `feat(ui): lobby Home for linked premium servers`.
 
 ### Task 10: Profile purchases and supporter medals
 

@@ -8,6 +8,45 @@ The owner asked for designs, not production code, and said not to ask questions
 this round. Every call below is the designer's. Calls are marked **(call)** and
 collected in "Calls I made" so they are easy to overrule.
 
+## Final direction (owner's choice, 2026-11-29)
+
+The owner reviewed the three directions and chose **a mix of all three, led by
+the Server Room**. In the owner's words: the Server Room is the favourite. People
+should "be able to see more when they add a server or link an instance to a
+server like seen in the lobby". The Companion's preview of servers with a site
+is "really good", and expanding it to the full-screen Server Room is "perfect".
+
+The final direction keeps everything under "The recommended design" below and
+changes where the server's space appears. Each piece has one job:
+
+| Piece | Where | What it does | Mockup |
+|---|---|---|---|
+| **Preview** (from B) | The Servers place: Your servers and Public servers | Selecting a card opens a 400 px preview on the right (340 px at 960 × 600). For a server with the launcher site it shows the banner, crest, player count, tagline, the next event (ringed in the server colour), three store packages, the latest news, and **Open full site** with Play. Arrow keys move between cards and the preview follows. Escape closes it. | `D1`, `D1n` |
+| **Plain preview** | Same, for a server without the site | The same panel in the launcher's own look: crest, status, address, about, news, "Support … → Open the store" (web) and Play. No banner and no Open full site. It is complete, not locked. | `D2` |
+| **Server Room** (C) | Full screen under Servers | **Open full site** expands the preview into the Room: the preview's banner grows into the Room's header, the same art in the same place, so the move reads as one object getting bigger (call: a 180 ms stepped grow, and an instant cut under reduced motion). Back, or Escape, returns to the list with the preview still open on that server. | `C1`–`C6` |
+| **Lobby join** (from A) | Adding a server from an invite, and linking an instance | The join screen becomes the server's lobby. The marquee shows the server's art and name ("You were invited to" or "Link an instance to"). "What's waiting for you" shows the next event, community, latest news and one package. The plate on the right keeps today's join facts (game, mods, download size, auto-update, and for a link what changes) with **Add Emberfall** or **Link instance** as the one lit key. | `D4`, `D4n`, `D5` |
+| **Lobby Home** (from A) | The linked instance's Home, right after adding or linking | A **Welcome to Emberfall** board on the marquee: next event, latest news, one package with its seller, **Open site** and **Got it**. Store, Events and Community keys sit top right and open the Room on that tab. Play stays the only lit key. | `D6`, `D6n` |
+| **Home at rest** | Later visits | The board folds away. One plate under the name carries the next event ("Nether siege in 2 h 14 min"), and one **Emberfall site** key sits top right. | `D7` |
+| **While you wait** | Home, while Play prepares | Unchanged (C9). | `C9` |
+
+Rules for the Lobby moments (calls):
+
+- The welcome board shows on the first three opens of the instance after adding
+  or linking, or until **Got it**. It comes back once when the server publishes a
+  new event, as a single "New event" line, not the full board.
+- Only servers with the launcher site get the art, the board and the Room keys.
+  Adding or linking any other server shows today's join screen. Its Home is
+  today's Home with the server's news line.
+- Nothing in a Lobby moment is lit except Add, Link or Play. The board is a
+  panel, never a second lit key.
+- The welcome board never covers the name or Play. At 960 × 600 it narrows to
+  300 px and drops the package row (`D6n`).
+
+What this changes in the plan: Task 9 (entry points) splits into the preview
+panel on the Servers list, the expand into the Room, the lobby join and link
+screens, and the Lobby Home board and plate. Nothing changes in the engine
+needs.
+
 ## Intent
 
 Perland server owners can now build a store page on the play site (engine
