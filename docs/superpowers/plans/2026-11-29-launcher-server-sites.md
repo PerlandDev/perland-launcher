@@ -30,7 +30,7 @@ and news, and community. Every buyer gets Your purchases.
 ## Global Constraints
 
 - Engine first: do not start until the engine serves `site` on
-  `/api/v1/player/servers`, on the public list and on `/invites/{token}/pack`,
+  `/api/v1/player/servers`, on the public list and on the invite view `GET /invites/{token}`,
   plus `launcher` on `/invites/{token}/store` and `returnTo: "launcher"` on
   checkout (spec, "What the engine would need" 1, 2 and 5). Events (4) and
   `page.language` (6) are optional: the code falls back without them.
@@ -86,12 +86,12 @@ and news, and community. Every buyer gets Your purchases.
 - Create: `crates/launcher-core/src/store.rs`
 - Modify: `crates/launcher-core/src/lib.rs` (`pub mod store;`),
   `crates/launcher-core/src/public_list.rs` and the "your servers" wire types
-  (add `site: Option<SiteFlag>`)
+  (add `site: Option<SiteFlag>`), and the invite view wire type the join preview reads (`GET /invites/{token}`)
 - Test: `crates/launcher-core/tests/store.rs`
 
 **Interfaces:**
 - Produces:
-  - `pub struct SiteFlag { pub launcher: bool, pub preset: String, pub accent: String, pub crest_version: Option<String>, pub banner_image_id: Option<String> }`
+  - `pub struct SiteFlag { pub launcher: bool, pub preset: String, pub accent: String, pub banner_image_id: String }` (engine JSON `{launcher, preset, accent, bannerImageId}`; the crest is the server's icon, `iconVersion`)`
     (serde camelCase, default).
   - `pub struct PublicStore { name, selling: bool, launcher: bool, packages: Vec<StorePackage>, page: serde_json::Value, live: StoreLive, team: String }`.
   - `pub struct StorePackage { id, name, description, category, kind, currency, price_minor: i64, duration_days: Option<u32>, interval: Option<String>, image_version: Option<String>, bedrock: bool, featured: bool, position: i32 }`.

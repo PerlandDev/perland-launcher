@@ -381,7 +381,7 @@ Nothing here is built. In order:
    decides.
 2. **A flag where the launcher looks first.** Add
    `site: {launcher: bool, preset, accent, crestVersion, bannerImageId}` to the
-   invite's pack read that the join preview uses (`GET /api/v1/invites/{token}/pack`),
+   invite view the join preview reads (`GET /api/v1/invites/{token}`),
    to `/api/v1/player/servers`
    entries and to the public server list entries, so cards can show the "Site"
    key and banner without fetching every store. Add `launcher: true|false` to
