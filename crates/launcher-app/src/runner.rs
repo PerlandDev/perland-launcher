@@ -170,6 +170,8 @@ pub trait Runner: Send + Sync + 'static {
     fn public_store(&self, link: InviteLink) -> BoxFuture<Result<Option<PublicStore>>>;
     /// A store page image (signature checked), or `None`.
     fn store_image(&self, link: InviteLink, image_id: String) -> BoxFuture<Option<Vec<u8>>>;
+    /// A store package's picture (signature checked), or `None`.
+    fn package_image(&self, link: InviteLink, package_id: String) -> BoxFuture<Option<Vec<u8>>>;
     /// Open a checkout for a package. `device_token` records the buyer; the caller passes one
     /// only to the Engine that issued it.
     fn store_checkout(
@@ -474,6 +476,17 @@ impl Runner for CoreRunner {
     fn store_image(&self, link: InviteLink, image_id: String) -> BoxFuture<Option<Vec<u8>>> {
         let invites = self.syncer.sources.invites.clone();
         Box::pin(async move { invites.store_image(&link, &image_id).await.ok().flatten() })
+    }
+
+    fn package_image(&self, link: InviteLink, package_id: String) -> BoxFuture<Option<Vec<u8>>> {
+        let invites = self.syncer.sources.invites.clone();
+        Box::pin(async move {
+            invites
+                .package_image(&link, &package_id)
+                .await
+                .ok()
+                .flatten()
+        })
     }
 
     fn store_checkout(

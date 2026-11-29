@@ -633,6 +633,18 @@ pub async fn news_image(
 }
 
 #[tauri::command]
+pub async fn package_image(
+    core: CoreState<'_>,
+    invite: String,
+    package_id: String,
+    image_version: String,
+) -> Res<Option<String>> {
+    Ok(core
+        .package_image(&invite, &package_id, &image_version)
+        .await)
+}
+
+#[tauri::command]
 pub async fn server_site(core: CoreState<'_>, invite: String) -> Res<Option<ServerSiteView>> {
     logged("server_site", core.server_site(&invite).await)
 }

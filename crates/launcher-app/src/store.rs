@@ -181,6 +181,34 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         Some(url)
     }
 
+    /// A package's picture as a `data:` URL, or `None` (no picture, or `invite` isn't an
+    /// invite). Cached by package and `image_version`, which changes with the picture.
+    pub async fn package_image(
+        &self,
+        invite: &str,
+        package_id: &str,
+        image_version: &str,
+    ) -> Option<String> {
+        let link = InviteLink::parse(invite).ok()?;
+        if image_version.is_empty() {
+            return None;
+        }
+        let key = (
+            link.canonical(),
+            format!("pkg:{package_id}:{image_version}"),
+        );
+        if let Some(hit) = self.store_images.lock().unwrap().get(&key) {
+            return Some(hit);
+        }
+        let bytes = self
+            .runner
+            .package_image(link, package_id.to_string())
+            .await?;
+        let url = data_url(&bytes)?;
+        self.store_images.lock().unwrap().put(key, url.clone());
+        Some(url)
+    }
+
     /// Open a checkout for a package in the player's browser: only Stripe's hosted page
     /// opens (`store_checkout_url_refused` otherwise, and nothing opens). The signed-in
     /// account's device token records the buyer, and goes only to the Engine that issued it.
@@ -583,6 +611,27 @@ mod tests {
         // A second read uses the images already read.
         core.server_site(&invite('A')).await.unwrap().unwrap();
         assert_eq!(runner.store_image_calls.lock().unwrap().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn package_image_is_a_data_url_cached_by_version() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        assert_eq!(core.package_image("modrinth:sky", "p1", "v1").await, None);
+        assert_eq!(core.package_image(&invite('A'), "p1", "v1").await, None);
+        *runner.package_image.lock().unwrap() = Some(b"\x89PNG\r\n\x1a\n\0".to_vec());
+        let png = core.package_image(&invite('A'), "p1", "v1").await.unwrap();
+        assert!(png.starts_with("data:image/png;base64,"));
+        assert_eq!(
+            core.package_image(&invite('A'), "p1", "v1").await,
+            Some(png)
+        );
+        // A new version asks again; no version asks nobody.
+        core.package_image(&invite('A'), "p1", "v2").await.unwrap();
+        assert_eq!(core.package_image(&invite('A'), "p1", "").await, None);
+        assert_eq!(
+            runner.package_image_calls.lock().unwrap().as_slice(),
+            ["p1", "p1", "p1"]
+        );
     }
 
     #[tokio::test]

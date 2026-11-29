@@ -478,26 +478,38 @@ impl InviteClient {
         if !is_image_id(image_id) {
             return Ok(None);
         }
-        let Ok(engine) = self.engine_for(link).await else {
+        Ok(self
+            .image_at(link, &format!("/store/images/{image_id}"))
+            .await)
+    }
+
+    /// A package's picture (signature checked, at most 4 MiB), or `None`, as `store_image`.
+    pub async fn package_image(
+        &self,
+        link: &InviteLink,
+        package_id: &str,
+    ) -> Result<Option<Vec<u8>>> {
+        if !is_image_id(package_id) {
             return Ok(None);
-        };
-        let Ok(response) = self
+        }
+        Ok(self
+            .image_at(link, &format!("/store/packages/{package_id}/image"))
+            .await)
+    }
+
+    async fn image_at(&self, link: &InviteLink, route: &str) -> Option<Vec<u8>> {
+        let engine = self.engine_for(link).await.ok()?;
+        let response = self
             .http()
-            .get(invite_route(
-                &engine,
-                link,
-                &format!("/store/images/{image_id}"),
-            ))
+            .get(invite_route(&engine, link, route))
             .timeout(self.timing().request_timeout)
             .send()
             .await
-        else {
-            return Ok(None);
-        };
+            .ok()?;
         if !response.status().is_success() {
-            return Ok(None);
+            return None;
         }
         let body = read_capped(response, IMAGE_CAP).await.ok().flatten();
-        Ok(body.filter(|b| is_image(b)))
+        body.filter(|b| is_image(b))
     }
 }

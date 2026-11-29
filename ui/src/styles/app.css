@@ -4887,6 +4887,353 @@
     outline: 2px solid var(--color-amber);
     outline-offset: -4px;
   }
+  /* The Store gives the page the room: the header steps down to its short form, as under 700px of height. */
+  .room[data-compact] .room-head {
+    height: 9.375rem;
+  }
+  .room[data-compact] .room-ident {
+    bottom: 1.125rem;
+  }
+  .room[data-compact] .room-name {
+    font-size: 2.25rem;
+  }
+
+  /* Store tab: category keys over a three-column grid of flat packages. Nothing lights here; Buy waits on the
+     package's own page. */
+  .store {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .store-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .store-bar:empty {
+    display: none;
+  }
+  .store-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 0.5rem;
+  }
+  .seg.store-cat {
+    min-height: 2.125rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    box-shadow: 0 3px 0 var(--color-dirt-deep);
+  }
+  .seg.store-cat[data-checked] {
+    translate: 0 3px;
+  }
+  .store-compare.btn {
+    min-height: 2.125rem;
+    margin-inline-start: auto;
+    font-size: 0.875rem;
+  }
+  .store-compare.btn[aria-pressed='true'] {
+    --face: var(--color-ground);
+    translate: 0 var(--step);
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-bottom: 0.375rem;
+  }
+  .store-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 0.875rem;
+    box-shadow: 0 6px 0 var(--color-dirt-deep);
+  }
+  /* The featured package wears the server's colour as a 2px ring; its word is the tag, not the colour. */
+  .store-card[data-featured] {
+    box-shadow:
+      0 6px 0 var(--color-dirt-deep),
+      inset 0 0 0 2px var(--srv, var(--color-line));
+  }
+  .store-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .store-card-name {
+    min-width: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .store-card-head .tag {
+    flex: none;
+    white-space: nowrap;
+  }
+  .store-card-text {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+    overflow-wrap: anywhere;
+  }
+  /* The whole card opens the package; the key is where keyboard focus lands. */
+  .store-card-open.btn {
+    position: static;
+    justify-content: center;
+    width: 100%;
+  }
+  .store-card-open.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+  .store-card:hover .store-card-open.btn {
+    --face: color-mix(in oklab, var(--color-raised), white 7%);
+  }
+  /* A package's art: its picture, or its first word in Bungee on a plate of the server's colour, banded like signage. */
+  .store-art {
+    display: grid;
+    place-items: center;
+    height: 5.75rem;
+    overflow: hidden;
+    background-color: var(--srv, var(--color-raised));
+    background-image: repeating-linear-gradient(180deg, transparent 0 6px, rgb(0 0 0 / 0.1) 6px 9px);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    box-shadow: 0 4px 0 var(--color-dirt-deep);
+  }
+  .store-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .store-art-word {
+    padding: 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-ink);
+    text-transform: uppercase;
+    text-shadow:
+      0.06em 0.06em 0 rgb(0 0 0 / 0.45),
+      0.12em 0.12em 0 var(--color-ground);
+    overflow-wrap: anywhere;
+  }
+  .store-art-lg {
+    height: 9.375rem;
+  }
+  .store-art-lg .store-art-word {
+    font-size: 2.5rem;
+  }
+  .store-price {
+    font-variant-numeric: tabular-nums;
+  }
+  .store-price b {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .store-price span {
+    color: var(--color-ink-dim);
+  }
+  .store-price-lg b {
+    font-size: 1.75rem;
+  }
+  .store-lines {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .store-lines li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+  .store-lines li::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    translate: 0 -0.125rem;
+    background: var(--color-ink-dim);
+  }
+  /* Sold by: always the launcher's voice, blue-ink info with its pixel box. */
+  .sold-by {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-blue-ink);
+  }
+  .sold-by b {
+    font-weight: 700;
+  }
+  .sold-by-icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+  }
+  .store-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .store-foot .manage-link {
+    font-size: 0.8125rem;
+  }
+  .store-empty {
+    color: var(--color-ink-dim);
+  }
+  /* Compare ranks: the ranks as columns, rows set apart by seam rules. */
+  .store-compare-wrap {
+    padding: 0.5rem 1rem;
+    overflow-x: auto;
+  }
+  .store-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .store-compare-table th,
+  .store-compare-table td {
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .store-compare-table thead th {
+    font-weight: 700;
+  }
+  .store-compare-table tbody tr {
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+  .store-compare-table tbody th {
+    width: 9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-dim);
+  }
+
+  /* A package's page: the description reads on the left, the action plate holds Buy on the right. */
+  .store-package {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 2rem;
+    align-items: start;
+  }
+  .store-back.btn {
+    min-height: 2rem;
+    padding: 0 0.25rem;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .store-back.btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .store-package-head {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-top: 0.625rem;
+  }
+  .store-package-name {
+    font-size: 1.875rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .store-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+  }
+  .store-tags .tag {
+    white-space: nowrap;
+  }
+  .store-package-text {
+    max-width: 44rem;
+    margin-top: 0.75rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .store-gets {
+    margin-top: 1.5rem;
+  }
+  .store-gets ul {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+  .store-gets li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    overflow-wrap: anywhere;
+  }
+  .store-check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-lime);
+  }
+  .store-package .store-foot {
+    margin-top: 1.5rem;
+  }
+  .store-plate {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    box-shadow: 0 8px 0 var(--color-dirt-deep);
+  }
+  .store-plate-rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+  .store-buy {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .store-buy-key.btn {
+    justify-content: center;
+    width: 100%;
+  }
+  .store-opened {
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  .store-opened::before {
+    margin-top: 0.375rem;
+  }
+  .store-note {
+    min-height: 4.5rem;
+    padding-block: 0.5rem;
+    resize: vertical;
+  }
+  @media (max-width: 1099px) {
+    .store-package-head {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+    .store-art-lg {
+      height: 6rem;
+    }
+    .store-art-lg .store-art-word {
+      font-size: 1.5rem;
+    }
+  }
   /* Under 700px of window height (960 × 600 and the like), the header gives the tabs room: 150px, the name 36px. */
   @media (max-height: 699px) {
     .room-head {

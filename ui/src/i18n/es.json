@@ -894,7 +894,71 @@
     "loading": "Abriendo el sitio del servidor…",
     "tabsLabel": "Sitio de {{server}}",
     "add": "Agregar servidor",
-    "tabs": { "home": "Inicio", "store": "Tienda", "events": "Eventos y noticias", "community": "Comunidad" }
+    "tabs": { "home": "Inicio", "store": "Tienda", "events": "Eventos y noticias", "community": "Comunidad" },
+    "store": {
+      "categoriesLabel": "Categorías",
+      "packagesLabel": "Paquetes",
+      "all": "Todo",
+      "categories": { "rank": "Rangos", "cosmetic": "Cosméticos", "boost": "Potenciadores", "convenience": "Comodidad", "other": "Otros" },
+      "category": { "rank": "Rango", "cosmetic": "Cosmético", "boost": "Potenciador", "convenience": "Comodidad", "other": "Otro" },
+      "compare": "Comparar rangos",
+      "compareLabel": "Rangos lado a lado",
+      "price": "Precio",
+      "featured": "Destacado",
+      "seePackage": "Ver paquete",
+      "seePackageNamed": "Ver paquete: {{name}}",
+      "empty": "Todavía no hay nada en esta categoría.",
+      "none": "Este servidor todavía no vende nada.",
+      "notSelling": "Esta tienda no está vendiendo ahora.",
+      "pricesIn": "Precios en {{currency}}, puestos por el servidor.",
+      "soldBy": "Lo vende {{team}}, el equipo de {{server}}, no Perland. El pago se hace en una página de Stripe en tu navegador. Los reembolsos los da el equipo.",
+      "term": {
+        "every_week": "cada semana",
+        "every_month": "cada mes",
+        "every_year": "cada año",
+        "days_one": "por {{count}} día",
+        "days_other": "por {{count}} días",
+        "once": "pago único"
+      },
+      "renews": {
+        "every_week": "Se renueva cada semana",
+        "every_month": "Se renueva cada mes",
+        "every_year": "Se renueva cada año",
+        "days_one": "Dura {{count}} día",
+        "days_other": "Dura {{count}} días",
+        "once": "Pago único"
+      },
+      "terms": {
+        "week": "Cancela cuando quieras desde tu Perfil. Se renueva el mismo día cada semana.",
+        "month": "Cancela cuando quieras desde tu Perfil. Se renueva el mismo día cada mes.",
+        "year": "Cancela cuando quieras desde tu Perfil. Se renueva el mismo día cada año.",
+        "days": "No se renueva: termina cuando se acaban sus días.",
+        "once": "Pagas una sola vez. No se renueva."
+      },
+      "java": "Java",
+      "javaBedrock": "Java y Bedrock",
+      "back": "Tienda",
+      "whatYouGet": "Qué recibes",
+      "gone": "Ese paquete ya no está en esta tienda.",
+      "minecraftName": "Nombre de Minecraft",
+      "nameHint": "Tu cuenta en este launcher. ¿Compras para un amigo? Escribe su nombre.",
+      "nameBad": "Escribe un nombre de Minecraft: de 3 a 16 letras, números o _.",
+      "nameBadBedrock": "Escribe un nombre de Minecraft: de 3 a 16 letras, números o _ (los nombres de Bedrock empiezan con un punto).",
+      "buy": "Comprar por {{price}}",
+      "opened": "La página de pago de Stripe se abrió en tu navegador. Paga ahí y luego vuelve.",
+      "report": {
+        "open": "Reportar esta tienda",
+        "title": "Reportar esta tienda",
+        "description": "Cuéntale a Perland qué está mal en la tienda de {{server}}. Al equipo no se le dice quién la reportó.",
+        "reasonLabel": "Motivo",
+        "reasons": { "pay_to_win": "Vende una ventaja injusta", "scam": "Parece una estafa", "inappropriate": "Tiene algo inapropiado", "other": "Otra cosa" },
+        "note": "Qué pasó (opcional)",
+        "send": "Enviar reporte",
+        "cancel": "Cancelar",
+        "close": "Cerrar",
+        "sent": "Gracias. Perland va a revisar esta tienda."
+      }
+    }
   },
   "servers": {
     "open": "Servidores",

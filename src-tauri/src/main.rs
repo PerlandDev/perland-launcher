@@ -232,6 +232,7 @@ fn main() {
             commands::server_news,
             commands::server_news_opened,
             commands::news_image,
+            commands::package_image,
             commands::server_site,
             commands::store_buy,
             commands::store_receipt,

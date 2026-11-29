@@ -615,6 +615,9 @@ pub(crate) struct FakeRunner {
     /// What `store_image` answers, and each image id it was asked.
     pub store_image: Mutex<Option<Vec<u8>>>,
     pub store_image_calls: Mutex<Vec<String>>,
+    /// What `package_image` answers, and each package id it was asked.
+    pub package_image: Mutex<Option<Vec<u8>>>,
+    pub package_image_calls: Mutex<Vec<String>>,
     /// What `store_checkout` answers (default: `store_not_selling`).
     pub checkout: Mutex<Option<Result<Checkout>>>,
     /// Each (canonical invite, package, name, device token) `store_checkout` was asked.
@@ -694,6 +697,8 @@ impl FakeRunner {
             stores: Mutex::new(HashMap::new()),
             store_image: Mutex::new(None),
             store_image_calls: Mutex::new(Vec::new()),
+            package_image: Mutex::new(None),
+            package_image_calls: Mutex::new(Vec::new()),
             checkout: Mutex::new(None),
             checkouts: Mutex::new(Vec::new()),
             receipt: Mutex::new(None),
@@ -1083,6 +1088,12 @@ impl Runner for FakeRunner {
     fn store_image(&self, _link: InviteLink, image_id: String) -> BoxFuture<Option<Vec<u8>>> {
         self.store_image_calls.lock().unwrap().push(image_id);
         let image = self.store_image.lock().unwrap().clone();
+        Box::pin(async move { image })
+    }
+
+    fn package_image(&self, _link: InviteLink, package_id: String) -> BoxFuture<Option<Vec<u8>>> {
+        self.package_image_calls.lock().unwrap().push(package_id);
+        let image = self.package_image.lock().unwrap().clone();
         Box::pin(async move { image })
     }
 

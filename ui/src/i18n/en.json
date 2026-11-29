@@ -894,7 +894,71 @@
     "loading": "Opening the server's site…",
     "tabsLabel": "{{server}}'s site",
     "add": "Add server",
-    "tabs": { "home": "Home", "store": "Store", "events": "Events & news", "community": "Community" }
+    "tabs": { "home": "Home", "store": "Store", "events": "Events & news", "community": "Community" },
+    "store": {
+      "categoriesLabel": "Categories",
+      "packagesLabel": "Packages",
+      "all": "All",
+      "categories": { "rank": "Ranks", "cosmetic": "Cosmetics", "boost": "Boosts", "convenience": "Convenience", "other": "Other" },
+      "category": { "rank": "Rank", "cosmetic": "Cosmetic", "boost": "Boost", "convenience": "Convenience", "other": "Other" },
+      "compare": "Compare ranks",
+      "compareLabel": "Ranks side by side",
+      "price": "Price",
+      "featured": "Featured",
+      "seePackage": "See package",
+      "seePackageNamed": "See package: {{name}}",
+      "empty": "Nothing in this category yet.",
+      "none": "This server has nothing for sale yet.",
+      "notSelling": "This store isn't selling right now.",
+      "pricesIn": "Prices in {{currency}}, set by the server.",
+      "soldBy": "Sold by {{team}}, the team behind {{server}}, not by Perland. You pay on a Stripe page in your browser. Refunds come from the team.",
+      "term": {
+        "every_week": "every week",
+        "every_month": "every month",
+        "every_year": "every year",
+        "days_one": "for {{count}} day",
+        "days_other": "for {{count}} days",
+        "once": "one time"
+      },
+      "renews": {
+        "every_week": "Renews every week",
+        "every_month": "Renews every month",
+        "every_year": "Renews every year",
+        "days_one": "Lasts {{count}} day",
+        "days_other": "Lasts {{count}} days",
+        "once": "One time"
+      },
+      "terms": {
+        "week": "Cancel any time from your Profile. Renews on the same day each week.",
+        "month": "Cancel any time from your Profile. Renews on the same day each month.",
+        "year": "Cancel any time from your Profile. Renews on the same day each year.",
+        "days": "It doesn't renew: it ends when its days run out.",
+        "once": "You pay once. It doesn't renew."
+      },
+      "java": "Java",
+      "javaBedrock": "Java and Bedrock",
+      "back": "Store",
+      "whatYouGet": "What you get",
+      "gone": "That package isn't in this store anymore.",
+      "minecraftName": "Minecraft name",
+      "nameHint": "Your account in this launcher. Buying for a friend? Type their name.",
+      "nameBad": "Type a Minecraft name: 3 to 16 letters, numbers or _.",
+      "nameBadBedrock": "Type a Minecraft name: 3 to 16 letters, numbers or _ (Bedrock names start with a dot).",
+      "buy": "Buy for {{price}}",
+      "opened": "Stripe's payment page opened in your browser. Pay there, then come back.",
+      "report": {
+        "open": "Report this store",
+        "title": "Report this store",
+        "description": "Tell Perland what's wrong with {{server}}'s store. The team isn't told who reported it.",
+        "reasonLabel": "Reason",
+        "reasons": { "pay_to_win": "It sells an unfair advantage", "scam": "It looks like a scam", "inappropriate": "Something in it is inappropriate", "other": "Something else" },
+        "note": "What happened (optional)",
+        "send": "Send report",
+        "cancel": "Cancel",
+        "close": "Close",
+        "sent": "Thanks. Perland will look at this store."
+      }
+    }
   },
   "servers": {
     "open": "Servers",

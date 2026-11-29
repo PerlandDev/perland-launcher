@@ -189,6 +189,34 @@ async fn image_reads_png_and_rejects_non_image_bytes() {
 }
 
 #[tokio::test]
+async fn package_image_reads_the_package_route() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount(
+        &server,
+        "/api/v1/invites/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/store/packages/p-1/image",
+        ResponseTemplate::new(200).set_body_bytes(b"\xFF\xD8\xFF\xE0jpeg".to_vec()),
+    )
+    .await;
+    let bytes = invites()
+        .package_image(&link(&server), "p-1")
+        .await
+        .unwrap();
+    assert!(bytes.unwrap().starts_with(b"\xFF\xD8"));
+    // A 404 (no picture) is no picture, and an id that isn't a slug asks nobody.
+    assert!(invites()
+        .package_image(&link(&server), "p-2")
+        .await
+        .unwrap()
+        .is_none());
+    assert!(invites()
+        .package_image(&link(&server), "../x")
+        .await
+        .unwrap()
+        .is_none());
+}
+
+#[tokio::test]
 async fn older_engines_without_the_site_flag_still_parse() {
     let view: launcher_core::invite::InviteView =
         serde_json::from_value(json!({ "name": "s" })).unwrap();

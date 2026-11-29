@@ -266,6 +266,9 @@ export const commands = {
     invoke<ServerNews | null>('server_news', { invite, before, limit }),
   serverNewsOpened: (invite: string, newest: string) => invoke<null>('server_news_opened', { invite, newest }),
   serverSite: (invite: string) => invoke<ServerSiteView | null>('server_site', { invite }),
+  /** A store package's picture as a `data:` URL, or null for none. */
+  packageImage: (invite: string, packageId: string, imageVersion: string) =>
+    invoke<string | null>('package_image', { invite, packageId, imageVersion }),
   /** Opens Stripe's page in the browser; the answer's key follows the receipt. */
   storeBuy: (invite: string, packageId: string, minecraftName: string) =>
     invoke<BuyStarted>('store_buy', { invite, packageId, minecraftName }),

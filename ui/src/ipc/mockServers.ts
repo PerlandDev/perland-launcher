@@ -621,9 +621,19 @@ const MOCK_SITES: Record<string, () => ServerSiteView> = {
         interval: 'month',
         featured: true,
       }),
+      pkg('blaze', 'Blaze rank', 'recurring', 999, {
+        description: 'Everything in Ember VIP, and more.\n- Fly in your faction land\n- Five extra homes\n- A blaze crate every month',
+        interval: 'month',
+        bedrock: true,
+      }),
       pkg('lava-boost', 'Lava boost', 'fixed', 299, { category: 'boost', description: 'Double ore drops for your whole team.', durationDays: 30 }),
       pkg('torch', 'Golden torch', 'one_time', 99, { category: 'cosmetic', description: 'A torch that glows gold.' }),
-      pkg('phoenix', 'Phoenix pet', 'one_time', 799, { category: 'cosmetic', description: 'A small phoenix that follows you.', bedrock: true }),
+      pkg('phoenix', 'Phoenix pet', 'one_time', 799, {
+        category: 'cosmetic',
+        description: 'A small phoenix that follows you.\n- Flies beside you\n- Works on every world',
+        bedrock: true,
+        imageVersion: 'v1',
+      }),
     ],
     selling: true,
     launcher: true,
@@ -759,6 +769,10 @@ function handleStore(listing: object, cmd: string, args: Record<string, unknown>
     case 'store_reopen':
       if (!storeState(listing).checkouts.has(String(args.receiptKey ?? ''))) fail('network', 'store_receipt_gone', "The launcher isn't following this purchase anymore.");
       return null;
+    case 'package_image': {
+      const pack = siteOf(args.invite)?.packages.find((p) => p.id === args.packageId);
+      return pack?.imageVersion && pack.imageVersion === args.imageVersion ? MOCK_SERVER_ICON : null;
+    }
     case 'store_report':
       if (!['pay_to_win', 'scam', 'inappropriate', 'other'].includes(String(args.reason))) fail('game', 'internal', 'Pick a reason for the report.');
       return null;
