@@ -2430,7 +2430,7 @@ fn check_store() {
     let premium = ServerSiteView {
         name: "Emberfall".into(),
         team: "Ember Team".into(),
-        room: "nether".into(),
+        room: Some("nether".into()),
         server_colour: Some("#ff7a3d".into()),
         crest_url: Some("data:image/png;base64,iVBORw0KGgo=".into()),
         banner_url: Some("data:image/jpeg;base64,/9j/4A==".into()),
@@ -2479,7 +2479,7 @@ fn check_store() {
     let plain = ServerSiteView {
         name: "Greenhollow".into(),
         team: "Hollow Crew".into(),
-        room: "laminate".into(),
+        room: None,
         server_colour: None,
         crest_url: None,
         banner_url: None,
@@ -2501,7 +2501,16 @@ fn check_store() {
         selling: true,
         launcher: false,
     };
-    check("server_sites", vec![Some(premium), Some(plain), None]);
+    // A site whose theme the launcher doesn't know: the player's room, no colour.
+    let unknown_theme = ServerSiteView {
+        room: None,
+        server_colour: None,
+        ..premium.clone()
+    };
+    check(
+        "server_sites",
+        vec![Some(premium), Some(unknown_theme), Some(plain), None],
+    );
     check(
         "buy_started",
         BuyStarted {

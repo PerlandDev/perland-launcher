@@ -118,11 +118,8 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         let view = view?.view;
         let flag = view.site.clone().unwrap_or_default();
         let launcher = flag.launcher && store.launcher;
-        let room = if launcher {
-            room_for_preset(&flag.preset).unwrap_or(Room::Laminate)
-        } else {
-            Room::Laminate
-        };
+        // An unknown preset, or no site, keeps the player's own room (`None`).
+        let room = launcher.then(|| room_for_preset(&flag.preset)).flatten();
         let page = read_page(&store.page, &store.live);
         let banner_id = launcher
             .then(|| {
@@ -144,10 +141,9 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         Ok(Some(ServerSiteView {
             name,
             team,
-            room: room_name(room).to_string(),
-            server_colour: launcher
-                .then(|| server_colour(&flag.accent, room))
-                .flatten(),
+            room: room.map(|r| room_name(r).to_string()),
+            // Only against a known room's ground: the 3:1 check needs the room drawn.
+            server_colour: room.and_then(|r| server_colour(&flag.accent, r)),
             crest_url,
             banner_url,
             page: page_view(page),
@@ -278,7 +274,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             "other" => ReportReason::Other,
             _ => {
                 return Err(LauncherError::new(
-                    launcher_core::ErrorCategory::Pack,
+                    launcher_core::ErrorCategory::Game,
                     ErrorCode::Internal,
                     "Pick a reason for the report.",
                 ))
@@ -565,7 +561,7 @@ mod tests {
         assert!(s.launcher);
         assert_eq!(s.name, "Emberfall");
         assert_eq!(s.team, "Ember Team");
-        assert_eq!(s.room, "nether");
+        assert_eq!(s.room.as_deref(), Some("nether"));
         let colour = s.server_colour.unwrap();
         assert_ne!(colour, "#1a0f0e", "stepped to reach 3:1");
         assert!(s.crest_url.unwrap().starts_with("data:image/png;base64,"));
@@ -598,7 +594,7 @@ mod tests {
         assert!(!s.launcher);
         assert_eq!(s.server_colour, None);
         assert_eq!(s.banner_url, None);
-        assert_eq!(s.room, "laminate");
+        assert_eq!(s.room, None, "the plain page keeps the player's room");
         assert!(s.selling);
         assert_eq!(s.packages.len(), 2);
         assert!(runner.store_image_calls.lock().unwrap().is_empty());
@@ -629,17 +625,46 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn server_site_unknown_preset_is_laminate() {
+    async fn server_site_unknown_preset_uses_the_players_room() {
         let (core, runner, _host, _t) = core(BuildKind::Dev);
         let mut flag = site(true);
         flag.preset = "volcano".into();
-        flag.accent = "nope".into();
+        // A usable accent: still no colour, since no room's ground to check it against.
+        flag.accent = "#ff7a3d".into();
         flag.banner_image_id = String::new();
         serve_site(&runner, 'A', Some(flag), Some(store(true)));
         let s = core.server_site(&invite('A')).await.unwrap().unwrap();
-        assert_eq!(s.room, "laminate");
+        assert!(s.launcher);
+        assert_eq!(s.room, None, "null: the player's own room");
         assert_eq!(s.server_colour, None);
         assert_eq!(s.banner_url, None);
+        let json = serde_json::to_value(&s).unwrap();
+        assert!(json["room"].is_null() && json["serverColour"].is_null());
+    }
+
+    #[tokio::test]
+    async fn server_site_known_preset_with_a_bad_accent_has_no_colour() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        let mut flag = site(true);
+        flag.accent = "nope".into();
+        serve_site(&runner, 'A', Some(flag), Some(store(true)));
+        let s = core.server_site(&invite('A')).await.unwrap().unwrap();
+        assert_eq!(s.room.as_deref(), Some("nether"));
+        assert_eq!(s.server_colour, None);
+    }
+
+    #[tokio::test]
+    async fn server_site_fails_when_the_invite_view_fails() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        serve_site(&runner, 'A', Some(site(true)), Some(store(true)));
+        serve(
+            &runner,
+            &invite('A'),
+            Err(LauncherError::pack(ErrorCode::InviteGone, "gone")),
+        );
+        // The store answered, but a gone invite is no site: the error is the invite's.
+        let err = core.server_site(&invite('A')).await.unwrap_err();
+        assert_eq!(err.code, ErrorCode::InviteGone);
     }
 
     #[tokio::test]

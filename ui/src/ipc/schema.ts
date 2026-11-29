@@ -419,7 +419,8 @@ export const packageView = z.strictObject({
 export const serverSiteView = z.strictObject({
   name: z.string(),
   team: z.string(),
-  room: roomName,
+  /** `null`: keep the player's own room (an unknown theme, or the plain page). */
+  room: roomName.nullable(),
   serverColour: z.string().nullable(),
   crestUrl: z.string().nullable(),
   bannerUrl: z.string().nullable(),

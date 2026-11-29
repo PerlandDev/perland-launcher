@@ -1667,10 +1667,10 @@ pub struct ServerSiteView {
     /// The team that sells: "Sold by <team>, not Perland".
     pub team: String,
     /// The launcher room nearest the server's theme: `laminate | stone | night | forest |
-    /// nether | end`.
-    pub room: String,
+    /// nether | end`; `null` keeps the player's own room (an unknown theme, or no site).
+    pub room: Option<String>,
     /// The server's colour as `#rrggbb`, readable (3:1) on `room`'s ground; `null` without a
-    /// site or a usable accent.
+    /// known room or a usable accent.
     pub server_colour: Option<String>,
     /// The server's icon as a `data:` URL, or `null`.
     pub crest_url: Option<String>,

@@ -631,7 +631,7 @@ const MOCK_SITES: Record<string, () => ServerSiteView> = {
   N: () => ({
     name: 'Greenhollow',
     team: 'Hollow Crew',
-    room: 'laminate',
+    room: null,
     serverColour: null,
     crestUrl: null,
     bannerUrl: null,
