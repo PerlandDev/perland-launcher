@@ -55,6 +55,7 @@ The 2026-11-11 design rejected opt-in because the counts would only describe the
 - **At start**, if the answer is not `Share`, the reports and counters already in `telemetry.json` are deleted (`clear_collected`, as turning the switch off does today). This throws away what was queued under the old default, which the player never agreed to. `installWeek` and `lastPing` stay, so a later Yes doesn't count the install as new.
 - **A Yes during a run** (first run, the Home dialog, or the Settings switch) starts collecting at once. It also runs, in the background, what a start would have run: learning the names on disk (so reports can be recorded) and today's ping. It sets `installWeek` if there is none.
 - **A No or switching off** stops at once and deletes what was not sent, as today.
+- **Decided while building:** the background start (learning names + today's ping) runs at most once per launcher run, so a Yes, then a No, then a Yes again in the same run collects again but sends today's ping only at the next start.
 - Dev builds, `PERLAND_LAUNCHER_TELEMETRY=0` and scratch roots still never send, whatever the answer. **They still ask** (my call): the answer is an ordinary setting, kept and honoured if the build or variable later allows sending. The first run is the same 5 steps everywhere, and developers see the real screens in `pnpm tauri dev`. The cost is that a player who set the variable to 0 is asked, and their Yes sends nothing while the variable is set.
 
 ### The consent screen (UI)

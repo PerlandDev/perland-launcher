@@ -133,9 +133,7 @@ Releases come from the manual **Release** workflow (Actions → **Release** → 
 
 The launcher sends Perland two small things, so we know how many people use it and what breaks: **error reports** and one **usage ping a day**. Neither says who you are. There is no install ID, account ID or any other identifier, in what is sent or on your computer, and the server keeps totals only: no row per ping and no IP address.
 
-**To turn it off:** Settings → Privacy → **Share anonymous data**. It is on by default. Off takes effect at once and deletes the reports and counts not sent yet. Setting the environment variable `PERLAND_LAUNCHER_TELEMETRY=0` turns it off too, whatever the switch says.
-
-**You are told first.** Nothing is collected or sent until you have been shown that the launcher does this: on the first run's welcome screen for a new install, or in What's new after the update that brings it. Sharing then starts the next time the launcher starts, not before, so if you turn the switch off when you read about it, nothing was ever sent.
+**Off until you say yes.** Nothing is collected or sent until you answer. New installs are asked on the first run, right after picking a language. If you already used the launcher, you are asked once on Home after updating. Until you answer, nothing is collected, and a No is never asked again. **Share anonymous data** in Settings → Privacy changes your answer at any time: a Yes starts sharing right away, and a No (or switching it off) stops at once and deletes the reports and counts not sent yet. Setting the environment variable `PERLAND_LAUNCHER_TELEMETRY=0` turns it off too, whatever your answer.
 
 **Where it goes:** to Perland's own server (the Engine behind `play.perland.online`, the one the public server list comes from), over HTTPS, with no account or token attached. To find that server the launcher first reads `config.json` from `play.perland.online`, as it does for the server list. No third party is involved.
 
@@ -210,7 +208,7 @@ What the cleaning cannot promise: it recognises shapes (a path, an address, a to
 
 ### What stays on your computer
 
-One small file, `telemetry.json` in the launcher's data folder: the week of the first run, the day you were shown the notice, the date of the last ping, the counters, and the reports not sent yet. With sharing off, the reports and counters in it are deleted and nothing new is written.
+One small file, `telemetry.json` in the launcher's data folder: the week of the first run, the date of the last ping, the counters, and the reports not sent yet. With sharing off, the reports and counters in it are deleted and nothing new is written.
 
 ### For developers
 
