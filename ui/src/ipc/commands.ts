@@ -70,6 +70,11 @@ import type {
   SearchPage,
   SearchRequest,
   ServerNews,
+  ServerSiteView,
+  BuyStarted,
+  ReceiptView,
+  PurchaseView,
+  ReportReason,
   ServerStatusView,
   Settings,
   ShaderSupport,
@@ -260,6 +265,17 @@ export const commands = {
   serverNews: (invite: string, before: string | null, limit: number) =>
     invoke<ServerNews | null>('server_news', { invite, before, limit }),
   serverNewsOpened: (invite: string, newest: string) => invoke<null>('server_news_opened', { invite, newest }),
+  serverSite: (invite: string) => invoke<ServerSiteView | null>('server_site', { invite }),
+  /** Opens Stripe's page in the browser; the answer's key follows the receipt. */
+  storeBuy: (invite: string, packageId: string, minecraftName: string) =>
+    invoke<BuyStarted>('store_buy', { invite, packageId, minecraftName }),
+  storeReceipt: (receiptKey: string) => invoke<ReceiptView>('store_receipt', { receiptKey }),
+  storeForget: (receiptKey: string) => invoke<null>('store_forget', { receiptKey }),
+  /** "Open again": the same payment page, through the app. */
+  storeReopen: (receiptKey: string) => invoke<null>('store_reopen', { receiptKey }),
+  storeReport: (invite: string, reason: ReportReason, note: string) => invoke<null>('store_report', { invite, reason, note }),
+  myPurchases: () => invoke<PurchaseView[]>('my_purchases'),
+  cancelPurchase: (id: string) => invoke<null>('cancel_purchase', { id }),
   newsImage: (invite: string, postId: string, imageVersion: string) =>
     invoke<string | null>('news_image', { invite, postId, imageVersion }),
   serverRelink: (id: string, link: string, autoUpdate?: boolean) =>

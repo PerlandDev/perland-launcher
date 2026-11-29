@@ -3,15 +3,15 @@ use std::{path::PathBuf, sync::Arc, time::Duration};
 
 use launcher_app::deep_link::DeepLink;
 use launcher_app::dto::{
-    AccountReady, AppInfo, ArtChoice, BannerView, BrowsePlanRequest, ContentFile, ContinueTarget,
-    DropResult, DroppedFile, EmailCodeSent, FreeServerCard, FreeServerPage, IconChoice,
-    ImportPreview, ImportRequest, InstallPlanView, InstallResult, InstanceArtData, JavaFound,
-    JavaOverview, JoinPreview, LinkCodeView, ManageChangeResult, ManageConsoleReply, ManageDetail,
-    ManageDiagnosis, ManageListChange, ManagePlayers, ManageSaved, ManageSettings,
+    AccountReady, AppInfo, ArtChoice, BannerView, BrowsePlanRequest, BuyStarted, ContentFile,
+    ContinueTarget, DropResult, DroppedFile, EmailCodeSent, FreeServerCard, FreeServerPage,
+    IconChoice, ImportPreview, ImportRequest, InstallPlanView, InstallResult, InstanceArtData,
+    JavaFound, JavaOverview, JoinPreview, LinkCodeView, ManageChangeResult, ManageConsoleReply,
+    ManageDetail, ManageDiagnosis, ManageListChange, ManagePlayers, ManageSaved, ManageSettings,
     ManageSettingsSave, ManagedServer, ManualProgress, MedalsView, NewInstance, OpenTarget,
     PackAddRequest, PackContents, PackStatus, PerlandAccount, PerlandStats, PerlandStatus,
-    PlaytimeEntry, PublicServerPage, RestorePointDto, RunSnapshot, SearchRequest, ServerNews,
-    ServerStatusView, TrustPrompt, YourServersPage,
+    PlaytimeEntry, PublicServerPage, PurchaseView, ReceiptView, RestorePointDto, RunSnapshot,
+    SearchRequest, ServerNews, ServerSiteView, ServerStatusView, TrustPrompt, YourServersPage,
 };
 use launcher_app::updates::UpdateState;
 use launcher_core::{
@@ -630,6 +630,68 @@ pub async fn news_image(
     image_version: String,
 ) -> Res<Option<String>> {
     Ok(core.news_image(&invite, &post_id, &image_version).await)
+}
+
+#[tauri::command]
+pub async fn server_site(core: CoreState<'_>, invite: String) -> Res<Option<ServerSiteView>> {
+    logged("server_site", core.server_site(&invite).await)
+}
+
+#[tauri::command]
+pub async fn store_buy(
+    core: CoreState<'_>,
+    invite: String,
+    package_id: String,
+    minecraft_name: String,
+) -> Res<BuyStarted> {
+    logged(
+        "store_buy",
+        core.store_buy(&invite, &package_id, &minecraft_name).await,
+    )
+}
+
+/// Polled while the hand-off dialog is open: its failures stay at debug.
+#[tauri::command]
+pub async fn store_receipt(core: CoreState<'_>, receipt_key: String) -> Res<ReceiptView> {
+    let result = core.store_receipt(&receipt_key).await;
+    if let Err(error) = &result {
+        launcher_core::logging::log_quiet("store_receipt", error);
+    }
+    result
+}
+
+#[tauri::command]
+pub async fn store_forget(core: CoreState<'_>, receipt_key: String) -> Res<()> {
+    core.store_forget(&receipt_key);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn store_reopen(core: CoreState<'_>, receipt_key: String) -> Res<()> {
+    logged("store_reopen", core.store_reopen(&receipt_key))
+}
+
+#[tauri::command]
+pub async fn store_report(
+    core: CoreState<'_>,
+    invite: String,
+    reason: String,
+    note: String,
+) -> Res<()> {
+    logged(
+        "store_report",
+        core.store_report(&invite, &reason, &note).await,
+    )
+}
+
+#[tauri::command]
+pub async fn my_purchases(core: CoreState<'_>) -> Res<Vec<PurchaseView>> {
+    logged("my_purchases", core.my_purchases().await)
+}
+
+#[tauri::command]
+pub async fn cancel_purchase(core: CoreState<'_>, id: String) -> Res<()> {
+    logged("cancel_purchase", core.cancel_purchase(&id).await)
 }
 
 #[tauri::command]

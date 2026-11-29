@@ -22,8 +22,8 @@ use launcher_core::{
         oauth::{self, CLIENT_ID},
         oauth_authorize_url, Callback, CreateFreeServer, Discovery, EmailStarted, FreeServer,
         FreeServerSettings, FreeServerState, Language, LinkCode, Loopback, MedalEntry, OAuthClient,
-        Page, Pkce, Player, PlayerClient, PlayerConfig, PlayerStats, Profile, Session, TokenAnswer,
-        YourServer,
+        Page, Pkce, Player, PlayerClient, PlayerConfig, PlayerStats, Profile, Purchase, Session,
+        TokenAnswer, YourServer,
     },
     ErrorCode, LauncherError, Result,
 };
@@ -106,6 +106,10 @@ pub trait PlayerApi: Send + Sync + 'static {
         token: String,
         medals: Vec<MedalEntry>,
     ) -> BoxFuture<Result<Option<Vec<MedalEntry>>>>;
+    /// `GET /purchases`: the account's store purchases, on every server.
+    fn purchases(&self, engine: Url, token: String) -> BoxFuture<Result<Vec<Purchase>>>;
+    /// `POST /purchases/<id>/cancel`.
+    fn cancel_purchase(&self, engine: Url, token: String, id: String) -> BoxFuture<Result<()>>;
     /// Email a one-time code that adds `email` to the signed-in account.
     fn account_email_start(
         &self,
@@ -298,6 +302,16 @@ impl PlayerApi for CorePlayer {
     ) -> BoxFuture<Result<Option<Vec<MedalEntry>>>> {
         let client = self.client(engine);
         Box::pin(async move { client?.save_medals(&token, &medals).await })
+    }
+
+    fn purchases(&self, engine: Url, token: String) -> BoxFuture<Result<Vec<Purchase>>> {
+        let client = self.client(engine);
+        Box::pin(async move { client?.purchases(&token).await })
+    }
+
+    fn cancel_purchase(&self, engine: Url, token: String, id: String) -> BoxFuture<Result<()>> {
+        let client = self.client(engine);
+        Box::pin(async move { client?.cancel_purchase(&token, &id).await })
     }
 
     fn account_email_start(

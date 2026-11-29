@@ -57,7 +57,7 @@ const MIN_CONTRAST: f64 = 3.0;
 
 fn parse_hex(s: &str) -> Option<(f64, f64, f64)> {
     let h = s.strip_prefix('#')?;
-    if h.len() != 6 || !h.is_ascii() {
+    if h.len() != 6 || !h.bytes().all(|b| b.is_ascii_hexdigit()) {
         return None;
     }
     let p = |i: usize| u8::from_str_radix(&h[i..i + 2], 16).ok().map(f64::from);
@@ -129,7 +129,8 @@ pub fn clean_text(s: &str, max_chars: usize) -> String {
 fn is_bad(c: char) -> bool {
     c.is_control()
         || matches!(c,
-            '\u{061c}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}'
+            // U+200D (zero width joiner) stays: emoji sequences need it, and the engine keeps it.
+            '\u{061c}' | '\u{200b}' | '\u{200c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'
             | '\u{2060}'..='\u{2069}' | '\u{feff}')
 }
 
@@ -417,7 +418,7 @@ pub fn read_page(page: &Value, live: &StoreLive) -> RoomPage {
 }
 
 /// Like `clean_text`, but keeps line breaks (for an answer's `- ` list lines).
-fn clean_multiline(s: &str, max_chars: usize) -> String {
+pub fn clean_multiline(s: &str, max_chars: usize) -> String {
     let kept: String = s
         .replace("\r\n", "\n")
         .replace('\r', "\n")
@@ -471,6 +472,21 @@ mod tests {
             parse_hex(Room::Nether.ground()).unwrap(),
         );
         assert!(ratio >= 3.0, "{c} has {ratio}");
+    }
+
+    #[test]
+    fn keeps_the_zero_width_joiner_of_emoji() {
+        let family = "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}";
+        assert_eq!(clean_text(family, 160), family);
+        assert_eq!(clean_multiline(family, 160), family);
+    }
+
+    #[test]
+    fn parse_hex_refuses_a_sign() {
+        assert_eq!(parse_hex("#+12345"), None);
+        assert_eq!(parse_hex("#1+2345"), None);
+        assert_eq!(server_colour("#+fffff", Room::Nether), None);
+        assert!(parse_hex("#a0B1c2").is_some());
     }
 
     #[test]

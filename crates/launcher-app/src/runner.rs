@@ -17,6 +17,7 @@ use launcher_core::{
     skin_catalog::{CatalogCache, CatalogClient, CatalogStatus, Manifest, SkinCatalog},
     skins::{SkinClient, SkinEndpoints},
     sources::{PackInput, UpdateCheck},
+    store::{Checkout, PublicStore, Receipt, ReportReason, Secret},
     sync::{Cancel, Ensured, ManualFile, PendingUpdate, Syncer},
     Result,
 };
@@ -165,6 +166,32 @@ pub trait Runner: Send + Sync + 'static {
         post_id: String,
         image_version: String,
     ) -> BoxFuture<Option<Vec<u8>>>;
+    /// The server's public store, or `None` when it has none. See `InviteClient::public_store`.
+    fn public_store(&self, link: InviteLink) -> BoxFuture<Result<Option<PublicStore>>>;
+    /// A store page image (signature checked), or `None`.
+    fn store_image(&self, link: InviteLink, image_id: String) -> BoxFuture<Option<Vec<u8>>>;
+    /// Open a checkout for a package. `device_token` records the buyer; the caller passes one
+    /// only to the Engine that issued it.
+    fn store_checkout(
+        &self,
+        link: InviteLink,
+        package_id: String,
+        minecraft_name: String,
+        device_token: Option<String>,
+    ) -> BoxFuture<Result<Checkout>>;
+    /// A checkout's receipt.
+    fn store_receipt(
+        &self,
+        link: InviteLink,
+        receipt: Secret<String>,
+    ) -> BoxFuture<Result<Receipt>>;
+    /// Report the store to Perland's staff.
+    fn store_report(
+        &self,
+        link: InviteLink,
+        reason: ReportReason,
+        note: String,
+    ) -> BoxFuture<Result<()>>;
     /// Who answers a status ping at `address`. A ping never wakes a server.
     fn server_ping(&self, address: ServerAddress) -> BoxFuture<Ping>;
     /// Join as `name` so a sleeping server's waker starts the server; its kick says how it went.
@@ -437,6 +464,50 @@ impl Runner for CoreRunner {
     ) -> BoxFuture<Option<Vec<u8>>> {
         let news = self.news.clone();
         Box::pin(async move { news.image(&link, &post_id, &image_version).await })
+    }
+
+    fn public_store(&self, link: InviteLink) -> BoxFuture<Result<Option<PublicStore>>> {
+        let invites = self.syncer.sources.invites.clone();
+        Box::pin(async move { invites.public_store(&link).await })
+    }
+
+    fn store_image(&self, link: InviteLink, image_id: String) -> BoxFuture<Option<Vec<u8>>> {
+        let invites = self.syncer.sources.invites.clone();
+        Box::pin(async move { invites.store_image(&link, &image_id).await.ok().flatten() })
+    }
+
+    fn store_checkout(
+        &self,
+        link: InviteLink,
+        package_id: String,
+        minecraft_name: String,
+        device_token: Option<String>,
+    ) -> BoxFuture<Result<Checkout>> {
+        let invites = self.syncer.sources.invites.clone();
+        Box::pin(async move {
+            invites
+                .store_checkout(&link, &package_id, &minecraft_name, device_token.as_deref())
+                .await
+        })
+    }
+
+    fn store_receipt(
+        &self,
+        link: InviteLink,
+        receipt: Secret<String>,
+    ) -> BoxFuture<Result<Receipt>> {
+        let invites = self.syncer.sources.invites.clone();
+        Box::pin(async move { invites.store_receipt(&link, receipt.expose()).await })
+    }
+
+    fn store_report(
+        &self,
+        link: InviteLink,
+        reason: ReportReason,
+        note: String,
+    ) -> BoxFuture<Result<()>> {
+        let invites = self.syncer.sources.invites.clone();
+        Box::pin(async move { invites.store_report(&link, reason, &note).await })
     }
 
     fn server_ping(&self, address: ServerAddress) -> BoxFuture<Ping> {

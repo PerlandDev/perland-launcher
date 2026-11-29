@@ -1656,3 +1656,161 @@ pub struct MedalsView {
     pub medals: Vec<MedalView>,
     pub saved_to_account: bool,
 }
+
+/// A server's space in the launcher (the Server Room), read from its invite view and public
+/// store. `launcher: false` means "show the plain page": the plain data stays, the server's
+/// art and colour don't. Owner text is plain text: draw it as text.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerSiteView {
+    pub name: String,
+    /// The team that sells: "Sold by <team>, not Perland".
+    pub team: String,
+    /// The launcher room nearest the server's theme: `laminate | stone | night | forest |
+    /// nether | end`.
+    pub room: String,
+    /// The server's colour as `#rrggbb`, readable (3:1) on `room`'s ground; `null` without a
+    /// site or a usable accent.
+    pub server_colour: Option<String>,
+    /// The server's icon as a `data:` URL, or `null`.
+    pub crest_url: Option<String>,
+    /// The banner as a `data:` URL, or `null` (the Room paints its own landscape).
+    pub banner_url: Option<String>,
+    pub page: RoomPageView,
+    pub packages: Vec<PackageView>,
+    pub selling: bool,
+    pub launcher: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RoomPageView {
+    pub tagline: Option<String>,
+    pub featured_package_id: Option<String>,
+    pub announcements: Vec<AnnouncementView>,
+    pub goal: Option<GoalView>,
+    pub supporters: Vec<String>,
+    pub recent: Vec<RecentBuyView>,
+    pub discord: Option<LinkOutView>,
+    pub faq: Vec<FaqView>,
+    pub rules: Vec<String>,
+    pub while_you_wait: bool,
+    pub community_tab: bool,
+    /// The language owner text is written in (`en`, `es`, …), when the server says.
+    pub language: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnnouncementView {
+    pub text: String,
+    /// `info | sale | event`.
+    pub tone: String,
+    pub ends_at: Option<String>,
+    pub is_event: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GoalView {
+    pub title: String,
+    pub text: String,
+    /// The month's progress; may pass 100.
+    pub percent: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RecentBuyView {
+    pub player_name: String,
+    pub package_name: String,
+    pub at: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkOutView {
+    pub label: String,
+    pub url: String,
+    pub host: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FaqView {
+    pub question: String,
+    /// Plain text; a line starting `- ` is a list item.
+    pub answer: String,
+}
+
+/// A package for sale. The price is in the currency's minor unit; the UI formats it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PackageView {
+    pub id: String,
+    pub name: String,
+    /// Plain text; a line starting `- ` is a list item.
+    pub description: String,
+    pub category: String,
+    /// `one_time | fixed | recurring`.
+    pub kind: String,
+    /// Lower-case ISO 4217 (`usd`).
+    pub currency: String,
+    pub price_minor: i64,
+    pub duration_days: Option<u32>,
+    /// `week | month | year` for a recurring package.
+    pub interval: Option<String>,
+    pub image_version: Option<String>,
+    pub bedrock: bool,
+    pub featured: bool,
+}
+
+/// A checkout opened in the browser. The receipt token stays in the app: the UI only holds
+/// this opaque key.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BuyStarted {
+    pub receipt_key: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeliveriesView {
+    pub pending: u32,
+    pub done: u32,
+    pub failed: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReceiptView {
+    pub package_name: String,
+    pub player_name: String,
+    /// `pending | paid | failed | refunded | unknown`.
+    pub status: String,
+    pub deliveries: DeliveriesView,
+}
+
+/// A store purchase of the signed-in account, on any server.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PurchaseView {
+    pub id: String,
+    /// The server's name; `""` once the server is gone.
+    pub store: String,
+    pub package_name: String,
+    pub kind: String,
+    pub player_name: String,
+    pub amount_minor: i64,
+    pub refunded_minor: i64,
+    pub currency: String,
+    pub status: String,
+    pub created_at: String,
+    pub paid_at: Option<String>,
+    pub active: bool,
+    pub ends_at: Option<String>,
+    pub subscription_status: Option<String>,
+    pub cancel_at_period_end: bool,
+    pub cancelable: bool,
+    pub deliveries: DeliveriesView,
+}

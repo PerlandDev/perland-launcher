@@ -44,7 +44,7 @@ use launcher_core::{
         CreatedServer, Diagnosis, DiscordAccount, Discovery, Disk, EmailStarted, EngineVersion,
         FreeLimits, FreeServer, FreeServerSettings, FreeServerState, Handoff, Lifecycle, LinkCode,
         ListKind, MedalEntry, Membership, MemoryLimits, NameList, NameResult, Online, Pkce, Player,
-        PlayerConfig, PlayerStats, SessionJwt, SettingsDoc, SettingsSaved, SignInMethod,
+        PlayerConfig, PlayerStats, Purchase, SessionJwt, SettingsDoc, SettingsSaved, SignInMethod,
         StackDetail, StackItem, TeamUsage, TokenAnswer, YourServer,
     },
     public_list::{FetchedPage, ListQuery, PublicServer},
@@ -55,6 +55,7 @@ use launcher_core::{
         DesiredState, FileMode, FileSource, OptionalFile, PackAbout, PackFile, PackInput, Side,
         UpdateCheck,
     },
+    store::{Checkout, PublicStore, Receipt, ReportReason, Secret},
     sync::{
         lockfile::{self, Managed, ManagedFile},
         plan::{ChangedFile, Changes, FileChange, FileFrom},
@@ -209,6 +210,9 @@ pub(crate) async fn pack_instance(
 }
 
 /// An invite link with a fake token of 43 × `c`.
+/// One `store_checkout` call: (canonical invite, package, name, device token).
+pub(crate) type CheckoutCall = (String, String, String, Option<String>);
+
 pub(crate) fn invite(c: char) -> String {
     format!("https://play.example.com/{}", c.to_string().repeat(43))
 }
@@ -606,6 +610,20 @@ pub(crate) struct FakeRunner {
     pub news_image: Mutex<Option<Vec<u8>>>,
     /// Each (canonical invite, post id, image version) `news_image` was asked.
     pub news_image_calls: Mutex<Vec<(String, String, String)>>,
+    /// What `public_store` answers, by canonical invite (missing: no store).
+    pub stores: Mutex<HashMap<String, Result<Option<PublicStore>>>>,
+    /// What `store_image` answers, and each image id it was asked.
+    pub store_image: Mutex<Option<Vec<u8>>>,
+    pub store_image_calls: Mutex<Vec<String>>,
+    /// What `store_checkout` answers (default: `store_not_selling`).
+    pub checkout: Mutex<Option<Result<Checkout>>>,
+    /// Each (canonical invite, package, name, device token) `store_checkout` was asked.
+    pub checkouts: Mutex<Vec<CheckoutCall>>,
+    /// What `store_receipt` answers (default: a pending receipt), and each receipt token asked.
+    pub receipt: Mutex<Option<Result<Receipt>>>,
+    pub receipt_calls: Mutex<Vec<(String, String)>>,
+    /// Each (canonical invite, reason, note) `store_report` sent.
+    pub reports: Mutex<Vec<(String, ReportReason, String)>>,
     /// The server each `start` was told to join.
     pub started_joins: Mutex<Vec<Option<ServerAddress>>>,
     pub started_worlds: Mutex<Vec<Option<String>>>,
@@ -673,6 +691,14 @@ impl FakeRunner {
             news_calls: Mutex::new(Vec::new()),
             news_image: Mutex::new(None),
             news_image_calls: Mutex::new(Vec::new()),
+            stores: Mutex::new(HashMap::new()),
+            store_image: Mutex::new(None),
+            store_image_calls: Mutex::new(Vec::new()),
+            checkout: Mutex::new(None),
+            checkouts: Mutex::new(Vec::new()),
+            receipt: Mutex::new(None),
+            receipt_calls: Mutex::new(Vec::new()),
+            reports: Mutex::new(Vec::new()),
             started_joins: Mutex::new(Vec::new()),
             started_worlds: Mutex::new(Vec::new()),
             update_checks: Mutex::new(HashMap::new()),
@@ -1041,6 +1067,76 @@ impl Runner for FakeRunner {
 
     fn browser(&self) -> Arc<dyn Browser> {
         self.browser.clone()
+    }
+
+    fn public_store(&self, link: InviteLink) -> BoxFuture<Result<Option<PublicStore>>> {
+        let answer = self
+            .stores
+            .lock()
+            .unwrap()
+            .get(&link.canonical())
+            .cloned()
+            .unwrap_or(Ok(None));
+        Box::pin(async move { answer })
+    }
+
+    fn store_image(&self, _link: InviteLink, image_id: String) -> BoxFuture<Option<Vec<u8>>> {
+        self.store_image_calls.lock().unwrap().push(image_id);
+        let image = self.store_image.lock().unwrap().clone();
+        Box::pin(async move { image })
+    }
+
+    fn store_checkout(
+        &self,
+        link: InviteLink,
+        package_id: String,
+        minecraft_name: String,
+        device_token: Option<String>,
+    ) -> BoxFuture<Result<Checkout>> {
+        self.checkouts.lock().unwrap().push((
+            link.canonical(),
+            package_id,
+            minecraft_name,
+            device_token,
+        ));
+        let answer = self.checkout.lock().unwrap().clone().unwrap_or_else(|| {
+            Err(LauncherError::network(
+                ErrorCode::StoreNotSelling,
+                "This store isn't selling right now.",
+            ))
+        });
+        Box::pin(async move { answer })
+    }
+
+    fn store_receipt(
+        &self,
+        link: InviteLink,
+        receipt: Secret<String>,
+    ) -> BoxFuture<Result<Receipt>> {
+        self.receipt_calls
+            .lock()
+            .unwrap()
+            .push((link.canonical(), receipt.expose().clone()));
+        let answer = self
+            .receipt
+            .lock()
+            .unwrap()
+            .clone()
+            .unwrap_or_else(|| Ok(Receipt::default()));
+        Box::pin(async move { answer })
+    }
+
+    fn store_report(
+        &self,
+        link: InviteLink,
+        reason: ReportReason,
+        note: String,
+    ) -> BoxFuture<Result<()>> {
+        self.reports
+            .lock()
+            .unwrap()
+            .push((link.canonical(), reason, note));
+        Box::pin(async { Ok(()) })
     }
 
     fn server_ping(&self, address: ServerAddress) -> BoxFuture<Ping> {
@@ -1452,6 +1548,10 @@ pub(crate) struct FakePlayer {
     /// recording what was sent in `saved_medals`.
     pub medals: Mutex<Result<Option<Vec<MedalEntry>>>>,
     pub saved_medals: Mutex<Vec<Vec<MedalEntry>>>,
+    /// Default: no purchases.
+    pub purchases: Mutex<Result<Vec<Purchase>>>,
+    /// What `cancel_purchase` answers (default: done).
+    pub cancel_purchase: Mutex<Result<()>>,
     /// Default: a code that may be asked for again in 60 s.
     pub email_started: Mutex<Result<EmailStarted>>,
     /// Default: `new@example.com`.
@@ -1497,6 +1597,8 @@ impl FakePlayer {
             unlink: Mutex::new(Ok(())),
             stats: Mutex::new(Ok(Some(PlayerStats::default()))),
             medals: Mutex::new(Ok(None)),
+            purchases: Mutex::new(Ok(Vec::new())),
+            cancel_purchase: Mutex::new(Ok(())),
             saved_medals: Mutex::new(Vec::new()),
             email_started: Mutex::new(Ok(EmailStarted {
                 expires_in: 600,
@@ -1634,6 +1736,17 @@ impl PlayerApi for FakePlayer {
     ) -> BoxFuture<Result<Option<Vec<MedalEntry>>>> {
         self.saved_medals.lock().unwrap().push(medals);
         self.record("save_medals", engine, &[&token], &self.medals)
+    }
+    fn purchases(&self, engine: Url, token: String) -> BoxFuture<Result<Vec<Purchase>>> {
+        self.record("purchases", engine, &[&token], &self.purchases)
+    }
+    fn cancel_purchase(&self, engine: Url, token: String, id: String) -> BoxFuture<Result<()>> {
+        self.record(
+            "cancel_purchase",
+            engine,
+            &[&token, &id],
+            &self.cancel_purchase,
+        )
     }
     fn account_email_start(
         &self,

@@ -113,7 +113,7 @@ error_codes! {
     SkinCatalogUnavailable,
     // server stores
     StoreCheckoutUrlRefused, StorePackageUnavailable, StoreNotSelling, StoreAlreadySubscribed,
-    MinecraftNameNotFound,
+    MinecraftNameNotFound, InvalidMinecraftName, StoreReceiptGone, StoreNotCancelable,
     // anything unexpected
     Internal,
 }

@@ -247,6 +247,24 @@ async fn refusal_code(response: reqwest::Response) -> Option<String> {
         .or_else(|| parsed.error.and_then(|e| e.code))
 }
 
+/// The Perland session sent was refused (401): the same error the player routes answer.
+fn signed_out(host: &str) -> LauncherError {
+    LauncherError::auth(
+        ErrorCode::PerlandSignedOut,
+        "You were signed out of Perland.",
+    )
+    .with_param("host", host)
+}
+
+/// A fresh opaque key (22 base64url characters of 16 random bytes): the app hands the UI this
+/// in place of a receipt token.
+pub fn new_receipt_key() -> String {
+    use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
+    let mut bytes = [0u8; 16];
+    getrandom::fill(&mut bytes).expect("the operating system has no random source");
+    URL_SAFE_NO_PAD.encode(bytes)
+}
+
 fn store_error(code: ErrorCode, message: &str, host: &str) -> LauncherError {
     LauncherError::network(code, message).with_param("host", host)
 }
@@ -281,12 +299,19 @@ impl InviteClient {
         match status {
             200..=299 => {}
             429 => return Err(rate_limited(&host)),
+            // The device token sent expired or was signed out on the Engine.
+            401 => return Err(signed_out(&host)),
             400 | 409 | 404 => {
                 let code = refusal_code(response).await;
                 return Err(match code.as_deref() {
                     Some("minecraft_name_not_found") => store_error(
                         ErrorCode::MinecraftNameNotFound,
                         "That Minecraft name wasn't found.",
+                        &host,
+                    ),
+                    Some("invalid_minecraft_name") => store_error(
+                        ErrorCode::InvalidMinecraftName,
+                        "That isn't a Minecraft name this package can go to.",
                         &host,
                     ),
                     Some("store_package_unavailable") => store_error(
@@ -344,8 +369,8 @@ impl InviteClient {
         })
     }
 
-    /// The receipt of a checkout: status and how many deliveries ran. An unknown token is
-    /// `invite_gone`.
+    /// The receipt of a checkout: status and how many deliveries ran. An unknown token (404) is
+    /// `store_not_selling`.
     pub async fn store_receipt(&self, link: &InviteLink, receipt: &str) -> Result<Receipt> {
         let engine = self.engine_for(link).await?;
         let host = host_of(&engine);

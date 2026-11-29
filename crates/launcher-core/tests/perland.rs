@@ -1530,3 +1530,71 @@ async fn medals_are_none_on_an_engine_without_them() {
     .await;
     assert!(client(&server).medals(&token()).await.is_err());
 }
+
+#[tokio::test]
+async fn purchases_read_and_cancel() {
+    let server = MockServer::start().await;
+    let list = json!({ "purchases": [ {
+        "id": "8c0b6f1e-0000-4000-8000-000000000001", "store": "emberfall",
+        "packageName": "Ember VIP", "kind": "recurring", "playerName": "Steve",
+        "amountMinor": 499, "refundedMinor": 0, "currency": "usd", "status": "paid",
+        "createdAt": "2026-11-20T10:00:00Z", "paidAt": "2026-11-20T10:01:00Z",
+        "active": true, "subscriptionStatus": "active", "cancelAtPeriodEnd": false,
+        "cancelable": true, "deliveries": { "pending": 0, "done": 2, "failed": 0 },
+        "somethingNew": 1
+    } ] });
+    Mock::given(method("GET"))
+        .and(path(route("/purchases")))
+        .and(header(
+            "authorization",
+            format!("Bearer {}", token()).as_str(),
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(envelope(list)))
+        .mount(&server)
+        .await;
+    answer(
+        &server,
+        "POST",
+        "/purchases/8c0b6f1e-0000-4000-8000-000000000001/cancel",
+        200,
+        envelope(json!({ "ok": true })),
+    )
+    .await;
+    let c = client(&server);
+    let got = c.purchases(&token()).await.unwrap();
+    assert_eq!(got.len(), 1);
+    assert_eq!(got[0].package_name, "Ember VIP");
+    assert_eq!(got[0].amount_minor, 499);
+    assert_eq!(got[0].paid_at.as_deref(), Some("2026-11-20T10:01:00Z"));
+    assert_eq!(got[0].ends_at, None);
+    assert_eq!(got[0].deliveries.done, 2);
+    assert!(got[0].cancelable);
+    c.cancel_purchase(&token(), "8c0b6f1e-0000-4000-8000-000000000001")
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn purchases_401_is_signed_out_and_409_not_cancelable() {
+    let server = MockServer::start().await;
+    answer(&server, "GET", "/purchases", 401, json!({})).await;
+    answer(
+        &server,
+        "POST",
+        "/purchases/abc/cancel",
+        409,
+        failure("store_subscription_not_cancelable", json!({})),
+    )
+    .await;
+    let c = client(&server);
+    assert_eq!(
+        c.purchases(&token()).await.unwrap_err().code,
+        ErrorCode::PerlandSignedOut
+    );
+    assert_eq!(
+        c.cancel_purchase(&token(), "abc").await.unwrap_err().code,
+        ErrorCode::StoreNotCancelable
+    );
+    // An id that isn't a plain id never reaches the Engine.
+    assert!(c.cancel_purchase(&token(), "../me").await.is_err());
+}

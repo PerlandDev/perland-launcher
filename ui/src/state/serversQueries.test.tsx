@@ -4,6 +4,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, it } from 'vitest';
 import { createMockBackend } from '../ipc/mock';
+import { MOCK_PUBLIC_SERVERS } from '../ipc/mockServers';
 import type { ListQuery } from '../ipc/schema';
 import { createQueryClient, useServerIcon, useServersList } from './queries';
 
@@ -31,7 +32,7 @@ it('keys the list by its query and has no next page when everything fit', async 
   const { wrapper, qc } = setup();
   const { result } = renderHook(() => useServersList(query), { wrapper });
   await waitFor(() => expect(result.current.data).toBeDefined());
-  expect(result.current.data?.pages[0]?.servers).toHaveLength(8);
+  expect(result.current.data?.pages[0]?.servers).toHaveLength(MOCK_PUBLIC_SERVERS.length);
   expect(result.current.hasNextPage).toBe(false);
   expect(qc.getQueryCache().find({ queryKey: ['servers', query] })).toBeDefined();
 });

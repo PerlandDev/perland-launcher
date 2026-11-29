@@ -408,3 +408,33 @@ async fn receipt_token_not_in_debug() {
         .unwrap();
     assert!(!format!("{checkout:?}").contains("rcpt-secret"));
 }
+
+#[tokio::test]
+async fn maps_invalid_minecraft_name() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount_post(
+        &server,
+        CHECKOUT,
+        ResponseTemplate::new(400)
+            .set_body_json(json!({"success":false,"data":{"code":"invalid_minecraft_name"}})),
+    )
+    .await;
+    let err = invites()
+        .store_checkout(&link(&server), "blaze", "stop", None)
+        .await
+        .unwrap_err();
+    assert_eq!(err.code, ErrorCode::InvalidMinecraftName);
+}
+
+#[tokio::test]
+async fn checkout_401_is_signed_out() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount_post(&server, CHECKOUT, ResponseTemplate::new(401)).await;
+    let err = invites()
+        .store_checkout(&link(&server), "blaze", "Steve", Some("plt_expired"))
+        .await
+        .unwrap_err();
+    assert_eq!(err.code, ErrorCode::PerlandSignedOut);
+}
