@@ -1,0 +1,456 @@
+<!doctype html>
+<!--
+  PROPOSAL MOCKUPS, NOT SHIPPED UI. Static pictures for the design doc
+  2026-11-29-launcher-server-sites-design.md. Nothing here is wired into ui/.
+  Open with ?f=<frame id> (see the index with no query). Servers, teams, players,
+  packages and prices are made up. Fonts load from ui/node_modules after
+  `pnpm install`, with system fallbacks otherwise.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Server sites in the launcher (proposal)</title>
+<style>
+@font-face{font-family:Bungee;src:url(../../../../ui/node_modules/@fontsource/bungee/files/bungee-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next Variable";font-weight:200 800;src:url(../../../../ui/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url(../../../../ui/node_modules/@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  /* the player's room (Laminate) for the launcher's own chrome */
+  --g:#181410;--p:#221c17;--r:#2e261f;--l:#463a2f;--ink:#f6f1e7;--dim:#c5b9a8;--dirt:#7a4a2a;--dd:#4e2e19;
+  --amber:#ffc233;--amber-hi:#ffd76e;--lime:#c9cc2a;--coral:#ff5a5f;--blue:#2186cb;--blue-ink:#5cb3f0;
+  --srv:#ff7a3d;
+}
+/* a server's room: the server region only (title bar and rail stay the player's) */
+[data-room=nether]{--g:#1a0f0e;--p:#241514;--r:#301c1a;--l:#4d2c27;--ink:#f8ece8;--dim:#cfb0a8;--dirt:#6e2b22;--dd:#431a15}
+[data-room=end]{--g:#121019;--p:#1a1725;--r:#242033;--l:#3b3552;--ink:#f3f0e6;--dim:#bdb6cf;--dirt:#4f416d;--dd:#2d2543}
+[data-room=forest]{--g:#111712;--p:#19211a;--r:#232d24;--l:#3a4a3b;--ink:#eef3ea;--dim:#b5c3b0;--dirt:#4f6b3a;--dd:#2f4223}
+[data-room=stone]{--g:#141619;--p:#1d2024;--r:#282c31;--l:#3f454d;--ink:#eef1f4;--dim:#b6bec8;--dirt:#5b636d;--dd:#363b42}
+[data-room=night]{--g:#10131f;--p:#181c2c;--r:#22283b;--l:#363f5c;--ink:#eef0fa;--dim:#b3bad3;--dirt:#4a4f8a;--dd:#2b2f57}
+[data-room=laminate]{--g:#181410;--p:#221c17;--r:#2e261f;--l:#463a2f;--ink:#f6f1e7;--dim:#c5b9a8;--dirt:#7a4a2a;--dd:#4e2e19}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--g);color:var(--ink)}
+body{font:15px/1.5 "Atkinson Hyperlegible Next Variable",system-ui,sans-serif;overflow:hidden}
+::selection{background:var(--amber);color:var(--g)}
+button{font:inherit;color:inherit;border:0;background:none}
+.sign{font-family:Bungee,system-ui,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+.tab-num{font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;flex:none;fill:currentColor}
+/* ---------- shell ---------- */
+.win{width:100vw;height:100vh;display:grid;grid-template-rows:44px 1fr;background:var(--g)}
+.tb{display:flex;align-items:center;gap:6px;padding:0 10px 0 12px;background:var(--g);font-weight:650;font-size:15px}
+.tb .mark{display:grid;grid-template-columns:repeat(2,6px);gap:1px;margin-right:6px}
+.tb .mark i{width:6px;height:6px;display:block}
+.tb .place{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:4px;corner-shape:notch;color:var(--ink)}
+.tb .place.on{background:var(--r);box-shadow:inset 0 0 0 1px var(--l)}
+.tb .place.on::before{content:"";width:8px;height:8px;background:var(--lime)}
+.tb .sp{flex:1}
+.tb .ctl{color:var(--dim);width:36px;display:grid;place-items:center}
+.face{width:22px;height:22px;background:linear-gradient(#6b3a1e 0 30%,#e0a47a 30% 70%,#3a5fa0 70%);border-radius:2px}
+.body{display:grid;grid-template-columns:72px 1fr;min-height:0}
+.rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px;background:var(--g)}
+.cab{width:56px;height:56px;border-radius:6px;corner-shape:notch;background:var(--p);display:grid;place-items:center;position:relative;box-shadow:0 4px 0 var(--dd)}
+.cab b{font-family:Bungee;font-size:15px;color:#fff;text-shadow:2px 2px 0 #0008}
+.cab.sel{background:var(--r)}
+.cab.sel::before{content:"";position:absolute;left:-10px;top:18px;width:4px;height:20px;background:var(--amber)}
+.cab .led{position:absolute;right:4px;bottom:4px;width:8px;height:8px;background:var(--lime)}
+.main{position:relative;min-height:0;overflow:hidden;border-left:1px solid var(--l);background:var(--g)}
+.drawer{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 20px;font-weight:600;font-size:14px;background:var(--g);box-shadow:0 -1px 0 var(--l);color:var(--ink)}
+/* ---------- controls ---------- */
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;corner-shape:notch;background:var(--r);color:var(--ink);font-weight:650;font-size:15px;box-shadow:0 4px 0 var(--dd);white-space:nowrap}
+.key.lit{background:var(--amber);color:#181410;box-shadow:0 4px 0 #7a4a2a}
+.key.lg{height:48px;padding:0 24px;font-size:16px}
+.key.ghost{background:none;box-shadow:none}
+.key.sm{height:32px;padding:0 12px;font-size:14px}
+.play{width:280px;height:88px;border-radius:6px;corner-shape:notch;background:var(--amber);color:#181410;box-shadow:0 8px 0 #7a4a2a,inset 0 4px 0 var(--amber-hi);display:grid;place-items:center;font-family:Bungee;font-size:32px;letter-spacing:.02em}
+.play.prep{font:650 15px/1.3 "Atkinson Hyperlegible Next Variable",system-ui;text-align:left;place-items:stretch;padding:14px 18px;gap:8px;display:grid;align-content:center}
+.meter{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:10px}
+.meter i{background:#181410;opacity:.25}.meter i.on{background:var(--blue);opacity:1}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:4px;corner-shape:notch;background:var(--r);font-weight:650;font-size:14px}
+.pill .lamp{width:8px;height:8px;background:var(--lime)}
+.tag{white-space:nowrap;display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:3px;corner-shape:notch;box-shadow:inset 0 0 0 1px var(--l);color:var(--dim);font-size:13px;font-weight:600}
+.info{display:flex;gap:10px;align-items:flex-start;color:var(--blue-ink);font-size:14px;line-height:1.45}
+.info svg{margin-top:1px}
+.dim{color:var(--dim)}
+.panel{background:var(--p);border-radius:6px;corner-shape:notch;padding:20px}
+.well{background:var(--g);border-radius:4px;corner-shape:notch;box-shadow:inset 0 2px 0 #0007,inset 0 0 0 1px var(--l)}
+.h2{font-weight:700;font-size:20px;line-height:1.25}
+.h3{font-weight:700;font-size:16px;line-height:1.3}
+.rule{height:4px;background:repeating-linear-gradient(90deg,var(--srv) 0 8px,transparent 8px 12px)}
+.link{color:var(--blue-ink);text-decoration:underline;text-underline-offset:3px}
+/* ---------- marquee and server identity ---------- */
+.marq{position:relative;overflow:hidden}
+.marq canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.molding{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 4px var(--g),inset 0 0 0 6px var(--srv)}
+.srvname{font-family:Bungee;text-transform:uppercase;line-height:.95;color:#fff8ef;text-shadow:.045em .045em 0 var(--srv),.09em .09em 0 var(--g)}
+.plate{display:inline-flex;gap:10px;align-items:center;padding:4px 10px;background:color-mix(in srgb,var(--g) 82%,transparent);border-radius:4px;corner-shape:notch;font-size:14px}
+.crest{width:56px;height:56px;border-radius:6px;corner-shape:notch;box-shadow:0 4px 0 var(--dd);display:grid;place-items:center;font-family:Bungee;font-size:22px;color:#fff;background:var(--srv);text-shadow:2px 2px 0 #0006}
+/* tabs: pressed into the slot with the lime lamp */
+.tabs{display:flex;gap:6px}
+.tabs .t{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;corner-shape:notch;background:var(--r);font-weight:650;font-size:15px;box-shadow:0 4px 0 var(--dd)}
+.tabs .t.on{background:var(--g);box-shadow:inset 0 2px 0 #0008,inset 0 0 0 1px var(--l);transform:translateY(4px)}
+.tabs .t.on::before{content:"";width:8px;height:8px;background:var(--lime)}
+/* proposal stamp */
+.stamp{position:fixed;right:10px;bottom:44px;z-index:50;font:700 11px/1 "Atkinson Hyperlegible Next Variable",system-ui;letter-spacing:.08em;text-transform:uppercase;color:#181410;background:#e8e0cc;padding:5px 8px;border-radius:3px;box-shadow:0 2px 0 #0008}
+.stamp b{color:#7a4a2a}
+/* index */
+.index{overflow:auto;height:100vh;padding:32px 40px}
+.index a{color:var(--blue-ink)}
+.index li{margin:4px 0}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ---------------- icons (pixelarticons, MIT) ---------------- */
+const P={
+ cart:'M2 2h2v2H2zm2 6h2v4H4zm2 4h2v4H6zm2 4h10v2H8zm10-4h2v4h-2zm2-4h2v4h-2zM4 6h18v2H4zm0-4h2v4H4zm2 17h3v3H6zm11 0h3v3h-3z',
+ cal:'M5 4h14v2H5zm0 16h14v2H5zM3 10h2v10H3zm0-4h2v2H3zm16 0h2v2h-2zm0 4h2v10h-2zM3 8h18v2H3zm12-6h2v2h-2zM7 2h2v2H7zm0 10h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zm0 4h2v2h-2zm4-4h2v2h-2z',
+ store:'M3 13h2v8H3zm2 8h14v2H5zm14-8h2v8h-2zm-9-2h4v2h-4zm4-2h4v2h-4zm4 2h4v2h-4zM6 9h4v2H6zm-4 2h4v2H2zM0 7h2v4H0zm2-2h2v2H2zm18 0h2v2h-2zm2 2h2v4h-2zM4 3h16v2H4zm6 12h4v2h-4zm-2 2h2v4H8zm6 0h2v4h-2z',
+ trophy:'M16 17H13V19H15V21H9V19H11V17H8V15H16V17ZM18 5H22V11H20V7H18V11H20V13H18V15H16V5H8V15H6V13H4V11H6V7H4V11H2V5H6V3H18V5Z',
+ ext:'M11 5H5v2h6V5ZM5 7H3v12h2V7Zm12 12H5v2h12v-2Zm2-6h-2v6h2v-6Zm-8 0H9v2h2v-2Zm2-2h-2v2h2v-2Zm2-2h-2v2h2V9Zm2-2h-2v2h2V7Zm2-2h-2v2h2V5Zm2-2h-2v8h2V3ZM21 3h-8v2h8V3Z',
+ flag:'M4 2h2v20H4zM4 4h16v2H4zm12 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM4 12h16v2H4z',
+ clock:'M6 2h12v2H6zM2 6h2v12H2zm18 0h2v12h-2zm-2-2h2v2h-2zM4 4h2v2H4zm2 18h12v-2H6zm12-2h2v-2h-2zM4 20h2v-2H4zm7-14h2v7h-2zm2 7h2v2h-2zm2 2h2v2h-2z',
+ check:'M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z',
+ info:'M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2zm-9 5h2V7h-2zm0 8h2v-6h-2z',
+ lock:'M5 8h14v2H5zm0 12h14v2H5zM3 10h2v10H3zm16 0h2v10h-2zM7 4h2v4H7zm2-2h6v2H9zm6 2h2v4h-2z',
+ back:'M8 13v-2h2v2H8Zm2-2V9h2v2h-2Zm0 4v-2h2v2h-2Zm2-6V7h2v2h-2Zm0 8v-2h2v2h-2Zm2-10V5h2v2h-2Zm0 12v-2h2v2h-2Z',
+ copy:'M8 6h12v2H8zM4 2h12v2H4zm2 6h2v12H6zM2 4h2v12H2zm6 16h12v2H8zM20 8h2v12h-2zm-4-4h2v2h-2zM4 16h2v2H4z',
+ users:'M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z',
+ heart:'M13 22h-2v-2h2v2Zm-2-2H9v-2h2v2Zm4 0h-2v-2h2v2Zm-6-2H7v-2h2v2Zm8 0h-2v-2h2v2ZM7 16H5v-2h2v2Zm12 0h-2v-2h2v2ZM5 14H3v-2h2v2Zm16 0h-2v-2h2v2ZM3 12H1V6h2v6Zm20 0h-2V6h2v6ZM13 8h-2V6h2v2ZM5 6H3V4h2v2Zm6 0H9V4h2v2Zm4 0h-2V4h2v2Zm6 0h-2V4h2v2ZM9 4H5V2h4v2Zm10 0h-4V2h4v2Z',
+ gift:'M4 6h16v2H4zM2 8h2v4H2zm2 4h16v2H4zm16-4h2v4h-2zM6 4h2v2H6zm2-2h3v2H8zm3 2h2v2h-2zm2-2h3v2h-3zm3 2h2v2h-2zM4 14h2v6H4zm2 6h12v2H6zm12-6h2v6h-2zm-7-6h2v4h-2zm0 6h2v6h-2z',
+ msg:'M20 2H4v2h16zm0 14H6v2h14zm2-12h-2v12h2zM4 4H2v18h2zm2 14H4v2h2zm0-6h4v2H6zm0-4h8v2H6z',
+ warn:'M2 10h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 8h2v2H4zm0 8h2v-2H4zm16-8h-2v2h2zm0 8h-2v-2h2zM6 6h2v2H6zm0 12h2v-2H6zM18 6h-2v2h2zm0 12h-2v-2h2zM8 4h2v2H8zm0 16h2v-2H8zm8-16h-2v2h2zm0 16h-2v-2h2zM10 2h2v2h-2zm0 20h2v-2h-2zm4-20h-2v2h2zm0 20h-2v-2h2zm-3-5h2v-2h-2zm0-4h2V7h-2z',
+ human:'M10 2h4v4h-4zM3 7h18v2H3zm6 2h2v7H9zm4 0h2v7h-2zm-4 7h2v6H9zm4 0h2v6h-2zm-2-2h2v2h-2z',
+};
+const ic=(n,s=18)=>`<svg class="i" viewBox="0 0 24 24" style="width:${s}px;height:${s}px" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+/* ---------------- servers (made up) ---------------- */
+// preset = the play site's theme (engine page document); room = the launcher room it maps to.
+const SERVERS={
+ emberfall:{name:'Emberfall',team:'Ember Collective',preset:'nether',room:'nether',srv:'#ff7a3d',mono:'EF',
+   tagline:'Factions on a burning frontier. Season 6 is live.',addr:'emberfall.perland.world',players:'86 / 200',
+   art:{sky:['#2a0f0c','#4a1a12','#7a2a16'],sun:'#ffb36b',hills:['#6a2a1c','#44170f','#260b08'],glow:'#ff7a3d',kind:'lava'}},
+ skyreach:{name:'Skyreach SMP',team:'Skyreach crew',preset:'overworld',room:'forest',srv:'#5fd16b',mono:'SR',
+   tagline:'Chill survival with friends since 2021',addr:'skyreach.perland.world',players:'31 / 60',
+   art:{sky:['#4f9fd8','#7dbbe6','#b7dcf2'],sun:'#fff2b0',hills:['#8cc4a0','#5f9e3f','#3b6e2c'],glow:'#e3c35a',kind:'day'}},
+ voidlight:{name:'Voidlight',team:'Voidlight Studio',preset:'end',room:'end',srv:'#c9b8ff',mono:'VL',
+   tagline:'A story server at the edge of the void',addr:'play.voidlight.gg',players:'44 / 100',
+   art:{sky:['#0b0714','#1b1030','#2c1a4a'],sun:'#e6dfa2',hills:['#5a4a85','#3a2d5e','#1f1733'],glow:'#b48cf0',kind:'stars'}},
+ pixelparty:{name:'Pixel Party',team:'Pixel Party',preset:'arcade',room:'night',srv:'#ff5fd2',mono:'PP',
+   tagline:'Minigames every night. Bring your friends.',addr:'pixelparty.perland.world',players:'122 / 300',
+   art:{sky:['#0d0f1f','#16163a','#24145a'],sun:'#ffe08a',hills:['#3a2d7a','#ff5fd2','#4fd1c5'],glow:'#ffe08a',kind:'grid'}},
+ oldoak:{name:'Old Oak Towny',team:'Old Oak council',preset:'parchment',room:'laminate',srv:'#e3c39a',mono:'OO',
+   tagline:'Towns, trade and quiet evenings since 2014',addr:'oldoak.perland.world',players:'18 / 80',
+   art:{sky:['#2a2018','#3d2e20','#5a4330'],sun:'#f3e2b8',hills:['#8a6a45','#6b4f33','#3d2b1c'],glow:'#e3c39a',kind:'dusk'}},
+ northwatch:{name:'Northwatch',team:'Northwatch',preset:'beacon',room:'stone',srv:'#7fe7ff',mono:'NW',
+   tagline:'Hardcore survival. One life a season.',addr:'northwatch.perland.world',players:'9 / 40',
+   art:{sky:['#0e1216','#16202a','#22323f'],sun:'#d9f6ff',hills:['#5d7080','#e6eef2','#26313a'],glow:'#7fe7ff',kind:'snow'}},
+};
+
+/* ---------------- pixel art: a seeded block landscape per server ---------------- */
+function rng(seed){let s=seed>>>0;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6d2b79f5|0,((s^s>>>7)>>>0)%10000)/10000)}
+function paint(cv,srv,seed=7){
+  const W=192,H=Math.max(48,Math.round(192*cv.clientHeight/Math.max(1,cv.clientWidth)));
+  cv.width=W;cv.height=H;const c=cv.getContext('2d');const r=rng(seed);const a=srv.art;
+  const bands=a.sky.length;for(let i=0;i<H;i++){c.fillStyle=a.sky[Math.min(bands-1,Math.floor(i/H*bands*1.15))];c.fillRect(0,i,W,1)}
+  if(a.kind==='stars'||a.kind==='snow'||a.kind==='grid'){for(let i=0;i<70;i++){c.fillStyle=i%5?'#ffffff55':a.glow;c.fillRect(Math.floor(r()*W),Math.floor(r()*H*.6),1,1)}}
+  // sun
+  const sx=Math.floor(W*.74),sy=Math.floor(H*.28),sr=Math.max(6,Math.floor(H*.13));
+  c.fillStyle=a.sun;for(let y=-sr;y<=sr;y++)for(let x=-sr;x<=sr;x++)if(x*x+y*y<=sr*sr)c.fillRect(sx+x,sy+y,1,1);
+  if(a.kind==='grid'){c.fillStyle='#ff5fd233';for(let x=0;x<W;x+=8)c.fillRect(x,Math.floor(H*.62),1,H);for(let y=Math.floor(H*.62);y<H;y+=4)c.fillRect(0,y,W,1)}
+  // three ridge layers, stepped in 4px blocks
+  a.hills.forEach((col,k)=>{const base=H*(.42+k*.17);let h=base,v=0;
+    for(let x=0;x<W;x+=4){v=v*.6+(r()-.5)*H*.09;h+=v;h=Math.max(base-H*.16,Math.min(base+H*.12,h));const yy=Math.round(h/2)*2;
+      c.fillStyle=col;c.fillRect(x,yy,4,H-yy);c.fillStyle=k===2?a.glow:'#ffffff14';c.fillRect(x,yy,4,k===2?1:2)}});
+  if(a.kind==='lava'){for(let x=0;x<W;x+=4){if(r()<.35){c.fillStyle=r()<.5?'#ff7a3d':'#ffb36b';c.fillRect(x,H-3-Math.floor(r()*4),4,2)}}}
+  // the marquee's scanline dim
+  c.fillStyle='#0000001a';for(let y=0;y<H;y+=2)c.fillRect(0,y,W,1);
+}
+function paintAll(){document.querySelectorAll('canvas[data-srv]').forEach(cv=>paint(cv,SERVERS[cv.dataset.srv],+(cv.dataset.seed||7)))}
+
+/* ---------------- shell ---------------- */
+const T={
+ en:{skins:'Skins',servers:'Servers',mods:'Mods & more',medals:'Medals and achievements',activity:'Activity'},
+ es:{skins:'Aspectos',servers:'Servidores',mods:'Mods y más',medals:'Medallas y logros',activity:'Actividad'},
+};
+function shell(inner,{place='servers',lang='en',rail='EF'}={}){
+  const t=T[lang];
+  const cabs=[['AF','#2a5d8a'],['EF','#8a3a1e'],['SR','#3f7a34'],['VL','#4a3a78'],['CK','#6a5a2a']];
+  return `<div class="win">
+  <div class="tb"><span class="mark" aria-hidden="true"><i style="background:#ffc233"></i><i style="background:#c9cc2a"></i><i style="background:#ff5a5f"></i><i style="background:#2186cb"></i></span>
+   <span style="margin-right:18px">Perland Launcher</span>
+   ${[['skins',t.skins],['servers',t.servers],['mods',t.mods],['medals',t.medals]].map(([k,v])=>`<span class="place ${k===place?'on':''}">${v}</span>`).join('')}
+   <span class="sp"></span><span class="face"></span><span style="margin:0 12px 0 6px">Steve</span><span class="ctl">⚙</span><span class="ctl">—</span><span class="ctl">▢</span><span class="ctl">✕</span></div>
+  <div class="body"><nav class="rail" aria-label="Instances">${cabs.map(([m,c])=>`<div class="cab ${m===rail?'sel':''}" style="background:${c}"><b>${m}</b>${m===rail?'<span class="led"></span>':''}</div>`).join('')}</nav>
+  <main class="main">${inner}<div class="drawer">⌃ ${t.activity}</div></main></div></div>
+  <div class="stamp">Proposal <b>·</b> not shipped UI</div>`;
+}
+
+/* ---------------- shared pieces ---------------- */
+const soldBy=(s,lang='en')=>lang==='es'
+ ?`<p class="info">${ic('info')}<span>Lo vende <b>${s.team}</b>, el equipo de ${s.name}, no Perland. El pago se hace en una página de Stripe en tu navegador. Los reembolsos los da el equipo.</span></p>`
+ :`<p class="info">${ic('info')}<span>Sold by <b>${s.team}</b>, the team behind ${s.name}, not by Perland. You pay on a Stripe page in your browser. Refunds come from the team.</span></p>`;
+
+const PKGS=[
+ {id:'ember',name:'Ember rank',cat:'Rank',price:'$4.99',kind:'30 days',feat:false,lines:['Orange name in chat','/kit ember every day','2 extra homes']},
+ {id:'blaze',name:'Blaze rank',cat:'Rank',price:'$9.99',kind:'every month',feat:true,lines:['Everything in Ember','/fly in your faction land','5 extra homes','Monthly blaze crate']},
+ {id:'inferno',name:'Inferno rank',cat:'Rank',price:'$19.99',kind:'every month',feat:false,lines:['Everything in Blaze','Custom join message','10 extra homes','Priority queue on full nights']},
+ {id:'wings',name:'Phoenix wings',cat:'Cosmetic',price:'$3.49',kind:'one time',feat:false,lines:['Animated wings cosmetic','Works on every season']},
+ {id:'crate',name:'Season 6 crate key ×3',cat:'Cosmetic',price:'$2.99',kind:'one time',feat:false,lines:['Three keys for the Season 6 crate','Cosmetics only, no gear']},
+ {id:'xp',name:'Server XP boost',cat:'Boost',price:'$1.99',kind:'1 day',feat:false,lines:['Double XP for everyone online for an hour','Your name in the boost message']},
+];
+function pkgArt(p,s,h=96){const hue={Rank:s.srv,Cosmetic:'#c792ff',Boost:'#5cb3f0'}[p.cat]||s.srv;
+ return `<div style="height:${h}px;border-radius:4px;corner-shape:notch;background:
+  linear-gradient(135deg,transparent 0 48%,#0002 48% 52%,transparent 52%),
+  repeating-linear-gradient(0deg,#0000 0 6px,#0001 6px 8px),
+  linear-gradient(${hue},color-mix(in srgb,${hue} 45%,var(--g)));display:grid;place-items:center">
+  <span class="sign" style="font-size:${h<70?Math.round(h/2):Math.round(h/3.4)}px;color:#fff8ef;text-shadow:2px 2px 0 #0007">${h<70?p.name[0]:p.name.split(' ')[0].slice(0,7)}</span></div>`}
+
+/* the Server Room's header: marquee with the server's art, molding in its colour, name with its colour in the shade */
+function roomHeader(s,{h=232,tab='home',lang='en',compact=false}={}){
+ if(innerHeight<700){h=Math.min(h,150);compact=true}
+ const L=lang==='es'?{home:'Inicio',store:'Tienda',events:'Eventos y noticias',sup:'Comunidad',back:'Servidores',playing:'jugando'}:{home:'Home',store:'Store',events:'Events & news',sup:'Community',back:'Servers',playing:'playing'};
+ return `<header class="marq" style="height:${h}px">
+  <canvas data-srv="${Object.keys(SERVERS).find(k=>SERVERS[k]===s)}" data-seed="11"></canvas>
+  <div class="molding"></div>
+  <div style="position:absolute;left:28px;top:20px"><span class="key sm" style="background:color-mix(in srgb,var(--g) 85%,transparent)">${ic('back',16)} ${L.back}</span></div>
+  <div style="position:absolute;left:32px;right:32px;bottom:${compact?18:22}px;display:flex;align-items:flex-end;gap:18px">
+   <div class="crest" style="flex:none">${s.mono}</div>
+   <div style="flex:1;min-width:0">
+    <h1 class="srvname" style="font-size:${compact?36:52}px">${s.name}</h1>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="plate" lang="en">${s.tagline}</span><span class="plate"><i style="width:8px;height:8px;background:var(--lime);display:inline-block"></i><span class="tab-num">${s.players}</span> ${L.playing}</span></div>
+   </div>
+  </div>
+ </header>
+ <div style="display:flex;align-items:center;gap:12px;padding:16px 32px 0">
+  <div class="tabs" role="tablist">${[['home',L.home],['store',L.store],['events',L.events],['sup',L.sup]].map(([k,v])=>`<span role="tab" class="t ${k===tab?'on':''}">${v}</span>`).join('')}</div>
+ </div>`;
+}
+
+/* ---------------- frames ---------------- */
+const F={};
+const S=SERVERS.emberfall;
+
+/* ===== Direction A: The Lobby (the linked instance's Home becomes the server's lobby) ===== */
+F.A1=()=>shell(`<div class="marq" style="position:absolute;inset:0 0 36px 0">
+ <canvas data-srv="emberfall" data-seed="3"></canvas><div class="molding"></div>
+ <div style="position:absolute;top:24px;right:28px;display:flex;gap:10px">
+  <span class="key" style="background:color-mix(in srgb,var(--r) 92%,transparent)">${ic('store')} Store</span>
+  <span class="key" style="background:color-mix(in srgb,var(--r) 92%,transparent)">${ic('cal')} Events</span>
+  <span class="key" style="background:color-mix(in srgb,var(--r) 92%,transparent)">${ic('users')} Community</span></div>
+ <aside class="panel" style="position:absolute;top:84px;right:28px;width:330px;background:color-mix(in srgb,var(--p) 94%,transparent);box-shadow:0 6px 0 var(--dd)">
+  <div class="h3" style="display:flex;gap:8px;align-items:center">${ic('cal')} Tonight on Emberfall</div>
+  <div style="margin-top:10px;display:grid;gap:10px">
+   <div><b>Nether siege</b><div class="dim" style="font-size:14px">8:00 PM · starts in 2 h 14 min</div></div>
+   <div><b>Season 6 patch notes</b><div class="dim" style="font-size:14px">New outposts and a lava rework · News</div></div>
+  </div>
+  <div class="rule" style="margin:14px 0"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+   <div><div style="font-weight:700">Blaze rank</div><div class="dim tab-num" style="font-size:14px">$9.99 every month</div></div><span class="key sm">See it</span></div>
+  <div style="margin-top:12px;font-size:13px" class="dim">Sold by Ember Collective, not Perland</div>
+ </aside>
+ <div style="position:absolute;left:40px;right:40px;bottom:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px">
+  <div><h1 class="srvname" style="font-size:72px">Emberfall</h1>
+   <div style="margin-top:14px;display:flex;gap:8px"><span class="plate">Minecraft 1.21.1 · Fabric · 12 h played</span><span class="plate"><i style="width:8px;height:8px;background:var(--lime);display:inline-block"></i> 86 / 200 playing</span></div></div>
+  <div style="display:flex;gap:12px;align-items:flex-end"><span class="key lg">Mods &amp; packs</span><span class="key lg">⋯</span><div class="play">Play</div></div>
+ </div></div>`,{place:'',rail:'EF'});
+F.A2=F.A1;
+
+/* ===== Direction B: The Companion (a side panel docked to any server surface) ===== */
+F.B1=()=>shell(`<div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100% - 36px)">
+ <div style="padding:28px 32px;overflow:hidden">
+  <h1 class="sign" style="font-size:32px">Servers</h1><p class="dim" style="margin-top:6px">Find a Perland server and press Play.</p>
+  <h2 class="h2" style="margin:26px 0 12px">Your servers</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
+   ${['emberfall','skyreach','oldoak'].map((k,i)=>{const s=SERVERS[k];return `<div class="panel" style="${i===0?'box-shadow:inset 0 0 0 2px var(--srv),0 8px 0 var(--dd);--srv:'+s.srv:'box-shadow:0 8px 0 var(--dd)'};padding:16px">
+    <div style="display:flex;gap:12px"><div class="crest" style="--srv:${s.srv};width:48px;height:48px;font-size:18px">${s.mono}</div><div><div class="sign" style="font-size:17px">${s.name}</div><div class="dim" style="font-size:14px">${s.players} playing</div></div></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><span class="key sm" style="flex:1">Play</span>${i<2?`<span class="key sm">${ic('store',16)} Site</span>`:''}</div></div>`}).join('')}
+  </div></div>
+ <aside style="background:var(--p);box-shadow:-1px 0 0 var(--l);display:grid;grid-template-rows:150px auto 1fr;min-height:0">
+  <div class="marq"><canvas data-srv="emberfall" data-seed="5"></canvas><div class="molding"></div>
+   <div style="position:absolute;left:20px;bottom:16px"><div class="srvname" style="font-size:30px">Emberfall</div></div>
+   <span class="key sm" style="position:absolute;right:12px;top:12px;background:var(--r)">✕</span></div>
+  <div style="padding:14px 20px 0"><div class="tabs" style="gap:4px">${['Store','Events','Community'].map((v,i)=>`<span class="t ${i===0?'on':''}" style="height:34px;padding:0 10px;font-size:14px">${v}</span>`).join('')}</div></div>
+  <div style="padding:18px 20px;display:grid;gap:10px;align-content:start;overflow:hidden">
+   ${PKGS.slice(0,4).map(p=>`<div style="display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:6px;corner-shape:notch;background:var(--r)">${pkgArt(p,S,52)}<div><b>${p.name}</b><div class="dim tab-num" style="font-size:13px">${p.price} · ${p.kind}</div></div><span class="dim">›</span></div>`).join('')}
+   <div style="margin-top:6px">${soldBy(S)}</div>
+  </div></aside></div>`);
+F.B2=F.B1;
+
+/* ===== Direction C: The Server Room (recommended) ===== */
+F.C1=(lang='en')=>{const es=lang==='es';return shell(`<div data-room="${S.room}" style="--srv:${S.srv};height:calc(100% - 36px);overflow:hidden;background:var(--g)">
+ ${roomHeader(S,{lang,compact:innerWidth<1100})}
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:26px 32px">
+  <div style="display:grid;gap:22px;align-content:start;min-width:0">
+   <section class="panel" style="display:grid;grid-template-columns:140px 1fr auto;gap:18px;align-items:center">
+    ${pkgArt(PKGS[1],S,110)}
+    <div style="min-width:0"><div class="dim" style="font-size:14px;font-weight:600">${es?'Destacado por el servidor':'Featured by the server'}</div><div class="h2">Blaze rank</div>
+     <div class="dim tab-num" style="font-size:14px" lang="en">$9.99 ${es?'cada mes':'every month'} · /fly in your faction land, 5 extra homes</div></div>
+    <span class="key">${es?'Ver paquete':'See package'}</span></section>
+   <section><h2 class="h2" style="display:flex;align-items:center;gap:10px">${ic('cal',20)} ${es?'Próximos eventos':'Coming up'}</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px">
+     ${[['Nether siege','Tonight 8:00 PM','in 2 h 14 min','Esta noche 20:00','en 2 h 14 min'],['Season 6 build-off','Sat, Dec 6','in 7 days','sáb 6 dic','en 7 días']].map(e=>`<div class="panel" style="padding:16px"><div class="h3" lang="en">${e[0]}</div><div class="dim tab-num" style="font-size:14px">${es?e[3]:e[1]} · ${es?e[4]:e[2]}</div></div>`).join('')}
+    </div></section>
+   <section><h2 class="h2" style="display:flex;align-items:center;gap:10px">${ic('msg',20)} ${es?'Noticias':'News'}</h2>
+    <div style="margin-top:10px;display:grid;gap:6px">${[['Season 6 patch notes','Nov 27'],['The siege rules, explained','Nov 24']].map(n=>`<div style="display:flex;gap:10px"><span lang="en" style="font-weight:600">${n[0]}</span><span class="dim tab-num">· ${n[1]}</span></div>`).join('')}</div></section>
+  </div>
+  <aside style="display:grid;gap:22px;align-content:start">
+   <div style="display:grid;justify-items:end;gap:10px"><div class="play" style="width:100%;height:80px">${es?'Jugar':'Play'}</div><span class="dim" style="font-size:13px">${es?'Abre tu instancia Emberfall':'Opens your Emberfall instance'}</span></div>
+   <div class="panel" style="padding:16px"><div class="h3">${es?'Meta de la comunidad':'Community goal'}</div><div class="dim" style="font-size:14px" lang="en">New nether outpost when we reach it</div>
+    <div class="meter" style="margin-top:10px;height:12px">${Array.from({length:20},(_,i)=>`<i class="${i<13?'on':''}" style="${i<13?'':'background:var(--g);opacity:1;box-shadow:inset 0 0 0 1px var(--l)'}"></i>`).join('')}</div>
+    <div class="dim tab-num" style="font-size:13px;margin-top:6px">${es?'66 % este mes':'66% this month'}</div></div>
+  </aside>
+ </div></div>`,{lang})};
+F.C1es=()=>F.C1('es');
+
+F.C2=()=>shell(`<div data-room="${S.room}" style="--srv:${S.srv};height:calc(100% - 36px);overflow:hidden;background:var(--g)">
+ ${roomHeader(S,{tab:'store',h:150,compact:true})}
+ <div style="padding:22px 32px;display:grid;gap:16px">
+  <div style="display:flex;gap:8px;align-items:center"><span class="tabs">${['All','Ranks','Cosmetics','Boosts'].map((v,i)=>`<span class="t ${i===1?'on':''}" style="height:34px;font-size:14px;padding:0 12px">${v}</span>`).join('')}</span><span class="sp" style="flex:1"></span><span class="key sm">Compare ranks</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+   ${PKGS.slice(0,3).map(p=>`<article class="panel" style="padding:14px;display:grid;gap:10px;box-shadow:0 6px 0 var(--dd)${p.feat?',inset 0 0 0 2px var(--srv)':''}">
+    ${pkgArt(p,S,92)}
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 class="h3" lang="en">${p.name}</h3>${p.feat?'<span class="tag">Featured</span>':''}</div>
+    <div class="tab-num"><b style="font-size:18px">${p.price}</b> <span class="dim">${p.kind}</span></div>
+    <ul style="list-style:none;display:grid;gap:4px;font-size:14px" lang="en">${p.lines.map(l=>`<li style="display:flex;gap:8px;align-items:center"><i style="width:6px;height:6px;background:var(--dim);flex:none"></i>${l}</li>`).join('')}</ul>
+    <span class="key sm" style="margin-top:4px">See package</span></article>`).join('')}
+  </div>
+  ${soldBy(S)}
+  <p class="dim" style="font-size:13px;display:flex;gap:16px"><span>Prices in US dollars, set by the server.</span><span class="link">Report this store</span></p>
+ </div></div>`);
+
+F.C3=()=>{const p=PKGS[1];return shell(`<div data-room="${S.room}" style="--srv:${S.srv};height:calc(100% - 36px);overflow:hidden;background:var(--g)">
+ ${roomHeader(S,{tab:'store',h:150,compact:true})}
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:22px 32px">
+  <div style="min-width:0">
+   <span class="key ghost sm" style="padding:0">${ic('back',16)} Store</span>
+   <div style="display:grid;grid-template-columns:${innerWidth<1100?120:200}px 1fr;gap:20px;margin-top:10px;align-items:start">${pkgArt(p,S,innerWidth<1100?96:150)}
+    <div><h2 class="sign" style="font-size:30px">${p.name}</h2><div style="display:flex;gap:6px;margin-top:10px"><span class="tag">Rank</span><span class="tag">Renews every month</span><span class="tag">Java and Bedrock</span></div>
+     <p style="margin-top:12px;max-width:44rem" lang="en">The Blaze rank keeps your faction moving. Fly over your own land, set more homes and open a blaze crate every month.</p></div></div>
+   <h3 class="h3" style="margin-top:20px">What you get</h3>
+   <ul style="list-style:none;display:grid;gap:6px;margin-top:8px" lang="en">${p.lines.map(l=>`<li style="display:flex;gap:10px;align-items:center"><span style="color:var(--lime)">${ic('check',16)}</span>${l}</li>`).join('')}</ul>
+  </div>
+  <aside class="panel" style="display:grid;gap:14px;align-content:start;box-shadow:0 8px 0 var(--dd)">
+   <div class="tab-num"><span style="font-size:28px;font-weight:700">$9.99</span> <span class="dim">every month</span></div>
+   <label style="display:grid;gap:6px;font-weight:600;font-size:14px">Minecraft name
+    <span class="well" style="height:40px;display:flex;align-items:center;padding:0 12px;font-weight:400">Steve</span></label>
+   <span class="dim" style="font-size:13px;margin-top:-6px">Your account in this launcher. Buying for a friend? Type their name.</span>
+   <span class="key lit lg">Buy for $9.99</span>
+   <span class="dim" style="font-size:13px">Cancel any time from your Profile. Renews on the same day each month.</span>
+   <div style="height:1px;background:var(--l)"></div>
+   ${soldBy(S)}
+  </aside></div></div>`)};
+
+F.C4=()=>F.C3().replace('<div class="stamp">',`<div style="position:fixed;inset:0;background:color-mix(in srgb,#181410 78%,transparent);display:grid;place-items:center;z-index:20" data-room="nether">
+ <div class="panel" role="dialog" aria-labelledby="h" style="width:480px;padding:24px;box-shadow:0 8px 0 var(--dd);display:grid;gap:14px">
+  <h2 id="h" class="sign" style="font-size:22px">Finish paying in your browser</h2>
+  <p>We opened Stripe's payment page for <b>Blaze rank</b> ($9.99 every month) for <b>Steve</b>. Pay there, then come back. This window updates by itself.</p>
+  <div style="display:grid;gap:8px;font-size:14px">
+   <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--lime)">${ic('check',18)}</span>Payment page opened</div>
+   <div style="display:flex;gap:10px;align-items:center"><i style="width:12px;height:12px;background:var(--blue);margin:0 3px"></i><b>Waiting for your payment</b></div>
+   <div style="display:flex;gap:10px;align-items:center" class="dim"><i style="width:12px;height:12px;box-shadow:inset 0 0 0 1px var(--l);margin:0 3px"></i>Delivering to the server</div></div>
+  <div class="well" style="padding:10px 12px;font-size:14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center">${ic('lock',16)}<span style="font-family:'Atkinson Hyperlegible Mono',monospace;font-size:13px">checkout.stripe.com</span><span class="link" style="font-size:14px">Open again</span></div>
+  ${soldBy(S)}
+  <div style="display:flex;justify-content:flex-end;gap:10px"><span class="key ghost">I'm not paying now</span></div>
+ </div></div><div class="stamp">`);
+
+F.C5=()=>F.C3().replace('<div class="stamp">',`<div style="position:fixed;inset:0;background:color-mix(in srgb,#181410 78%,transparent);display:grid;place-items:center;z-index:20" data-room="nether">
+ <div class="panel" role="dialog" style="width:480px;padding:24px;box-shadow:0 8px 0 var(--dd);display:grid;gap:14px">
+  <div style="display:flex;gap:12px;align-items:center"><span style="color:var(--lime)">${ic('check',28)}</span><h2 class="sign" style="font-size:22px">Paid. Blaze is yours</h2></div>
+  <p>Ember Collective's server gave <b>Steve</b> the Blaze rank. Join Emberfall to use it.</p>
+  <div style="display:grid;gap:8px;font-size:14px">
+   <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--lime)">${ic('check',18)}</span>Paid $9.99 · renews Dec 29</div>
+   <div style="display:flex;gap:10px;align-items:center"><span style="color:var(--lime)">${ic('check',18)}</span>Delivered to the server (3 of 3)</div></div>
+  <p class="dim" style="font-size:14px">Stripe emailed your receipt. Your purchases and cancelling are in your Profile.</p>
+  <div style="display:flex;justify-content:flex-end;gap:10px"><span class="key">See my purchases</span><span class="key lit">Play Emberfall</span></div>
+ </div></div><div class="stamp">`);
+
+F.C6=()=>shell(`<div data-room="${S.room}" style="--srv:${S.srv};height:calc(100% - 36px);overflow:hidden;background:var(--g)">
+ ${roomHeader(S,{tab:'events',h:150,compact:true})}
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;padding:22px 32px">
+  <div style="min-width:0;display:grid;gap:14px;align-content:start">
+   <h2 class="h2">News</h2>
+   ${[['Season 6 patch notes','Nov 27','New outposts on the frontier, a lava rework and faster horses. Old claims stay where they were.'],['The siege rules, explained','Nov 24','How sieges start, how long they last and what you can lose. Read this before tonight.'],['Welcome to Season 6','Nov 20','The map is new. Your rank and cosmetics came with you.']].map((n,i)=>`<article class="panel" style="padding:16px 18px;display:grid;gap:4px"><div style="display:flex;justify-content:space-between;gap:12px"><h3 class="h3" lang="en">${n[0]}</h3><span class="dim tab-num" style="font-size:14px">${n[1]}</span></div><p class="dim" lang="en" style="max-width:44rem">${n[2]}</p>${i===0?'<span class="link" style="font-size:14px;justify-self:start">Read it</span>':''}</article>`).join('')}
+  </div>
+  <aside style="display:grid;gap:14px;align-content:start">
+   <h2 class="h2">Events</h2>
+   ${[['Nether siege','Tonight · 8:00 PM','Starts in 2 h 14 min',true],['Season 6 build-off','Sat, Dec 6 · 6:00 PM','In 7 days',false],['Winter festival','Dec 20 – Jan 3','In 21 days',false]].map(e=>`<div class="panel" style="padding:14px 16px;display:grid;gap:2px${e[3]?';box-shadow:inset 0 0 0 2px var(--srv)':''}"><b lang="en">${e[0]}</b><span class="dim tab-num" style="font-size:14px">${e[1]}</span><span class="tab-num" style="font-size:14px;color:var(--blue-ink);display:flex;gap:6px;align-items:center">${ic('clock',14)} ${e[2]}</span>${e[3]?'<span class="key sm" style="margin-top:8px;justify-self:start">Remind me</span>':''}</div>`).join('')}
+   <p class="dim" style="font-size:13px">Times in your time zone.</p>
+  </aside></div></div>`);
+
+/* unpaid / locked: today's plain server page, a Store key that goes to the web */
+F.C7=()=>shell(`<div style="height:calc(100% - 36px);overflow:hidden;padding:28px 40px">
+ <span class="key ghost sm" style="padding:0">${ic('back',16)} Servers</span>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:14px;max-width:64rem">
+  <div>
+   <div style="display:flex;gap:16px;align-items:center"><div class="crest" style="--srv:#3f7a34;width:72px;height:72px;font-size:26px">GH</div>
+    <div><h1 class="sign" style="font-size:32px">Greenhollow</h1><div class="dim">Vanilla 1.21.1 · Survival</div></div></div>
+   <div style="display:flex;gap:8px;margin-top:16px"><span class="pill"><span class="lamp"></span><span class="tab-num">14 / 40</span> playing</span><span class="pill" style="font-family:'Atkinson Hyperlegible Mono',monospace;font-weight:400">greenhollow.perland.world ${ic('copy',16)}</span></div>
+   <p style="margin-top:16px;max-width:44rem" lang="en">A quiet survival server for builders. No grief, no pay-to-win.</p>
+   <h2 class="h2" style="margin-top:26px">News</h2>
+   <div style="margin-top:8px;display:grid;gap:8px">${[['Holiday build contest','Dec 1'],['1.21.1 is here','Nov 18']].map(n=>`<div style="display:flex;gap:10px;align-items:center">${ic('msg',16)}<span lang="en">${n[0]}</span><span class="dim tab-num">· ${n[1]}</span></div>`).join('')}</div>
+  </div>
+  <aside style="display:grid;gap:16px;align-content:start">
+   <div class="play" style="width:100%;height:80px">Play</div>
+   <div class="panel" style="padding:16px;display:grid;gap:10px"><div class="h3">Support Greenhollow</div><p class="dim" style="font-size:14px">This server has a store on its web page.</p>
+    <span class="key">${ic('ext',16)} Open the store</span><span class="dim" style="font-size:13px">Opens in your browser.</span></div>
+  </aside></div></div>`);
+
+/* theme carry-over: the same Room header from each of the play site's six themes */
+F.C8=()=>shell(`<div style="height:calc(100% - 36px);overflow:hidden;padding:20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:14px">
+ ${['northwatch','skyreach','emberfall','voidlight','oldoak','pixelparty'].map(k=>{const s=SERVERS[k];return `<section data-room="${s.room}" style="--srv:${s.srv};background:var(--g);border-radius:6px;corner-shape:notch;overflow:hidden;display:grid;grid-template-rows:132px auto 1fr auto;box-shadow:0 0 0 1px var(--l)">
+  <div class="marq"><canvas data-srv="${k}" data-seed="9"></canvas><div class="molding"></div>
+   <div style="position:absolute;left:18px;right:18px;bottom:14px;display:flex;gap:12px;align-items:flex-end"><div class="crest" style="width:40px;height:40px;font-size:15px">${s.mono}</div><div class="srvname" style="font-size:24px">${s.name}</div></div></div>
+  <div style="padding:10px 16px 0;display:flex;gap:6px"><span class="tabs"><span class="t on" style="height:30px;padding:0 10px;font-size:13px">Home</span><span class="t" style="height:30px;padding:0 10px;font-size:13px">Store</span></span></div>
+  <div style="padding:12px 16px 0;display:grid;gap:8px;align-content:start">
+   <div style="display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:var(--p);padding:8px;border-radius:6px;corner-shape:notch">${pkgArt({name:'Rank',cat:'Rank'},s,44)}<div style="font-size:13px"><b>Featured rank</b><div class="dim tab-num">$4.99 · 30 days</div></div></div>
+   <div style="font-size:13px;display:flex;gap:6px;align-items:center"><span style="color:var(--blue-ink)">${ic('cal',14)}</span><span>Next event</span><span class="dim">· Sat 6:00 PM</span></div></div>
+  <div style="padding:10px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end">
+   <div style="font-size:13px"><b>${s.preset[0].toUpperCase()+s.preset.slice(1)}</b> <span class="dim">on the play site → ${s.room[0].toUpperCase()+s.room.slice(1)} room here, server colour <span style="font-family:'Atkinson Hyperlegible Mono',monospace">${s.srv}</span></span></div>
+   <span class="key sm lit" style="font-family:Bungee;font-weight:400">Play</span></div>
+ </section>`}).join('')}</div>`,{rail:'SR'});
+
+/* while you wait: Home preparing, with the server's next event and one thing from the store */
+F.C9=()=>shell(`<div class="marq" style="position:absolute;inset:0 0 36px 0;--srv:${S.srv}">
+ <canvas data-srv="emberfall" data-seed="3"></canvas><div class="molding"></div>
+ <aside data-room="nether" class="panel" style="position:absolute;top:24px;right:28px;width:340px;box-shadow:0 6px 0 var(--dd);display:grid;gap:12px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="h3">While you wait</div><span class="dim" style="font-size:13px">from Emberfall</span></div>
+  <div><b lang="en">Nether siege</b><div class="tab-num" style="font-size:14px;color:var(--blue-ink)">Tonight 8:00 PM · in 2 h 14 min</div></div>
+  <div style="height:1px;background:var(--l)"></div>
+  <div style="display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center">${pkgArt(PKGS[3],S,56)}<div><b lang="en">Phoenix wings</b><div class="dim tab-num" style="font-size:14px">$3.49 one time</div></div></div>
+  <span class="dim" style="font-size:13px">Sold by Ember Collective, not Perland · <span class="link">Hide for this server</span></span>
+ </aside>
+ <div style="position:absolute;left:40px;right:40px;bottom:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px">
+  <div><h1 class="srvname" style="font-size:72px">Emberfall</h1><div style="margin-top:14px"><span class="plate">Minecraft 1.21.1 · Fabric · 12 h played</span></div></div>
+  <div style="display:flex;gap:12px;align-items:flex-end"><span class="key lg">Mods &amp; packs</span>
+   <div class="play prep"><span>Downloading mods · 34 of 58</span><div class="meter">${Array.from({length:20},(_,i)=>`<i class="${i<12?'on':''}"></i>`).join('')}</div></div></div>
+ </div></div>`,{place:''});
+
+/* profile: purchases (every buyer, every server) and opt-in supporter medals */
+F.C10=()=>shell(`<div style="height:calc(100% - 36px);overflow:hidden;padding:28px 40px">
+ <h1 class="sign" style="font-size:32px">Profile</h1>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;margin-top:20px;max-width:64rem">
+  <section><h2 class="h2">Your purchases</h2><p class="dim" style="font-size:14px;margin-top:2px">Bought while signed in to Perland, on any server.</p>
+   <div class="panel" style="margin-top:12px;padding:6px 18px">
+   ${[['Blaze rank','Emberfall','$9.99 every month','Renews Dec 29','active','Cancel'],['Phoenix wings','Emberfall','$3.49 one time','Delivered Nov 12','done',''],['Builder rank','Skyreach SMP','$5.00 for 30 days','Ended Nov 2','ended',''],['Season pass','Voidlight','$7.99 one time','Waiting for the server (1 of 2 delivered)','wait','']].map((r,i)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;${i?'box-shadow:0 -1px 0 var(--l)':''}">
+     <div><b lang="en">${r[0]}</b> <span class="dim">· ${r[1]}</span><div class="tab-num" style="font-size:14px;display:flex;gap:8px;align-items:center">${r[4]==='active'?'<i style="width:8px;height:8px;background:var(--lime)"></i>':r[4]==='wait'?`<span style="color:var(--blue-ink)">${ic('clock',14)}</span>`:''}<span class="${r[4]==='wait'?'':'dim'}" style="${r[4]==='wait'?'color:var(--blue-ink)':''}">${r[2]} · ${r[3]}</span></div></div>
+     ${r[5]?`<span class="key sm">${r[5]}</span>`:'<span class="dim" style="font-size:14px">Receipt</span>'}</div>`).join('')}
+   </div>
+   <p class="info" style="margin-top:12px">${ic('info')}<span>A problem with a purchase? Ask the server's team first. You can also report a store.</span></p>
+  </section>
+  <section><h2 class="h2">Supporter medals</h2><p class="dim" style="font-size:14px;margin-top:2px">Only you see these unless you show them.</p>
+   <div class="panel" style="margin-top:12px;display:grid;gap:12px">
+    <div style="display:flex;gap:12px;align-items:center"><div class="crest" style="--srv:#ff7a3d;width:44px;height:44px;font-size:16px">EF</div><div><b>Emberfall supporter</b><div class="dim" style="font-size:13px">Since Nov 2026</div></div></div>
+    <div style="display:flex;gap:12px;align-items:center"><div class="crest" style="--srv:#5fd16b;width:44px;height:44px;font-size:16px">SR</div><div><b>Skyreach supporter</b><div class="dim" style="font-size:13px">Oct 2026</div></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;box-shadow:0 -1px 0 var(--l);padding-top:12px"><span style="font-size:14px;font-weight:600">Show on my profile</span><span style="width:44px;height:24px;border-radius:3px;background:var(--g);box-shadow:inset 0 0 0 1px var(--l);position:relative"><i style="position:absolute;left:3px;top:3px;width:18px;height:18px;background:var(--dim)"></i></span></div>
+   </div></section>
+ </div></div>`,{place:''});
+
+/* narrow window (960 x 600) shots reuse the frames; layout tightens on its own */
+F.C1n=F.C1;F.C1nes=()=>F.C1('es');F.C2n=F.C2;F.C3n=F.C3;
+
+/* ---------------- render ---------------- */
+const f=new URLSearchParams(location.search).get('f');
+const app=document.getElementById('app');
+if(f&&F[f]){app.innerHTML=F[f]();if(f.endsWith('es'))document.documentElement.lang='es';requestAnimationFrame(paintAll)}
+else{app.innerHTML=`<div class="index"><h1 class="sign" style="font-size:28px">Server sites: proposal mockups</h1><p class="dim" style="margin:8px 0 16px">Not shipped UI. Open one frame per window size.</p><ul>${Object.keys(F).map(k=>`<li><a href="?f=${k}">${k}</a></li>`).join('')}</ul></div>`}
+</script>
+</body></html>
