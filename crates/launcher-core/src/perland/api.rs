@@ -185,6 +185,48 @@ struct MedalList {
     medals: Vec<MedalEntry>,
 }
 
+/// A store purchase the signed-in account made, on any server (`GET /purchases`): never the
+/// commands, the provider's ids or Perland's fee. Times are the Engine's RFC 3339 text.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Purchase {
+    pub id: String,
+    /// The server's stack name; `""` once the server is gone.
+    pub store: String,
+    pub package_name: String,
+    /// `one_time`, `fixed` or `recurring`.
+    pub kind: String,
+    pub player_name: String,
+    pub amount_minor: i64,
+    pub refunded_minor: i64,
+    pub currency: String,
+    /// `paid`, `refunded`, `failed`, `disputed`, …
+    pub status: String,
+    pub created_at: String,
+    pub paid_at: Option<String>,
+    pub active: bool,
+    pub ends_at: Option<String>,
+    pub subscription_status: Option<String>,
+    pub cancel_at_period_end: bool,
+    pub cancelable: bool,
+    pub deliveries: crate::store::Deliveries,
+}
+
+#[derive(Deserialize)]
+struct PurchaseList {
+    #[serde(default)]
+    purchases: Vec<Purchase>,
+}
+
+/// A purchase id goes into a path: only a UUID-like slug does.
+fn is_purchase_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.len() <= 64
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+}
+
 /// The most advancement IDs kept per server: the Engine sends at most this many.
 pub const MAX_ADVANCEMENT_IDS: usize = 2000;
 
@@ -824,6 +866,37 @@ impl PlayerClient {
         Ok(Some(list.medals))
     }
 
+    /// `GET /purchases`: the store purchases the account made signed in, newest first.
+    pub async fn purchases(&self, token: &str) -> Result<Vec<Purchase>> {
+        let reply = self
+            .send(Method::GET, "/purchases", Some(token), None, SERVERS_CAP)
+            .await?;
+        self.ok(&reply, Route::Plain)?;
+        let list: PurchaseList = self.data(&reply)?;
+        Ok(list.purchases)
+    }
+
+    /// `POST /purchases/<id>/cancel`: the subscription ends at the end of its period.
+    pub async fn cancel_purchase(&self, token: &str, id: &str) -> Result<()> {
+        if !is_purchase_id(id) {
+            return Err(LauncherError::network(
+                ErrorCode::StoreNotCancelable,
+                "This purchase can't be canceled.",
+            )
+            .with_param("host", self.host()));
+        }
+        let reply = self
+            .send(
+                Method::POST,
+                &format!("/purchases/{id}/cancel"),
+                Some(token),
+                None,
+                BODY_CAP,
+            )
+            .await?;
+        self.ok(&reply, Route::Plain)
+    }
+
     async fn server_write(&self, route: &str, token: &str, invite_token: &str) -> Result<()> {
         let body = json!({ "token": invite_token });
         let reply = self
@@ -951,6 +1024,13 @@ impl PlayerClient {
             }
             Some("modrinth_unavailable") => return host_trouble(MODRINTH_HOST, reply.status),
             Some("server_addon_disabled") => return minecraft_link_closed(&host),
+            Some("store_subscription_not_cancelable") => {
+                return LauncherError::network(
+                    ErrorCode::StoreNotCancelable,
+                    "This purchase can't be canceled.",
+                )
+                .with_param("host", &host)
+            }
             _ => {}
         }
         match reply.status {

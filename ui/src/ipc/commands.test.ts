@@ -32,6 +32,14 @@ it('sends the argument names Rust expects', async () => {
   await commands.accountSignInMicrosoft('es');
   await commands.perlandAccountEmailStart('a@b.c', 'en');
   await commands.perlandAccountEmailVerify('a@b.c', '123456');
+  await commands.serverSite('inv');
+  await commands.storeBuy('inv', 'vip', 'Steve');
+  await commands.storeReceipt('k');
+  await commands.storeForget('k');
+  await commands.storeReopen('k');
+  await commands.storeReport('inv', 'scam', 'note');
+  await commands.myPurchases();
+  await commands.cancelPurchase('pu1');
   await commands.yourServersFollow('inv');
   await commands.yourServersUnfollow('inv');
   await commands.yourServersJoined('inv');
@@ -69,6 +77,14 @@ it('sends the argument names Rust expects', async () => {
     ['account_sign_in_microsoft', { language: 'es' }],
     ['perland_account_email_start', { email: 'a@b.c', language: 'en' }],
     ['perland_account_email_verify', { email: 'a@b.c', code: '123456' }],
+    ['server_site', { invite: 'inv' }],
+    ['store_buy', { invite: 'inv', packageId: 'vip', minecraftName: 'Steve' }],
+    ['store_receipt', { receiptKey: 'k' }],
+    ['store_forget', { receiptKey: 'k' }],
+    ['store_reopen', { receiptKey: 'k' }],
+    ['store_report', { invite: 'inv', reason: 'scam', note: 'note' }],
+    ['my_purchases', {}],
+    ['cancel_purchase', { id: 'pu1' }],
     ['your_servers_follow', { invite: 'inv' }],
     ['your_servers_unfollow', { invite: 'inv' }],
     ['your_servers_joined', { invite: 'inv' }],

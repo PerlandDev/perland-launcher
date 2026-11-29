@@ -1,0 +1,226 @@
+[
+  {
+    "name": "Emberfall",
+    "team": "Ember Team",
+    "room": "nether",
+    "serverColour": "#ff7a3d",
+    "crestUrl": "data:image/png;base64,iVBORw0KGgo=",
+    "bannerUrl": "data:image/jpeg;base64,/9j/4A==",
+    "page": {
+      "tagline": "A volcanic survival server",
+      "featuredPackageId": "vip",
+      "announcements": [
+        {
+          "text": "Dragon hunt on Saturday",
+          "tone": "event",
+          "endsAt": "2026-12-05T20:00:00Z",
+          "isEvent": true
+        }
+      ],
+      "goal": {
+        "title": "New spawn",
+        "text": "Help us build it",
+        "percent": 62.5
+      },
+      "supporters": [
+        "Ana",
+        "Bo"
+      ],
+      "recent": [
+        {
+          "playerName": "Ana",
+          "packageName": "Ember VIP",
+          "at": "2026-11-28T10:00:00Z"
+        }
+      ],
+      "discord": {
+        "label": "Join us",
+        "url": "https://discord.gg/emberfall",
+        "host": "discord.gg"
+      },
+      "faq": [
+        {
+          "question": "Is it free?",
+          "answer": "Yes.\n- Ranks are cosmetic"
+        }
+      ],
+      "rules": [
+        "Be kind"
+      ],
+      "whileYouWait": true,
+      "communityTab": true,
+      "language": "en"
+    },
+    "packages": [
+      {
+        "id": "vip",
+        "name": "Ember VIP",
+        "description": "- Fly in the lobby\n- A kit every week",
+        "category": "rank",
+        "kind": "recurring",
+        "currency": "usd",
+        "priceMinor": 499,
+        "durationDays": null,
+        "interval": "month",
+        "imageVersion": "3",
+        "bedrock": false,
+        "featured": true
+      },
+      {
+        "id": "boost",
+        "name": "Ember VIP",
+        "description": "- Fly in the lobby\n- A kit every week",
+        "category": "rank",
+        "kind": "fixed",
+        "currency": "usd",
+        "priceMinor": 499,
+        "durationDays": 30,
+        "interval": null,
+        "imageVersion": "3",
+        "bedrock": false,
+        "featured": true
+      },
+      {
+        "id": "torch",
+        "name": "Ember VIP",
+        "description": "- Fly in the lobby\n- A kit every week",
+        "category": "rank",
+        "kind": "one_time",
+        "currency": "usd",
+        "priceMinor": 499,
+        "durationDays": null,
+        "interval": null,
+        "imageVersion": "3",
+        "bedrock": false,
+        "featured": true
+      }
+    ],
+    "selling": true,
+    "launcher": true
+  },
+  {
+    "name": "Emberfall",
+    "team": "Ember Team",
+    "room": null,
+    "serverColour": null,
+    "crestUrl": "data:image/png;base64,iVBORw0KGgo=",
+    "bannerUrl": "data:image/jpeg;base64,/9j/4A==",
+    "page": {
+      "tagline": "A volcanic survival server",
+      "featuredPackageId": "vip",
+      "announcements": [
+        {
+          "text": "Dragon hunt on Saturday",
+          "tone": "event",
+          "endsAt": "2026-12-05T20:00:00Z",
+          "isEvent": true
+        }
+      ],
+      "goal": {
+        "title": "New spawn",
+        "text": "Help us build it",
+        "percent": 62.5
+      },
+      "supporters": [
+        "Ana",
+        "Bo"
+      ],
+      "recent": [
+        {
+          "playerName": "Ana",
+          "packageName": "Ember VIP",
+          "at": "2026-11-28T10:00:00Z"
+        }
+      ],
+      "discord": {
+        "label": "Join us",
+        "url": "https://discord.gg/emberfall",
+        "host": "discord.gg"
+      },
+      "faq": [
+        {
+          "question": "Is it free?",
+          "answer": "Yes.\n- Ranks are cosmetic"
+        }
+      ],
+      "rules": [
+        "Be kind"
+      ],
+      "whileYouWait": true,
+      "communityTab": true,
+      "language": "en"
+    },
+    "packages": [
+      {
+        "id": "vip",
+        "name": "Ember VIP",
+        "description": "- Fly in the lobby\n- A kit every week",
+        "category": "rank",
+        "kind": "recurring",
+        "currency": "usd",
+        "priceMinor": 499,
+        "durationDays": null,
+        "interval": "month",
+        "imageVersion": "3",
+        "bedrock": false,
+        "featured": true
+      },
+      {
+        "id": "boost",
+        "name": "Ember VIP",
+        "description": "- Fly in the lobby\n- A kit every week",
+        "category": "rank",
+        "kind": "fixed",
+        "currency": "usd",
+        "priceMinor": 499,
+        "durationDays": 30,
+        "interval": null,
+        "imageVersion": "3",
+        "bedrock": false,
+        "featured": true
+      },
+      {
+        "id": "torch",
+        "name": "Ember VIP",
+        "description": "- Fly in the lobby\n- A kit every week",
+        "category": "rank",
+        "kind": "one_time",
+        "currency": "usd",
+        "priceMinor": 499,
+        "durationDays": null,
+        "interval": null,
+        "imageVersion": "3",
+        "bedrock": false,
+        "featured": true
+      }
+    ],
+    "selling": true,
+    "launcher": true
+  },
+  {
+    "name": "Greenhollow",
+    "team": "Hollow Crew",
+    "room": null,
+    "serverColour": null,
+    "crestUrl": null,
+    "bannerUrl": null,
+    "page": {
+      "tagline": null,
+      "featuredPackageId": null,
+      "announcements": [],
+      "goal": null,
+      "supporters": [],
+      "recent": [],
+      "discord": null,
+      "faq": [],
+      "rules": [],
+      "whileYouWait": true,
+      "communityTab": false,
+      "language": null
+    },
+    "packages": [],
+    "selling": true,
+    "launcher": false
+  },
+  null
+]

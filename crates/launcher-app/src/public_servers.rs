@@ -11,7 +11,7 @@ use launcher_core::{
 
 use crate::{
     app::AppCore,
-    dto::{PublicServerCard, PublicServerPage, ServerGame, ServerPack, ServerPlayers},
+    dto::{CardSite, PublicServerCard, PublicServerPage, ServerGame, ServerPack, ServerPlayers},
     events::Host,
     runner::Runner,
     servers::server_source,
@@ -114,6 +114,9 @@ pub(crate) fn card(
         language: server.language.clone(),
         region: owned(&server.region),
         instance,
+        site: server.site.as_ref().map(|site| CardSite {
+            launcher: site.launcher,
+        }),
     }
 }
 

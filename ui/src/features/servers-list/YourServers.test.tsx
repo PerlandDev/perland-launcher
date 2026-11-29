@@ -140,7 +140,10 @@ describe('YourServers', () => {
     });
     const section = await yours();
     const mine = await cardIn(section, 'My world');
-    const keys = within(mine).getAllByRole('button').filter((b) => !b.getAttribute('aria-label')?.startsWith('More for'));
+    // The name is the key that opens the preview; the card's actions are Manage and Play.
+    const keys = within(mine)
+      .getAllByRole('button')
+      .filter((b) => !b.getAttribute('aria-label')?.startsWith('More for') && !b.hasAttribute('data-server-select'));
     expect(keys.map((b) => b.textContent)).toEqual(['Manage', 'Play']);
     // Its menu has nothing left: Manage in Perland lives on the Manage screen.
     expect(within(mine).queryByRole('button', { name: 'More for My world' })).toBeNull();

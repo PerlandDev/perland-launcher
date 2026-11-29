@@ -560,8 +560,8 @@ describe('mock public server list', () => {
   const list = async (over: Record<string, unknown> = {}) =>
     (await createMockBackend().handle('servers_list', query(over))) as PublicServerPage;
 
-  it('has eight cards with fake tokens that cover every state', () => {
-    expect(MOCK_PUBLIC_SERVERS).toHaveLength(8);
+  it('has ten cards with fake tokens that cover every state', () => {
+    expect(MOCK_PUBLIC_SERVERS).toHaveLength(10);
     for (const card of MOCK_PUBLIC_SERVERS) expect(card.token).toMatch(/^([A-Za-z])\1{42}$/);
     const has = (f: (c: (typeof MOCK_PUBLIC_SERVERS)[number]) => boolean) => MOCK_PUBLIC_SERVERS.some(f);
     expect(has((c) => c.status === 'online' && (c.players?.online ?? 0) > 0)).toBe(true);
@@ -612,16 +612,16 @@ describe('mock public server list', () => {
 
   it('keeps facets over the whole set and total over the filtered one', async () => {
     const all = await list();
-    expect(all.total).toBe(8);
+    expect(all.total).toBe(MOCK_PUBLIC_SERVERS.length);
     const filtered = await list({ language: 'es' });
-    expect(filtered.total).toBeLessThan(8);
+    expect(filtered.total).toBeLessThan(MOCK_PUBLIC_SERVERS.length);
     expect(filtered.facets).toEqual(all.facets);
     expect(all.facets.languages).toEqual(['en', 'es']);
     expect(all.facets.minecraftVersions.length).toBeGreaterThanOrEqual(2);
     expect(all.facets.categories).toContain('creative');
     const past = await list({ offset: 50 });
     expect(past.servers).toEqual([]);
-    expect(past.total).toBe(8);
+    expect(past.total).toBe(MOCK_PUBLIC_SERVERS.length);
   });
 
   it('marks the card whose invite an instance already joins', async () => {

@@ -200,5 +200,13 @@
   "skin_offline_account",
   "skin_version_not_found",
   "skin_catalog_unavailable",
+  "store_checkout_url_refused",
+  "store_package_unavailable",
+  "store_not_selling",
+  "store_already_subscribed",
+  "minecraft_name_not_found",
+  "invalid_minecraft_name",
+  "store_receipt_gone",
+  "store_not_cancelable",
   "internal"
 ]

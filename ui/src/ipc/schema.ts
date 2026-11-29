@@ -109,6 +109,9 @@ export const publicServerCard = z.strictObject({
   language: z.string(),
   region: z.string().nullable(),
   instance: z.string().nullable(),
+  /** The server's space in the launcher: `launcher` is the full site (the Server Room). Null without a store, or from an
+   *  older Engine. It never moves a card in the list. */
+  site: z.strictObject({ launcher: z.boolean() }).nullable(),
 });
 export const serverFacets = z.strictObject({
   categories: z.array(z.string()),
@@ -374,6 +377,93 @@ export const serverNews = z.strictObject({
   nextBefore: z.string().nullable(),
   seen: z.string().nullable(),
 });
+/** A server's space in the launcher. Owner text is plain text: draw it as text, never as HTML or
+ *  Markdown; a line starting `- ` is a list item. `launcher: false` is the plain page. */
+export const roomName = z.enum(['laminate', 'stone', 'night', 'forest', 'nether', 'end']);
+export const announcementView = z.strictObject({
+  text: z.string(),
+  tone: z.string(),
+  endsAt: z.string().nullable(),
+  isEvent: z.boolean(),
+});
+export const goalView = z.strictObject({ title: z.string(), text: z.string(), percent: z.number() });
+export const recentBuyView = z.strictObject({ playerName: z.string(), packageName: z.string(), at: z.string() });
+export const linkOutView = z.strictObject({ label: z.string(), url: z.string(), host: z.string() });
+export const faqView = z.strictObject({ question: z.string(), answer: z.string() });
+export const roomPageView = z.strictObject({
+  tagline: z.string().nullable(),
+  featuredPackageId: z.string().nullable(),
+  announcements: z.array(announcementView),
+  goal: goalView.nullable(),
+  supporters: z.array(z.string()),
+  recent: z.array(recentBuyView),
+  discord: linkOutView.nullable(),
+  faq: z.array(faqView),
+  rules: z.array(z.string()),
+  whileYouWait: z.boolean(),
+  communityTab: z.boolean(),
+  language: z.string().nullable(),
+});
+export const packageView = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  category: z.string(),
+  kind: z.string(),
+  /** Lower-case ISO 4217. `priceMinor` is in its minor unit; the UI formats it. */
+  currency: z.string(),
+  priceMinor: z.number(),
+  durationDays: z.number().nullable(),
+  interval: z.string().nullable(),
+  imageVersion: z.string().nullable(),
+  bedrock: z.boolean(),
+  featured: z.boolean(),
+});
+export const serverSiteView = z.strictObject({
+  name: z.string(),
+  team: z.string(),
+  /** `null`: keep the player's own room (an unknown theme, or the plain page). */
+  room: roomName.nullable(),
+  serverColour: z.string().nullable(),
+  crestUrl: z.string().nullable(),
+  bannerUrl: z.string().nullable(),
+  page: roomPageView,
+  packages: z.array(packageView),
+  selling: z.boolean(),
+  launcher: z.boolean(),
+});
+export const serverSites = z.array(serverSiteView.nullable());
+/** The receipt token stays in the app: the UI holds this opaque key. */
+export const buyStarted = z.strictObject({ receiptKey: z.string() });
+export const deliveriesView = z.strictObject({ pending: z.number(), done: z.number(), failed: z.number() });
+export const receiptView = z.strictObject({
+  packageName: z.string(),
+  playerName: z.string(),
+  status: z.enum(['pending', 'paid', 'failed', 'refunded', 'unknown']).catch('unknown'),
+  deliveries: deliveriesView,
+});
+export const purchaseView = z.strictObject({
+  id: z.string(),
+  store: z.string(),
+  packageName: z.string(),
+  kind: z.string(),
+  playerName: z.string(),
+  amountMinor: z.number(),
+  refundedMinor: z.number(),
+  currency: z.string(),
+  status: z.string(),
+  createdAt: z.string(),
+  paidAt: z.string().nullable(),
+  active: z.boolean(),
+  endsAt: z.string().nullable(),
+  subscriptionStatus: z.string().nullable(),
+  cancelAtPeriodEnd: z.boolean(),
+  cancelable: z.boolean(),
+  deliveries: deliveriesView,
+});
+export const receiptViews = z.array(receiptView);
+export const purchaseViews = z.array(purchaseView);
+export type ReportReason = 'pay_to_win' | 'scam' | 'inappropriate' | 'other';
 export const serverStatusView = z.strictObject({
   status: serverStatus.nullable(),
   players: serverPlayers.nullable(),
@@ -582,6 +672,8 @@ export const settings = z.strictObject({
   anonymousData: dataSharing,
   graphicsCard,
   transitions,
+  /** A server's launcher site shows in its own room; off is "Use my theme everywhere". */
+  serverRooms: z.boolean(),
 });
 /** One release note (release-notes/<id>.json) with the version it first shipped in; null while unreleased. */
 export const releaseNote = z.strictObject({
@@ -1066,6 +1158,14 @@ export type EmailCodeSent = z.infer<typeof emailCodeSent>;
 export type NewsChangesView = z.infer<typeof newsChangesView>;
 export type NewsPostView = z.infer<typeof newsPostView>;
 export type ServerNews = z.infer<typeof serverNews>;
+export type RoomName = z.infer<typeof roomName>;
+export type RoomPageView = z.infer<typeof roomPageView>;
+export type GoalView = z.infer<typeof goalView>;
+export type PackageView = z.infer<typeof packageView>;
+export type ServerSiteView = z.infer<typeof serverSiteView>;
+export type BuyStarted = z.infer<typeof buyStarted>;
+export type ReceiptView = z.infer<typeof receiptView>;
+export type PurchaseView = z.infer<typeof purchaseView>;
 export type JoinPreview = z.infer<typeof joinPreview>;
 export type ServerStatusView = z.infer<typeof serverStatusView>;
 export type DeepLink = z.infer<typeof deepLink>;

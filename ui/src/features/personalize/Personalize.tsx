@@ -11,6 +11,7 @@ import { Brush, WarningDiamond } from '../../ui/Icon';
 import { PlayButton } from '../../ui/PlayButton';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { ScreenLoading } from '../../ui/ScreenLoading';
+import { SwitchRow } from '../../ui/SwitchRow';
 import { useSettingsDraft } from '../settings/useSettingsDraft';
 
 // Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room, the button
@@ -135,6 +136,14 @@ export function Personalize() {
             <Palette label={t('personalize.buttons')} name="room-buttons" swatches={buttonsFor(room.background)} value={room.buttons} onPick={pickButtons} nameOf={name} />
           </Section>
         )}
+
+        {/* A server's site in the launcher takes the room nearest its own theme; this keeps the player's instead. */}
+        <SwitchRow
+          label={t('personalize.myRoomEverywhere')}
+          hint={t('personalize.myRoomEverywhereHint')}
+          checked={!data.serverRooms}
+          onChange={(mine) => edit({ serverRooms: !mine })}
+        />
 
         {/* The own room carries its own act hue, so the button colour is only offered beside a made room. */}
         {!own && (

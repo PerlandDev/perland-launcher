@@ -32,6 +32,7 @@ mod runs;
 mod servers;
 mod share;
 pub mod skins;
+mod store;
 mod team_create;
 pub mod telemetry;
 #[cfg(test)]

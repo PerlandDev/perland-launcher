@@ -136,6 +136,69 @@
     --color-amber: #ff8fc0;
     --color-amber-hi: #ffb1d4;
   }
+  /* A server's room (the Server Room, spec 2026-11-29): its area takes the room nearest the server's play-site theme
+     while the title bar and the rail keep the player's. Only the eight neutrals swap: the act hue is the player's own
+     button colour, inherited from <html>, so Play and Buy never become the server's. */
+  [data-room-area][data-room='laminate'] {
+    --color-ground: #181410;
+    --color-panel: #221c17;
+    --color-raised: #2e261f;
+    --color-line: #463a2f;
+    --color-ink: #f6f1e7;
+    --color-ink-dim: #c5b9a8;
+    --color-dirt: #7a4a2a;
+    --color-dirt-deep: #4e2e19;
+  }
+  [data-room-area][data-room='stone'] {
+    --color-ground: #141619;
+    --color-panel: #1d2024;
+    --color-raised: #282c31;
+    --color-line: #3f454d;
+    --color-ink: #eef1f4;
+    --color-ink-dim: #b6bec8;
+    --color-dirt: #5b636d;
+    --color-dirt-deep: #363b42;
+  }
+  [data-room-area][data-room='night'] {
+    --color-ground: #10131f;
+    --color-panel: #181c2c;
+    --color-raised: #22283b;
+    --color-line: #363f5c;
+    --color-ink: #eef0fa;
+    --color-ink-dim: #b3bad3;
+    --color-dirt: #4a4f8a;
+    --color-dirt-deep: #2b2f57;
+  }
+  [data-room-area][data-room='forest'] {
+    --color-ground: #111712;
+    --color-panel: #19211a;
+    --color-raised: #232d24;
+    --color-line: #3a4a3b;
+    --color-ink: #eef3ea;
+    --color-ink-dim: #b5c3b0;
+    --color-dirt: #4f6b3a;
+    --color-dirt-deep: #2f4223;
+  }
+  [data-room-area][data-room='nether'] {
+    --color-ground: #1a0f0e;
+    --color-panel: #241514;
+    --color-raised: #301c1a;
+    --color-line: #4d2c27;
+    --color-ink: #f8ece8;
+    --color-ink-dim: #cfb0a8;
+    --color-dirt: #6e2b22;
+    --color-dirt-deep: #431a15;
+  }
+  [data-room-area][data-room='end'] {
+    --color-ground: #121019;
+    --color-panel: #1a1725;
+    --color-raised: #242033;
+    --color-line: #3b3552;
+    --color-ink: #f3f0e6;
+    --color-ink-dim: #bdb6cf;
+    --color-dirt: #4f416d;
+    --color-dirt-deep: #2d2543;
+  }
   /* The button colour (Personalize → Button colour): it replaces the room's act hue and nothing else, in every
      room, so Play belongs to the player rather than to the room. `room` is the absence of a block. Lime, coral and
      blue are never offered: they mean running, failing and in progress. `[data-chip]` paints a colour's sample on
@@ -4682,6 +4745,1277 @@
     }
     .skins-head {
       padding: 0.875rem 0 0.75rem;
+    }
+  }
+}
+
+/* The Server Room (spec 2026-11-29, mockups C1/C1n): a server's site full screen under Servers. Its area is a room of its
+   own; the server's colour (--srv) marks only the molding, the name's shade and the crest. Never text, a status, a
+   selection or the act hue: the tabs keep the lime lamp and Play keeps the player's button colour. */
+@layer components {
+  [data-room-area] {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  .room {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .room-head {
+    position: relative;
+    flex: none;
+    height: 14.5rem; /* 232px */
+    overflow: hidden;
+  }
+  /* The landscape is drawn whole at its own shape and the header shows its middle band, the lit horizon and the hills,
+     rather than the near hills alone that a wide, short slice of its floor would give. A banner fills the header. */
+  .room-art {
+    position: absolute;
+    inset: 0;
+  }
+  .room-art:not(:has(.marquee-banner)) {
+    inset: 50% 0 auto;
+    height: auto;
+    aspect-ratio: 480 / 270;
+    translate: 0 -68%;
+  }
+  /* The generated scene sits a step down, like a lamp on low, so the name and the plates lead; never blurred. */
+  .room-art:not(:has(.marquee-banner)) > svg {
+    filter: brightness(0.62) saturate(0.85);
+  }
+  /* The Room's frame is the server's molding, not the marquee's own T-molding. */
+  .room-head .marquee::after {
+    content: none;
+  }
+  .room-molding {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 4px var(--color-ground),
+      inset 0 0 0 6px var(--srv, var(--color-dirt-deep));
+  }
+  .room-back {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.75rem;
+    z-index: 2;
+  }
+  /* Back rides a laminate plate over the art: raised, never lit. */
+  .room-back-key.btn {
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    background: color-mix(in oklab, var(--color-ground), transparent 15%);
+  }
+  .room-back-key svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .room-ident {
+    position: absolute;
+    right: 2rem;
+    bottom: 1.375rem;
+    left: 2rem;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.125rem;
+  }
+  /* The crest: the server's icon on a plate in its colour, standing on its step. Signage: it never presses. */
+  .room-crest {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    overflow: hidden;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.4);
+    background: var(--srv, var(--color-raised));
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: 0 4px 0 var(--color-dirt-deep);
+  }
+  .room-crest img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+  /* The name in Bungee with the server's colour as the first layer of its hard shade, the room's ground as the second. */
+  .room-name {
+    font-size: 3.25rem;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+    text-shadow:
+      0.045em 0.045em 0 var(--srv, var(--color-dirt)),
+      0.09em 0.09em 0 var(--color-ground);
+  }
+  .room-plates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .room-tagline {
+    max-width: 60ch;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .room-tabs {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 2rem 0;
+  }
+  .room-panel {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 1.625rem 2rem;
+  }
+  .room-panel:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: -4px;
+  }
+  /* The Store gives the page the room: the header steps down to its short form, as under 700px of height. */
+  .room[data-compact] .room-head {
+    height: 9.375rem;
+  }
+  .room[data-compact] .room-ident {
+    bottom: 1.125rem;
+  }
+  .room[data-compact] .room-name {
+    font-size: 2.25rem;
+  }
+
+  /* Home, Events & news and Community (C1, C6): flat panels on the room's ground. On Home, Play is the one lit key; the
+     goal is the blue block meter; the next event wears the server's colour as a ring, never as text or a status. */
+  .room-section {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    min-width: 0;
+  }
+  .room-h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .room-h2-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .room-h2-icon svg {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-ink-dim);
+  }
+  .room-h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .room-empty,
+  .room-zone {
+    color: var(--color-ink-dim);
+  }
+  .room-zone {
+    font-size: 0.8125rem;
+  }
+
+  .room-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .room-home-main {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .room-home-side {
+    display: grid;
+    gap: 1.5rem;
+  }
+  /* The page's own notes (a sale, a reminder): owner text on a flat plate, never the launcher's info voice. */
+  .room-notes {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .room-note {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    font-weight: 600;
+    background: var(--color-panel);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    overflow-wrap: anywhere;
+  }
+  .room-note svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: 0 0.1875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-featured {
+    display: grid;
+    grid-template-columns: 8.75rem minmax(0, 1fr) auto;
+    gap: 1.125rem;
+    align-items: center;
+    padding: 1.25rem;
+  }
+  .room-featured .store-art {
+    height: 6.875rem;
+  }
+  .room-featured .store-art-word {
+    font-size: 1.5rem;
+  }
+  .room-featured-by {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-dim);
+  }
+  .room-featured-name {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .room-featured-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-featured-line .store-price b {
+    font-size: 0.875rem;
+    color: var(--color-ink);
+  }
+  .room-featured-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .room-featured-text::before {
+    content: '·';
+    margin-right: 0.375rem;
+  }
+  .room-coming {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+  .room-event {
+    display: grid;
+    gap: 0.125rem;
+    padding: 1rem;
+    min-width: 0;
+  }
+  .room-event-title {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .room-event-when {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-news-lines {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .room-news-lines li {
+    overflow-wrap: anywhere;
+  }
+  .room-news-lines b {
+    font-weight: 600;
+  }
+  .room-news-lines span {
+    color: var(--color-ink-dim);
+  }
+  .room-play {
+    display: grid;
+    justify-items: end;
+    gap: 0.75rem;
+  }
+  .room-play .play {
+    width: 100%;
+    min-height: 5rem;
+  }
+  .room-play-hint {
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .room-goal {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+  }
+  .room-goal-title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .room-goal-text,
+  .room-goal-percent {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+    overflow-wrap: anywhere;
+  }
+  .room-goal .meter {
+    margin-top: 0.5rem;
+  }
+
+  .room-events,
+  .room-community {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21.25rem;
+    gap: 2rem;
+    align-items: start;
+  }
+  .room-article {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.125rem;
+  }
+  .room-article-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .room-article-date {
+    flex: none;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-article-body {
+    max-width: 44rem;
+    color: var(--color-ink-dim);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .room-event-list {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .room-event-list .room-event {
+    padding: 0.875rem 1rem;
+  }
+  /* The next event: ringed in the server's colour, the one place it touches this tab. */
+  .room-event[data-next] {
+    box-shadow: inset 0 0 0 2px var(--srv, var(--color-line));
+  }
+  .room-event-countdown {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-blue-ink);
+  }
+  .room-event-countdown svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .room-community-main,
+  .room-community-side {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .room-rules {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem 1.125rem 1rem 2.5rem;
+    list-style: decimal;
+    overflow-wrap: anywhere;
+  }
+  .room-rules li::marker {
+    font-weight: 700;
+    color: var(--color-ink-dim);
+  }
+  .room-answer {
+    display: grid;
+    gap: 0.375rem;
+    padding: 1rem 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  .room-answer p {
+    color: var(--color-ink-dim);
+  }
+  .room-answer .store-lines {
+    color: var(--color-ink-dim);
+  }
+  /* Discord: a flat key that opens the browser, its host beside the label so the player sees where it goes. */
+  .room-discord {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    color: var(--color-ink);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+  }
+  .room-discord:hover {
+    background: var(--color-raised);
+  }
+  .room-discord:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  .room-discord b {
+    display: block;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .room-discord-host {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .room-discord-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-ink-dim);
+  }
+  .room-discord-out {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-ink-dim);
+  }
+  .room-names {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  .room-supporters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .room-supporters li {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--color-ground);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    overflow-wrap: anywhere;
+  }
+  .room-recent {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .room-recent li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+  .room-recent-at {
+    flex: none;
+    color: var(--color-ink-dim);
+  }
+  @media (max-width: 1099px) {
+    .room-home {
+      grid-template-columns: minmax(0, 1fr) 16.25rem;
+      gap: 1.25rem;
+    }
+    .room-coming {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .room-featured {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+    .room-featured .store-art {
+      height: 5.5rem;
+    }
+    .room-featured .store-art-word {
+      font-size: 1.125rem;
+    }
+    .room-featured > .btn {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .room-events,
+    .room-community {
+      grid-template-columns: minmax(0, 1fr) 17.5rem;
+      gap: 1.25rem;
+    }
+  }
+
+  /* Store tab: category keys over a three-column grid of flat packages. Nothing lights here; Buy waits on the
+     package's own page. */
+  .store {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .store-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .store-bar:empty {
+    display: none;
+  }
+  .store-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 0.5rem;
+  }
+  .seg.store-cat {
+    min-height: 2.125rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    box-shadow: 0 3px 0 var(--color-dirt-deep);
+  }
+  .seg.store-cat[data-checked] {
+    translate: 0 3px;
+  }
+  .store-compare.btn {
+    min-height: 2.125rem;
+    margin-inline-start: auto;
+    font-size: 0.875rem;
+  }
+  .store-compare.btn[aria-pressed='true'] {
+    --face: var(--color-ground);
+    translate: 0 var(--step);
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-bottom: 0.375rem;
+  }
+  .store-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 0.875rem;
+    box-shadow: 0 6px 0 var(--color-dirt-deep);
+  }
+  /* The featured package wears the server's colour as a 2px ring; its word is the tag, not the colour. */
+  .store-card[data-featured] {
+    box-shadow:
+      0 6px 0 var(--color-dirt-deep),
+      inset 0 0 0 2px var(--srv, var(--color-line));
+  }
+  .store-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .store-card-name {
+    min-width: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .store-card-head .tag {
+    flex: none;
+    white-space: nowrap;
+  }
+  .store-card-text {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+    overflow-wrap: anywhere;
+  }
+  /* The whole card opens the package; the key is where keyboard focus lands. */
+  .store-card-open.btn {
+    position: static;
+    justify-content: center;
+    width: 100%;
+  }
+  .store-card-open.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+  .store-card:hover .store-card-open.btn {
+    --face: color-mix(in oklab, var(--color-raised), white 7%);
+  }
+  /* A package's art: its picture, or its first word in Bungee on a plate of the server's colour, banded like signage. */
+  .store-art {
+    display: grid;
+    place-items: center;
+    height: 5.75rem;
+    overflow: hidden;
+    background-color: var(--srv, var(--color-raised));
+    background-image: repeating-linear-gradient(180deg, transparent 0 6px, rgb(0 0 0 / 0.1) 6px 9px);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    box-shadow: 0 4px 0 var(--color-dirt-deep);
+  }
+  .store-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .store-art-word {
+    padding: 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-ink);
+    text-transform: uppercase;
+    text-shadow:
+      0.06em 0.06em 0 rgb(0 0 0 / 0.45),
+      0.12em 0.12em 0 var(--color-ground);
+    overflow-wrap: anywhere;
+  }
+  .store-art-lg {
+    height: 9.375rem;
+  }
+  .store-art-lg .store-art-word {
+    font-size: 2.5rem;
+  }
+  .store-price {
+    font-variant-numeric: tabular-nums;
+  }
+  .store-price b {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .store-price span {
+    color: var(--color-ink-dim);
+  }
+  .store-price-lg b {
+    font-size: 1.75rem;
+  }
+  .store-lines {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .store-lines li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+  .store-lines li::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    translate: 0 -0.125rem;
+    background: var(--color-ink-dim);
+  }
+  /* Sold by: always the launcher's voice, blue-ink info with its pixel box. */
+  .sold-by {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-blue-ink);
+  }
+  .sold-by b {
+    font-weight: 700;
+  }
+  .sold-by-icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+  }
+  .store-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .store-foot .manage-link {
+    font-size: 0.8125rem;
+  }
+  .store-empty {
+    color: var(--color-ink-dim);
+  }
+  /* Compare ranks: the ranks as columns, rows set apart by seam rules. */
+  .store-compare-wrap {
+    padding: 0.5rem 1rem;
+    overflow-x: auto;
+  }
+  .store-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .store-compare-table th,
+  .store-compare-table td {
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .store-compare-table thead th {
+    font-weight: 700;
+  }
+  .store-compare-table tbody tr {
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+  .store-compare-table tbody th {
+    width: 9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-dim);
+  }
+
+  /* A package's page: the description reads on the left, the action plate holds Buy on the right. */
+  .store-package {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 2rem;
+    align-items: start;
+  }
+  .store-back.btn {
+    min-height: 2rem;
+    padding: 0 0.25rem;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .store-back.btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .store-package-head {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-top: 0.625rem;
+  }
+  .store-package-name {
+    font-size: 1.875rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .store-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+  }
+  .store-tags .tag {
+    white-space: nowrap;
+  }
+  .store-package-text {
+    max-width: 44rem;
+    margin-top: 0.75rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .store-gets {
+    margin-top: 1.5rem;
+  }
+  .store-gets ul {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+  .store-gets li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    overflow-wrap: anywhere;
+  }
+  .store-check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-lime);
+  }
+  .store-package .store-foot {
+    margin-top: 1.5rem;
+  }
+  .store-plate {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    box-shadow: 0 8px 0 var(--color-dirt-deep);
+  }
+  .store-plate-rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+  .store-buy {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .store-buy-key.btn {
+    justify-content: center;
+    width: 100%;
+  }
+  /* After Buy (C4, C5): the dialog follows the receipt. Steps are facts, not a stepper: done is the lime check,
+     now the solid blue square (info), next a hollow socket. Play is the only amber, and only once it's paid. */
+  .dialog.buy-dialog[open] {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .buy-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .buy-head-check {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-lime);
+  }
+  .buy-title {
+    font-size: 1.375rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .buy-title:focus {
+    outline: none;
+  }
+  .buy-title:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  .buy-body {
+    display: grid;
+    gap: 0.875rem;
+    line-height: 1.5;
+  }
+  .buy-body b {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .buy-steps {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .buy-step {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .buy-step[data-state='current'] {
+    font-weight: 700;
+  }
+  .buy-step[data-state='next'] {
+    color: var(--color-ink-dim);
+  }
+  .buy-step-check {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-lime);
+  }
+  .buy-step-mark {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-inline: 0.1875rem;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .buy-step[data-state='current'] .buy-step-mark {
+    background: var(--color-blue);
+    box-shadow: none;
+  }
+  .buy-checkout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+  }
+  .buy-checkout .font-mono {
+    font-size: 0.8125rem;
+  }
+  .buy-checkout-lock {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-ink-dim);
+  }
+  .buy-info {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .buy-info-icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+  }
+  .buy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+  .store-note {
+    min-height: 4.5rem;
+    padding-block: 0.5rem;
+    resize: vertical;
+  }
+  @media (max-width: 1099px) {
+    .store-package-head {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+    .store-art-lg {
+      height: 6rem;
+    }
+    .store-art-lg .store-art-word {
+      font-size: 1.5rem;
+    }
+  }
+  /* Under 700px of window height (960 × 600 and the like), the header gives the tabs room: 150px, the name 36px. */
+  @media (max-height: 699px) {
+    .room-head {
+      height: 9.375rem;
+    }
+    .room-ident {
+      bottom: 1.125rem;
+    }
+    .room-name {
+      font-size: 2.25rem;
+    }
+  }
+}
+
+/* The Servers list's preview (spec 2026-11-29, "Final direction", mockups D1, D1n, D2): selecting a card presses it into
+   its slot with the lime lamp and opens a 400 px panel at the right (340 px on a narrow window). A server with the launcher
+   site wears its own room in the panel, led by its banner, which grows into the Room's header on Open full site. Nothing
+   in the panel is lit at rest: its Play lights under the pointer or focus, like a card's. */
+@layer components {
+  .servers-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+  }
+  .servers-split > section {
+    min-width: 0;
+    min-height: 0;
+  }
+  .servers-split[data-preview] {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+  }
+  @media (width < 1100px) {
+    .servers-split[data-preview] {
+      grid-template-columns: minmax(0, 1fr) 21.25rem;
+    }
+  }
+
+  /* A card that opens a preview: its face selects it, its name is the key. */
+  .server-tile[data-selectable] {
+    cursor: pointer;
+  }
+  .server-tile-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .server-tile-select:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  /* The chosen card sinks into the ground with the lime lamp before its name, like every other choice. */
+  .server-tile[data-selected] {
+    background: var(--color-ground);
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+  .server-tile-lamp {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-lime);
+  }
+
+  .server-preview {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    color: var(--color-ink);
+    background: var(--color-panel);
+    box-shadow: -1px 0 0 var(--color-line);
+  }
+  .server-preview-banner {
+    position: relative;
+    height: 11.25rem; /* 180px */
+    overflow: hidden;
+    transform-origin: top right;
+  }
+  .server-preview-banner .marquee::after {
+    content: none;
+  }
+  .server-preview-close {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    z-index: 2;
+  }
+  /* Over the art the close key rides a laminate plate, as the Room's Back does. */
+  .server-preview-banner .server-preview-close.btn {
+    background: color-mix(in oklab, var(--color-ground), transparent 15%);
+  }
+  .server-preview-ident {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0.875rem;
+    left: 1.25rem;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  .server-preview-crest.room-crest {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1rem;
+  }
+  .server-preview-name {
+    min-width: 0;
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+    text-shadow:
+      0.045em 0.045em 0 var(--srv, var(--color-dirt)),
+      0.09em 0.09em 0 var(--color-ground);
+  }
+  .server-preview-head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.25rem;
+  }
+  .server-preview-head .server-preview-close {
+    position: static;
+    align-self: flex-start;
+  }
+  .server-preview-icon {
+    padding: 0.25rem;
+  }
+  .server-preview-icon > img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .server-preview-plain-name {
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .server-preview-body {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    min-height: 0;
+    overflow: auto;
+    padding: 1rem 1.25rem;
+  }
+  .server-preview:not([data-premium]) .server-preview-body {
+    padding-top: 0;
+  }
+  .server-preview-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .server-preview-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--color-raised);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+  }
+  .server-preview .status-pill {
+    background: var(--color-raised);
+  }
+  .server-preview-tagline {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  /* The next event: ringed in the server's colour, never written in it. */
+  .server-preview-event {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-raised);
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 2px var(--srv, var(--color-line));
+  }
+  .server-preview-event b {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .server-preview-event span {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .server-preview-h {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .server-preview-packages {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .server-preview-packages li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+  }
+  .server-preview-packages .store-art {
+    width: 2.25rem;
+    height: 2.25rem;
+    box-shadow: 0 3px 0 var(--color-dirt-deep);
+  }
+  .server-preview-packages .store-art-word {
+    padding: 0;
+    font-size: 1rem;
+  }
+  .server-preview-package-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .server-preview-news {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .server-preview-news li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+  .server-preview-news svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-ink-dim);
+  }
+  .server-preview-support {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.875rem;
+    background: var(--color-raised);
+    border-radius: 6px;
+    corner-shape: notch;
+  }
+  .server-preview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: fit-content;
+    font-size: 0.875rem;
+    color: var(--color-blue-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .server-preview-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .server-preview-link:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  .server-preview-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    padding: 0.875rem 1.25rem 1rem;
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+  .server-preview-expand {
+    flex: 1;
+  }
+  .server-preview-actions .server-preview-play.btn {
+    width: auto;
+    margin-top: 0;
+    padding: 0 1.25rem;
+  }
+  /* Open full site: the banner grows into the Room's header in three snapped steps, over the list, then the Room opens. */
+  .server-preview[data-grow] {
+    z-index: 5;
+  }
+  .server-preview[data-grow] .server-preview-banner {
+    z-index: 5;
+    animation: preview-grow 180ms steps(3, end) forwards;
+  }
+  @keyframes preview-grow {
+    to {
+      transform: scale(var(--grow, 1.6), var(--grow-y, 1));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .server-preview[data-grow] .server-preview-banner {
+      animation: none;
+    }
+  }
+  @media (max-height: 699px) {
+    .server-preview-banner {
+      height: 9.375rem;
+    }
+    .server-preview-name {
+      font-size: 1.625rem;
     }
   }
 }

@@ -231,6 +231,7 @@ pub(crate) fn free_card(server: &FreeServer, joined: &[(String, String)]) -> Fre
             language: String::new(),
             region: None,
             instance,
+            site: None,
         },
         kind: server.kind.clone(),
         memory_mb: server.memory_mb,

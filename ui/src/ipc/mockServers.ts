@@ -5,7 +5,7 @@ import serverInstanceFx from './contract/server_instance.json';
 import serverStatusFx from './contract/server_status.json';
 import trustPromptsFx from './contract/trust_prompts.json';
 import { inviteCanonical } from './inviteLink';
-import type { Instance, JoinPreview, LauncherError, ListQuery, LoaderKind, NewsPostView, PublicServerCard, PublicServerPage, ServerNews, ServerStatusView, TrustPrompt } from './schema';
+import type { Instance, JoinPreview, LauncherError, ListQuery, LoaderKind, NewsPostView, PackageView, PublicServerCard, PurchaseView, ServerSiteView, PublicServerPage, ServerNews, ServerStatusView, TrustPrompt } from './schema';
 
 export type ServerScenario =
   | 'online'
@@ -63,6 +63,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'B'.repeat(43),
@@ -82,6 +83,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'es',
     region: 'latam',
     instance: null,
+    site: null,
   },
   {
     token: 'C'.repeat(43),
@@ -101,6 +103,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'us',
     instance: null,
+    site: null,
   },
   {
     token: 'D'.repeat(43),
@@ -120,6 +123,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'E'.repeat(43),
@@ -139,6 +143,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'F'.repeat(43),
@@ -158,6 +163,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'us',
     instance: null,
+    site: null,
   },
   {
     token: 'G'.repeat(43),
@@ -177,6 +183,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'H'.repeat(43),
@@ -196,6 +203,48 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'es',
     region: 'latam',
     instance: null,
+    site: null,
+  },
+  // Emberfall sells in its own space in the launcher; Greenhollow has a store and no site.
+  {
+    token: 'M'.repeat(43),
+    invite: inviteOf('M'),
+    joinable: true,
+    address: 'emberfall.perland.world',
+    name: 'emberfall',
+    displayName: 'Emberfall',
+    iconVersion: '9c0d1e2f3a4b5c6d',
+    game: { ...loaderOf(null, null), version: '1.21.1' },
+    modded: false,
+    status: 'online',
+    players: { online: 31, max: 100 },
+    whitelisted: false,
+    pack: null,
+    categories: ['survival', 'pvp'],
+    language: 'en',
+    region: 'eu',
+    instance: null,
+    site: { launcher: true },
+  },
+  {
+    token: 'N'.repeat(43),
+    invite: inviteOf('N'),
+    joinable: true,
+    address: 'greenhollow.perland.world',
+    name: 'greenhollow',
+    displayName: 'Greenhollow',
+    iconVersion: null,
+    game: { ...loaderOf(null, null), version: '1.21.1' },
+    modded: false,
+    status: 'sleeping',
+    players: { online: 0, max: 20 },
+    whitelisted: false,
+    pack: null,
+    categories: ['survival'],
+    language: 'es',
+    region: 'latam',
+    instance: null,
+    site: { launcher: false },
   },
 ];
 
@@ -275,6 +324,16 @@ function newsPosts(letter: string, at: number): NewsPostView[] {
         post(1, { type: 'update', title: 'Nueva aventura', body: 'Hay un jefe nuevo.\nBusca la torre.', createdAt: iso(at - 3 * DAY) }),
         modpack(2, '2.1.0', at - 4 * DAY, true),
       ];
+    case 'M':
+      return [
+        post(1, { type: 'event', title: 'Nether siege', body: 'Hold the fortress until dawn.', startsAt: iso(at + 2 * HOUR + 14 * 60_000), createdAt: iso(at - 1 * DAY) }),
+        contest(2, at + 7 * DAY, at - 1 * DAY),
+        post(3, { type: 'update', title: 'Season 6 patch notes', body: 'New outposts on the frontier, a lava rework and faster horses.\nOld claims stay where they were.', createdAt: iso(at - 2 * DAY) }),
+        post(4, { type: 'update', title: 'The Nether is open', body: 'How sieges start, how long they last and what you can lose.', createdAt: iso(at - 4 * DAY) }),
+        post(5, { type: 'update', title: 'Welcome to Season 6', body: 'The map is new. Your rank and cosmetics came with you.', createdAt: iso(at - 9 * DAY) }),
+      ];
+    case 'N':
+      return [post(1, { type: 'update', title: 'Huerto nuevo', body: 'Planta lo que quieras.', createdAt: iso(at - 2 * DAY) })];
     default:
       return [];
   }
@@ -530,6 +589,230 @@ export function instanceTrustPrompt(instance: Instance): TrustPrompt | null {
 
 /** Answer a server command, or `NOT_MINE`. `extra` are cards the public list doesn't have (the player's own Your servers),
  *  which join like its cards. */
+const pkg = (id: string, name: string, kind: string, priceMinor: number, over: Partial<PackageView> = {}): PackageView => ({
+  id,
+  name,
+  description: '',
+  category: 'rank',
+  kind,
+  currency: 'usd',
+  priceMinor,
+  durationDays: null,
+  interval: null,
+  imageVersion: null,
+  bedrock: false,
+  featured: false,
+  ...over,
+});
+
+/** The mock servers' spaces, by token letter: Emberfall's launcher site, Greenhollow's plain store. */
+const MOCK_SITES: Record<string, () => ServerSiteView> = {
+  M: () => ({
+    name: 'Emberfall',
+    team: 'Ember Team',
+    room: 'nether',
+    serverColour: '#ff7a3d',
+    crestUrl: MOCK_SERVER_ICON,
+    bannerUrl: null,
+    page: {
+      tagline: 'A volcanic survival server. Bring a fire resistance potion.',
+      featuredPackageId: 'ember-vip',
+      announcements: [
+        { text: 'Ember sale: 20 % off ranks this weekend', tone: 'sale', endsAt: null, isEvent: false },
+        { text: 'Dragon hunt', tone: 'event', endsAt: new Date(Date.now() + 2 * DAY + 3 * HOUR).toISOString(), isEvent: true },
+      ],
+      goal: { title: 'A new spawn', text: 'Help us build the new spawn island.', percent: 62 },
+      supporters: ['Ana', 'Bo', 'Caro'],
+      recent: [
+        { playerName: 'Ana', packageName: 'Ember VIP', at: new Date(Date.now() - 2 * HOUR).toISOString() },
+        { playerName: 'Bo', packageName: 'Lava boost', at: new Date(Date.now() - 26 * HOUR).toISOString() },
+      ],
+      discord: { label: 'Join our Discord', url: 'https://discord.gg/emberfall', host: 'discord.gg' },
+      faq: [
+        { question: 'Are ranks pay to win?', answer: 'No.\n- Ranks are cosmetic\n- Kits are small' },
+        { question: 'When do sieges happen?', answer: 'Only during siege events. Check Events & news for the next one.' },
+      ],
+      rules: ['Be kind', 'No griefing outside a siege', 'No cheats or x-ray', 'Sieges run only during events'],
+      whileYouWait: true,
+      communityTab: true,
+      language: 'en',
+    },
+    packages: [
+      pkg('ember-vip', 'Ember VIP', 'recurring', 499, {
+        description: '- Fly in the lobby\n- A kit every week\n- An orange name',
+        interval: 'month',
+        featured: true,
+      }),
+      pkg('blaze', 'Blaze rank', 'recurring', 999, {
+        description: 'Everything in Ember VIP, and more.\n- Fly in your faction land\n- Five extra homes\n- A blaze crate every month',
+        interval: 'month',
+        bedrock: true,
+      }),
+      pkg('lava-boost', 'Lava boost', 'fixed', 299, { category: 'boost', description: 'Double ore drops for your whole team.', durationDays: 30 }),
+      pkg('torch', 'Golden torch', 'one_time', 99, { category: 'cosmetic', description: 'A torch that glows gold.' }),
+      pkg('phoenix', 'Phoenix pet', 'one_time', 799, {
+        category: 'cosmetic',
+        description: 'A small phoenix that follows you.\n- Flies beside you\n- Works on every world',
+        bedrock: true,
+        imageVersion: 'v1',
+      }),
+    ],
+    selling: true,
+    launcher: true,
+  }),
+  N: () => ({
+    name: 'Greenhollow',
+    team: 'Hollow Crew',
+    room: null,
+    serverColour: null,
+    crestUrl: null,
+    bannerUrl: null,
+    page: {
+      tagline: null,
+      featuredPackageId: null,
+      announcements: [],
+      goal: null,
+      supporters: [],
+      recent: [],
+      discord: null,
+      faq: [],
+      rules: [],
+      whileYouWait: true,
+      communityTab: true,
+      language: 'es',
+    },
+    packages: [pkg('semilla', 'Semilla', 'one_time', 199, { currency: 'eur', description: 'Un rango de apoyo.' })],
+    selling: true,
+    launcher: false,
+  }),
+};
+
+interface MockCheckout {
+  invite: string;
+  packageName: string;
+  playerName: string;
+  polls: number;
+}
+
+const storeStates = new WeakMap<object, { checkouts: Map<string, MockCheckout>; next: number; purchases: PurchaseView[] }>();
+
+function storeState(listing: object) {
+  let state = storeStates.get(listing);
+  if (!state) {
+    const at = Date.now();
+    state = {
+      checkouts: new Map(),
+      next: 1,
+      purchases: [
+        {
+          id: '8c0b6f1e-0000-4000-8000-000000000001',
+          store: 'emberfall',
+          packageName: 'Ember VIP',
+          kind: 'recurring',
+          playerName: 'Steve',
+          amountMinor: 499,
+          refundedMinor: 0,
+          currency: 'usd',
+          status: 'paid',
+          createdAt: new Date(at - 5 * DAY).toISOString(),
+          paidAt: new Date(at - 5 * DAY).toISOString(),
+          active: true,
+          endsAt: null,
+          subscriptionStatus: 'active',
+          cancelAtPeriodEnd: false,
+          cancelable: true,
+          deliveries: { pending: 0, done: 3, failed: 0 },
+        },
+        {
+          id: '8c0b6f1e-0000-4000-8000-000000000002',
+          store: 'greenhollow',
+          packageName: 'Semilla',
+          kind: 'one_time',
+          playerName: 'Steve',
+          amountMinor: 199,
+          refundedMinor: 0,
+          currency: 'eur',
+          status: 'paid',
+          createdAt: new Date(at - 20 * DAY).toISOString(),
+          paidAt: new Date(at - 20 * DAY).toISOString(),
+          active: true,
+          endsAt: null,
+          subscriptionStatus: null,
+          cancelAtPeriodEnd: false,
+          cancelable: false,
+          deliveries: { pending: 1, done: 0, failed: 0 },
+        },
+      ],
+    };
+    storeStates.set(listing, state);
+  }
+  return state;
+}
+
+/** The mock server's site, by its invite's letter; `null` for a server without a store. */
+function siteOf(invite: unknown): ServerSiteView | null {
+  const canonical = inviteCanonical(String(invite ?? ''));
+  const letter = canonical?.slice(-1);
+  const make = letter ? MOCK_SITES[letter] : undefined;
+  return make ? make() : null;
+}
+
+/** Store commands; `NOT_MINE` for any other. A checkout's receipt is pending for two polls, then paid. */
+function handleStore(listing: object, cmd: string, args: Record<string, unknown>): unknown {
+  switch (cmd) {
+    case 'server_site':
+      return siteOf(args.invite);
+    case 'store_buy': {
+      const site = siteOf(args.invite);
+      const pack = site?.packages.find((p) => p.id === args.packageId);
+      if (!site?.selling || !pack) fail('network', 'store_package_unavailable', "That package isn't for sale anymore.", { host: HOST });
+      const name = String(args.minecraftName ?? '').trim();
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) fail('network', 'minecraft_name_not_found', "That Minecraft name wasn't found.", { host: HOST });
+      const state = storeState(listing);
+      const receiptKey = `mock-receipt-${state.next++}`;
+      state.checkouts.set(receiptKey, { invite: String(args.invite), packageName: pack.name, playerName: name, polls: 0 });
+      return { receiptKey };
+    }
+    case 'store_receipt': {
+      const followed = storeState(listing).checkouts.get(String(args.receiptKey ?? ''));
+      if (!followed) fail('network', 'store_receipt_gone', "The launcher isn't following this purchase anymore.");
+      followed.polls += 1;
+      const paid = followed.polls > 2;
+      return {
+        packageName: followed.packageName,
+        playerName: followed.playerName,
+        status: paid ? 'paid' : 'pending',
+        deliveries: paid ? { pending: 0, done: 1, failed: 0 } : { pending: 1, done: 0, failed: 0 },
+      };
+    }
+    case 'store_forget':
+      storeState(listing).checkouts.delete(String(args.receiptKey ?? ''));
+      return null;
+    case 'store_reopen':
+      if (!storeState(listing).checkouts.has(String(args.receiptKey ?? ''))) fail('network', 'store_receipt_gone', "The launcher isn't following this purchase anymore.");
+      return null;
+    case 'package_image': {
+      const pack = siteOf(args.invite)?.packages.find((p) => p.id === args.packageId);
+      return pack?.imageVersion && pack.imageVersion === args.imageVersion ? MOCK_SERVER_ICON : null;
+    }
+    case 'store_report':
+      if (!['pay_to_win', 'scam', 'inappropriate', 'other'].includes(String(args.reason))) fail('game', 'internal', 'Pick a reason for the report.');
+      return null;
+    case 'my_purchases':
+      return clone(storeState(listing).purchases);
+    case 'cancel_purchase': {
+      const state = storeState(listing);
+      const target = state.purchases.find((p) => p.id === args.id);
+      if (!target?.cancelable) fail('network', 'store_not_cancelable', "This purchase can't be canceled.");
+      target.cancelable = false;
+      target.cancelAtPeriodEnd = true;
+      return null;
+    }
+    default:
+      return NOT_MINE;
+  }
+}
+
 export function handleServer(
   servers: MockServers | null,
   listing: Listing,
@@ -689,6 +972,6 @@ export function handleServer(
       return moved;
     }
     default:
-      return NOT_MINE;
+      return handleStore(listing, cmd, args);
   }
 }

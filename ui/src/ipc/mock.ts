@@ -162,6 +162,8 @@ export interface MockOptions {
   font?: UiFont;
   /** How screens come in: `smooth` (default), `stepped` or `off`. */
   transitions?: Transitions;
+  /** A server's site shows in its own room (default); false is "Use my theme everywhere". */
+  serverRooms?: boolean;
   /** The anonymous data answer the settings start with: `share` (default, so no flow opens a consent dialog), `ask` or `dontShare`. */
   dataSharing?: DataSharing;
   /** Seconds played per instance id. Defaults to 12 h in Asalith Fields (none on first run). */
@@ -448,7 +450,7 @@ function mockDropAdd(state: MockState, instance: Instance, paths: string[]): Dro
 function seed(options: MockOptions) {
   const listing = clone(listingFx) as InstanceListing;
   const accounts = clone(accountsFx) as AccountsFile;
-  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', anonymousData: options.dataSharing ?? (options.firstRun ? 'ask' : 'share'), language: null };
+  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', serverRooms: options.serverRooms ?? true, anonymousData: options.dataSharing ?? (options.firstRun ? 'ask' : 'share'), language: null };
   if (options.firstRun) {
     listing.instances = [];
     listing.damaged = [];

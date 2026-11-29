@@ -22,6 +22,7 @@
       "language": "en",
       "region": null,
       "instance": null,
+      "site": null,
       "relation": "owner",
       "following": false,
       "manage": {
@@ -51,6 +52,7 @@
       "language": "en",
       "region": null,
       "instance": null,
+      "site": null,
       "relation": "invited",
       "following": true,
       "manage": null
@@ -77,6 +79,7 @@
       "language": "en",
       "region": null,
       "instance": "survival",
+      "site": null,
       "relation": "followed",
       "following": true,
       "manage": null

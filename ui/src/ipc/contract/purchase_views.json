@@ -1,0 +1,48 @@
+[
+  {
+    "id": "8c0b6f1e-0000-4000-8000-000000000001",
+    "store": "emberfall",
+    "packageName": "Ember VIP",
+    "kind": "recurring",
+    "playerName": "Steve",
+    "amountMinor": 499,
+    "refundedMinor": 0,
+    "currency": "usd",
+    "status": "paid",
+    "createdAt": "2026-11-20T10:00:00Z",
+    "paidAt": "2026-11-20T10:01:00Z",
+    "active": true,
+    "endsAt": null,
+    "subscriptionStatus": "active",
+    "cancelAtPeriodEnd": false,
+    "cancelable": true,
+    "deliveries": {
+      "pending": 1,
+      "done": 2,
+      "failed": 0
+    }
+  },
+  {
+    "id": "8c0b6f1e-0000-4000-8000-000000000002",
+    "store": "",
+    "packageName": "Torch",
+    "kind": "one_time",
+    "playerName": "Steve",
+    "amountMinor": 99,
+    "refundedMinor": 99,
+    "currency": "eur",
+    "status": "refunded",
+    "createdAt": "2026-11-01T10:00:00Z",
+    "paidAt": null,
+    "active": false,
+    "endsAt": "2026-12-01T10:00:00Z",
+    "subscriptionStatus": null,
+    "cancelAtPeriodEnd": false,
+    "cancelable": false,
+    "deliveries": {
+      "pending": 1,
+      "done": 2,
+      "failed": 0
+    }
+  }
+]

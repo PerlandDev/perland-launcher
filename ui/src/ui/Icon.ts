@@ -41,6 +41,7 @@ export {
   Play,
   Plus,
   Reload,
+  Scale,
   Search,
   Server,
   SettingsCog,

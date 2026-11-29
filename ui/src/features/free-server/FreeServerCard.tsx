@@ -1,15 +1,12 @@
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FreeServerCard as FreeServer, PublicServerCard as Card } from '../../ipc/schema';
+import type { FreeServerCard as FreeServer } from '../../ipc/schema';
 import { PublicServerCard } from '../servers-list/PublicServerCard';
 import { useManageItem, useManageKey } from '../servers-list/yours';
 import { DeleteServerDialog } from './DeleteServerDialog';
+import { freeListCard } from './freeListCard';
 import { usePlayFreeServer } from './usePlayFreeServer';
-
-const LIST_STATUSES: readonly string[] = ['online', 'starting', 'sleeping', 'offline'];
-/** Statuses where Play can't do anything: the server isn't there yet, is going, or is out of space. */
-const UNPLAYABLE: readonly string[] = ['creating', 'deleting', 'stopped'];
 
 /** The player's own free server, first in Your servers: the public card tagged Owner, with its warning lines, its own status
  *  words while it is created or deleted, Play through `free_server_play`, Manage beside Play when the launcher can run it (else
@@ -21,15 +18,7 @@ export function FreeServerCard({ server, onDeleting }: { server: FreeServer; onD
   const manage = useManageItem();
   const manageKey = useManageKey();
   const busy = server.freeStatus === 'creating' || server.freeStatus === 'deleting';
-  const unplayable = UNPLAYABLE.includes(server.freeStatus) || server.disk.over;
-  // The card takes its pill, Play and address from the Engine's own word. A word the app doesn't know keeps the card's status.
-  const card: Card = {
-    ...server,
-    status: pillStatus(server),
-    joinable: server.invite !== null && !unplayable,
-    // Out of space or not there yet, the address would only invite a join that can't happen.
-    address: unplayable ? null : server.address,
-  };
+  const card = freeListCard(server);
   return (
     <>
       <PublicServerCard
@@ -47,12 +36,6 @@ export function FreeServerCard({ server, onDeleting }: { server: FreeServer; onD
       {deleting && <DeleteServerDialog name={server.name} onClose={() => setDeleting(false)} onDeleting={onDeleting} />}
     </>
   );
-}
-
-function pillStatus(server: FreeServer): Card['status'] {
-  if (server.freeStatus === 'creating' || server.freeStatus === 'deleting') return 'starting';
-  if (server.freeStatus === 'stopped') return 'offline';
-  return LIST_STATUSES.includes(server.freeStatus) ? (server.freeStatus as Card['status']) : server.status;
 }
 
 function statusWord(t: TFunction, freeStatus: string): string | undefined {

@@ -187,6 +187,10 @@ pub struct AppCore<R: Runner, H: Host> {
     pub(crate) skins: launcher_core::skins_library::SkinLibrary,
     /// The skin catalog version last pruned for (see `skins.rs`).
     pub(crate) catalog_seen: Mutex<Option<String>>,
+    /// Checkouts being followed, by the opaque key the UI holds (see `store.rs`).
+    pub(crate) receipts: Mutex<crate::store::Receipts>,
+    /// Store images and crests already read, as `data:` URLs (see `store.rs`).
+    pub(crate) store_images: Mutex<crate::store::ImageCache>,
     /// Makes the next import fail while it moves the copied files into the new instance.
     #[cfg(test)]
     pub(crate) import_fail_move: AtomicBool,
@@ -291,6 +295,8 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             console_closes: Mutex::new(Default::default()),
             skins: launcher_core::skins_library::SkinLibrary::new(config.dirs.skin_library()),
             catalog_seen: Mutex::new(None),
+            receipts: Mutex::new(crate::store::Receipts::default()),
+            store_images: Mutex::new(crate::store::ImageCache::default()),
             #[cfg(test)]
             import_fail_move: AtomicBool::new(false),
             #[cfg(test)]

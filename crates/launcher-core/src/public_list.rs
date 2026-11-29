@@ -152,6 +152,8 @@ pub struct PublicServer {
     pub language: String,
     pub region: Option<String>,
     pub listed_at: Option<String>,
+    /// The server's launcher space; absent on Engines without it.
+    pub site: Option<crate::store::SiteFlag>,
 }
 
 // Manual Debug: the token is a credential.

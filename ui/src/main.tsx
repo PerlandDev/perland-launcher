@@ -61,6 +61,7 @@ async function bootstrap() {
       server: (params.get("server") as ServerScenario | null) ?? undefined,
       graphics: GRAPHICS_SCENARIOS.find((v) => v === params.get("graphics")),
       railExpanded: params.has("railExpanded"),
+      serverRooms: params.has("myRoom") ? false : undefined,
       iconShape: params.get("iconShape") === "round" ? "round" : undefined,
       theme: themeParam.success ? themeParam.data : undefined,
       font: fontParam.success ? fontParam.data : undefined,
@@ -75,6 +76,13 @@ async function bootstrap() {
       ),
       freeEngine: params.get("freeEngine") === "older" ? "older" : undefined,
     });
+    // `?room=M`: open the mock server of that letter in the Server Room (Emberfall is M, Greenhollow N).
+    const roomLetter = params.get("room");
+    if (roomLetter && /^[A-Z]$/.test(roomLetter)) {
+      const { inviteOf } = await import("./ipc/mockServers");
+      const { navigate } = await import("./state/route");
+      navigate({ name: "server-room", invite: inviteOf(roomLetter), tab: "home" });
+    }
   }
   // The window's own uncaught errors go to Rust, which keeps them only if the player shares anonymous data.
   installErrorReporting();

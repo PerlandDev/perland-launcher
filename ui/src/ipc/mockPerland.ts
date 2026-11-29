@@ -99,6 +99,7 @@ const card = (letter: string, over: Partial<PublicServerCard>): PublicServerCard
   language: 'en',
   region: null,
   instance: null,
+  site: null,
   ...over,
   displayName: over.displayName ?? over.name ?? '',
 });

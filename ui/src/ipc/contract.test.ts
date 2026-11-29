@@ -59,6 +59,10 @@ import searchPage from './contract/search_page.json';
 import searchRequests from './contract/search_requests.json';
 import serverInstanceFx from './contract/server_instance.json';
 import serverNews from './contract/server_news.json';
+import serverSitesFx from './contract/server_sites.json';
+import buyStartedFx from './contract/buy_started.json';
+import receiptViewsFx from './contract/receipt_views.json';
+import purchaseViewsFx from './contract/purchase_views.json';
 import serverStatusFx from './contract/server_status.json';
 import shaderSupportFx from './contract/shader_support.json';
 import trustPromptsFx from './contract/trust_prompts.json';
@@ -140,6 +144,10 @@ const cases: [string, ZodType, unknown][] = [
   ['server_status', s.serverStatusView.array(), serverStatusFx],
   ['public_server_page', s.publicServerPage, publicServerPage],
   ['server_news', s.serverNews, serverNews],
+  ['server_sites', s.serverSites, serverSitesFx],
+  ['buy_started', s.buyStarted, buyStartedFx],
+  ['receipt_views', s.receiptViews, receiptViewsFx],
+  ['purchase_views', s.purchaseViews, purchaseViewsFx],
   ['perland_status', s.perlandStatus.array(), perlandStatus],
   ['link_code', s.linkCode, linkCode],
   ['perland_stats', s.perlandStats.nullable().array(), perlandStats],

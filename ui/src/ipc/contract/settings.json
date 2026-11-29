@@ -16,5 +16,6 @@
   "font": "system",
   "anonymousData": "dontShare",
   "graphicsCard": "automatic",
-  "transitions": "stepped"
+  "transitions": "stepped",
+  "serverRooms": false
 }

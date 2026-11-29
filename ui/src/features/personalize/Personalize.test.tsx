@@ -164,3 +164,11 @@ it('takes the new mark off the brush once it is open', async () => {
   await waitFor(() => expect(screen.getByRole('button', { name: 'Personalize' })).not.toHaveAccessibleDescription());
   expect(screen.getByRole('button', { name: 'Personalize' }).querySelector('.tb-new')).toBeNull();
 });
+
+it("Use my theme everywhere keeps servers' sites in the player's room", async () => {
+  const { user, calls } = open();
+  const toggle = await screen.findByRole('switch', { name: 'Use my theme everywhere' });
+  expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await user.click(toggle);
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { serverRooms: false } }));
+});

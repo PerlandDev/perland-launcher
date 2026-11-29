@@ -167,6 +167,7 @@ describe('PublicServerCard', () => {
     language: '',
     region: null,
     instance: null,
+    site: null,
   };
 
   it('public_card_unchanged_without_new_props', async () => {

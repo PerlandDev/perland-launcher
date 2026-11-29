@@ -14,7 +14,7 @@ use launcher_app::dto::{
 use launcher_app::{
     deep_link::DeepLink,
     dto::{
-        AccountReady, AppInfo, ArtChoice, BannerView, Build, ContentFile, ContinueKind,
+        AccountReady, AppInfo, ArtChoice, BannerView, Build, CardSite, ContentFile, ContinueKind,
         ContinueTarget, DropAdded, DropResult, DropSkipReason, DropSkipped, DroppedFile,
         EmailCodeSent, FreeServerCard, FreeServerPage, FriendsCheck, IconChoice, ImportPreview,
         ImportRequest, InstanceArtData, JavaFound, JavaOverview, JoinPreview, LinkCodeView,
@@ -335,6 +335,7 @@ fn your_servers_page() -> YourServersPage {
             language: "en".into(),
             region: None,
             instance: instance.map(Into::into),
+            site: None,
         };
     YourServersPage {
         servers: vec![
@@ -425,6 +426,7 @@ fn free_server_pages() -> Vec<FreeServerPage> {
         language: "".into(),
         region: None,
         instance: Some("steve".into()),
+        site: None,
     };
     vec![
         FreeServerPage {
@@ -512,6 +514,7 @@ fn public_server_page() -> PublicServerPage {
                 language: "en".into(),
                 region: Some("eu".into()),
                 instance: Some("survival".into()),
+                site: Some(CardSite { launcher: true }),
             },
             PublicServerCard {
                 token: "B".repeat(43),
@@ -535,6 +538,7 @@ fn public_server_page() -> PublicServerPage {
                 language: "es".into(),
                 region: None,
                 instance: None,
+                site: None,
             },
             PublicServerCard {
                 token: "C".repeat(43),
@@ -561,6 +565,7 @@ fn public_server_page() -> PublicServerPage {
                 language: "en".into(),
                 region: None,
                 instance: None,
+                site: None,
             },
         ],
         total: 3,
@@ -1062,6 +1067,7 @@ fn contract_fixtures_are_current() {
             font: UiFont::System,
             transitions: Transitions::Stepped,
             anonymous_data: DataSharing::DontShare,
+            server_rooms: false,
             ..Settings::default()
         },
     );
@@ -1993,6 +1999,7 @@ fn contract_fixtures_are_current() {
         ],
     );
     check("server_news", server_news());
+    check_store();
     check(
         "trust_prompts",
         vec![
@@ -2402,6 +2409,177 @@ fn check_team_create() {
                 started: false,
                 not_started_reason: Some("quota_exceeded".into()),
                 address: None,
+            },
+        ],
+    );
+}
+
+fn check_store() {
+    use launcher_app::dto::{
+        AnnouncementView, BuyStarted, DeliveriesView, FaqView, GoalView, LinkOutView, PackageView,
+        PurchaseView, ReceiptView, RecentBuyView, RoomPageView, ServerSiteView,
+    };
+    let package = |id: &str, kind: &str, interval: Option<&str>, days: Option<u32>| PackageView {
+        id: id.into(),
+        name: "Ember VIP".into(),
+        description: "- Fly in the lobby\n- A kit every week".into(),
+        category: "rank".into(),
+        kind: kind.into(),
+        currency: "usd".into(),
+        price_minor: 499,
+        duration_days: days,
+        interval: interval.map(str::to_string),
+        image_version: Some("3".into()),
+        bedrock: false,
+        featured: true,
+    };
+    let premium = ServerSiteView {
+        name: "Emberfall".into(),
+        team: "Ember Team".into(),
+        room: Some("nether".into()),
+        server_colour: Some("#ff7a3d".into()),
+        crest_url: Some("data:image/png;base64,iVBORw0KGgo=".into()),
+        banner_url: Some("data:image/jpeg;base64,/9j/4A==".into()),
+        page: RoomPageView {
+            tagline: Some("A volcanic survival server".into()),
+            featured_package_id: Some("vip".into()),
+            announcements: vec![AnnouncementView {
+                text: "Dragon hunt on Saturday".into(),
+                tone: "event".into(),
+                ends_at: Some("2026-12-05T20:00:00Z".into()),
+                is_event: true,
+            }],
+            goal: Some(GoalView {
+                title: "New spawn".into(),
+                text: "Help us build it".into(),
+                percent: 62.5,
+            }),
+            supporters: vec!["Ana".into(), "Bo".into()],
+            recent: vec![RecentBuyView {
+                player_name: "Ana".into(),
+                package_name: "Ember VIP".into(),
+                at: "2026-11-28T10:00:00Z".into(),
+            }],
+            discord: Some(LinkOutView {
+                label: "Join us".into(),
+                url: "https://discord.gg/emberfall".into(),
+                host: "discord.gg".into(),
+            }),
+            faq: vec![FaqView {
+                question: "Is it free?".into(),
+                answer: "Yes.\n- Ranks are cosmetic".into(),
+            }],
+            rules: vec!["Be kind".into()],
+            while_you_wait: true,
+            community_tab: true,
+            language: Some("en".into()),
+        },
+        packages: vec![
+            package("vip", "recurring", Some("month"), None),
+            package("boost", "fixed", None, Some(30)),
+            package("torch", "one_time", None, None),
+        ],
+        selling: true,
+        launcher: true,
+    };
+    let plain = ServerSiteView {
+        name: "Greenhollow".into(),
+        team: "Hollow Crew".into(),
+        room: None,
+        server_colour: None,
+        crest_url: None,
+        banner_url: None,
+        page: RoomPageView {
+            tagline: None,
+            featured_package_id: None,
+            announcements: vec![],
+            goal: None,
+            supporters: vec![],
+            recent: vec![],
+            discord: None,
+            faq: vec![],
+            rules: vec![],
+            while_you_wait: true,
+            community_tab: false,
+            language: None,
+        },
+        packages: vec![],
+        selling: true,
+        launcher: false,
+    };
+    // A site whose theme the launcher doesn't know: the player's room, no colour.
+    let unknown_theme = ServerSiteView {
+        room: None,
+        server_colour: None,
+        ..premium.clone()
+    };
+    check(
+        "server_sites",
+        vec![Some(premium), Some(unknown_theme), Some(plain), None],
+    );
+    check(
+        "buy_started",
+        BuyStarted {
+            receipt_key: "k3Jd9sQ2mX7pL1vB0aZ4cw".into(),
+        },
+    );
+    let deliveries = DeliveriesView {
+        pending: 1,
+        done: 2,
+        failed: 0,
+    };
+    check(
+        "receipt_views",
+        ["pending", "paid", "failed", "refunded", "unknown"]
+            .iter()
+            .map(|status| ReceiptView {
+                package_name: "Ember VIP".into(),
+                player_name: "Steve".into(),
+                status: status.to_string(),
+                deliveries,
+            })
+            .collect::<Vec<_>>(),
+    );
+    check(
+        "purchase_views",
+        vec![
+            PurchaseView {
+                id: "8c0b6f1e-0000-4000-8000-000000000001".into(),
+                store: "emberfall".into(),
+                package_name: "Ember VIP".into(),
+                kind: "recurring".into(),
+                player_name: "Steve".into(),
+                amount_minor: 499,
+                refunded_minor: 0,
+                currency: "usd".into(),
+                status: "paid".into(),
+                created_at: "2026-11-20T10:00:00Z".into(),
+                paid_at: Some("2026-11-20T10:01:00Z".into()),
+                active: true,
+                ends_at: None,
+                subscription_status: Some("active".into()),
+                cancel_at_period_end: false,
+                cancelable: true,
+                deliveries,
+            },
+            PurchaseView {
+                id: "8c0b6f1e-0000-4000-8000-000000000002".into(),
+                store: "".into(),
+                package_name: "Torch".into(),
+                kind: "one_time".into(),
+                player_name: "Steve".into(),
+                amount_minor: 99,
+                refunded_minor: 99,
+                currency: "eur".into(),
+                status: "refunded".into(),
+                created_at: "2026-11-01T10:00:00Z".into(),
+                paid_at: None,
+                active: false,
+                ends_at: Some("2026-12-01T10:00:00Z".into()),
+                subscription_status: None,
+                cancel_at_period_end: false,
+                cancelable: false,
+                deliveries,
             },
         ],
     );
