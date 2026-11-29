@@ -117,6 +117,31 @@ describe('ServerPreview', () => {
     expect(tagline.querySelector('b')).toBeNull();
   });
 
+  it('without the list card, the key says Add server and opens the join', async () => {
+    const backend = createMockBackend();
+    const { user } = renderWithProviders(<ServerPreview invite={EMBER} card={null} onClose={vi.fn()} onExpand={vi.fn()} />, {
+      ipc: (cmd, args) => backend.handle(cmd, args),
+    });
+    const panel = await screen.findByRole('complementary', { name: 'Emberfall preview' });
+    expect(within(panel).queryByRole('button', { name: 'Play' })).toBeNull();
+    await user.click(within(panel).getByRole('button', { name: 'Add server' }));
+    expect(routeSnapshot()).toEqual({ name: 'joinServer', invite: EMBER });
+  });
+
+  it('a site that cannot be read gets the plain panel', async () => {
+    const backend = createMockBackend();
+    renderWithProviders(<ServerPreview invite={EMBER} card={cardOf(EMBER)} onClose={vi.fn()} onExpand={vi.fn()} />, {
+      ipc: (cmd, args) =>
+        cmd === 'server_site'
+          ? Promise.reject({ category: 'network', code: 'host_unreachable', message: 'x', fix: null, detail: null, params: { host: 'play.example.com' } })
+          : backend.handle(cmd, args),
+    });
+    const panel = await screen.findByRole('complementary', { name: 'Emberfall preview' });
+    await waitFor(() => expect(panel.querySelector('.server-preview-banner')).toBeNull());
+    expect(within(panel).queryByRole('button', { name: 'Open full site' })).toBeNull();
+    expect(within(panel).getByRole('button', { name: 'Play' })).toBeInTheDocument();
+  });
+
   it('shows the preview in Spanish', async () => {
     const { default: i18n } = await import('../../i18n');
     await i18n.changeLanguage('es');

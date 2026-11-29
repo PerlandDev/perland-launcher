@@ -2,7 +2,8 @@ import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isLauncherError } from '../../ipc/errors';
-import type { PublicServerCard as Card, PublicServerPage, ServerFacets, YourServersPage } from '../../ipc/schema';
+import type { FreeServerPage, PublicServerCard as Card, PublicServerPage, ServerFacets, YourServersPage } from '../../ipc/schema';
+import { freeListCard } from '../free-server/freeListCard';
 import { qk, useServersList, useUnfollow } from '../../state/queries';
 import { navigate, useRoute } from '../../state/route';
 import { Button } from '../../ui/Button';
@@ -36,6 +37,8 @@ export function ServersScreen() {
   // The select key the preview belongs to, so closing it gives that key its focus back.
   const origin = useRef<HTMLElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  // Opened with a preview already open (the Room's Back): the selected card's key takes the focus once it shows.
+  const restoring = useRef(preview !== null);
   const selection = useMemo<ServerSelection>(
     () => ({
       selected: preview,
@@ -43,12 +46,19 @@ export function ServersScreen() {
       select: (next, from) => {
         origin.current = from;
         setPicked(next);
+        restoring.current = false;
         navigate({ name: 'servers', preview: next.invite as string });
+      },
+      takeFocus: () => {
+        const take = restoring.current;
+        restoring.current = false;
+        return take;
       },
     }),
     [preview, panelId],
   );
   const close = () => {
+    restoring.current = false;
     const back = origin.current ?? root.current?.querySelector<HTMLElement>(`[${SELECT_ATTR}][aria-expanded='true']`) ?? null;
     navigate({ name: 'servers' });
     back?.focus();
@@ -93,8 +103,10 @@ export function ServersScreen() {
   );
 }
 
-/** The card for `invite` in the lists already loaded (Your servers first, then the public list's pages), if any. */
+/** The card for `invite` in the lists already loaded (the free server, Your servers, then the public list's pages), if any. */
 function cachedCard(qc: QueryClient, invite: string): Card | null {
+  const free = qc.getQueryData<FreeServerPage | null>(qk.freeServer)?.server;
+  if (free && free.invite === invite) return freeListCard(free);
   const yours = qc.getQueryData<YourServersPage | null>(qk.yourServers);
   const own = yours?.servers.find((c) => c.invite === invite);
   if (own) return own;

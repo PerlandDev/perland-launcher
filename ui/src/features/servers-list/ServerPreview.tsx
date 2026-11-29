@@ -22,6 +22,8 @@ import { StatusPill } from '../servers/StatusPill';
 import { categoryName, gameLine, listStatusWord } from './labels';
 import { JoinFromMinecraft } from './PublicServerCard';
 import { usePlay } from './usePlay';
+import { isFreeListCard } from '../free-server/freeListCard';
+import { usePlayFreeServer } from '../free-server/usePlayFreeServer';
 
 /** How long the banner takes to grow into the Room's header: three snapped steps, never a glide. */
 export const GROW_MS = 180;
@@ -58,7 +60,8 @@ export function ServerPreview({
   // Without the list's card, the invite's own preview says how the server is doing.
   const join = useJoinPreview(card ? '' : invite);
   const name = view?.name || card?.displayName || card?.name || join.data?.name || '';
-  const premium = view ? view.launcher : Boolean(card?.site?.launcher);
+  // While the site loads the card's flag shapes the panel; a site that can't be read gets the plain panel.
+  const premium = view ? view.launcher : !site.isError && Boolean(card?.site?.launcher);
   const [growing, setGrowing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const ref = useRef<HTMLElement>(null);
@@ -290,14 +293,15 @@ function NewsLines({ posts, labelledBy }: { posts: NewsPostView[]; labelledBy?: 
   );
 }
 
-/** Play: the card's own Play when the list has the card (it adds, follows and joins like the card's), else Add server. It
+/** Play: exactly the card's own Play when the list has the card (the free server's goes through `free_server_play`, any
+ *  other adds, follows and joins like the card's). Without the card the invite is added first, and the key says so. It
  *  stands raised and lights only under the pointer or keyboard focus, like the card's. */
 function PreviewPlay({ invite, card }: { invite: string; card: PublicServerCard | null }) {
   const { t } = useTranslation();
   if (!card) {
     return (
-      <Button size="lg" className="server-tile-play server-preview-play" onClick={() => navigate({ name: 'joinServer', invite })}>
-        {t('play.play')}
+      <Button size="lg" className="server-preview-add" onClick={() => navigate({ name: 'joinServer', invite })}>
+        {t('serverRoom.add')}
       </Button>
     );
   }
@@ -306,9 +310,10 @@ function PreviewPlay({ invite, card }: { invite: string; card: PublicServerCard 
 
 function CardPlay({ card }: { card: PublicServerCard }) {
   const { t } = useTranslation();
+  const free = usePlayFreeServer();
   // A Your servers card follows only when it is a followed one; the public list's always does.
   const follow = 'relation' in card ? card.relation === 'followed' : true;
-  const play = usePlay(card, follow);
+  const play = usePlay(card, follow, isFreeListCard(card) ? free.run : undefined);
   return (
     <Button
       size="lg"

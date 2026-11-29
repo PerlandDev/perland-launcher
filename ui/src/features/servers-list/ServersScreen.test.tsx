@@ -306,6 +306,40 @@ describe('ServersScreen', () => {
     expect(await names()).toEqual(shown);
   });
 
+  it("the free server's preview Play is the card's own: free_server_play, never the public join", async () => {
+    const { user, calls } = renderApp(<ServersScreen />, { perland: 'signedIn', free: 'has' });
+    const section = await screen.findByRole('region', { name: 'Your servers' });
+    const mine = (await within(section).findByRole('heading', { name: 'Weekend SMP' })).closest('article')!;
+    await user.click(within(mine).getByRole('button', { name: 'Weekend SMP' }));
+    const panel = await screen.findByRole('complementary', { name: 'Weekend SMP preview' });
+    await user.click(within(panel).getByRole('button', { name: 'Play' }));
+    await vi.waitFor(() => expect(routeSnapshot().name).toBe('home'));
+    expect(sent(calls, 'free_server_play')).toHaveLength(1);
+    expect(sent(calls, 'join_add')).toEqual([]);
+    expect(sent(calls, 'your_servers_follow')).toEqual([]);
+  });
+
+  it("Back from the Room reopens the free server's preview with its own Play, and focus is on its card", async () => {
+    navigate({ name: 'servers' });
+    const { user, calls } = renderApp(<App />, { perland: 'signedIn', free: 'has' });
+    const section = await screen.findByRole('region', { name: 'Your servers' });
+    const mine = (await within(section).findByRole('heading', { name: 'Weekend SMP' })).closest('article')!;
+    await user.click(within(mine).getByRole('button', { name: 'Weekend SMP' }));
+    const invite = (routeSnapshot() as { preview: string }).preview;
+    await screen.findByRole('complementary', { name: 'Weekend SMP preview' });
+    // The Room, as Open full site opens it (the free server has no site, so it is the plain page).
+    navigate({ name: 'server-room', invite, tab: 'home', from: 'servers' });
+    await screen.findByRole('heading', { name: 'Weekend SMP', level: 1 });
+    await user.click(screen.getAllByRole('button', { name: 'Servers' }).find((b) => b.getAttribute('aria-keyshortcuts') === 'Alt+ArrowLeft')!);
+    expect(routeSnapshot()).toEqual({ name: 'servers', preview: invite });
+    const panel = await screen.findByRole('complementary', { name: 'Weekend SMP preview' });
+    const select = await within(await screen.findByRole('region', { name: 'Your servers' })).findByRole('button', { name: 'Weekend SMP' });
+    await vi.waitFor(() => expect(document.activeElement).toBe(select));
+    await user.click(within(panel).getByRole('button', { name: 'Play' }));
+    await vi.waitFor(() => expect(sent(calls, 'free_server_play')).toHaveLength(1));
+    expect(sent(calls, 'join_add')).toEqual([]);
+  });
+
   it('shows the screen in Spanish', async () => {
     const { default: i18n } = await import('../../i18n');
     await i18n.changeLanguage('es');

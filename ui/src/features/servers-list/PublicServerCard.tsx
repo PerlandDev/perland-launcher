@@ -61,6 +61,11 @@ export function PublicServerCard({
   // On the Servers list a card with an invite selects itself: its name is the key, and a click on its face does the same.
   const selection = useCardSelection(card);
   const selectRef = useRef<HTMLButtonElement>(null);
+  const selected = selection?.selected ?? false;
+  const takeFocus = selection?.takeFocus;
+  useEffect(() => {
+    if (selected && takeFocus?.()) selectRef.current?.focus();
+  }, [selected, takeFocus]);
   const joinable = card.joinable && card.invite !== null;
   // News is asked for only while the card is on screen: the Engine allows 60 reads a minute per player, and a page holds up to 50 cards.
   const ref = useRef<HTMLElement>(null);

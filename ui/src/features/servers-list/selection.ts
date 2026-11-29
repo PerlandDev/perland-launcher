@@ -8,6 +8,9 @@ export interface ServerSelection {
   /** The preview panel's id, for the cards' `aria-controls`. */
   panelId: string;
   select(card: PublicServerCard, from: HTMLElement): void;
+  /** True once, for the selected card's key, when the list opened with a preview already open (back from the Room): that
+   *  key takes the focus, so a keyboard player is where they left. */
+  takeFocus(): boolean;
 }
 
 export const ServerSelectionContext = createContext<ServerSelection | null>(null);
@@ -20,6 +23,7 @@ export function useCardSelection(card: PublicServerCard) {
     selected: selection.selected === card.invite,
     panelId: selection.panelId,
     select: (from: HTMLElement) => selection.select(card, from),
+    takeFocus: selection.takeFocus,
   };
 }
 
