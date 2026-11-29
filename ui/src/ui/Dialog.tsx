@@ -12,6 +12,7 @@ export function Dialog({
   description,
   back,
   role,
+  dismissible = true,
 }: {
   open: boolean;
   onClose: () => void;
@@ -22,6 +23,9 @@ export function Dialog({
   back?: { label: string; onBack: () => void };
   /** `alertdialog` for one that asks a question and can't be put off. */
   role?: 'dialog' | 'alertdialog';
+  /** False for a question only an answer settles: Escape does nothing, and a close the browser forces anyway
+   *  (Chromium closes a modal on a second Escape even after `cancel` was prevented) opens it again. */
+  dismissible?: boolean;
   children?: ReactNode;
   /** The keys under the body; none when the body carries its own (a form step with its buttons). */
   actions?: ReactNode;
@@ -45,11 +49,17 @@ export function Dialog({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onClose={() => {
-        if (open) onClose();
+        if (!open) return;
+        if (!dismissible) {
+          const dialog = ref.current;
+          if (dialog && !dialog.open) dialog.showModal();
+          return;
+        }
+        onClose();
       }}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (dismissible) onClose();
       }}
     >
       {open && (

@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { renderApp, sent } from '../../test/backend';
 import { DataSharingDialog } from './DataSharingDialog';
@@ -20,17 +20,32 @@ function intercept(backend: ReturnType<typeof renderApp>['backend'], command: st
 
 const ask = { dataSharing: 'ask' } as const;
 
-it('asks with the changed line, and Escape does not close it', async () => {
+it('asks with the changed line, and refuses to be cancelled', async () => {
   const onAnswered = vi.fn();
-  const { user } = renderApp(<DataSharingDialog open onAnswered={onAnswered} />, ask);
-  expect(await screen.findByRole('alertdialog', { name: 'Help us make Perland better?' })).toBeInTheDocument();
+  renderApp(<DataSharingDialog open onAnswered={onAnswered} />, ask);
+  const dialog = await screen.findByRole('alertdialog', { name: 'Help us make Perland better?' });
   expect(screen.getByText(/We've changed how this works/)).toBeInTheDocument();
-  await user.keyboard('{Escape}');
-  expect(screen.getByRole('alertdialog', { name: 'Help us make Perland better?' })).toBeInTheDocument();
+  const cancel = new Event('cancel', { cancelable: true });
+  fireEvent(dialog, cancel);
+  expect(cancel.defaultPrevented).toBe(true);
+  expect(dialog).toHaveAttribute('open');
   expect(onAnswered).not.toHaveBeenCalled();
 });
 
-it('saves the answer and says so', async () => {
+it('opens again when the browser closes it anyway (a second Escape in Chromium)', async () => {
+  const onAnswered = vi.fn();
+  renderApp(<DataSharingDialog open onAnswered={onAnswered} />, ask);
+  const dialog = await screen.findByRole('alertdialog', { name: 'Help us make Perland better?' });
+  act(() => {
+    (dialog as HTMLDialogElement).close();
+  });
+  expect(dialog).toHaveAttribute('open');
+  expect(screen.getByRole('button', { name: 'Share anonymous data' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: "Don't share" })).toBeInTheDocument();
+  expect(onAnswered).not.toHaveBeenCalled();
+});
+
+it('saves the answer, then reports it answered', async () => {
   const onAnswered = vi.fn();
   const { user, calls } = renderApp(<DataSharingDialog open onAnswered={onAnswered} />, ask);
   await user.click(await screen.findByRole('button', { name: "Don't share" }));

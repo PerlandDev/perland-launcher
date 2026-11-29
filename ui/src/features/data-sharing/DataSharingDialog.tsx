@@ -19,7 +19,7 @@ export function DataSharingDialog({ open, onAnswered }: { open: boolean; onAnswe
   };
 
   return (
-    <Dialog open={open} role="alertdialog" title={t('dataSharing.title')} onClose={() => {}}>
+    <Dialog open={open} role="alertdialog" dismissible={false} title={t('dataSharing.title')} onClose={() => {}}>
       <div className="grid gap-4">
         <DataSharingChoice changed busy={!settings.data || save.isPending} onChoose={choose} />
         {save.isError && <ErrorCard error={save.error} />}

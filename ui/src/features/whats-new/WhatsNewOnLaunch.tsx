@@ -26,7 +26,7 @@ export function WhatsNewOnLaunch({
   notes = releaseNotesData,
   settleMs = SETTLE_MS,
 }: {
-  /** From the settings App already holds: a second reader here would refetch them behind App's own error screen. */
+  /** From the settings App already holds: reading them again here would refetch behind App's own error screen. The question's own reader is safe: App holds them fresh by then. */
   firstRunDone: boolean;
   anonymousData: DataSharing;
   notes?: ReleaseNotes;
