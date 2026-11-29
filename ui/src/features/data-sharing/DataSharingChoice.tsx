@@ -6,6 +6,7 @@ import { Button } from '../../ui/Button';
 
 /**
  * The body of the anonymous-data question: what is sent, why, what is removed, and two buttons of equal weight.
+ * While `busy` the buttons are aria-disabled, not disabled, so keyboard focus stays on the one pressed.
  * The caller renders the heading (`dataSharing.title`) and decides what an answer does.
  */
 export function DataSharingChoice({
@@ -32,10 +33,10 @@ export function DataSharingChoice({
         {t('dataSharing.whatIsSent')}
       </button>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Button size="lg" disabled={busy} onClick={() => onChoose('share')}>
+        <Button size="lg" aria-disabled={busy || undefined} onClick={() => !busy && onChoose('share')}>
           {t('dataSharing.share')}
         </Button>
-        <Button size="lg" disabled={busy} onClick={() => onChoose('dontShare')}>
+        <Button size="lg" aria-disabled={busy || undefined} onClick={() => !busy && onChoose('dontShare')}>
           {t('dataSharing.dontShare')}
         </Button>
       </div>

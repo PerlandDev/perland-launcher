@@ -3,6 +3,9 @@ import type { NoteGroup, ReleaseNotes } from '../../ipc/schema';
 /** When the "last seen" marker moves to the running version: at once, only when the dialog opens, or not at all. */
 export type Mark = 'now' | 'on-open' | 'never';
 
+/** Notes that were true when written but no longer are: the full list keeps them, a launch never opens them. */
+export const RETIRED_ON_LAUNCH: readonly string[] = ['anonymous-data'];
+
 const baseOf = (version: string) => version.replace(/-beta\.\d+$/, '');
 
 /** `YYYY.M.MICRO` or `YYYY.M.MICRO-beta.N` as numbers that sort (a stable after its betas); null for anything else. */
@@ -56,6 +59,7 @@ export function whatsNew({
     .map((group) => ({
       ...group,
       notes: group.notes.filter((note) => {
+        if (RETIRED_ON_LAUNCH.includes(note.id)) return false;
         const at = note.since === null ? -1 : notes.versions.indexOf(note.since);
         if (at === -1 || at > runningAt) return false;
         // No marker, or one from a release these notes never heard of: the running version's own notes.

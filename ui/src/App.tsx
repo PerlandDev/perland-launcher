@@ -206,7 +206,7 @@ export default function App() {
       <SignInPrompt />
       <TrustDialog />
       <CloseGuard />
-      {settings.data !== undefined && <WhatsNewOnLaunch firstRunDone={settings.data.firstRunDone} />}
+      {settings.data !== undefined && <WhatsNewOnLaunch firstRunDone={settings.data.firstRunDone} anonymousData={settings.data.anonymousData} />}
     </>
   );
 }

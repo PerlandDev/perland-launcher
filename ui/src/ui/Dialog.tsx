@@ -11,6 +11,7 @@ export function Dialog({
   actions,
   description,
   back,
+  role,
 }: {
   open: boolean;
   onClose: () => void;
@@ -19,6 +20,8 @@ export function Dialog({
   description?: string;
   /** A step this dialog came from: a back key leads the title, like a screen's. */
   back?: { label: string; onBack: () => void };
+  /** `alertdialog` for one that asks a question and can't be put off. */
+  role?: 'dialog' | 'alertdialog';
   children?: ReactNode;
   /** The keys under the body; none when the body carries its own (a form step with its buttons). */
   actions?: ReactNode;
@@ -38,6 +41,7 @@ export function Dialog({
     <dialog
       ref={ref}
       className="dialog"
+      role={role}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onClose={() => {
