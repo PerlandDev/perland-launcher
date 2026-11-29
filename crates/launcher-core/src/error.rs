@@ -111,6 +111,9 @@ error_codes! {
     // skins
     SkinInvalid, SkinNotFound, SkinRejected, SkinOfflineAccount, SkinVersionNotFound,
     SkinCatalogUnavailable,
+    // server stores
+    StoreCheckoutUrlRefused, StorePackageUnavailable, StoreNotSelling, StoreAlreadySubscribed,
+    MinecraftNameNotFound,
     // anything unexpected
     Internal,
 }

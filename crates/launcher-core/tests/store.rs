@@ -1,11 +1,12 @@
 //! A server's public store against a wiremock Engine. Fake tokens and ids only.
 use launcher_core::{
     invite::{InviteClient, InviteLink},
+    store::{checkout_url_allowed, ReceiptStatus, ReportReason},
     ErrorCode,
 };
 use serde_json::{json, Value};
 use wiremock::{
-    matchers::{method, path},
+    matchers::{body_json, header, method, path},
     Mock, MockServer, ResponseTemplate,
 };
 
@@ -213,4 +214,197 @@ fn list_entries_carry_the_site_flag_when_sent() {
     let without: launcher_core::public_list::PublicServer =
         serde_json::from_value(json!({ "token": "t" })).unwrap();
     assert!(without.site.is_none());
+}
+
+const CHECKOUT: &str = "/api/v1/invites/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/store/checkout";
+const REPORT: &str = "/api/v1/invites/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/store/report";
+const RECEIPT: &str =
+    "/api/v1/invites/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/store/receipts/rcpt-secret";
+
+async fn mount_post(server: &MockServer, route: &str, template: ResponseTemplate) {
+    Mock::given(method("POST"))
+        .and(path(route))
+        .respond_with(template)
+        .mount(server)
+        .await;
+}
+
+#[tokio::test]
+async fn checkout_sends_return_to_launcher_and_bearer() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    Mock::given(method("POST"))
+        .and(path(CHECKOUT))
+        .and(header("Authorization", "Bearer plt_x"))
+        .and(body_json(
+            json!({"packageId":"blaze","minecraftName":"Steve","returnTo":"launcher"}),
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(envelope(
+            json!({"url":"https://checkout.stripe.com/c/pay/abc","receipt":"rcpt-secret"}),
+        )))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let checkout = invites()
+        .store_checkout(&link(&server), "blaze", "Steve", Some("plt_x"))
+        .await
+        .unwrap();
+    assert_eq!(checkout.url.host_str(), Some("checkout.stripe.com"));
+    assert_eq!(checkout.receipt.expose(), "rcpt-secret");
+}
+
+#[tokio::test]
+async fn refuses_non_stripe_checkout_url() {
+    for url in [
+        "https://evil.example/pay",
+        "http://checkout.stripe.com/c/pay/abc",
+        "https://checkout.stripe.com:8443/c",
+        "https://u:p@checkout.stripe.com/c",
+        "https://checkout.stripe.com.evil.example/c",
+    ] {
+        let server = MockServer::start().await;
+        mount_config(&server).await;
+        mount_post(
+            &server,
+            CHECKOUT,
+            ResponseTemplate::new(200).set_body_json(envelope(json!({"url": url, "receipt": "r"}))),
+        )
+        .await;
+        let err = invites()
+            .store_checkout(&link(&server), "blaze", "Steve", None)
+            .await
+            .unwrap_err();
+        assert_eq!(err.code, ErrorCode::StoreCheckoutUrlRefused, "{url}");
+    }
+    assert!(checkout_url_allowed(
+        &"https://checkout.stripe.com/c/pay/x".parse().unwrap()
+    ));
+}
+
+#[tokio::test]
+async fn maps_409_codes() {
+    for (code, want) in [
+        (
+            "store_package_unavailable",
+            ErrorCode::StorePackageUnavailable,
+        ),
+        (
+            "store_already_subscribed",
+            ErrorCode::StoreAlreadySubscribed,
+        ),
+        ("store_account_restricted", ErrorCode::StoreNotSelling),
+        ("store_not_connected", ErrorCode::StoreNotSelling),
+    ] {
+        let server = MockServer::start().await;
+        mount_config(&server).await;
+        mount_post(
+            &server,
+            CHECKOUT,
+            ResponseTemplate::new(409).set_body_json(json!({"success":false,"data":{"code":code}})),
+        )
+        .await;
+        let err = invites()
+            .store_checkout(&link(&server), "blaze", "Steve", None)
+            .await
+            .unwrap_err();
+        assert_eq!(err.code, want, "{code}");
+    }
+}
+
+#[tokio::test]
+async fn maps_minecraft_name_not_found() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount_post(
+        &server,
+        CHECKOUT,
+        ResponseTemplate::new(400)
+            .set_body_json(json!({"success":false,"data":{"code":"minecraft_name_not_found"}})),
+    )
+    .await;
+    let err = invites()
+        .store_checkout(&link(&server), "blaze", "Nobody", None)
+        .await
+        .unwrap_err();
+    assert_eq!(err.code, ErrorCode::MinecraftNameNotFound);
+}
+
+#[tokio::test]
+async fn receipt_paid_with_deliveries() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount(
+        &server,
+        RECEIPT,
+        ResponseTemplate::new(200).set_body_json(envelope(json!({
+            "packageName":"Blaze","playerName":"Steve","status":"paid",
+            "deliveries":{"pending":0,"done":3,"failed":0}
+        }))),
+    )
+    .await;
+    let r = invites()
+        .store_receipt(&link(&server), "rcpt-secret")
+        .await
+        .unwrap();
+    assert_eq!(r.status, ReceiptStatus::Paid);
+    assert_eq!(r.deliveries.done, 3);
+    assert_eq!(r.package_name, "Blaze");
+}
+
+#[tokio::test]
+async fn receipt_unknown_status_is_unknown() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount(
+        &server,
+        RECEIPT,
+        ResponseTemplate::new(200).set_body_json(envelope(json!({
+            "packageName":"Blaze","playerName":"Steve","status":"mystery"
+        }))),
+    )
+    .await;
+    let r = invites()
+        .store_receipt(&link(&server), "rcpt-secret")
+        .await
+        .unwrap();
+    assert_eq!(r.status, ReceiptStatus::Unknown);
+    assert_eq!(r.deliveries.pending, 0);
+}
+
+#[tokio::test]
+async fn report_posts_reason_and_source() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    Mock::given(method("POST"))
+        .and(path(REPORT))
+        .and(body_json(
+            json!({"reason":"scam","note":"took my money","source":"launcher"}),
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(envelope(json!({"ok":true}))))
+        .expect(1)
+        .mount(&server)
+        .await;
+    invites()
+        .store_report(&link(&server), ReportReason::Scam, "took my money")
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn receipt_token_not_in_debug() {
+    let server = MockServer::start().await;
+    mount_config(&server).await;
+    mount_post(
+        &server,
+        CHECKOUT,
+        ResponseTemplate::new(200).set_body_json(envelope(
+            json!({"url":"https://checkout.stripe.com/c/pay/abc","receipt":"rcpt-secret"}),
+        )),
+    )
+    .await;
+    let checkout = invites()
+        .store_checkout(&link(&server), "blaze", "Steve", None)
+        .await
+        .unwrap();
+    assert!(!format!("{checkout:?}").contains("rcpt-secret"));
 }

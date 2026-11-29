@@ -6,12 +6,13 @@
 //! A store is a bonus, never a blocker: "no store here" (a 404, or a 503 such as
 //! `stores_not_configured`) is `Ok(None)`.
 
-use std::collections::HashMap;
+use std::{collections::HashMap, fmt};
 
-use serde::Deserialize;
+use reqwest::Url;
+use serde::{Deserialize, Serialize};
 
 use crate::{
-    error::Result,
+    error::{ErrorCode, LauncherError, Result},
     http::read_capped,
     invite::{
         client::{host_of, host_trouble, rate_limited, request_failed, unexpected},
@@ -104,6 +105,14 @@ struct Envelope {
     data: Option<PublicStore>,
 }
 
+fn gone_store(host: &str) -> LauncherError {
+    store_error(
+        ErrorCode::StoreNotSelling,
+        "This store isn't available.",
+        host,
+    )
+}
+
 /// An image id is a short slug, so it is safe in a path.
 fn is_image_id(id: &str) -> bool {
     !id.is_empty()
@@ -121,7 +130,291 @@ fn is_image(body: &[u8]) -> bool {
         || (body.len() >= 12 && &body[..4] == b"RIFF" && &body[8..12] == b"WEBP")
 }
 
+/// A value that never prints: `Debug` shows `***`.
+#[derive(Clone, PartialEq, Eq)]
+pub struct Secret<T>(T);
+
+impl<T> Secret<T> {
+    pub fn new(value: T) -> Self {
+        Self(value)
+    }
+    pub fn expose(&self) -> &T {
+        &self.0
+    }
+}
+
+impl<T> fmt::Debug for Secret<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("***")
+    }
+}
+
+/// Where the player pays and the receipt token that follows the payment.
+#[derive(Clone, Debug)]
+pub struct Checkout {
+    pub url: Url,
+    pub receipt: Secret<String>,
+}
+
+/// Only Stripe's hosted checkout opens: https, exactly `checkout.stripe.com`, no port, no
+/// user info.
+pub fn checkout_url_allowed(u: &Url) -> bool {
+    u.scheme() == "https"
+        && u.host_str() == Some("checkout.stripe.com")
+        && u.port().is_none()
+        && u.username().is_empty()
+        && u.password().is_none()
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum ReceiptStatus {
+    Pending,
+    Paid,
+    Failed,
+    Refunded,
+    #[default]
+    Unknown,
+}
+
+impl<'de> Deserialize<'de> for ReceiptStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let raw = String::deserialize(d).unwrap_or_default();
+        Ok(match raw.as_str() {
+            "pending" => Self::Pending,
+            "paid" => Self::Paid,
+            "failed" => Self::Failed,
+            "refunded" => Self::Refunded,
+            _ => Self::Unknown,
+        })
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
+#[serde(default)]
+pub struct Deliveries {
+    pub pending: u32,
+    pub done: u32,
+    pub failed: u32,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Receipt {
+    pub package_name: String,
+    pub player_name: String,
+    pub status: ReceiptStatus,
+    pub deliveries: Deliveries,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReportReason {
+    PayToWin,
+    Scam,
+    Inappropriate,
+    Other,
+}
+
+#[derive(Deserialize)]
+struct CheckoutData {
+    url: String,
+    receipt: String,
+}
+
+#[derive(Deserialize)]
+struct Wrapped<T> {
+    data: Option<T>,
+}
+
+#[derive(Deserialize)]
+struct ErrorBody {
+    data: Option<ErrorCodeData>,
+    error: Option<ErrorCodeData>,
+}
+
+#[derive(Deserialize)]
+struct ErrorCodeData {
+    code: Option<String>,
+}
+
+/// The engine's `data.code` (or `error.code`) of a refused answer, read from a capped body.
+async fn refusal_code(response: reqwest::Response) -> Option<String> {
+    let body = read_capped(response, 16 << 10).await.ok().flatten()?;
+    let parsed: ErrorBody = serde_json::from_slice(&body).ok()?;
+    parsed
+        .data
+        .and_then(|d| d.code)
+        .or_else(|| parsed.error.and_then(|e| e.code))
+}
+
+fn store_error(code: ErrorCode, message: &str, host: &str) -> LauncherError {
+    LauncherError::network(code, message).with_param("host", host)
+}
+
 impl InviteClient {
+    /// Opens a checkout for a package. The device token, when there is one, records the buyer.
+    /// The returned URL is only ever Stripe's hosted page (`store_checkout_url_refused`
+    /// otherwise).
+    pub async fn store_checkout(
+        &self,
+        link: &InviteLink,
+        package_id: &str,
+        minecraft_name: &str,
+        device_token: Option<&str>,
+    ) -> Result<Checkout> {
+        let engine = self.engine_for(link).await?;
+        let host = host_of(&engine);
+        let mut request = self
+            .http()
+            .post(invite_route(&engine, link, "/store/checkout"))
+            .timeout(self.timing().request_timeout)
+            .json(&serde_json::json!({
+                "packageId": package_id,
+                "minecraftName": minecraft_name,
+                "returnTo": "launcher",
+            }));
+        if let Some(token) = device_token {
+            request = request.bearer_auth(token);
+        }
+        let response = request.send().await.map_err(|e| request_failed(&host, e))?;
+        let status = response.status().as_u16();
+        match status {
+            200..=299 => {}
+            429 => return Err(rate_limited(&host)),
+            400 | 409 | 404 => {
+                let code = refusal_code(response).await;
+                return Err(match code.as_deref() {
+                    Some("minecraft_name_not_found") => store_error(
+                        ErrorCode::MinecraftNameNotFound,
+                        "That Minecraft name wasn't found.",
+                        &host,
+                    ),
+                    Some("store_package_unavailable") => store_error(
+                        ErrorCode::StorePackageUnavailable,
+                        "That package isn't for sale anymore.",
+                        &host,
+                    ),
+                    Some("store_already_subscribed") => store_error(
+                        ErrorCode::StoreAlreadySubscribed,
+                        "You already have this subscription.",
+                        &host,
+                    ),
+                    Some("store_account_restricted" | "store_not_connected") => store_error(
+                        ErrorCode::StoreNotSelling,
+                        "This store isn't selling right now.",
+                        &host,
+                    ),
+                    _ if status == 404 => gone_store(&host),
+                    _ => unexpected(&host, "the checkout was refused"),
+                });
+            }
+            503 => {
+                return Err(store_error(
+                    ErrorCode::StoreNotSelling,
+                    "This store isn't selling right now.",
+                    &host,
+                ))
+            }
+            s => return Err(host_trouble(&host, s)),
+        }
+        let body = read_capped(response, 64 << 10)
+            .await
+            .map_err(|e| request_failed(&host, e))?
+            .ok_or_else(|| unexpected(&host, "the checkout answer is too large"))?;
+        let data: CheckoutData = serde_json::from_slice::<Wrapped<CheckoutData>>(&body)
+            .ok()
+            .and_then(|w| w.data)
+            .ok_or_else(|| unexpected(&host, "the checkout answer isn't valid"))?;
+        let url = Url::parse(&data.url)
+            .ok()
+            .filter(checkout_url_allowed)
+            .ok_or_else(|| {
+                store_error(
+                    ErrorCode::StoreCheckoutUrlRefused,
+                    "The payment page isn't one the launcher will open.",
+                    &host,
+                )
+            })?;
+        if data.receipt.is_empty() {
+            return Err(unexpected(&host, "the checkout has no receipt"));
+        }
+        Ok(Checkout {
+            url,
+            receipt: Secret::new(data.receipt),
+        })
+    }
+
+    /// The receipt of a checkout: status and how many deliveries ran. An unknown token is
+    /// `invite_gone`.
+    pub async fn store_receipt(&self, link: &InviteLink, receipt: &str) -> Result<Receipt> {
+        let engine = self.engine_for(link).await?;
+        let host = host_of(&engine);
+        // The token is a URL-safe slug; anything else asks nobody.
+        if receipt.is_empty()
+            || receipt.len() > 128
+            || !receipt
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+        {
+            return Err(unexpected(&host, "the receipt token isn't valid"));
+        }
+        let response = self
+            .http()
+            .get(invite_route(
+                &engine,
+                link,
+                &format!("/store/receipts/{receipt}"),
+            ))
+            .timeout(self.timing().request_timeout)
+            .send()
+            .await
+            .map_err(|e| request_failed(&host, e))?;
+        match response.status().as_u16() {
+            200..=299 => {}
+            404 => return Err(gone_store(&host)),
+            429 => return Err(rate_limited(&host)),
+            s => return Err(host_trouble(&host, s)),
+        }
+        let body = read_capped(response, 64 << 10)
+            .await
+            .map_err(|e| request_failed(&host, e))?
+            .ok_or_else(|| unexpected(&host, "the receipt is too large"))?;
+        serde_json::from_slice::<Wrapped<Receipt>>(&body)
+            .ok()
+            .and_then(|w| w.data)
+            .ok_or_else(|| unexpected(&host, "the receipt isn't valid"))
+    }
+
+    /// Reports the store to Perland's staff.
+    pub async fn store_report(
+        &self,
+        link: &InviteLink,
+        reason: ReportReason,
+        note: &str,
+    ) -> Result<()> {
+        let engine = self.engine_for(link).await?;
+        let host = host_of(&engine);
+        let response = self
+            .http()
+            .post(invite_route(&engine, link, "/store/report"))
+            .timeout(self.timing().request_timeout)
+            .json(&serde_json::json!({
+                "reason": reason,
+                "note": note,
+                "source": "launcher",
+            }))
+            .send()
+            .await
+            .map_err(|e| request_failed(&host, e))?;
+        match response.status().as_u16() {
+            200..=299 => Ok(()),
+            404 => Err(gone_store(&host)),
+            429 => Err(rate_limited(&host)),
+            400 => Err(unexpected(&host, "the report was refused")),
+            s => Err(host_trouble(&host, s)),
+        }
+    }
+
     /// The server's public store, or `None` when it has none (404, or a 503 such as
     /// `stores_not_configured`). A 429 is `invite_rate_limited`.
     pub async fn public_store(&self, link: &InviteLink) -> Result<Option<PublicStore>> {
