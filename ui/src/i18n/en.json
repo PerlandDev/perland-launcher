@@ -687,7 +687,7 @@
     "privacy": {
       "title": "Privacy",
       "share": "Share anonymous data",
-      "shareHint": "Sends error reports and usage counts that help us fix the launcher. Nothing in them says who you are.",
+      "shareHint": "Error reports and usage counts help us fix problems sooner. They never say who you are.",
       "whatIsSent": "What is sent"
     }
   },
@@ -752,10 +752,19 @@
     "saved": "Saved. Your friends open it in Perland Launcher.",
     "show": "Show in folder"
   },
+  "dataSharing": {
+    "title": "Help us make Perland better?",
+    "changed": "We've changed how this works: the launcher now shares anonymous data only if you say yes. Until you choose, nothing is sent.",
+    "why": "When something goes wrong on your computer, we usually never find out. If you share anonymous data, the launcher sends us error reports and a few usage counts, like how many games were started. That helps us find and fix problems sooner, and see which features people actually use.",
+    "removed": "Before anything leaves your computer, the launcher removes names, accounts, addresses and file paths, and there's no ID that could lead back to you. Our server keeps only totals.",
+    "choice": "It's up to you, and the launcher works the same either way. You can change your mind anytime in Settings → Privacy.",
+    "whatIsSent": "See everything that's sent",
+    "share": "Share anonymous data",
+    "dontShare": "Don't share"
+  },
   "firstRun": {
     "welcomeTitle": "Welcome to Perland",
     "welcomeBody": "A free launcher for Minecraft, ready in a few clicks.",
-    "privacy": "The launcher shares anonymous error reports and usage counts. You can turn this off in Settings.",
     "start": "Let's go",
     "languageTitle": "Pick your language",
     "accountTitle": "Who's playing?",

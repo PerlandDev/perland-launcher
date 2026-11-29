@@ -216,7 +216,7 @@ it("the privacy switch records share or don't share, and shows ask as off", asyn
   const privacy = await screen.findByRole('region', { name: 'Privacy' });
   const share = within(privacy).getByRole('switch', { name: 'Share anonymous data' });
   expect(share).not.toBeChecked();
-  expect(within(privacy).getByText(/Nothing in them says who you are\./)).toBeInTheDocument();
+  expect(within(privacy).getByText(/They never say who you are\./)).toBeInTheDocument();
   await user.click(share);
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { anonymousData: 'share' } }));
   await waitFor(() => expect(share).toBeChecked());

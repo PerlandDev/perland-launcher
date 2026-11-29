@@ -687,7 +687,7 @@
     "privacy": {
       "title": "Privacidad",
       "share": "Compartir datos anónimos",
-      "shareHint": "Envía informes de errores y conteos de uso que nos ayudan a arreglar el launcher. Nada en ellos dice quién eres.",
+      "shareHint": "Los informes de errores y los conteos de uso nos ayudan a arreglar problemas antes. Nunca dicen quién eres.",
       "whatIsSent": "Qué se envía"
     }
   },
@@ -752,10 +752,19 @@
     "saved": "Listo. Tus amigos lo abren en Perland Launcher.",
     "show": "Mostrar en la carpeta"
   },
+  "dataSharing": {
+    "title": "¿Nos ayudas a mejorar Perland?",
+    "changed": "Cambiamos cómo funciona esto: ahora el launcher comparte datos anónimos solo si tú dices que sí. Hasta que elijas, no se envía nada.",
+    "why": "Cuando algo falla en tu computadora, casi nunca nos enteramos. Si compartes datos anónimos, el launcher nos envía informes de errores y algunos conteos de uso, como cuántas partidas se iniciaron. Así encontramos y arreglamos problemas antes, y vemos qué funciones se usan de verdad.",
+    "removed": "Antes de que algo salga de tu computadora, el launcher quita nombres, cuentas, direcciones y rutas de archivos, y no hay ningún ID que pueda llevar hasta ti. Nuestro servidor guarda solo totales.",
+    "choice": "Tú decides, y el launcher funciona igual de cualquier forma. Puedes cambiar de opinión cuando quieras en Configuración → Privacidad.",
+    "whatIsSent": "Ver todo lo que se envía",
+    "share": "Compartir datos anónimos",
+    "dontShare": "No compartir"
+  },
   "firstRun": {
     "welcomeTitle": "Te damos la bienvenida a Perland",
     "welcomeBody": "Un launcher gratis para Minecraft, listo en unos clics.",
-    "privacy": "El launcher comparte informes de errores y conteos de uso anónimos. Puedes desactivarlo en Configuración.",
     "start": "Empezar",
     "languageTitle": "Elige tu idioma",
     "accountTitle": "¿Quién va a jugar?",

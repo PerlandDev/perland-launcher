@@ -21,10 +21,17 @@ function intercept(backend: ReturnType<typeof renderApp>['backend'], command: st
   return control;
 }
 
+/** Answer the anonymous-data step (in either language); `dontShare` unless a test cares. */
+async function passSharing(user: ReturnType<typeof renderApp>['user'], answer: 'share' | 'dontShare' = 'dontShare') {
+  const name = answer === 'share' ? /^(Share anonymous data|Compartir datos anónimos)$/ : /^(Don't share|No compartir)$/;
+  await user.click(await screen.findByRole('button', { name }));
+}
+
 it('walks a new player from welcome to their first instance', async () => {
   const { user, calls } = renderApp(<FirstRun />, { firstRun: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'Español' }));
+  await passSharing(user);
   expect(await screen.findByRole('heading', { name: '¿Quién va a jugar?' })).toBeInTheDocument();
   await user.type(screen.getByRole('textbox', { name: 'Nombre de jugador' }), 'Steve');
   await user.click(screen.getByRole('button', { name: 'Continuar' }));
@@ -42,6 +49,7 @@ it('asks a beta build to sign in with Microsoft, with no name field', async () =
   const { user } = renderApp(<FirstRun />, { firstRun: true, beta: true, offlineLocked: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   expect(await screen.findByRole('button', { name: 'Sign in with Microsoft' })).toBeInTheDocument();
   expect(screen.getByText('You need a Microsoft account that owns Minecraft: Java Edition.')).toBeInTheDocument();
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
@@ -52,6 +60,7 @@ it('offers Microsoft sign-in first, then the offline name, when offline accounts
   const { user } = renderApp(<FirstRun />, { firstRun: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   const microsoft = await screen.findByRole('button', { name: 'Sign in with Microsoft' });
   const offline = screen.getByRole('region', { name: 'Or play offline' });
   const name = within(offline).getByRole('textbox', { name: 'Player name' });
@@ -67,6 +76,7 @@ it('goes on to the first instance after a Microsoft sign-in when offline account
   const { user, calls } = renderApp(<FirstRun />, { firstRun: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'Español' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Iniciar sesión con Microsoft' }));
   expect(await screen.findByRole('heading', { name: 'Tu primera instancia' }, { timeout: 4000 })).toBeInTheDocument();
   expect(sent(calls, 'account_sign_in_microsoft')).toEqual([{ language: 'es' }]);
@@ -77,6 +87,7 @@ it('lets a beta build skip the sign-in to the first instance', async () => {
   const { user, calls } = renderApp(<FirstRun />, { firstRun: true, beta: true, offlineLocked: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Skip for now' }));
   expect(await screen.findByRole('heading', { name: 'Your first instance' })).toBeInTheDocument();
   expect(sent(calls, 'account_sign_in_microsoft')).toHaveLength(0);
@@ -86,6 +97,7 @@ it('goes on to the first instance once the Microsoft sign-in is done', async () 
   const { user, calls } = renderApp(<FirstRun />, { firstRun: true, beta: true, offlineLocked: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Sign in with Microsoft' }));
   expect(await screen.findByRole('heading', { name: 'Your first instance' }, { timeout: 4000 })).toBeInTheDocument();
   expect(sent(calls, 'account_sign_in_microsoft')).toEqual([{ language: 'en' }]);
@@ -103,6 +115,8 @@ it('leaves focus alone on the first screen and moves it to each new step heading
   await user.click(start);
   expect(screen.getByRole('heading', { name: 'Pick your language' })).toHaveFocus();
   await user.click(screen.getByRole('button', { name: 'English' }));
+  expect(await screen.findByRole('heading', { name: 'Help us make Perland better?' })).toHaveFocus();
+  await passSharing(user);
   expect(await screen.findByRole('heading', { name: "Who's playing?" })).toHaveFocus();
 });
 
@@ -110,6 +124,7 @@ it('announces an invalid name by moving focus to the field and sends nothing', a
   const { user, calls } = renderApp(<FirstRun />, { firstRun: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   const input = await screen.findByRole('textbox', { name: 'Player name' });
   await user.type(input, 'no spaces!');
   await user.click(screen.getByRole('button', { name: 'Continue' }));
@@ -124,6 +139,7 @@ it('says why a failed add failed, then sends one add for a double click on Conti
   const add = intercept(backend, 'account_add_offline');
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.type(await screen.findByRole('textbox', { name: 'Player name' }), 'Notch');
   add.mode = 'fail';
   await user.click(screen.getByRole('button', { name: 'Continue' }));
@@ -146,6 +162,7 @@ it('shows neither form nor locked copy while it is unknown whether offline accou
     void qc.resetQueries({ queryKey: ['appInfo'] }); // parked, so the answer never arrives
   });
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   expect(await screen.findByRole('heading', { name: "Who's playing?" })).toBeInTheDocument();
   expect(screen.getByText('Loading…')).toBeInTheDocument();
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
@@ -160,6 +177,7 @@ it('offers Try again when the build info fails to load', async () => {
   info.mode = 'fail';
   await act(async () => qc.resetQueries({ queryKey: ['appInfo'] }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   expect(await screen.findByRole('alert')).toHaveTextContent(diskIo);
   expect(screen.queryByRole('button', { name: 'Sign in with Microsoft' })).not.toBeInTheDocument();
   info.mode = 'pass';
@@ -173,6 +191,7 @@ it('never creates a second instance when saving the settings has to be retried',
   const save = intercept(backend, 'settings_set');
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Skip for now' }));
   const finish = await screen.findByRole('button', { name: 'Start playing' });
   await vi.waitFor(() => expect(finish).toBeEnabled());
@@ -186,7 +205,7 @@ it('never creates a second instance when saving the settings has to be retried',
   await user.click(screen.getByRole('button', { name: 'Start playing' }));
   await waitFor(() => expect(routeSnapshot()).toMatchObject({ name: 'home', id: 'minecraft-26-3' }));
   expect(sent(calls, 'instance_create')).toHaveLength(1);
-  expect(sent(calls, 'settings_set')).toHaveLength(2);
+  expect(sent(calls, 'settings_set')).toHaveLength(3); // the answer, the failed finish, the retry
 });
 
 it('sends one create for a double click on the finish button and keeps its focus', async () => {
@@ -194,6 +213,7 @@ it('sends one create for a double click on the finish button and keeps its focus
   const create = intercept(backend, 'instance_create');
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Skip for now' }));
   const finish = await screen.findByRole('button', { name: 'Start playing' });
   await vi.waitFor(() => expect(finish).toBeEnabled());
@@ -220,6 +240,7 @@ it('offers Try again on the instance step when the version list fails, without p
   await act(async () => qc.resetQueries({ queryKey: ['catalog', 'minecraft'] }));
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Skip for now' }));
   expect(await screen.findByRole('alert')).toHaveTextContent(diskIo);
   expect(screen.getAllByRole('alert')).toHaveLength(1);
@@ -235,6 +256,7 @@ it('shows one error card, not two, when the version list fails while picking a v
   const { user, backend, qc } = renderApp(<FirstRun />, { firstRun: true, release: true, offlineLocked: true });
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'English' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Skip for now' }));
   await user.click(await screen.findByRole('button', { name: 'Pick a version' }));
   intercept(backend, 'catalog_minecraft').mode = 'fail';
@@ -260,6 +282,7 @@ async function toInstanceStep(rendered: ReturnType<typeof renderApp>) {
   const { user } = rendered;
   await user.click(await screen.findByRole('button', { name: "Let's go" }));
   await user.click(screen.getByRole('button', { name: 'Español' }));
+  await passSharing(user);
   await user.click(await screen.findByRole('button', { name: 'Omitir por ahora' }));
   return screen.findByRole('button', { name: 'Explorar modpacks' });
 }
@@ -272,7 +295,7 @@ it('finishes first run for a community modpack without creating an instance', as
   await user.click(browse);
   await vi.waitFor(() => expect(routeSnapshot()).toEqual({ name: 'browse', kind: 'modpack' }));
   expect(sent(calls, 'instance_create')).toHaveLength(0);
-  expect(sent(calls, 'settings_set')).toHaveLength(1);
+  expect(sent(calls, 'settings_set')).toHaveLength(2);
   expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { firstRunDone: true, language: 'es' } });
 });
 
@@ -283,7 +306,7 @@ it('saves the settings once for a double click on Browse modpacks', async () => 
   const browse = await toInstanceStep(rendered);
   save.mode = 'hold';
   await user.dblClick(browse);
-  expect(sent(calls, 'settings_set')).toHaveLength(1);
+  expect(sent(calls, 'settings_set')).toHaveLength(2); // the answer, then one finish
   await act(async () => save.release());
   await waitFor(() => expect(routeSnapshot()).toEqual({ name: 'browse', kind: 'modpack' }));
   expect(sent(calls, 'instance_create')).toHaveLength(0);
@@ -301,7 +324,7 @@ it('keeps first run open and shows why when saving fails on the way to Browse', 
   save.mode = 'pass';
   await user.click(screen.getByRole('button', { name: 'Explorar modpacks' }));
   await waitFor(() => expect(routeSnapshot()).toEqual({ name: 'browse', kind: 'modpack' }));
-  expect(sent(calls, 'settings_set')).toHaveLength(2);
+  expect(sent(calls, 'settings_set')).toHaveLength(3);
 });
 
 it('opens Browse in the app shell once first run is done', async () => {
@@ -313,15 +336,62 @@ it('opens Browse in the app shell once first run is done', async () => {
   expect(screen.queryByRole('heading', { name: 'Tu primera instancia' })).not.toBeInTheDocument();
 });
 
-it('says on the welcome step that anonymous data is shared, with the link to what is sent', async () => {
+const lastSave = (calls: [string, unknown][]) => sent(calls, 'settings_set').at(-1);
+
+it('asks about anonymous data right after the language, and saves the answer at once', async () => {
   const { user, calls } = renderApp(<FirstRun />, { firstRun: true });
-  expect(
-    await screen.findByText(/The launcher shares anonymous error reports and usage counts\. You can turn this off in Settings\./),
-  ).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'What is sent' }));
-  await waitFor(() =>
-    expect(sent(calls, 'plugin:opener|open_url')).toEqual([
-      expect.objectContaining({ url: 'https://github.com/PerlandDev/perland-launcher#what-the-launcher-sends' }),
-    ]),
-  );
+  await user.click(await screen.findByRole('button', { name: "Let's go" }));
+  await user.click(screen.getByRole('button', { name: 'English' }));
+  expect(await screen.findByRole('heading', { name: 'Help us make Perland better?' })).toBeInTheDocument();
+  expect(screen.getByText('Step 3 of 5')).toBeInTheDocument();
+  expect(sent(calls, 'settings_set')).toHaveLength(0);
+  await user.click(screen.getByRole('button', { name: 'Share anonymous data' }));
+  expect(await screen.findByRole('heading', { name: "Who's playing?" })).toBeInTheDocument();
+  expect(sent(calls, 'settings_set')).toEqual([{ settings: expect.objectContaining({ anonymousData: 'share', firstRunDone: false }) }]);
+});
+
+it.each([['finishes with the newest Minecraft', 'Start playing'], ['browses modpacks', 'Browse modpacks']])(
+  'keeps the answer through to the end when it %s',
+  async (_name, label) => {
+    const { user, calls } = renderApp(<FirstRun />, { firstRun: true, release: true, offlineLocked: true });
+    await user.click(await screen.findByRole('button', { name: "Let's go" }));
+    await user.click(screen.getByRole('button', { name: 'English' }));
+    await passSharing(user, 'share');
+    await user.click(await screen.findByRole('button', { name: 'Skip for now' }));
+    const end = await screen.findByRole('button', { name: label });
+    await vi.waitFor(() => expect(end).toBeEnabled());
+    await user.click(end);
+    await vi.waitFor(() => expect(routeSnapshot().name).not.toBe('firstRun'));
+    expect(lastSave(calls)).toMatchObject({ settings: { firstRunDone: true, anonymousData: 'share' } });
+  },
+);
+
+it('stays on the question and shows why when saving the answer fails', async () => {
+  const { user, backend } = renderApp(<FirstRun />, { firstRun: true });
+  const save = intercept(backend, 'settings_set');
+  await user.click(await screen.findByRole('button', { name: "Let's go" }));
+  await user.click(screen.getByRole('button', { name: 'English' }));
+  save.mode = 'fail';
+  await user.click(await screen.findByRole('button', { name: 'Share anonymous data' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent(diskIo);
+  expect(screen.getByRole('heading', { name: 'Help us make Perland better?' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: "Who's playing?" })).not.toBeInTheDocument();
+});
+
+it('saves one answer for a double click', async () => {
+  const { user, calls, backend } = renderApp(<FirstRun />, { firstRun: true });
+  const save = intercept(backend, 'settings_set');
+  await user.click(await screen.findByRole('button', { name: "Let's go" }));
+  await user.click(screen.getByRole('button', { name: 'English' }));
+  save.mode = 'hold';
+  await user.dblClick(await screen.findByRole('button', { name: 'Share anonymous data' }));
+  expect(sent(calls, 'settings_set')).toHaveLength(1);
+  await act(async () => save.release());
+  expect(await screen.findByRole('heading', { name: "Who's playing?" })).toBeInTheDocument();
+});
+
+it('no longer mentions anonymous data on the welcome screen', async () => {
+  renderApp(<FirstRun />, { firstRun: true });
+  await screen.findByRole('button', { name: "Let's go" });
+  expect(screen.queryByText(/anonymous/i)).not.toBeInTheDocument();
 });
