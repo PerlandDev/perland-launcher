@@ -1,8 +1,11 @@
-import { useId, useRef, type KeyboardEvent } from 'react';
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { commands } from '../../ipc/commands';
+import { isLauncherError } from '../../ipc/errors';
 import type { Instance, JoinPreview, ServerSiteView } from '../../ipc/schema';
 import { useInstances, useJoinPreview, useServerSite, useSettings } from '../../state/queries';
 import { navigate, ROOM_TABS, type RoomTab } from '../../state/route';
+import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { ScreenFrame } from '../../ui/ScreenFrame';
@@ -11,6 +14,7 @@ import { useAltLeftBack } from '../../ui/useAltLeftBack';
 import { AddressLine } from '../servers/AddressLine';
 import { ServerPanel } from '../servers/ServerPanel';
 import { StatusPill } from '../servers/StatusPill';
+import { BuyDialog } from './BuyDialog';
 import { RoomHeader } from './RoomHeader';
 import { StoreTab } from './StoreTab';
 import { regionStyle, serverColour, type SiteRoom } from './roomTheme';
@@ -53,15 +57,45 @@ function Room({ invite, site, tab, packageId, preview }: { invite: string; site:
   const srv = site.serverColour && site.room ? serverColour(site.serverColour, room) : null;
   // A site that sells nothing and lists nothing has no Store tab.
   const tabs = site.packages.length > 0 ? ROOM_TABS : ROOM_TABS.filter((id) => id !== 'store');
+  // The purchase being followed after Buy, and the package it was for.
+  const [buying, setBuying] = useState<{ receiptKey: string; packageId: string | null } | null>(null);
+  // Paid: Play the server's linked instance and join it, or add the server when no instance is linked yet.
+  const play = () => {
+    const id = preview?.existing ?? null;
+    setBuying(null);
+    if (!id) {
+      navigate({ name: 'joinServer', invite });
+      return;
+    }
+    commands
+      .play(id, true)
+      .then(() => navigate({ name: 'home', id }))
+      .catch((error: unknown) => {
+        if (isLauncherError(error) && error.code === 'already_running') navigate({ name: 'home', id });
+        else pushError(error);
+      });
+  };
   return (
     <section aria-labelledby={titleId} className="room" data-room-area="" data-compact={tab === 'store' ? '' : undefined} {...region}>
       <RoomHeader invite={invite} site={site} room={room} srv={srv} preview={preview} titleId={titleId} onBack={backToServers} />
       <RoomTabs invite={invite} tab={tab} tabs={tabs} panelId={panelId} label={t('serverRoom.tabsLabel', { server: site.name })} />
       {/* The other tabs' content arrives with their own tasks; the panel is already the tabs' target. */}
       <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${tab}`} tabIndex={0} className="room-panel">
-        {/* Task 7's hand-off dialog follows the receipt from here. */}
-        {tab === 'store' && <StoreTab invite={invite} site={site} packageId={packageId} onBuyStarted={() => undefined} />}
+        {tab === 'store' && (
+          <StoreTab invite={invite} site={site} packageId={packageId} onBuyStarted={(receiptKey) => setBuying({ receiptKey, packageId: packageId ?? null })} />
+        )}
       </div>
+      <BuyDialog
+        receiptKey={buying?.receiptKey ?? null}
+        site={site}
+        packageId={buying?.packageId ?? null}
+        onClose={() => setBuying(null)}
+        onPlay={play}
+        onPurchases={() => {
+          setBuying(null);
+          navigate({ name: 'profile' });
+        }}
+      />
     </section>
   );
 }

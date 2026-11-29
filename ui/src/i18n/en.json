@@ -945,7 +945,6 @@
       "nameBad": "Type a Minecraft name: 3 to 16 letters, numbers or _.",
       "nameBadBedrock": "Type a Minecraft name: 3 to 16 letters, numbers or _ (Bedrock names start with a dot).",
       "buy": "Buy for {{price}}",
-      "opened": "Stripe's payment page opened in your browser. Pay there, then come back.",
       "report": {
         "open": "Report this store",
         "title": "Report this store",
@@ -958,6 +957,34 @@
         "close": "Close",
         "sent": "Thanks. Perland will look at this store."
       }
+    },
+    "buy": {
+      "waitingTitle": "Finish paying in your browser",
+      "waitingBody": "We opened Stripe's payment page for {{package}} ({{price}}) for {{player}}. Pay there, then come back. This window updates by itself.",
+      "waitingBodyNoPrice": "We opened Stripe's payment page for {{package}} for {{player}}. Pay there, then come back. This window updates by itself.",
+      "waitingBodyNoName": "We opened Stripe's payment page for {{package}} ({{price}}). Pay there, then come back. This window updates by itself.",
+      "waitingBodyPlain": "We opened Stripe's payment page for {{package}}. Pay there, then come back. This window updates by itself.",
+      "stepOpened": "Payment page opened",
+      "stepWaiting": "Waiting for your payment",
+      "stepDelivering": "Delivering to the server",
+      "openAgain": "Open again",
+      "notNow": "I'm not paying now",
+      "close": "Close",
+      "timedOut": "We stopped checking. If you paid, it reaches the server by itself and shows in your Profile.",
+      "paidTitle": "Paid. {{package}} is yours",
+      "paidBody": "{{team}}'s server gave {{player}} {{package}}. Join {{server}} to use it.",
+      "paidLine": "Paid {{price}}",
+      "paidPlain": "Paid",
+      "delivered": "Delivered to the server ({{done}} of {{total}})",
+      "deliveryFailed_one": "{{count}} of {{total}} didn't reach the server yet. The team can send it again; it's in your Profile.",
+      "deliveryFailed_other": "{{count}} of {{total}} didn't reach the server yet. The team can send them again; they're in your Profile.",
+      "receiptNote": "Stripe emailed your receipt. Your purchases and cancelling are in your Profile.",
+      "purchases": "See my purchases",
+      "play": "Play {{server}}",
+      "failedTitle": "The payment didn't go through",
+      "failedBody": "Nothing was charged. You can try again from the package's page.",
+      "refundedTitle": "This purchase was refunded",
+      "refundedBody": "The team gave the money back, so nothing was delivered. Your purchases are in your Profile."
     }
   },
   "servers": {

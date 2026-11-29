@@ -945,7 +945,6 @@
       "nameBad": "Escribe un nombre de Minecraft: de 3 a 16 letras, números o _.",
       "nameBadBedrock": "Escribe un nombre de Minecraft: de 3 a 16 letras, números o _ (los nombres de Bedrock empiezan con un punto).",
       "buy": "Comprar por {{price}}",
-      "opened": "La página de pago de Stripe se abrió en tu navegador. Paga ahí y luego vuelve.",
       "report": {
         "open": "Reportar esta tienda",
         "title": "Reportar esta tienda",
@@ -958,6 +957,34 @@
         "close": "Cerrar",
         "sent": "Gracias. Perland va a revisar esta tienda."
       }
+    },
+    "buy": {
+      "waitingTitle": "Termina de pagar en tu navegador",
+      "waitingBody": "Abrimos la página de pago de Stripe para {{package}} ({{price}}) para {{player}}. Paga ahí y luego vuelve. Esta ventana se actualiza sola.",
+      "waitingBodyNoPrice": "Abrimos la página de pago de Stripe para {{package}} para {{player}}. Paga ahí y luego vuelve. Esta ventana se actualiza sola.",
+      "waitingBodyNoName": "Abrimos la página de pago de Stripe para {{package}} ({{price}}). Paga ahí y luego vuelve. Esta ventana se actualiza sola.",
+      "waitingBodyPlain": "Abrimos la página de pago de Stripe para {{package}}. Paga ahí y luego vuelve. Esta ventana se actualiza sola.",
+      "stepOpened": "Página de pago abierta",
+      "stepWaiting": "Esperando tu pago",
+      "stepDelivering": "Entregando al servidor",
+      "openAgain": "Abrir de nuevo",
+      "notNow": "No voy a pagar ahora",
+      "close": "Cerrar",
+      "timedOut": "Dejamos de revisar. Si pagaste, llega al servidor solo y aparece en tu Perfil.",
+      "paidTitle": "Pagado: ya tienes {{package}}",
+      "paidBody": "El servidor de {{team}} le dio {{package}} a {{player}}. Entra a {{server}} para usarlo.",
+      "paidLine": "Pagaste {{price}}",
+      "paidPlain": "Pagado",
+      "delivered": "Entregado al servidor ({{done}} de {{total}})",
+      "deliveryFailed_one": "{{count}} de {{total}} todavía no llegó al servidor. El equipo puede enviarlo de nuevo; está en tu Perfil.",
+      "deliveryFailed_other": "{{count}} de {{total}} todavía no llegaron al servidor. El equipo puede enviarlos de nuevo; están en tu Perfil.",
+      "receiptNote": "Stripe te envió el recibo por correo. Tus compras y cómo cancelarlas están en tu Perfil.",
+      "purchases": "Ver mis compras",
+      "play": "Jugar {{server}}",
+      "failedTitle": "El pago no se completó",
+      "failedBody": "No se cobró nada. Puedes intentarlo de nuevo desde la página del paquete.",
+      "refundedTitle": "Esta compra fue reembolsada",
+      "refundedBody": "El equipo devolvió el dinero, así que no se entregó nada. Tus compras están en tu Perfil."
     }
   },
   "servers": {

@@ -21,7 +21,8 @@ function validMinecraftName(name: string, bedrock: boolean): boolean {
 }
 
 /** One package: its art, name, tags, description and what it gives, beside the action plate (price, the Minecraft name,
- *  Buy lit as the screen's one amber key, the renewal words and the seller). Buy opens Stripe's page in the browser. */
+ *  Buy lit as the screen's one amber key, the renewal words and the seller). Buy opens Stripe's page in the browser, and the Room's
+ *  BuyDialog follows the receipt. */
 export function PackagePage({
   invite,
   site,
@@ -129,13 +130,9 @@ function BuyForm({ invite, pkg, onBuyStarted }: { invite: string; pkg: PackageVi
   const [checked, setChecked] = useState(false);
   // The active account fills the field until the player types (a friend's name, to gift it).
   const value = name ?? active ?? '';
-  const [opened, setOpened] = useState(false);
   const buy = useMutation({
     mutationFn: (minecraftName: string) => commands.storeBuy(invite, pkg.id, minecraftName),
-    onSuccess: ({ receiptKey }) => {
-      setOpened(true);
-      onBuyStarted(receiptKey);
-    },
+    onSuccess: ({ receiptKey }) => onBuyStarted(receiptKey),
   });
   const valid = validMinecraftName(value.trim(), pkg.bedrock);
   const nameError = checked && !valid ? t(pkg.bedrock ? 'serverRoom.store.nameBadBedrock' : 'serverRoom.store.nameBad') : null;
@@ -169,12 +166,6 @@ function BuyForm({ invite, pkg, onBuyStarted }: { invite: string; pkg: PackageVi
         <p role="alert" className="text-sm text-coral">
           {error.message}
           {error.fix && <span className="block text-ink-dim">{error.fix}</span>}
-        </p>
-      )}
-      {/* The hand-off dialog (Task 7) takes this place; until then the plate says where the payment went. */}
-      {opened && !error && (
-        <p role="status" className="info-line store-opened">
-          {t('serverRoom.store.opened')}
         </p>
       )}
       <p className="text-sm text-ink-dim">{renewalTerms(pkg.kind, i18n.language, pkg.interval)}</p>
