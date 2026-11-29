@@ -54,6 +54,9 @@ pub struct InviteView {
     /// Present when the Engine advertises the launcher (`LAUNCHER_DOWNLOAD_URL`).
     #[serde(default)]
     pub launcher: Option<InviteLauncher>,
+    /// The server's launcher space; absent on Engines without it.
+    #[serde(default)]
+    pub site: Option<crate::store::SiteFlag>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]

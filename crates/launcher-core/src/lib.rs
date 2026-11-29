@@ -45,6 +45,7 @@ pub mod skins;
 pub mod skins_library;
 pub mod skins_png;
 pub mod sources;
+pub mod store;
 pub mod sync;
 pub mod telemetry;
 #[cfg(test)]
