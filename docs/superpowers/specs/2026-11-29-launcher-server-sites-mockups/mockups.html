@@ -450,10 +450,9 @@ F.C1n=F.C1;F.C1nes=()=>F.C1('es');F.C2n=F.C2;F.C3n=F.C3;
 /* ---------------- render ---------------- */
 const f=new URLSearchParams(location.search).get('f');
 const app=document.getElementById('app');
-// A Map, so a query like ?f=toString never reaches an Object method.
-const frames=new Map(Object.entries(F));
-const render=f?frames.get(f):undefined;
-if(typeof render==='function'){app.innerHTML=render();if(f.endsWith('es'))document.documentElement.lang='es';requestAnimationFrame(paintAll)}
+// The frame to draw is picked from the frames' own names, never taken from the query.
+const key=Object.keys(F).find(k=>k===f);
+if(key!==undefined){app.innerHTML=F[key]();if(key.endsWith('es'))document.documentElement.lang='es';requestAnimationFrame(paintAll)}
 else{app.innerHTML=`<div class="index"><h1 class="sign" style="font-size:28px">Server sites: proposal mockups</h1><p class="dim" style="margin:8px 0 16px">Not shipped UI. Open one frame per window size.</p><ul>${Object.keys(F).map(k=>`<li><a href="?f=${k}">${k}</a></li>`).join('')}</ul></div>`}
 </script>
 </body></html>
