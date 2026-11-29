@@ -18,6 +18,7 @@ import { NewInstance } from './features/new-instance/NewInstance';
 import { Profile } from './features/profile/Profile';
 import { QuickJump } from './features/quick-jump/QuickJump';
 import { Rail } from './features/rail/Rail';
+import { ServerRoom } from './features/server-room/ServerRoom';
 import { ServersScreen } from './features/servers-list/ServersScreen';
 import { Personalize } from './features/personalize/Personalize';
 import { Settings } from './features/settings/Settings';
@@ -66,6 +67,8 @@ function Screen({ route }: { route: Route }) {
       );
     case 'servers':
       return <ServersScreen />;
+    case 'server-room':
+      return <ServerRoom key={route.invite} invite={route.invite} tab={route.tab} packageId={route.packageId} />;
     case 'manage':
       return <ManageScreen key={`${route.tenantId}/${route.stack}`} tenantId={route.tenantId} stack={route.stack} />;
     case 'skins':

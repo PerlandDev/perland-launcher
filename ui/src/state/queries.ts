@@ -75,6 +75,7 @@ export const qk = {
   // Apart from qk.mods, so a change to the list doesn't ask every row's icon again.
   modIcon: (id: string, file: string, version: number) => ['modIcon', id, file, version] as const,
   joinPreview: (invite: string) => ['join', 'preview', invite] as const,
+  serverSite: (invite: string) => ['serverSite', invite] as const,
   serverStatus: (id: string) => ['server', 'status', id] as const,
   servers: (query: ListQuery) => ['servers', query] as const,
   perland: ['perland'] as const,
@@ -339,6 +340,16 @@ export const useJoinPreview = (invite: string) =>
   useQuery({
     queryKey: qk.joinPreview(invite),
     queryFn: () => commands.joinPreview(invite),
+    enabled: isInviteLink(invite),
+    staleTime: 15_000,
+  });
+
+/** A server's space in the launcher (its site, store and page), or null for a server without a store. The Engine
+ *  caches the public read 15 s, so the launcher asks no more often. */
+export const useServerSite = (invite: string) =>
+  useQuery({
+    queryKey: qk.serverSite(invite),
+    queryFn: () => commands.serverSite(invite),
     enabled: isInviteLink(invite),
     staleTime: 15_000,
   });

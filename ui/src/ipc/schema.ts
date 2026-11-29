@@ -669,6 +669,8 @@ export const settings = z.strictObject({
   anonymousData: dataSharing,
   graphicsCard,
   transitions,
+  /** A server's launcher site shows in its own room; off is "Use my theme everywhere". */
+  serverRooms: z.boolean(),
 });
 /** One release note (release-notes/<id>.json) with the version it first shipped in; null while unreleased. */
 export const releaseNote = z.strictObject({

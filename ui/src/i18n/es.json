@@ -40,6 +40,8 @@
     "previewHint": "Así se ve tu launcher ahora.",
     "previewButton": "Botón normal",
     "previewRunning": "En marcha",
+    "myRoomEverywhere": "Usar mi tema en todas partes",
+    "myRoomEverywhereHint": "Los servidores con su propio espacio en el launcher lo muestran con tu tema en vez del suyo.",
     "room": "Temas",
     "roomHint": "El material de todo el launcher: fondo, paneles, botones y los paisajes de tus instancias.",
     "rooms": {
@@ -887,6 +889,12 @@
       "unlinkBody": "{{name}} conserva sus mundos, mods y ajustes, pero deja de seguir a {{server}}: Jugar ya no la actualizará desde el servidor. Puedes volver a vincularla a un servidor cuando quieras.",
       "unlinked": "{{name}} ya no sigue a ningún servidor"
     }
+  },
+  "serverRoom": {
+    "loading": "Abriendo el sitio del servidor…",
+    "tabsLabel": "Sitio de {{server}}",
+    "add": "Agregar servidor",
+    "tabs": { "home": "Inicio", "store": "Tienda", "events": "Eventos y noticias", "community": "Comunidad" }
   },
   "servers": {
     "open": "Servidores",

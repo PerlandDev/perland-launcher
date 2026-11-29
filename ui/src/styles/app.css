@@ -136,6 +136,69 @@
     --color-amber: #ff8fc0;
     --color-amber-hi: #ffb1d4;
   }
+  /* A server's room (the Server Room, spec 2026-11-29): its area takes the room nearest the server's play-site theme
+     while the title bar and the rail keep the player's. Only the eight neutrals swap: the act hue is the player's own
+     button colour, inherited from <html>, so Play and Buy never become the server's. */
+  [data-room-area][data-room='laminate'] {
+    --color-ground: #181410;
+    --color-panel: #221c17;
+    --color-raised: #2e261f;
+    --color-line: #463a2f;
+    --color-ink: #f6f1e7;
+    --color-ink-dim: #c5b9a8;
+    --color-dirt: #7a4a2a;
+    --color-dirt-deep: #4e2e19;
+  }
+  [data-room-area][data-room='stone'] {
+    --color-ground: #141619;
+    --color-panel: #1d2024;
+    --color-raised: #282c31;
+    --color-line: #3f454d;
+    --color-ink: #eef1f4;
+    --color-ink-dim: #b6bec8;
+    --color-dirt: #5b636d;
+    --color-dirt-deep: #363b42;
+  }
+  [data-room-area][data-room='night'] {
+    --color-ground: #10131f;
+    --color-panel: #181c2c;
+    --color-raised: #22283b;
+    --color-line: #363f5c;
+    --color-ink: #eef0fa;
+    --color-ink-dim: #b3bad3;
+    --color-dirt: #4a4f8a;
+    --color-dirt-deep: #2b2f57;
+  }
+  [data-room-area][data-room='forest'] {
+    --color-ground: #111712;
+    --color-panel: #19211a;
+    --color-raised: #232d24;
+    --color-line: #3a4a3b;
+    --color-ink: #eef3ea;
+    --color-ink-dim: #b5c3b0;
+    --color-dirt: #4f6b3a;
+    --color-dirt-deep: #2f4223;
+  }
+  [data-room-area][data-room='nether'] {
+    --color-ground: #1a0f0e;
+    --color-panel: #241514;
+    --color-raised: #301c1a;
+    --color-line: #4d2c27;
+    --color-ink: #f8ece8;
+    --color-ink-dim: #cfb0a8;
+    --color-dirt: #6e2b22;
+    --color-dirt-deep: #431a15;
+  }
+  [data-room-area][data-room='end'] {
+    --color-ground: #121019;
+    --color-panel: #1a1725;
+    --color-raised: #242033;
+    --color-line: #3b3552;
+    --color-ink: #f3f0e6;
+    --color-ink-dim: #bdb6cf;
+    --color-dirt: #4f416d;
+    --color-dirt-deep: #2d2543;
+  }
   /* The button colour (Personalize → Button colour): it replaces the room's act hue and nothing else, in every
      room, so Play belongs to the player rather than to the room. `room` is the absence of a block. Lime, coral and
      blue are never offered: they mean running, failing and in progress. `[data-chip]` paints a colour's sample on
@@ -4682,6 +4745,158 @@
     }
     .skins-head {
       padding: 0.875rem 0 0.75rem;
+    }
+  }
+}
+
+/* The Server Room (spec 2026-11-29, mockups C1/C1n): a server's site full screen under Servers. Its area is a room of its
+   own; the server's colour (--srv) marks only the molding, the name's shade and the crest. Never text, a status, a
+   selection or the act hue: the tabs keep the lime lamp and Play keeps the player's button colour. */
+@layer components {
+  [data-room-area] {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  .room {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .room-head {
+    position: relative;
+    flex: none;
+    height: 14.5rem; /* 232px */
+    overflow: hidden;
+  }
+  /* The landscape is drawn whole at its own shape and the header shows its middle band, the lit horizon and the hills,
+     rather than the near hills alone that a wide, short slice of its floor would give. A banner fills the header. */
+  .room-art {
+    position: absolute;
+    inset: 0;
+  }
+  .room-art:not(:has(.marquee-banner)) {
+    inset: 50% 0 auto;
+    height: auto;
+    aspect-ratio: 480 / 270;
+    translate: 0 -68%;
+  }
+  /* The generated scene sits a step down, like a lamp on low, so the name and the plates lead; never blurred. */
+  .room-art:not(:has(.marquee-banner)) > svg {
+    filter: brightness(0.62) saturate(0.85);
+  }
+  /* The Room's frame is the server's molding, not the marquee's own T-molding. */
+  .room-head .marquee::after {
+    content: none;
+  }
+  .room-molding {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 4px var(--color-ground),
+      inset 0 0 0 6px var(--srv, var(--color-dirt-deep));
+  }
+  .room-back {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.75rem;
+    z-index: 2;
+  }
+  /* Back rides a laminate plate over the art: raised, never lit. */
+  .room-back-key.btn {
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    background: color-mix(in oklab, var(--color-ground), transparent 15%);
+  }
+  .room-back-key svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .room-ident {
+    position: absolute;
+    right: 2rem;
+    bottom: 1.375rem;
+    left: 2rem;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.125rem;
+  }
+  /* The crest: the server's icon on a plate in its colour, standing on its step. Signage: it never presses. */
+  .room-crest {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    overflow: hidden;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.4);
+    background: var(--srv, var(--color-raised));
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: 0 4px 0 var(--color-dirt-deep);
+  }
+  .room-crest img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+  /* The name in Bungee with the server's colour as the first layer of its hard shade, the room's ground as the second. */
+  .room-name {
+    font-size: 3.25rem;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+    text-shadow:
+      0.045em 0.045em 0 var(--srv, var(--color-dirt)),
+      0.09em 0.09em 0 var(--color-ground);
+  }
+  .room-plates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .room-tagline {
+    max-width: 60ch;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .room-tabs {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 2rem 0;
+  }
+  .room-panel {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 1.625rem 2rem;
+  }
+  .room-panel:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: -4px;
+  }
+  /* Under 700px of window height (960 × 600 and the like), the header gives the tabs room: 150px, the name 36px. */
+  @media (max-height: 699px) {
+    .room-head {
+      height: 9.375rem;
+    }
+    .room-ident {
+      bottom: 1.125rem;
+    }
+    .room-name {
+      font-size: 2.25rem;
     }
   }
 }

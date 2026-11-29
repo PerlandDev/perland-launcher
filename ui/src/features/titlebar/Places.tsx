@@ -21,6 +21,7 @@ function placeOf(route: Route): string | null {
     case 'skins':
       return 'skins';
     case 'servers':
+    case 'server-room':
       return 'servers';
     case 'browse':
       return route.instance ? null : 'browse';

@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CELL, COLS, discPath, layerPath, marqueeScene } from './marqueeScene';
-import { useArtPalette } from './palette';
+import { useArtPalette, type ArtPalette } from './palette';
 import type { BannerEdges } from '../ipc/schema';
 import { bannerBox, leavesEdges } from './bannerLayout';
 import { usePixelEdges } from './pixelEdges';
@@ -31,6 +31,7 @@ export function Marquee({
   zoom = null,
   edges = null,
   aspect = null,
+  palette: given = null,
   className,
 }: {
   seed: string;
@@ -47,10 +48,13 @@ export function Marquee({
   /** The panel's shape when the zoom was chosen (width per 1000 of height), so another shape shows what was framed
    *  whole instead of zooming in. Null is 3:2. */
   aspect?: number | null;
+  /** Paint the generated scene in this palette instead of the room on `<html>` (the Server Room's own room). */
+  palette?: ArtPalette | null;
   className?: string;
 }) {
   // The theme's own colours: the same landscape in every room, lit like that room.
-  const palette = useArtPalette();
+  const pagePalette = useArtPalette();
+  const palette = given ?? pagePalette;
   const scene = useMemo(() => marqueeScene(seed, palette), [seed, palette]);
   // A banner that fails to decode gives the panel back to the generated scene.
   const [failed, setFailed] = useState<string | null>(null);

@@ -218,6 +218,9 @@ pub struct Settings {
     pub graphics_card: GraphicsCard,
     /// How screens come in.
     pub transitions: Transitions,
+    /// A server's launcher site shows in its own room (the room nearest its play-site theme). Off, every
+    /// screen keeps the player's room ("Use my theme everywhere").
+    pub server_rooms: bool,
 }
 
 impl Default for Settings {
@@ -238,6 +241,7 @@ impl Default for Settings {
             anonymous_data: DataSharing::Ask,
             graphics_card: GraphicsCard::Automatic,
             transitions: Transitions::Smooth,
+            server_rooms: true,
         }
     }
 }
@@ -430,6 +434,18 @@ mod tests {
         assert!(raw.contains("\"firstRunDone\": true"), "{raw}");
         assert!(raw.contains("\"railExpanded\": true"), "{raw}");
         assert_eq!(store.load().await, (settings, None));
+    }
+
+    #[tokio::test]
+    async fn server_rooms_default_on_for_older_files() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        std::fs::write(&path, r#"{"language":"es"}"#).unwrap();
+        let (settings, _) = SettingsStore::new(&path).load().await;
+        assert!(settings.server_rooms);
+        std::fs::write(&path, r#"{"serverRooms":false}"#).unwrap();
+        let (settings, _) = SettingsStore::new(&path).load().await;
+        assert!(!settings.server_rooms);
     }
 
     #[tokio::test]

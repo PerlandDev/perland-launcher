@@ -1,16 +1,8 @@
-import { useEffect, useEffectEvent, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from './Button';
 import { ChevronDown } from './Icon';
-
-/** Typing fields keep Alt+Left for the caret; toggles, radios and buttons don't use it. */
-const NOT_TYPING = new Set(['checkbox', 'radio', 'button', 'submit', 'reset', 'color', 'file', 'image']);
-
-function typingIn(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target instanceof HTMLInputElement) return !NOT_TYPING.has(target.type);
-  return target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target.isContentEditable;
-}
+import { useAltLeftBack } from './useAltLeftBack';
 
 /** The frame every non-home screen uses: a title row with optional back and actions, then content.
  *  With a back, Alt+Left goes back too, as in a browser or another launcher. */
@@ -34,21 +26,7 @@ export function ScreenFrame({
   children: ReactNode;
 }) {
   const { t } = useTranslation();
-  const goBack = useEffectEvent(() => onBack?.());
-  const hasBack = onBack !== undefined;
-  useEffect(() => {
-    if (!hasBack) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'ArrowLeft' || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
-      // A dialog over the screen owns the keyboard; leaving under it would strand its task.
-      if (typingIn(event.target) || document.querySelector('dialog[open]')) return;
-      // The webview would otherwise take it as its own history back.
-      event.preventDefault();
-      goBack();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [hasBack]);
+  useAltLeftBack(onBack);
   const label = backLabel ?? t('common.back');
   return (
     <section className="flex h-full flex-col">

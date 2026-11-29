@@ -1,0 +1,130 @@
+import { useId, useRef, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { Instance, JoinPreview, ServerSiteView } from '../../ipc/schema';
+import { useInstances, useJoinPreview, useServerSite, useSettings } from '../../state/queries';
+import { navigate, ROOM_TABS, type RoomTab } from '../../state/route';
+import { Button } from '../../ui/Button';
+import { ErrorCard } from '../../ui/ErrorCard';
+import { ScreenFrame } from '../../ui/ScreenFrame';
+import { ScreenLoading } from '../../ui/ScreenLoading';
+import { useAltLeftBack } from '../../ui/useAltLeftBack';
+import { AddressLine } from '../servers/AddressLine';
+import { ServerPanel } from '../servers/ServerPanel';
+import { StatusPill } from '../servers/StatusPill';
+import { RoomHeader } from './RoomHeader';
+import { regionStyle, serverColour, type SiteRoom } from './roomTheme';
+
+const backToServers = () => navigate({ name: 'servers' });
+
+/** A server's launcher site, full screen under Servers (spec 2026-11-29, the Server Room): its header in its own room,
+ *  then the four fixed tabs. A server without the site gets the plain server page instead, complete and never locked. */
+export function ServerRoom({ invite, tab, packageId }: { invite: string; tab: RoomTab; packageId?: string }) {
+  const { t } = useTranslation();
+  const site = useServerSite(invite);
+  const preview = useJoinPreview(invite);
+  useAltLeftBack(backToServers);
+
+  if (site.isPending)
+    return (
+      <ScreenFrame title={t('servers.open')} onBack={backToServers}>
+        <ScreenLoading label={t('serverRoom.loading')} onRetry={() => void site.refetch()} />
+      </ScreenFrame>
+    );
+  if (site.isError)
+    return (
+      <ScreenFrame title={t('servers.open')} onBack={backToServers}>
+        <ErrorCard error={site.error} actions={<Button onClick={() => void site.refetch()}>{t('common.retry')}</Button>} />
+      </ScreenFrame>
+    );
+  if (!site.data || !site.data.launcher) return <PlainPage name={site.data?.name ?? preview.data?.name ?? ''} invite={invite} preview={preview.data} />;
+  return <Room invite={invite} site={site.data} tab={tab} packageId={packageId} preview={preview.data} />;
+}
+
+function Room({ invite, site, tab, preview }: { invite: string; site: ServerSiteView; tab: RoomTab; packageId?: string; preview: JoinPreview | undefined }) {
+  const { t } = useTranslation();
+  const titleId = useId();
+  const panelId = useId();
+  // "Use my theme everywhere" keeps the player's room in the Room's area too.
+  const mine = useSettings().data?.serverRooms === false;
+  const region = regionStyle(site, mine);
+  const room: SiteRoom | null = region['data-room'] ? site.room : null;
+  const srv = site.serverColour && site.room ? serverColour(site.serverColour, room) : null;
+  return (
+    <section aria-labelledby={titleId} className="room" data-room-area="" {...region}>
+      <RoomHeader invite={invite} site={site} room={room} srv={srv} preview={preview} titleId={titleId} onBack={backToServers} />
+      <RoomTabs invite={invite} tab={tab} panelId={panelId} label={t('serverRoom.tabsLabel', { server: site.name })} />
+      {/* The tabs' content arrives with their own tasks; the panel is already the tabs' target. */}
+      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${tab}`} tabIndex={0} className="room-panel" />
+    </section>
+  );
+}
+
+/** Home, Store, Events & news, Community: the same four on every server. Each is a route, so Back and the Lobby keys can
+ *  open one; the arrows, Home and End walk them, and the chosen one is pressed into its slot with the lime lamp. */
+function RoomTabs({ invite, tab, panelId, label }: { invite: string; tab: RoomTab; panelId: string; label: string }) {
+  const { t } = useTranslation();
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const open = (next: RoomTab) => navigate({ name: 'server-room', invite, tab: next });
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const at = ROOM_TABS.indexOf(tab);
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : null;
+    const next = step !== null ? (at + step + ROOM_TABS.length) % ROOM_TABS.length : event.key === 'Home' ? 0 : event.key === 'End' ? ROOM_TABS.length - 1 : null;
+    if (next === null || event.altKey) return;
+    event.preventDefault();
+    open(ROOM_TABS[next]!);
+    buttons.current[next]?.focus();
+  };
+  return (
+    <div role="tablist" aria-label={label} className="room-tabs" onKeyDown={onKeyDown}>
+      {ROOM_TABS.map((id, index) => (
+        <button
+          key={id}
+          ref={(el) => {
+            buttons.current[index] = el;
+          }}
+          type="button"
+          role="tab"
+          id={`${panelId}-${id}`}
+          className="seg"
+          aria-selected={id === tab}
+          aria-controls={panelId}
+          data-checked={id === tab ? '' : undefined}
+          tabIndex={id === tab ? 0 : -1}
+          onClick={() => open(id)}
+        >
+          {t(`serverRoom.tabs.${id}`)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Today's server page, in the launcher's own look: status, address and the instance's live plates when one is linked,
+ *  or a way to add the server. Nothing greyed, locked or missing. */
+function PlainPage({ name, invite, preview }: { name: string; invite: string; preview: JoinPreview | undefined }) {
+  const { t } = useTranslation();
+  const instances = useInstances();
+  const existing = preview?.existing ?? null;
+  const instance: Instance | undefined = existing ? instances.data?.instances.find((i) => i.id === existing) : undefined;
+  return (
+    <ScreenFrame title={name || t('servers.open')} onBack={backToServers} backLabel={t('servers.open')}>
+      {instance ? (
+        <ServerPanel instance={instance} />
+      ) : existing && instances.isPending ? null : (
+        <div className="grid justify-items-start gap-4">
+          {preview && (
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusPill status={preview.status} players={preview.players} gone={false} />
+              <AddressLine address={preview.address} join={preview.join} />
+            </div>
+          )}
+          {!existing && (
+            <Button variant="primary" onClick={() => navigate({ name: 'joinServer', invite })}>
+              {t('serverRoom.add')}
+            </Button>
+          )}
+        </div>
+      )}
+    </ScreenFrame>
+  );
+}

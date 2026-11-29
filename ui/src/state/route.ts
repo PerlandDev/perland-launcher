@@ -5,6 +5,10 @@ import type { ContentKind } from '../ipc/schema';
 export type ModsTab = Exclude<ContentKind, 'modpack'>;
 
 /** The part of Instance settings to open on: it scrolls into view and takes the keyboard focus. */
+/** The Server Room's four tabs, in their fixed order. */
+export const ROOM_TABS = ['home', 'store', 'events', 'community'] as const;
+export type RoomTab = (typeof ROOM_TABS)[number];
+
 export type InstanceSettingsFocus = 'loader' | 'memory' | 'content';
 
 export type Route =
@@ -18,6 +22,8 @@ export type Route =
   // `linkFor` is a vanilla or imported instance becoming a server instance.
   | { name: 'joinServer'; invite: string; relinkFor?: string; linkFor?: string }
   | { name: 'servers' }
+  // A server's launcher site, full screen under Servers, on one of its four tabs (`packageId`: a package open in the Store).
+  | { name: 'server-room'; invite: string; tab: RoomTab; packageId?: string }
   // A server the player runs, by its team and its name there.
   | { name: 'manage'; tenantId: string; stack: string }
   // The Skins screen: the wardrobe, opened on a skin and wearing it on an account (the active one by default).

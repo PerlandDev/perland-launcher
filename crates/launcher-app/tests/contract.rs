@@ -1062,6 +1062,7 @@ fn contract_fixtures_are_current() {
             font: UiFont::System,
             transitions: Transitions::Stepped,
             anonymous_data: DataSharing::DontShare,
+            server_rooms: false,
             ..Settings::default()
         },
     );

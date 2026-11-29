@@ -40,6 +40,8 @@
     "previewHint": "This is how your launcher looks now.",
     "previewButton": "Ordinary button",
     "previewRunning": "Running",
+    "myRoomEverywhere": "Use my theme everywhere",
+    "myRoomEverywhereHint": "Servers with their own space in the launcher show it in your theme instead of theirs.",
     "room": "Themes",
     "roomHint": "The material of the whole launcher: background, panels, buttons and your instances' landscapes.",
     "rooms": {
@@ -887,6 +889,12 @@
       "unlinkBody": "{{name}} keeps its worlds, mods and settings, but stops following {{server}}: Play won't update it from the server anymore. You can link it to a server again later.",
       "unlinked": "{{name}} no longer follows a server"
     }
+  },
+  "serverRoom": {
+    "loading": "Opening the server's site…",
+    "tabsLabel": "{{server}}'s site",
+    "add": "Add server",
+    "tabs": { "home": "Home", "store": "Store", "events": "Events & news", "community": "Community" }
   },
   "servers": {
     "open": "Servers",
