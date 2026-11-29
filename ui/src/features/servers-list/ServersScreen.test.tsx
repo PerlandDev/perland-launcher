@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import App from '../../App';
 import { createMockBackend } from '../../ipc/mock';
-import { MOCK_PUBLIC_SERVERS } from '../../ipc/mockServers';
+import { inviteOf, MOCK_PUBLIC_SERVERS } from '../../ipc/mockServers';
 import type { InstanceListing, ListQuery, PublicServerPage } from '../../ipc/schema';
 import { navigate, routeSnapshot } from '../../state/route';
 import { signInPromptSnapshot } from '../../state/signInPrompt';
@@ -12,6 +12,8 @@ import { renderWithProviders } from '../../test/render';
 import { ServersScreen } from './ServersScreen';
 
 const B_INVITE = `https://play.example.com/${'B'.repeat(43)}`;
+const EMBER = inviteOf('M');
+const GREEN = inviteOf('N');
 
 /** The card (an article) named by its server's name. */
 const card = async (name: string) => (await screen.findByRole('heading', { name })).closest('article')!;
@@ -212,6 +214,96 @@ describe('ServersScreen', () => {
     await card('Survival');
     await vi.waitFor(() => expect(sent(calls, 'servers_icon')).toContainEqual({ token: 'A'.repeat(43), iconVersion: '1a2b3c4d5e6f7a8b' }));
     expect(sent(calls, 'servers_icon').some((args) => (args as { token: string }).token === 'C'.repeat(43))).toBe(false);
+  });
+
+  it('selecting a card opens the preview and presses the card with the lime lamp', async () => {
+    const { user } = renderApp(<ServersScreen />);
+    const ember = await card('Emberfall');
+    expect(screen.queryByRole('complementary')).toBeNull();
+    const select = within(ember).getByRole('button', { name: 'Emberfall' });
+    expect(select).toHaveAttribute('aria-expanded', 'false');
+    await user.click(select);
+    expect(routeSnapshot()).toEqual({ name: 'servers', preview: EMBER });
+    expect(await screen.findByRole('complementary', { name: 'Emberfall preview' })).toBeInTheDocument();
+    expect(ember).toHaveAttribute('data-selected');
+    expect(select).toHaveAttribute('aria-expanded', 'true');
+    expect(ember.querySelector('.server-tile-lamp')).not.toBeNull();
+    // Only the chosen card is pressed.
+    const green = await card('Greenhollow');
+    expect(green).not.toHaveAttribute('data-selected');
+    expect(green.querySelector('.server-tile-lamp')).toBeNull();
+    // A click on the card's face selects it too; Play is its own key and never selects.
+    await user.click(within(green).getByText('Sleeping, Play wakes it'));
+    expect(routeSnapshot()).toEqual({ name: 'servers', preview: GREEN });
+    expect(await screen.findByRole('complementary', { name: 'Greenhollow preview' })).toBeInTheDocument();
+  });
+
+  it('arrow keys move the selection and the preview follows', async () => {
+    const { user } = renderApp(<ServersScreen />);
+    await card('Emberfall');
+    const selects = [...document.querySelectorAll<HTMLButtonElement>('[data-server-select]')];
+    const at = selects.findIndex((b) => b.textContent === 'Emberfall');
+    await user.click(selects[at]!);
+    await user.keyboard('{ArrowRight}');
+    const next = selects[at + 1]!;
+    expect(document.activeElement).toBe(next);
+    expect(next).toHaveAttribute('aria-expanded', 'true');
+    expect(await screen.findByRole('complementary', { name: `${next.textContent} preview` })).toBeInTheDocument();
+    await user.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(selects[at]);
+    expect(await screen.findByRole('complementary', { name: 'Emberfall preview' })).toBeInTheDocument();
+    expect(routeSnapshot()).toEqual({ name: 'servers', preview: EMBER });
+  });
+
+  it('Escape closes the preview and focus returns to the card', async () => {
+    const { user } = renderApp(<ServersScreen />);
+    const select = within(await card('Emberfall')).getByRole('button', { name: 'Emberfall' });
+    await user.click(select);
+    const panel = await screen.findByRole('complementary', { name: 'Emberfall preview' });
+    // From inside the preview.
+    within(panel).getByRole('button', { name: 'Close preview' }).focus();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(routeSnapshot()).toEqual({ name: 'servers' });
+    expect(document.activeElement).toBe(select);
+    // And from the card itself.
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('complementary', { name: 'Emberfall preview' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(document.activeElement).toBe(select);
+  });
+
+  it('Open full site opens the Room and Back reopens the same preview', async () => {
+    navigate({ name: 'servers' });
+    const { user } = renderApp(<App />);
+    const ember = await card('Emberfall');
+    await user.click(within(ember).getByRole('button', { name: 'Emberfall' }));
+    const panel = await screen.findByRole('complementary', { name: 'Emberfall preview' });
+    await user.click(await within(panel).findByRole('button', { name: 'Open full site' }));
+    await vi.waitFor(() => expect(routeSnapshot()).toEqual({ name: 'server-room', invite: EMBER, tab: 'home', from: 'servers' }));
+    // Switching tabs keeps where Back goes.
+    await user.click(await screen.findByRole('tab', { name: 'Store' }));
+    expect(routeSnapshot()).toMatchObject({ name: 'server-room', tab: 'store', from: 'servers' });
+    await user.click(screen.getAllByRole('button', { name: 'Servers' }).find((b) => b.closest('.room-back'))!);
+    expect(routeSnapshot()).toEqual({ name: 'servers', preview: EMBER });
+    expect(await screen.findByRole('complementary', { name: 'Emberfall preview' })).toBeInTheDocument();
+  });
+
+  it('card order is unchanged by site', async () => {
+    const names = async () => {
+      await card('Emberfall');
+      const list = screen.getByRole('region', { name: 'Public servers' });
+      return within(list).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    };
+    const withSites = renderWith((page) => page);
+    const shown = await names();
+    withSites.unmount();
+    renderWith(async (page) => {
+      const p = await page;
+      return { ...p, servers: p.servers.map((s) => ({ ...s, site: null })) };
+    });
+    expect(await names()).toEqual(shown);
   });
 
   it('shows the screen in Spanish', async () => {

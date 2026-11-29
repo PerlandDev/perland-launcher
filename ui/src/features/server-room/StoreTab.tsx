@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { describeError } from '../../ipc/errors';
 import { commands } from '../../ipc/commands';
 import type { PackageView, ReportReason, ServerSiteView } from '../../ipc/schema';
-import { navigate } from '../../state/route';
+import { navigate, roomRoute } from '../../state/route';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { Field } from '../../ui/Field';
@@ -104,7 +104,7 @@ export function StoreTab({
                   <Button
                     className="store-card-open"
                     aria-label={t('serverRoom.store.seePackageNamed', { name: p.name })}
-                    onClick={() => navigate({ name: 'server-room', invite, tab: 'store', packageId: p.id })}
+                    onClick={() => navigate(roomRoute(invite, 'store', p.id))}
                   >
                     {t('serverRoom.store.seePackage')}
                   </Button>

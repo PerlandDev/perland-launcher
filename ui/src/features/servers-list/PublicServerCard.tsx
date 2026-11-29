@@ -1,15 +1,8 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PlotIcon } from '../../art/PlotIcon';
-import { commands } from '../../ipc/commands';
-import { isLauncherError } from '../../ipc/errors';
 import type { PublicServerCard as Card } from '../../ipc/schema';
-import { qk, recordYourServer, useServerIcon } from '../../state/queries';
-import { requireAccount } from '../../state/requireAccount';
-import { navigate } from '../../state/route';
-import { askJoinTrust } from '../../state/trustPrompt';
-import { pushError } from '../../state/toasts';
+import { useServerIcon } from '../../state/queries';
 import { Button } from '../../ui/Button';
 import { copyText } from '../../ui/copyText';
 import { useOnScreen } from '../../ui/useOnScreen';
@@ -21,7 +14,9 @@ import { NewsLine } from '../news/NewsLine';
 import { InviteOnly } from '../servers/InviteOnly';
 import { StatusPill } from '../servers/StatusPill';
 import { gameLine, listStatusWord } from './labels';
+import { SELECT_ATTR, useCardSelection } from './selection';
 import { ServerStatsLine } from './ServerStatsLine';
+import { usePlay } from './usePlay';
 
 /** One public server: icon, name, game line, status in words, its latest news, the player's stats there, and Play. Play is
  *  raised at rest and lights only while the pointer or keyboard focus is on Play itself, so a grid of cards is never a wall of
@@ -63,6 +58,9 @@ export function PublicServerCard({
   const src = icon.data && icon.data !== failed ? icon.data : null;
   const size = useServerIconSize(cardIconSize);
   const play = usePlay(card, follow, onPlay);
+  // On the Servers list a card with an invite selects itself: its name is the key, and a click on its face does the same.
+  const selection = useCardSelection(card);
+  const selectRef = useRef<HTMLButtonElement>(null);
   const joinable = card.joinable && card.invite !== null;
   // News is asked for only while the card is on screen: the Engine allows 60 reads a minute per player, and a page holds up to 50 cards.
   const ref = useRef<HTMLElement>(null);
@@ -99,7 +97,22 @@ export function PublicServerCard({
     </Button>
   );
   return (
-    <article ref={ref} className="server-tile" aria-labelledby={nameId}>
+    <article
+      ref={ref}
+      className="server-tile"
+      aria-labelledby={nameId}
+      data-selectable={selection ? '' : undefined}
+      data-selected={selection?.selected ? '' : undefined}
+      onClick={
+        selection
+          ? (event) => {
+              // A key, a link or a field inside the card does its own job; only the card's face selects it.
+              if ((event.target as Element).closest('button, a, input, select, textarea, [role="menu"], [role="dialog"]')) return;
+              if (selectRef.current) selection.select(selectRef.current);
+            }
+          : undefined
+      }
+    >
       <div className="server-tile-head" data-menu={hasItems || remove ? '' : undefined}>
         <span className="server-icon">
           {src ? (
@@ -110,7 +123,22 @@ export function PublicServerCard({
         </span>
         <div className="grid min-w-0 content-start gap-1">
           <h3 ref={nameRef} id={nameId} tabIndex={-1} className="server-tile-name">
-            {card.displayName || card.name}
+            {selection ? (
+              <button
+                ref={selectRef}
+                type="button"
+                className="server-tile-select"
+                {...{ [SELECT_ATTR]: '' }}
+                aria-expanded={selection.selected}
+                aria-controls={selection.selected ? selection.panelId : undefined}
+                onClick={(event) => selection.select(event.currentTarget)}
+              >
+                {selection.selected && <span className="server-tile-lamp" aria-hidden />}
+                {card.displayName || card.name}
+              </button>
+            ) : (
+              card.displayName || card.name
+            )}
           </h3>
           <p className="tabular text-sm text-ink-dim">{gameLine(t, card)}</p>
           <span className="server-tile-status">
@@ -165,63 +193,6 @@ export function PublicServerCard({
 /** 0.8125rem: how small a server tile's 1.25rem name may shrink before a long word breaks after all. At the 960 px
  *  window with the wide rail a column holds about 130 px, which a 14-letter one-word name ("asalith_fields") needs. */
 const TILE_NAME_FLOOR_PX = 13;
-
-/** Play: add the server (or find the instance that already joins it), start the game with join, open its Home. With `follow`,
- *  a successful add also follows the server, quietly. With `onPlay`, Play runs that instead (it handles its own errors). */
-function usePlay(card: Card, follow: boolean, onPlay?: () => Promise<void>) {
-  const qc = useQueryClient();
-  const [busy, setBusy] = useState(false);
-  const running = useRef(false);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  const run = () => {
-    if (running.current) return;
-    if (onPlay) {
-      running.current = true;
-      setBusy(true);
-      void onPlay().finally(() => {
-        running.current = false;
-        if (mounted.current) setBusy(false);
-      });
-      return;
-    }
-    if (!card.invite) return;
-    const invite = card.invite;
-    running.current = true;
-    setBusy(true);
-    void (async () => {
-      let id: string | null = null;
-      try {
-        // Without an account that can play, the sign-in prompt opens and nothing is added or followed.
-        if (!(await requireAccount())) return;
-        // Always asked, even when the card names an instance: it answers the one that joins the server
-        // now, so an instance deleted since the list loaded is never played.
-        // A server that installs a modpack asks first, before anything is added: Not now leaves nothing behind.
-        const prompt = await commands.joinTrust(invite);
-        const autoUpdate = prompt ? await askJoinTrust(prompt) : undefined;
-        if (autoUpdate === null) return;
-        id = (await commands.joinAdd(invite, autoUpdate)).id;
-        if (follow) recordYourServer(qc, () => commands.yourServersFollow(invite));
-        if (id !== card.instance) await qc.invalidateQueries({ queryKey: qk.instances });
-        await commands.play(id, true);
-        navigate({ name: 'home', id });
-      } catch (error) {
-        // This server's instance is already running: its Home is where the player wants to be.
-        if (id && isLauncherError(error) && error.code === 'already_running') navigate({ name: 'home', id });
-        else pushError(error);
-      } finally {
-        running.current = false;
-        if (mounted.current) setBusy(false);
-      }
-    })();
-  };
-  return { busy, run };
-}
 
 /** A server the launcher can't join yet: the address to type in Minecraft in a recessed mono well, named "Join from
  *  Minecraft" (its hover title says so too), with a compact copy key at its end that swaps to a check and "Copied". */

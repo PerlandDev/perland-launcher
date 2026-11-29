@@ -159,6 +159,7 @@ function cardOf(view: View): FreeServerCard {
     language: '',
     region: null,
     instance: null,
+    site: null,
     kind: view.kind,
     memoryMb: modded ? MOCK_FREE_LIMITS.memoryMb.modded : MOCK_FREE_LIMITS.memoryMb.vanilla,
     maxPlayers: MOCK_FREE_LIMITS.maxPlayers,

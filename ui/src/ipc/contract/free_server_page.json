@@ -61,6 +61,7 @@
       "language": "",
       "region": null,
       "instance": "steve",
+      "site": null,
       "kind": "modrinth",
       "memoryMb": 6144,
       "maxPlayers": 10,

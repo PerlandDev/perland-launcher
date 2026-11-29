@@ -109,6 +109,9 @@ export const publicServerCard = z.strictObject({
   language: z.string(),
   region: z.string().nullable(),
   instance: z.string().nullable(),
+  /** The server's space in the launcher: `launcher` is the full site (the Server Room). Null without a store, or from an
+   *  older Engine. It never moves a card in the list. */
+  site: z.strictObject({ launcher: z.boolean() }).nullable(),
 });
 export const serverFacets = z.strictObject({
   categories: z.array(z.string()),

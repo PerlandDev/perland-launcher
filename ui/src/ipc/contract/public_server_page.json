@@ -32,7 +32,10 @@
       ],
       "language": "en",
       "region": "eu",
-      "instance": "survival"
+      "instance": "survival",
+      "site": {
+        "launcher": true
+      }
     },
     {
       "token": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
@@ -57,7 +60,8 @@
       ],
       "language": "es",
       "region": null,
-      "instance": null
+      "instance": null,
+      "site": null
     },
     {
       "token": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -83,7 +87,8 @@
       "categories": [],
       "language": "en",
       "region": null,
-      "instance": null
+      "instance": null,
+      "site": null
     }
   ],
   "total": 3,

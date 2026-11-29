@@ -14,7 +14,7 @@ use launcher_app::dto::{
 use launcher_app::{
     deep_link::DeepLink,
     dto::{
-        AccountReady, AppInfo, ArtChoice, BannerView, Build, ContentFile, ContinueKind,
+        AccountReady, AppInfo, ArtChoice, BannerView, Build, CardSite, ContentFile, ContinueKind,
         ContinueTarget, DropAdded, DropResult, DropSkipReason, DropSkipped, DroppedFile,
         EmailCodeSent, FreeServerCard, FreeServerPage, FriendsCheck, IconChoice, ImportPreview,
         ImportRequest, InstanceArtData, JavaFound, JavaOverview, JoinPreview, LinkCodeView,
@@ -335,6 +335,7 @@ fn your_servers_page() -> YourServersPage {
             language: "en".into(),
             region: None,
             instance: instance.map(Into::into),
+            site: None,
         };
     YourServersPage {
         servers: vec![
@@ -425,6 +426,7 @@ fn free_server_pages() -> Vec<FreeServerPage> {
         language: "".into(),
         region: None,
         instance: Some("steve".into()),
+        site: None,
     };
     vec![
         FreeServerPage {
@@ -512,6 +514,7 @@ fn public_server_page() -> PublicServerPage {
                 language: "en".into(),
                 region: Some("eu".into()),
                 instance: Some("survival".into()),
+                site: Some(CardSite { launcher: true }),
             },
             PublicServerCard {
                 token: "B".repeat(43),
@@ -535,6 +538,7 @@ fn public_server_page() -> PublicServerPage {
                 language: "es".into(),
                 region: None,
                 instance: None,
+                site: None,
             },
             PublicServerCard {
                 token: "C".repeat(43),
@@ -561,6 +565,7 @@ fn public_server_page() -> PublicServerPage {
                 language: "en".into(),
                 region: None,
                 instance: None,
+                site: None,
             },
         ],
         total: 3,

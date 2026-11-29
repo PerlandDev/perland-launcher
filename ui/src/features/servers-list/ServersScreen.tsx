@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isLauncherError } from '../../ipc/errors';
-import type { ServerFacets } from '../../ipc/schema';
-import { useServersList, useUnfollow } from '../../state/queries';
-import { navigate } from '../../state/route';
+import type { PublicServerCard as Card, PublicServerPage, ServerFacets, YourServersPage } from '../../ipc/schema';
+import { qk, useServersList, useUnfollow } from '../../state/queries';
+import { navigate, useRoute } from '../../state/route';
 import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { Sentinel } from '../../ui/Sentinel';
 import { PublicServerCard } from './PublicServerCard';
+import { SELECT_ATTR, ServerSelectionContext, type ServerSelection } from './selection';
+import { ServerPreview } from './ServerPreview';
 import { ServerFilters } from './ServerFilters';
 import { isFiltered, NO_FILTERS, rememberServerFilters, sessionServerFilters, type ListFilters } from './session';
 import { PUBLIC_HEADING, YourServers } from './YourServers';
@@ -18,17 +21,110 @@ import { useFollowed } from './yours';
 const SKELETONS = 4;
 
 /** Perland's public servers: find one and press Play. The body is a stack of sections, so Your servers
- *  (#48) can take its slot above the list without moving it. */
+ *  (#48) can take its slot above the list without moving it. Selecting a card opens its preview beside the list (spec
+ *  2026-11-29, "Final direction"): the arrow keys walk the cards and the preview follows, Escape closes it and gives the
+ *  card its focus back, and Open full site grows it into the server's Room, whose Back reopens it. */
 export function ServersScreen() {
   const { t } = useTranslation();
-  return (
-    <ScreenFrame title={t('servers.title')} subtitle={t('servers.subtitle')} wide onBack={() => navigate({ name: 'home', id: null })}>
-      <div className="grid gap-10">
-        <YourServers />
-        <PublicServers />
-      </div>
-    </ScreenFrame>
+  const route = useRoute();
+  const qc = useQueryClient();
+  const panelId = useId();
+  const preview = route.name === 'servers' ? (route.preview ?? null) : null;
+  // The card the player picked, while it is the one shown; after the Room's Back the list's own caches have it.
+  const [picked, setPicked] = useState<Card | null>(null);
+  const card = preview ? (picked?.invite === preview ? picked : cachedCard(qc, preview)) : null;
+  // The select key the preview belongs to, so closing it gives that key its focus back.
+  const origin = useRef<HTMLElement | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const selection = useMemo<ServerSelection>(
+    () => ({
+      selected: preview,
+      panelId,
+      select: (next, from) => {
+        origin.current = from;
+        setPicked(next);
+        navigate({ name: 'servers', preview: next.invite as string });
+      },
+    }),
+    [preview, panelId],
   );
+  const close = () => {
+    const back = origin.current ?? root.current?.querySelector<HTMLElement>(`[${SELECT_ATTR}][aria-expanded='true']`) ?? null;
+    navigate({ name: 'servers' });
+    back?.focus();
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement;
+    const onKey = target.hasAttribute(SELECT_ATTR);
+    if (event.key === 'Escape' && preview && (onKey || target.closest('.server-preview'))) {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (!onKey || event.altKey || event.ctrlKey || event.metaKey) return;
+    const keys = [...(root.current?.querySelectorAll<HTMLButtonElement>(`[${SELECT_ATTR}]`) ?? [])];
+    const next = neighbour(keys, keys.indexOf(target as HTMLButtonElement), event.key);
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    next.click();
+  };
+  return (
+    <ServerSelectionContext.Provider value={selection}>
+      <div ref={root} className="servers-split" data-preview={preview ? '' : undefined} onKeyDown={onKeyDown}>
+        <ScreenFrame title={t('servers.title')} subtitle={t('servers.subtitle')} wide onBack={() => navigate({ name: 'home', id: null })}>
+          <div className="grid gap-10">
+            <YourServers />
+            <PublicServers />
+          </div>
+        </ScreenFrame>
+        {preview && (
+          <ServerPreview
+            key={preview}
+            id={panelId}
+            invite={preview}
+            card={card}
+            onClose={close}
+            onExpand={() => navigate({ name: 'server-room', invite: preview, tab: 'home', from: 'servers' })}
+          />
+        )}
+      </div>
+    </ServerSelectionContext.Provider>
+  );
+}
+
+/** The card for `invite` in the lists already loaded (Your servers first, then the public list's pages), if any. */
+function cachedCard(qc: QueryClient, invite: string): Card | null {
+  const yours = qc.getQueryData<YourServersPage | null>(qk.yourServers);
+  const own = yours?.servers.find((c) => c.invite === invite);
+  if (own) return own;
+  for (const [, data] of qc.getQueriesData<{ pages: PublicServerPage[] }>({ queryKey: ['servers'] })) {
+    const found = data?.pages.flatMap((p) => p.servers).find((c) => c.invite === invite);
+    if (found) return found;
+  }
+  return null;
+}
+
+/** The select key an arrow moves to. Left and Right walk the cards in reading order; Up and Down go to the nearest card
+ *  in the row above or below, and walk the order when the cards have no layout to read (one column, or none at all). */
+function neighbour(keys: HTMLElement[], at: number, key: string): HTMLElement | null {
+  if (at < 0) return null;
+  if (key === 'ArrowRight') return keys[at + 1] ?? null;
+  if (key === 'ArrowLeft') return keys[at - 1] ?? null;
+  if (key === 'Home') return keys[0] ?? null;
+  if (key === 'End') return keys.at(-1) ?? null;
+  if (key !== 'ArrowDown' && key !== 'ArrowUp') return null;
+  const down = key === 'ArrowDown';
+  const here = keys[at]!.getBoundingClientRect();
+  const rows = keys
+    .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+    .filter(({ rect }) => (down ? rect.top > here.bottom - 1 : rect.bottom < here.top + 1));
+  if (rows.length === 0 || here.height === 0) return keys[at + (down ? 1 : -1)] ?? null;
+  const row = down ? Math.min(...rows.map((r) => r.rect.top)) : Math.max(...rows.map((r) => r.rect.top));
+  const x = here.left + here.width / 2;
+  const inRow = rows.filter((r) => Math.abs(r.rect.top - row) < 1);
+  inRow.sort((a, b) => Math.abs(a.rect.left - x) - Math.abs(b.rect.left - x));
+  return inRow[0]?.el ?? null;
 }
 
 function PublicServers() {

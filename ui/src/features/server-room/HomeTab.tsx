@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GoalView, PackageView, ServerSiteView } from '../../ipc/schema';
 import { useServerNews } from '../../state/queries';
-import { navigate } from '../../state/route';
+import { navigate, roomRoute } from '../../state/route';
 import { Button } from '../../ui/Button';
 import { Calendar, Megaphone } from '../../ui/Icon';
 import { Meter } from '../../ui/Meter';
@@ -36,7 +36,7 @@ export function HomeTab({ invite, site, hasInstance, onPlay }: { invite: string;
   const posts = news.data?.posts ?? [];
   const events = roomEvents(page, posts, now).slice(0, EVENTS_SHOWN);
   const latest = posts.filter((p) => p.type !== 'event').slice(0, NEWS_SHOWN);
-  const toEvents = () => navigate({ name: 'server-room', invite, tab: 'events' });
+  const toEvents = () => navigate(roomRoute(invite, 'events'));
   const date = new Intl.DateTimeFormat(i18n.language, { month: 'short', day: 'numeric' });
   return (
     <div className="room-home">
@@ -70,7 +70,7 @@ export function HomeTab({ invite, site, hasInstance, onPlay }: { invite: string;
             </div>
             <Button
               aria-label={t('serverRoom.store.seePackageNamed', { name: featured.name })}
-              onClick={() => navigate({ name: 'server-room', invite, tab: 'store', packageId: featured.id })}
+              onClick={() => navigate(roomRoute(invite, 'store', featured.id))}
             >
               {t('serverRoom.store.seePackage')}
             </Button>

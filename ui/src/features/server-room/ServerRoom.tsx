@@ -4,7 +4,7 @@ import { commands } from '../../ipc/commands';
 import { isLauncherError } from '../../ipc/errors';
 import type { Instance, JoinPreview, ServerSiteView } from '../../ipc/schema';
 import { useInstances, useJoinPreview, useServerSite, useSettings } from '../../state/queries';
-import { navigate, ROOM_TABS, type RoomTab } from '../../state/route';
+import { navigate, roomBack, roomRoute, ROOM_TABS, type RoomTab } from '../../state/route';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
@@ -22,7 +22,8 @@ import { RoomHeader } from './RoomHeader';
 import { StoreTab } from './StoreTab';
 import { regionStyle, serverColour, type SiteRoom } from './roomTheme';
 
-const backToServers = () => navigate({ name: 'servers' });
+/** Back to the list: with the preview open again when the Room was opened from it. */
+const backFrom = (invite: string) => () => navigate(roomBack(invite));
 
 /** A server's launcher site, full screen under Servers (spec 2026-11-29, the Server Room): its header in its own room,
  *  then the four fixed tabs. A server without the site gets the plain server page instead, complete and never locked. */
@@ -30,8 +31,9 @@ export function ServerRoom({ invite, tab, packageId }: { invite: string; tab: Ro
   const { t } = useTranslation();
   const site = useServerSite(invite);
   const preview = useJoinPreview(invite);
+  const backToServers = backFrom(invite);
   // On a package's page, Alt+Left goes back to the store first.
-  useAltLeftBack(packageId !== undefined ? () => navigate({ name: 'server-room', invite, tab: 'store' }) : backToServers);
+  useAltLeftBack(packageId !== undefined ? () => navigate(roomRoute(invite, 'store')) : backToServers);
 
   if (site.isPending)
     return (
@@ -51,6 +53,7 @@ export function ServerRoom({ invite, tab, packageId }: { invite: string; tab: Ro
 
 function Room({ invite, site, tab, packageId, preview }: { invite: string; site: ServerSiteView; tab: RoomTab; packageId?: string; preview: JoinPreview | undefined }) {
   const { t } = useTranslation();
+  const backToServers = backFrom(invite);
   const titleId = useId();
   const panelId = useId();
   // "Use my theme everywhere" keeps the player's room in the Room's area too.
@@ -112,7 +115,7 @@ function Room({ invite, site, tab, packageId, preview }: { invite: string; site:
 function RoomTabs({ invite, tab, tabs, panelId, label }: { invite: string; tab: RoomTab; tabs: readonly RoomTab[]; panelId: string; label: string }) {
   const { t } = useTranslation();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const open = (next: RoomTab) => navigate({ name: 'server-room', invite, tab: next });
+  const open = (next: RoomTab) => navigate(roomRoute(invite, next));
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const at = tabs.indexOf(tab);
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : null;
@@ -151,6 +154,7 @@ function RoomTabs({ invite, tab, tabs, panelId, label }: { invite: string; tab: 
  *  or a way to add the server. Nothing greyed, locked or missing. */
 function PlainPage({ name, invite, preview }: { name: string; invite: string; preview: JoinPreview | undefined }) {
   const { t } = useTranslation();
+  const backToServers = backFrom(invite);
   const instances = useInstances();
   const existing = preview?.existing ?? null;
   const instance: Instance | undefined = existing ? instances.data?.instances.find((i) => i.id === existing) : undefined;

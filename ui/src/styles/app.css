@@ -5716,3 +5716,306 @@
     }
   }
 }
+
+/* The Servers list's preview (spec 2026-11-29, "Final direction", mockups D1, D1n, D2): selecting a card presses it into
+   its slot with the lime lamp and opens a 400 px panel at the right (340 px on a narrow window). A server with the launcher
+   site wears its own room in the panel, led by its banner, which grows into the Room's header on Open full site. Nothing
+   in the panel is lit at rest: its Play lights under the pointer or focus, like a card's. */
+@layer components {
+  .servers-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+  }
+  .servers-split > section {
+    min-width: 0;
+    min-height: 0;
+  }
+  .servers-split[data-preview] {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+  }
+  @media (width < 1100px) {
+    .servers-split[data-preview] {
+      grid-template-columns: minmax(0, 1fr) 21.25rem;
+    }
+  }
+
+  /* A card that opens a preview: its face selects it, its name is the key. */
+  .server-tile[data-selectable] {
+    cursor: pointer;
+  }
+  .server-tile-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .server-tile-select:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  /* The chosen card sinks into the ground with the lime lamp before its name, like every other choice. */
+  .server-tile[data-selected] {
+    background: var(--color-ground);
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+  .server-tile-lamp {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-lime);
+  }
+
+  .server-preview {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    color: var(--color-ink);
+    background: var(--color-panel);
+    box-shadow: -1px 0 0 var(--color-line);
+  }
+  .server-preview-banner {
+    position: relative;
+    height: 11.25rem; /* 180px */
+    overflow: hidden;
+    transform-origin: top right;
+  }
+  .server-preview-banner .marquee::after {
+    content: none;
+  }
+  .server-preview-close {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    z-index: 2;
+  }
+  /* Over the art the close key rides a laminate plate, as the Room's Back does. */
+  .server-preview-banner .server-preview-close.btn {
+    background: color-mix(in oklab, var(--color-ground), transparent 15%);
+  }
+  .server-preview-ident {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0.875rem;
+    left: 1.25rem;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  .server-preview-crest.room-crest {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1rem;
+  }
+  .server-preview-name {
+    min-width: 0;
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+    text-shadow:
+      0.045em 0.045em 0 var(--srv, var(--color-dirt)),
+      0.09em 0.09em 0 var(--color-ground);
+  }
+  .server-preview-head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.25rem;
+  }
+  .server-preview-head .server-preview-close {
+    position: static;
+    align-self: flex-start;
+  }
+  .server-preview-icon {
+    padding: 0.25rem;
+  }
+  .server-preview-icon > img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .server-preview-plain-name {
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .server-preview-body {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    min-height: 0;
+    overflow: auto;
+    padding: 1rem 1.25rem;
+  }
+  .server-preview:not([data-premium]) .server-preview-body {
+    padding-top: 0;
+  }
+  .server-preview-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .server-preview-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--color-raised);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+  }
+  .server-preview .status-pill {
+    background: var(--color-raised);
+  }
+  .server-preview-tagline {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  /* The next event: ringed in the server's colour, never written in it. */
+  .server-preview-event {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-raised);
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 2px var(--srv, var(--color-line));
+  }
+  .server-preview-event b {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .server-preview-event span {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .server-preview-h {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .server-preview-packages {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .server-preview-packages li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+  }
+  .server-preview-packages .store-art {
+    width: 2.25rem;
+    height: 2.25rem;
+    box-shadow: 0 3px 0 var(--color-dirt-deep);
+  }
+  .server-preview-packages .store-art-word {
+    padding: 0;
+    font-size: 1rem;
+  }
+  .server-preview-package-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .server-preview-news {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .server-preview-news li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+  .server-preview-news svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-ink-dim);
+  }
+  .server-preview-support {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.875rem;
+    background: var(--color-raised);
+    border-radius: 6px;
+    corner-shape: notch;
+  }
+  .server-preview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: fit-content;
+    font-size: 0.875rem;
+    color: var(--color-blue-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .server-preview-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .server-preview-link:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  .server-preview-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    padding: 0.875rem 1.25rem 1rem;
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+  .server-preview-expand {
+    flex: 1;
+  }
+  .server-preview-actions .server-preview-play.btn {
+    width: auto;
+    margin-top: 0;
+    padding: 0 1.25rem;
+  }
+  /* Open full site: the banner grows into the Room's header in three snapped steps, over the list, then the Room opens. */
+  .server-preview[data-grow] {
+    z-index: 5;
+  }
+  .server-preview[data-grow] .server-preview-banner {
+    z-index: 5;
+    animation: preview-grow 180ms steps(3, end) forwards;
+  }
+  @keyframes preview-grow {
+    to {
+      transform: scale(var(--grow, 1.6), var(--grow-y, 1));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .server-preview[data-grow] .server-preview-banner {
+      animation: none;
+    }
+  }
+  @media (max-height: 699px) {
+    .server-preview-banner {
+      height: 9.375rem;
+    }
+    .server-preview-name {
+      font-size: 1.625rem;
+    }
+  }
+}

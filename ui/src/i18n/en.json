@@ -1070,6 +1070,16 @@
     "loadMore": "Load more",
     "vanilla": "Vanilla",
     "latestVersion": "(latest)",
+    "preview": {
+      "label": "{{name}} preview",
+      "close": "Close preview",
+      "openSite": "Open full site",
+      "fromStore": "From the store",
+      "news": "News",
+      "support": "Support {{name}}",
+      "supportBody": "This server has a store on its web page.",
+      "openStore": "Open the store"
+    },
     "sort": "Sort by",
     "sorts": { "players": "Most players", "newest": "Newest", "name": "Name A–Z" },
     "any": "Any",

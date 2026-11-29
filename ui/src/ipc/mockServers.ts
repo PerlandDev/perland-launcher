@@ -63,6 +63,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'B'.repeat(43),
@@ -82,6 +83,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'es',
     region: 'latam',
     instance: null,
+    site: null,
   },
   {
     token: 'C'.repeat(43),
@@ -101,6 +103,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'us',
     instance: null,
+    site: null,
   },
   {
     token: 'D'.repeat(43),
@@ -120,6 +123,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'E'.repeat(43),
@@ -139,6 +143,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'F'.repeat(43),
@@ -158,6 +163,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'us',
     instance: null,
+    site: null,
   },
   {
     token: 'G'.repeat(43),
@@ -177,6 +183,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: null,
   },
   {
     token: 'H'.repeat(43),
@@ -196,6 +203,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'es',
     region: 'latam',
     instance: null,
+    site: null,
   },
   // Emberfall sells in its own space in the launcher; Greenhollow has a store and no site.
   {
@@ -216,6 +224,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'en',
     region: 'eu',
     instance: null,
+    site: { launcher: true },
   },
   {
     token: 'N'.repeat(43),
@@ -235,6 +244,7 @@ export const MOCK_PUBLIC_SERVERS: PublicServerCard[] = [
     language: 'es',
     region: 'latam',
     instance: null,
+    site: { launcher: false },
   },
 ];
 

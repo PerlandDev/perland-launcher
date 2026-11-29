@@ -1070,6 +1070,16 @@
     "loadMore": "Cargar más",
     "vanilla": "Vanilla",
     "latestVersion": "(última versión)",
+    "preview": {
+      "label": "Vista previa de {{name}}",
+      "close": "Cerrar la vista previa",
+      "openSite": "Abrir el sitio completo",
+      "fromStore": "De la tienda",
+      "news": "Noticias",
+      "support": "Apoya a {{name}}",
+      "supportBody": "Este servidor tiene una tienda en su página web.",
+      "openStore": "Abrir la tienda"
+    },
     "sort": "Ordenar por",
     "sorts": { "players": "Más jugadores", "newest": "Más nuevos", "name": "Nombre A–Z" },
     "any": "Cualquiera",

@@ -5,7 +5,7 @@ import { commands } from '../../ipc/commands';
 import { describeError } from '../../ipc/errors';
 import type { PackageView, ServerSiteView } from '../../ipc/schema';
 import { useActiveAccountName } from '../../state/queries';
-import { navigate } from '../../state/route';
+import { navigate, roomRoute } from '../../state/route';
 import { Button } from '../../ui/Button';
 import { Field } from '../../ui/Field';
 import { Check, ChevronDown } from '../../ui/Icon';
@@ -39,7 +39,7 @@ export function PackagePage({
   const { t } = useTranslation();
   const pkg = site.packages.find((p) => p.id === packageId);
   const back = (
-    <Button variant="ghost" className="store-back" onClick={() => navigate({ name: 'server-room', invite, tab: 'store' })} icon={<ChevronDown className="rotate-90" aria-hidden />}>
+    <Button variant="ghost" className="store-back" onClick={() => navigate(roomRoute(invite, 'store'))} icon={<ChevronDown className="rotate-90" aria-hidden />}>
       {t('serverRoom.store.back')}
     </Button>
   );

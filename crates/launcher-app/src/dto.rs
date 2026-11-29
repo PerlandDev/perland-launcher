@@ -722,6 +722,15 @@ pub struct PublicServerCard {
     pub region: Option<String>,
     /// The instance that already joins this server, if any.
     pub instance: Option<String>,
+    /// The server's space in the launcher, when its store has one; `None` from Engines without it.
+    pub site: Option<CardSite>,
+}
+
+/// What a card knows of the server's launcher space: whether the full site (the Room) is on.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CardSite {
+    pub launcher: bool,
 }
 
 // Manual Debug: the token is a credential.
