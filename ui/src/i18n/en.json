@@ -985,6 +985,50 @@
       "failedBody": "Nothing was charged. You can try again from the package's page.",
       "refundedTitle": "This purchase was refunded",
       "refundedBody": "The team gave the money back, so nothing was delivered. Your purchases are in your Profile."
+    },
+    "countdown": {
+      "now": "now",
+      "minutes": "in {{minutes}} min",
+      "hours": "in {{hours}} h",
+      "hoursMinutes": "in {{hours}} h {{minutes}} min",
+      "days_one": "in {{count}} day",
+      "days_other": "in {{count}} days"
+    },
+    "home": {
+      "notes": "From the server",
+      "featured": "Featured by the server",
+      "comingUp": "Coming up",
+      "news": "News",
+      "allNews": "All events and news",
+      "playHint": "Opens your {{server}} instance",
+      "addHint": "Adds {{server}} to the launcher first"
+    },
+    "goal": {
+      "title": "Community goal",
+      "label": "Community goal: {{title}}",
+      "percent": "{{percent}} this month"
+    },
+    "events": {
+      "news": "News",
+      "events": "Events",
+      "noNews": "No news yet.",
+      "noEvents": "Nothing coming up right now.",
+      "olderNews": "Older news",
+      "starts": "Starts {{when}}",
+      "ends": "Ends {{when}}",
+      "now": "Happening now",
+      "until": "Until {{date}}",
+      "zone": "Times in your time zone."
+    },
+    "community": {
+      "empty": "{{server}} hasn't set up its community page yet.",
+      "rules": "Rules",
+      "faq": "Questions",
+      "discord": "Discord",
+      "linkLabel": "{{label}} ({{host}})",
+      "supporters": "Top supporters this month",
+      "recent": "Recent purchases",
+      "recentLine": "{{player}} got {{package}}"
     }
   },
   "servers": {

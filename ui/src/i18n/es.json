@@ -985,6 +985,50 @@
       "failedBody": "No se cobró nada. Puedes intentarlo de nuevo desde la página del paquete.",
       "refundedTitle": "Esta compra fue reembolsada",
       "refundedBody": "El equipo devolvió el dinero, así que no se entregó nada. Tus compras están en tu Perfil."
+    },
+    "countdown": {
+      "now": "ahora",
+      "minutes": "en {{minutes}} min",
+      "hours": "en {{hours}} h",
+      "hoursMinutes": "en {{hours}} h {{minutes}} min",
+      "days_one": "en {{count}} día",
+      "days_other": "en {{count}} días"
+    },
+    "home": {
+      "notes": "Del servidor",
+      "featured": "Destacado por el servidor",
+      "comingUp": "Próximos eventos",
+      "news": "Noticias",
+      "allNews": "Todos los eventos y noticias",
+      "playHint": "Abre tu instancia de {{server}}",
+      "addHint": "Primero agrega {{server}} al launcher"
+    },
+    "goal": {
+      "title": "Meta de la comunidad",
+      "label": "Meta de la comunidad: {{title}}",
+      "percent": "{{percent}} este mes"
+    },
+    "events": {
+      "news": "Noticias",
+      "events": "Eventos",
+      "noNews": "Todavía no hay noticias.",
+      "noEvents": "No hay nada próximo por ahora.",
+      "olderNews": "Noticias anteriores",
+      "starts": "Empieza {{when}}",
+      "ends": "Termina {{when}}",
+      "now": "Pasando ahora",
+      "until": "Hasta {{date}}",
+      "zone": "Horas en tu zona horaria."
+    },
+    "community": {
+      "empty": "{{server}} todavía no armó su página de comunidad.",
+      "rules": "Reglas",
+      "faq": "Preguntas",
+      "discord": "Discord",
+      "linkLabel": "{{label}} ({{host}})",
+      "supporters": "Quienes más apoyan este mes",
+      "recent": "Compras recientes",
+      "recentLine": "{{player}} consiguió {{package}}"
     }
   },
   "servers": {

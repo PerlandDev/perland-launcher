@@ -4898,6 +4898,376 @@
     font-size: 2.25rem;
   }
 
+  /* Home, Events & news and Community (C1, C6): flat panels on the room's ground. On Home, Play is the one lit key; the
+     goal is the blue block meter; the next event wears the server's colour as a ring, never as text or a status. */
+  .room-section {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    min-width: 0;
+  }
+  .room-h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .room-h2-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .room-h2-icon svg {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-ink-dim);
+  }
+  .room-h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .room-empty,
+  .room-zone {
+    color: var(--color-ink-dim);
+  }
+  .room-zone {
+    font-size: 0.8125rem;
+  }
+
+  .room-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .room-home-main {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .room-home-side {
+    display: grid;
+    gap: 1.5rem;
+  }
+  /* The page's own notes (a sale, a reminder): owner text on a flat plate, never the launcher's info voice. */
+  .room-notes {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .room-note {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    font-weight: 600;
+    background: var(--color-panel);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    overflow-wrap: anywhere;
+  }
+  .room-note svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: 0 0.1875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-featured {
+    display: grid;
+    grid-template-columns: 8.75rem minmax(0, 1fr) auto;
+    gap: 1.125rem;
+    align-items: center;
+    padding: 1.25rem;
+  }
+  .room-featured .store-art {
+    height: 6.875rem;
+  }
+  .room-featured .store-art-word {
+    font-size: 1.5rem;
+  }
+  .room-featured-by {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-dim);
+  }
+  .room-featured-name {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .room-featured-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-featured-line .store-price b {
+    font-size: 0.875rem;
+    color: var(--color-ink);
+  }
+  .room-featured-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .room-featured-text::before {
+    content: '·';
+    margin-right: 0.375rem;
+  }
+  .room-coming {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+  .room-event {
+    display: grid;
+    gap: 0.125rem;
+    padding: 1rem;
+    min-width: 0;
+  }
+  .room-event-title {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .room-event-when {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-news-lines {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .room-news-lines li {
+    overflow-wrap: anywhere;
+  }
+  .room-news-lines b {
+    font-weight: 600;
+  }
+  .room-news-lines span {
+    color: var(--color-ink-dim);
+  }
+  .room-play {
+    display: grid;
+    justify-items: end;
+    gap: 0.75rem;
+  }
+  .room-play .play {
+    width: 100%;
+    min-height: 5rem;
+  }
+  .room-play-hint {
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .room-goal {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+  }
+  .room-goal-title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .room-goal-text,
+  .room-goal-percent {
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+    overflow-wrap: anywhere;
+  }
+  .room-goal .meter {
+    margin-top: 0.5rem;
+  }
+
+  .room-events,
+  .room-community {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21.25rem;
+    gap: 2rem;
+    align-items: start;
+  }
+  .room-article {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.125rem;
+  }
+  .room-article-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .room-article-date {
+    flex: none;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .room-article-body {
+    max-width: 44rem;
+    color: var(--color-ink-dim);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .room-event-list {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .room-event-list .room-event {
+    padding: 0.875rem 1rem;
+  }
+  /* The next event: ringed in the server's colour, the one place it touches this tab. */
+  .room-event[data-next] {
+    box-shadow: inset 0 0 0 2px var(--srv, var(--color-line));
+  }
+  .room-event-countdown {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-blue-ink);
+  }
+  .room-event-countdown svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .room-community-main,
+  .room-community-side {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .room-rules {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem 1.125rem 1rem 2.5rem;
+    list-style: decimal;
+    overflow-wrap: anywhere;
+  }
+  .room-rules li::marker {
+    font-weight: 700;
+    color: var(--color-ink-dim);
+  }
+  .room-answer {
+    display: grid;
+    gap: 0.375rem;
+    padding: 1rem 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  .room-answer p {
+    color: var(--color-ink-dim);
+  }
+  .room-answer .store-lines {
+    color: var(--color-ink-dim);
+  }
+  /* Discord: a flat key that opens the browser, its host beside the label so the player sees where it goes. */
+  .room-discord {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    color: var(--color-ink);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+  }
+  .room-discord:hover {
+    background: var(--color-raised);
+  }
+  .room-discord:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  .room-discord b {
+    display: block;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .room-discord-host {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .room-discord-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-ink-dim);
+  }
+  .room-discord-out {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-ink-dim);
+  }
+  .room-names {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  .room-supporters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .room-supporters li {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--color-ground);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    overflow-wrap: anywhere;
+  }
+  .room-recent {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .room-recent li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+  .room-recent-at {
+    flex: none;
+    color: var(--color-ink-dim);
+  }
+  @media (max-width: 1099px) {
+    .room-home {
+      grid-template-columns: minmax(0, 1fr) 16.25rem;
+      gap: 1.25rem;
+    }
+    .room-coming {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .room-featured {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+    .room-featured .store-art {
+      height: 5.5rem;
+    }
+    .room-featured .store-art-word {
+      font-size: 1.125rem;
+    }
+    .room-featured > .btn {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .room-events,
+    .room-community {
+      grid-template-columns: minmax(0, 1fr) 17.5rem;
+      gap: 1.25rem;
+    }
+  }
+
   /* Store tab: category keys over a three-column grid of flat packages. Nothing lights here; Buy waits on the
      package's own page. */
   .store {

@@ -315,7 +315,13 @@ function newsPosts(letter: string, at: number): NewsPostView[] {
         modpack(2, '2.1.0', at - 4 * DAY, true),
       ];
     case 'M':
-      return [contest(1, at + 2 * DAY, at - 1 * DAY), post(2, { type: 'update', title: 'The Nether is open', createdAt: iso(at - 4 * DAY) })];
+      return [
+        post(1, { type: 'event', title: 'Nether siege', body: 'Hold the fortress until dawn.', startsAt: iso(at + 2 * HOUR + 14 * 60_000), createdAt: iso(at - 1 * DAY) }),
+        contest(2, at + 7 * DAY, at - 1 * DAY),
+        post(3, { type: 'update', title: 'Season 6 patch notes', body: 'New outposts on the frontier, a lava rework and faster horses.\nOld claims stay where they were.', createdAt: iso(at - 2 * DAY) }),
+        post(4, { type: 'update', title: 'The Nether is open', body: 'How sieges start, how long they last and what you can lose.', createdAt: iso(at - 4 * DAY) }),
+        post(5, { type: 'update', title: 'Welcome to Season 6', body: 'The map is new. Your rank and cosmetics came with you.', createdAt: iso(at - 9 * DAY) }),
+      ];
     case 'N':
       return [post(1, { type: 'update', title: 'Huerto nuevo', body: 'Planta lo que quieras.', createdAt: iso(at - 2 * DAY) })];
     default:
@@ -607,10 +613,16 @@ const MOCK_SITES: Record<string, () => ServerSiteView> = {
       ],
       goal: { title: 'A new spawn', text: 'Help us build the new spawn island.', percent: 62 },
       supporters: ['Ana', 'Bo', 'Caro'],
-      recent: [{ playerName: 'Ana', packageName: 'Ember VIP', at: new Date(Date.now() - 2 * HOUR).toISOString() }],
+      recent: [
+        { playerName: 'Ana', packageName: 'Ember VIP', at: new Date(Date.now() - 2 * HOUR).toISOString() },
+        { playerName: 'Bo', packageName: 'Lava boost', at: new Date(Date.now() - 26 * HOUR).toISOString() },
+      ],
       discord: { label: 'Join our Discord', url: 'https://discord.gg/emberfall', host: 'discord.gg' },
-      faq: [{ question: 'Are ranks pay to win?', answer: 'No.\n- Ranks are cosmetic\n- Kits are small' }],
-      rules: ['Be kind', 'No griefing', 'No cheats'],
+      faq: [
+        { question: 'Are ranks pay to win?', answer: 'No.\n- Ranks are cosmetic\n- Kits are small' },
+        { question: 'When do sieges happen?', answer: 'Only during siege events. Check Events & news for the next one.' },
+      ],
+      rules: ['Be kind', 'No griefing outside a siege', 'No cheats or x-ray', 'Sieges run only during events'],
       whileYouWait: true,
       communityTab: true,
       language: 'en',

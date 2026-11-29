@@ -15,6 +15,9 @@ import { AddressLine } from '../servers/AddressLine';
 import { ServerPanel } from '../servers/ServerPanel';
 import { StatusPill } from '../servers/StatusPill';
 import { BuyDialog } from './BuyDialog';
+import { CommunityTab } from './CommunityTab';
+import { EventsTab } from './EventsTab';
+import { HomeTab } from './HomeTab';
 import { RoomHeader } from './RoomHeader';
 import { StoreTab } from './StoreTab';
 import { regionStyle, serverColour, type SiteRoom } from './roomTheme';
@@ -55,8 +58,10 @@ function Room({ invite, site, tab, packageId, preview }: { invite: string; site:
   const region = regionStyle(site, mine);
   const room: SiteRoom | null = region['data-room'] ? site.room : null;
   const srv = site.serverColour && site.room ? serverColour(site.serverColour, room) : null;
-  // A site that sells nothing and lists nothing has no Store tab.
-  const tabs = site.packages.length > 0 ? ROOM_TABS : ROOM_TABS.filter((id) => id !== 'store');
+  // A site that sells nothing and lists nothing has no Store tab; a page that turns Community off has no Community tab.
+  const tabs = ROOM_TABS.filter((id) => (id !== 'store' || site.packages.length > 0) && (id !== 'community' || site.page.communityTab));
+  // A tab the site doesn't have shows Home.
+  const shown: RoomTab = tabs.includes(tab) ? tab : 'home';
   // The purchase being followed after Buy, and the package it was for.
   const [buying, setBuying] = useState<{ receiptKey: string; packageId: string | null } | null>(null);
   // Paid: Play the server's linked instance and join it, or add the server when no instance is linked yet.
@@ -76,12 +81,14 @@ function Room({ invite, site, tab, packageId, preview }: { invite: string; site:
       });
   };
   return (
-    <section aria-labelledby={titleId} className="room" data-room-area="" data-compact={tab === 'store' ? '' : undefined} {...region}>
+    <section aria-labelledby={titleId} className="room" data-room-area="" data-compact={shown !== 'home' ? '' : undefined} {...region}>
       <RoomHeader invite={invite} site={site} room={room} srv={srv} preview={preview} titleId={titleId} onBack={backToServers} />
-      <RoomTabs invite={invite} tab={tab} tabs={tabs} panelId={panelId} label={t('serverRoom.tabsLabel', { server: site.name })} />
-      {/* The other tabs' content arrives with their own tasks; the panel is already the tabs' target. */}
-      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${tab}`} tabIndex={0} className="room-panel">
-        {tab === 'store' && (
+      <RoomTabs invite={invite} tab={shown} tabs={tabs} panelId={panelId} label={t('serverRoom.tabsLabel', { server: site.name })} />
+      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${shown}`} tabIndex={0} className="room-panel">
+        {shown === 'home' && <HomeTab invite={invite} site={site} hasInstance={Boolean(preview?.existing)} onPlay={play} />}
+        {shown === 'events' && <EventsTab invite={invite} name={site.name} page={site.page} />}
+        {shown === 'community' && <CommunityTab site={site} />}
+        {shown === 'store' && (
           <StoreTab invite={invite} site={site} packageId={packageId} onBuyStarted={(receiptKey) => setBuying({ receiptKey, packageId: packageId ?? null })} />
         )}
       </div>

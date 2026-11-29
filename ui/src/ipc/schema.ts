@@ -1157,6 +1157,7 @@ export type NewsPostView = z.infer<typeof newsPostView>;
 export type ServerNews = z.infer<typeof serverNews>;
 export type RoomName = z.infer<typeof roomName>;
 export type RoomPageView = z.infer<typeof roomPageView>;
+export type GoalView = z.infer<typeof goalView>;
 export type PackageView = z.infer<typeof packageView>;
 export type ServerSiteView = z.infer<typeof serverSiteView>;
 export type BuyStarted = z.infer<typeof buyStarted>;
