@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import errorCodes from '../ipc/contract/error_codes.json';
 import en from './en.json';
 import es from './es.json';
-import { detectLang } from './index';
+import i18n, { detectLang } from './index';
 
 type Tree = { [key: string]: string | Tree };
 
@@ -73,5 +73,21 @@ describe('detectLang', () => {
     expect(detectLang('en-US')).toBe('en');
     expect(detectLang('pt-BR')).toBe('en');
     expect(detectLang(undefined)).toBe('en');
+  });
+});
+
+describe('page language', () => {
+  // Screen readers pick their voice from <html lang>, which index.html fixes to "en" (WCAG 3.1.1).
+  it('follows the interface language', async () => {
+    await i18n.changeLanguage('es');
+    expect(document.documentElement.lang).toBe('es');
+    await i18n.changeLanguage('en');
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('uses the short code for a regional Spanish locale', async () => {
+    await i18n.changeLanguage('es-419');
+    expect(document.documentElement.lang).toBe('es');
+    await i18n.changeLanguage('en');
   });
 });
