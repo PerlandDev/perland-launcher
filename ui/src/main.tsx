@@ -61,7 +61,8 @@ async function bootstrap() {
       server: (params.get("server") as ServerScenario | null) ?? undefined,
       graphics: GRAPHICS_SCENARIOS.find((v) => v === params.get("graphics")),
       railExpanded: params.has("railExpanded"),
-      many: params.has("many"),
+      // A static demo build sets VITE_MOCK_MANY, so the link opens on a player with many instances.
+      many: params.has("many") || import.meta.env.VITE_MOCK_MANY === "1",
       iconShape: params.get("iconShape") === "round" ? "round" : undefined,
       theme: themeParam.success ? themeParam.data : undefined,
       font: fontParam.success ? fontParam.data : undefined,

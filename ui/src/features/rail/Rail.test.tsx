@@ -471,7 +471,38 @@ it('finds an instance by name in the wide rail, whatever its case or accents', a
   expect(screen.getByText('No instance has that name.')).toBeInTheDocument();
   await user.clear(box);
   expect(cabinetNames()).toContain('Asalith Fields');
-  expect(cabinetNames()).toContain('Skyblock Co-op');
+  // With this many the rail keeps only the pinned and the recent; All instances has the rest.
+  expect(cabinetNames()).not.toContain('Skyblock Co-op');
+  expect(screen.getByRole('button', { name: /^All instances/ })).toBeInTheDocument();
+});
+
+it('keeps every instance in the rail, and no All instances key, below the cap', async () => {
+  renderApp(<Rail />, { railExpanded: true });
+  await screen.findByRole('button', { name: 'Asalith Fields' });
+  expect(screen.queryByRole('button', { name: /^All instances/ })).toBeNull();
+});
+
+it('past the cap keeps the pinned and the last played, and All instances opens the rest', async () => {
+  const { user, backend, calls } = renderApp(<Rail />, { railExpanded: true, many: true });
+  backend.state.settings.pinnedInstances = ['skyblock-realms', 'tech-factory'];
+  await screen.findByRole('button', { name: 'Survival con los panas' });
+  // Pinned first in the pinned order, then the recent: the instance on screen (Home's first) leads them, then the last played.
+  expect(cabinetNames().slice(0, 5)).toEqual(['Skyblock Realms', 'Tech Factory', 'Asalith Fields', 'Survival con los panas', 'Create & Steam']);
+  expect(cabinetNames()).not.toContain('Redstone Lab');
+  const total = backend.state.listing.instances.length;
+  await user.click(screen.getByRole('button', { name: `All instances (${total})` }));
+  expect(routeSnapshot()).toEqual({ name: 'instances' });
+  expect(sent(calls, 'instance_reorder')).toEqual([]);
+});
+
+it('past the cap, moving a pinned cabinet saves the pinned order, not the instances', async () => {
+  const { user, backend, calls } = renderApp(<Rail />, { railExpanded: true });
+  manyInstances(backend);
+  backend.state.settings.pinnedInstances = ['extra-5', 'extra-0'];
+  const first = await screen.findByRole('button', { name: 'Skyblock Co-op' });
+  first.focus();
+  await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+  expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { pinnedInstances: ['extra-0', 'extra-5'] } });
 });
 
 it('opens the first match on Enter and puts the whole list back; Escape just clears', async () => {

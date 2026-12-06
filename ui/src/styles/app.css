@@ -5079,7 +5079,8 @@
   }
   .inst-row {
     display: grid;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    /* The actions keep a fixed width, so the head (which has none) lines up with the rows. */
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) 10.5rem;
     align-items: center;
     gap: 1rem;
     min-height: 3.5rem;
@@ -5114,6 +5115,7 @@
   }
   .inst-row-actions {
     display: flex;
+    justify-content: flex-end;
     align-items: center;
     gap: 0.375rem;
   }

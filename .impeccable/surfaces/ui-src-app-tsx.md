@@ -113,3 +113,8 @@ SIGNATURE / MOTION: Play's press travel lands in 2 steps of 90 ms. The segmented
 FORM: Arcade Cabinet, position 3 of the ordered grounded list; seed key c94af540.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+- **All instances (many instances), decided 2026-12-06:**
+  - *The rail keeps what you play.* Past nine instances: pinned (first four by default), then the three last played, then one quiet All instances key. The key is a ringed slot, never lit; open, it takes the lime lamp like a place tab.
+  - *Tiles, because instances are cabinets.* All instances shows each instance's own marquee on a flat tile; nothing lit at rest, Play lights per tile under the pointer only.
+  - *Pinning is a chosen state.* The bookmark key sinks with the bookmark in lime; amber stays on Play.
+  - *Absent, not faked.* No groups or bulk delete: the mockup's groups don't exist in the launcher, so they aren't drawn.

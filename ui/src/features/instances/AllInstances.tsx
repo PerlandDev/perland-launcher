@@ -251,9 +251,10 @@ function InstanceTile({ instance, shared }: { instance: Instance; shared: Shared
   const art = useInstanceArt(instance.id);
   const entry = useEntry(instance, shared);
   const nameId = useId();
-  const facts = [entry.when ? t('instances.lastPlayed', { when: entry.when }) : t('instances.neverPlayed'), entry.time && t('home.played', { time: entry.time })]
-    .filter(Boolean)
-    .join(' · ');
+  // Each fact stays whole: a line breaks between them, never inside "2 days 22 h".
+  const facts = [entry.when ? t('instances.lastPlayed', { when: entry.when }) : t('instances.neverPlayed'), entry.time && t('home.played', { time: entry.time })].filter(
+    (fact): fact is string => Boolean(fact),
+  );
   return (
     <article className="inst-tile" aria-labelledby={nameId} data-instance={instance.id}>
       <div className="inst-tile-art">
@@ -283,7 +284,14 @@ function InstanceTile({ instance, shared }: { instance: Instance; shared: Shared
           </button>
         </h3>
         <p className="text-sm text-ink-dim">{versionLine(t, instance)}</p>
-        <p className="tabular text-sm text-ink-dim">{facts}</p>
+        <p className="tabular text-sm text-ink-dim">
+          {facts.map((fact, i) => (
+            <span key={fact} className="whitespace-nowrap">
+              {i > 0 && ' · '}
+              {fact}
+            </span>
+          ))}
+        </p>
         <div className="inst-tile-actions">
           <Button className="inst-play" aria-describedby={nameId} onClick={entry.start}>
             {entry.busy ? t('instances.open') : t('play.play')}
@@ -297,8 +305,11 @@ function InstanceTile({ instance, shared }: { instance: Instance; shared: Shared
   );
 }
 
+/** "Today" at the head of its own cell; the relative phrase is lower case in a sentence. */
+const capitalize = (text: string, locale: string) => text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
+
 function InstanceRow({ instance, shared }: { instance: Instance; shared: Shared }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const entry = useEntry(instance, shared);
   return (
     <div className="inst-row" role="row" data-instance={instance.id}>
@@ -319,7 +330,7 @@ function InstanceRow({ instance, shared }: { instance: Instance; shared: Shared 
         {versionLine(t, instance)}
       </span>
       <span role="cell" className="text-ink-dim">
-        {entry.when ?? t('instances.never')}
+        {entry.when ? capitalize(entry.when, i18n.language) : t('instances.never')}
       </span>
       <span role="cell" className="tabular text-ink-dim">
         {entry.time || '—'}
