@@ -362,7 +362,10 @@
     "failedTitle": "{{name}} couldn't start",
     "copyForSupport": "Copy for support",
     "stopped": "Stopped",
-    "jumpToEnd": "Jump to the latest line"
+    "jumpToEnd": "Jump to the latest line",
+    "fullScreen": "Full screen",
+    "leaveFullScreen": "Leave full screen",
+    "resize": "Drag to make Activity taller or shorter"
   },
   "newInstance": {
     "title": "New instance",
@@ -629,8 +632,6 @@
     "title": "Settings",
     "language": "Language",
     "languageSystem": "Same as this computer",
-    "english": "English",
-    "spanish": "Español",
     "memory": "Memory for new instances",
     "memoryEach": "Each instance can have its own amount.",
     "memoryFor": "Change it for {{name}}",
@@ -802,6 +803,11 @@
     "oldVersion": "Free servers can't run Minecraft {{version}}."
   },
   "together": {
+    "hintTitle": "New: play with friends",
+    "hintPlay": "Get a server with your mods, or share the modpack. Friends get the same mods.",
+    "hintInvite": "Send friends one link: they get the same mods and join this server.",
+    "hintLater": "Not now",
+    "hintShow": "Show me",
     "play": "Play with friends",
     "invite": "Invite friends",
     "inviteTitle": "Invite friends to {{name}}",

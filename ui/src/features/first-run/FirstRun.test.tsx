@@ -1,3 +1,4 @@
+import fr from '../../i18n/fr.json';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { routeSnapshot } from '../../state/route';
@@ -43,6 +44,16 @@ it('walks a new player from welcome to their first instance', async () => {
   await vi.waitFor(() => expect(routeSnapshot()).toMatchObject({ name: 'home', id: 'minecraft-26-3' }));
   expect(sent(calls, 'instance_create')).toEqual([{ request: { name: 'Minecraft 26.3', minecraft: '26.3', loader: null } }]);
   expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { firstRunDone: true, language: 'es' } });
+});
+
+it('offers every language, each in its own name, and switches to the one picked', async () => {
+  const { user } = renderApp(<FirstRun />, { firstRun: true });
+  await user.click(await screen.findByRole('button', { name: "Let's go" }));
+  for (const name of ['English', 'Español', 'Català', 'Français', 'Deutsch', 'Italiano', 'Português', 'Русский']) {
+    expect(screen.getByRole('button', { name })).toBeInTheDocument();
+  }
+  await user.click(screen.getByRole('button', { name: 'Français' }));
+  expect(await screen.findByRole('button', { name: fr.dataSharing.dontShare })).toBeInTheDocument();
 });
 
 it('asks a beta build to sign in with Microsoft, with no name field', async () => {

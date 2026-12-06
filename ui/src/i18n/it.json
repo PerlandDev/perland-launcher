@@ -1,0 +1,3099 @@
+{
+  "app": {
+    "name": "Perland Launcher"
+  },
+  "common": {
+    "askOnDiscord": "Chiedi su Discord",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "saved": "Salvato",
+    "delete": "Elimina",
+    "rename": "Rinomina",
+    "openFolder": "Apri cartella",
+    "back": "Indietro",
+    "backTitle": "{{label}} (Alt+←)",
+    "comingSoon": "In arrivo",
+    "details": "Dettagli",
+    "hideDetails": "Nascondi dettagli",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "retry": "Riprova",
+    "loading": "Caricamento…",
+    "continue": "Continua",
+    "dismiss": "Ignora"
+  },
+  "titlebar": {
+    "skins": "Skin",
+    "minimize": "Riduci a icona",
+    "maximize": "Ingrandisci",
+    "restore": "Ripristina giù",
+    "close": "Chiudi",
+    "profile": "{{name}}, il tuo profilo",
+    "achievements": "Medaglie e progressi",
+    "settings": "Impostazioni",
+    "personalize": "Personalizza",
+    "personalizeNew": "Novità",
+    "noAccount": "Aggiungi account"
+  },
+  "notifications": {
+    "open": "Notifiche",
+    "title": "Notifiche",
+    "empty": "Niente di nuovo",
+    "update": "Perland Launcher {{version}} è pronto",
+    "updateHint": "Si installa alla chiusura",
+    "updateBusy": "Aspetta che finiscano partite e installazioni",
+    "newsMore_one": "e {{count}} in più",
+    "newsMore_other": "e {{count}} in più",
+    "medal": "Hai ottenuto {{medal}} · {{tier}}"
+  },
+  "personalize": {
+    "title": "Personalizza",
+    "subtitle": "Scegli l’aspetto del tuo launcher. Tutto cambia subito.",
+    "previewHint": "Ecco come appare ora il tuo launcher.",
+    "previewButton": "Pulsante normale",
+    "previewRunning": "In corso",
+    "room": "Temi",
+    "roomHint": "Il materiale di tutto il launcher: sfondo, pannelli, pulsanti e i paesaggi delle tue istanze.",
+    "rooms": {
+      "laminate": "Laminato",
+      "stone": "Pietra",
+      "night": "Notte",
+      "forest": "Foresta",
+      "nether": "Nether",
+      "end": "End",
+      "cherry": "Ciliegio"
+    },
+    "customize": "Personalizza il tema",
+    "customizeHint": "Scegli i tuoi colori per lo sfondo e i pulsanti.",
+    "customizeOn": "Con i tuoi colori",
+    "new": "Novità",
+    "accent": "Colore dei pulsanti",
+    "accentHint": "Il colore di Gioca e dei pulsanti che fanno qualcosa. Verde, rosso e blu non ci sono: il launcher li usa per dirti se qualcosa è in corso, non funziona o sta arrivando.",
+    "accents": {
+      "room": "Quello del tema",
+      "amber": "Ambra",
+      "orange": "Arancione",
+      "pink": "Rosa",
+      "violet": "Viola",
+      "cyan": "Ciano",
+      "bone": "Osso"
+    },
+    "yourColours": "I tuoi colori",
+    "yourColoursHint": "Scegli uno sfondo e poi i pulsanti. Ti proponiamo solo colori che si leggono bene insieme.",
+    "background": "Sfondo",
+    "buttons": "Pulsanti",
+    "hues": {
+      "slate": "Ardesia",
+      "red": "Rosso",
+      "orange": "Arancione",
+      "amber": "Ambra",
+      "yellow": "Giallo",
+      "lime": "Lime",
+      "green": "Verde",
+      "teal": "Verde acqua",
+      "cyan": "Ciano",
+      "sky": "Celeste",
+      "blue": "Blu",
+      "violet": "Viola",
+      "pink": "Rosa",
+      "magenta": "Magenta",
+      "grey": "Grigio",
+      "bone": "Osso"
+    },
+    "tones": {
+      "veryDark": "molto scuro",
+      "dark": "scuro",
+      "light": "chiaro",
+      "mid": "medio",
+      "bold": "intenso"
+    },
+    "oldColours": "I tuoi colori di prima non si leggevano bene insieme, quindi il launcher non li usa. Scegline altri qui.",
+    "languageHint": "Cerchi la lingua?",
+    "languageLink": "Cambiala nelle Impostazioni"
+  },
+  "rail": {
+    "more": "Altro per {{name}}",
+    "label": "Istanze",
+    "newInstance": "Nuova istanza",
+    "playing": "In gioco",
+    "preparing": "In preparazione",
+    "damaged": "Serve attenzione",
+    "expand": "Mostra i nomi",
+    "collapse": "Nascondi i nomi",
+    "find": "Cerca un’istanza",
+    "findNone": "Nessuna istanza ha questo nome.",
+    "moved": "{{name}} spostata in posizione {{position}} di {{count}}"
+  },
+  "places": {
+    "label": "Luoghi"
+  },
+  "quickJump": {
+    "open": "Cerca",
+    "openTitle": "{{label}} ({{keys}})",
+    "title": "Vai a",
+    "placeholder": "Vai a un luogo, un’istanza o un’impostazione",
+    "results": "Risultati",
+    "home": "Home",
+    "none": "Niente si chiama “{{query}}”.",
+    "count_one": "{{count}} risultato",
+    "count_other": "{{count}} risultati",
+    "keyUp": "Freccia su",
+    "keyDown": "Freccia giù",
+    "keyEnter": "Invio",
+    "keyEsc": "Esc",
+    "hintMove": "per spostarti",
+    "hintOpen": "per aprire",
+    "hintClose": "per chiudere"
+  },
+  "profile": {
+    "title": "Il tuo profilo",
+    "skin": "La tua skin",
+    "wardrobe_one": "{{count}} nel tuo guardaroba.",
+    "wardrobe_other": "{{count}} nel tuo guardaroba.",
+    "wardrobeEmpty": "Il tuo guardaroba è vuoto.",
+    "looks_one": "{{count}} look già pronto nel catalogo.",
+    "looks_other": "{{count}} look già pronti nel catalogo.",
+    "more": "Altro per {{name}}",
+    "morePerland": "Altro per il tuo account Perland",
+    "medals": {
+      "latest": "Le più recenti",
+      "next": "Prossime",
+      "none": "Ancora nessuna medaglia. La prima arriva con la tua prima partita.",
+      "achievements_one": "{{count}} progresso di Minecraft",
+      "achievements_other": "{{count}} progressi di Minecraft",
+      "onServers_one": "su {{count}} server Perland",
+      "onServers_other": "su {{count}} server Perland"
+    },
+    "setup": {
+      "title": "Completa la configurazione",
+      "playingAs": "Giochi come {{name}}",
+      "done": "fatto",
+      "todo": "da fare",
+      "microsoftWhy": "Accedi per indossare le tue skin in Minecraft. L’account deve possedere Minecraft: Java Edition.",
+      "perlandWhy": "Accedi per creare server e salvare le tue medaglie nel tuo account."
+    }
+  },
+  "home": {
+    "changeSkin": "Cambia skin",
+    "emptyTitle": "Ancora nessuna istanza",
+    "emptyBody": "Un’istanza è una configurazione di Minecraft: una versione, un loader e i suoi mondi.",
+    "emptyAction": "Crea un’istanza",
+    "minecraftLine": "Minecraft {{version}}",
+    "loaderLine": "{{loader}} {{version}}",
+    "vanilla": "Vanilla",
+    "mods": "Mod e pack",
+    "more": "Altre opzioni",
+    "checkUpdates": "Cerca aggiornamenti",
+    "instanceSettings": "Impostazioni dell’istanza",
+    "renameTitle": "Rinomina l’istanza",
+    "nameLabel": "Nome",
+    "deleteTitle": "Eliminare {{name}}?",
+    "deleteBody": "Elimina l’istanza e tutto ciò che contiene, compresi mondi e screenshot. Non si può annullare.",
+    "deleteConfirm": "Elimina istanza",
+    "deleteForget": "Toglila anche da “I tuoi server”",
+    "deleteForgetHint": "{{name}} non compare più in “I tuoi server”. Il suo link d’invito lo riporta.",
+    "continue": "Continua",
+    "continueTo": "Continua: {{name}}",
+    "played": "{{time}} di gioco"
+  },
+  "image": {
+    "menu": "Cambia immagine…",
+    "title": "Cambia immagine",
+    "body": "L’icona contraddistingue questa istanza; lo sfondo riempie lo schermo dietro al suo nome.",
+    "iconSection": "Icona",
+    "backgroundSection": "Sfondo",
+    "tabLandscapes": "Predefiniti",
+    "tabShots": "I tuoi screenshot",
+    "pack": "Sfondo del modpack",
+    "packHint": "L’immagine che arriva con il modpack.",
+    "packLocked": "Solo per le istanze di modpack.",
+    "packNoArt": "Questo modpack non ha un’immagine sua.",
+    "landscape": "Paesaggio {{n}}",
+    "generatedIcon": "Lettere",
+    "generatedIconHint": "Create dal nome dell’istanza.",
+    "packIcon": "Icona del modpack",
+    "packIconNone": "Questo modpack non ha un’icona sua.",
+    "upload": "Carica la tua…",
+    "uploadIcon": "Carica la tua…",
+    "uploadHintBackground": "PNG, JPEG o WebP. Meglio 1920 × 1080 o più.",
+    "uploadHintIcon": "PNG, JPEG o WebP. Meglio quadrata.",
+    "screenshot": "Screenshot {{name}}",
+    "noScreenshots": "Gli screenshot che fai nel gioco (F2) compaiono qui.",
+    "moreScreenshots": "Mostra tutti i {{count}}",
+    "adjust": "Regola lo sfondo",
+    "adjustTitle": "Regola lo sfondo",
+    "adjustHint": "Trascina l’immagine per spostarla e usa lo zoom per avvicinarla o allontanarla.",
+    "zoom": "Zoom",
+    "zoomIn": "Avvicina",
+    "zoomOut": "Allontana",
+    "zoomValue": "{{value}} %",
+    "edges": "Bordi",
+    "edgesDark": "Scuri",
+    "edgesPixel": "Pixelati",
+    "positionX": "Da sinistra a destra",
+    "positionY": "Dall’alto in basso",
+    "reset": "Ripristina",
+    "pickTitle": "Scegli un’immagine",
+    "fileFilter": "Immagini",
+    "done": "Fatto"
+  },
+  "play": {
+    "play": "Gioca",
+    "stop": "Ferma",
+    "stopping": "Arresto…",
+    "cancel": "Annulla",
+    "cancelLabel": "Annulla: {{label}}",
+    "queued": "In attesa di un altro download…",
+    "preparing": "Preparazione…",
+    "files_one": "{{done}} di {{total}} file",
+    "files_other": "{{done}} di {{total}} file",
+    "filesShort": "{{done}}/{{total}}",
+    "noAccount": "Aggiungi un account per giocare",
+    "signIn": "Accedi per giocare",
+    "checking": "Ricerca aggiornamenti…",
+    "asking": "Aggiornamento pronto",
+    "syncing": "Aggiornamento…",
+    "waking": "Avvio del server…"
+  },
+  "manual": {
+    "title": "Scaricali a mano",
+    "body": "I loro autori permettono i download solo da CurseForge. Apri ogni pagina e scarica il file. Lo troveremo nella tua cartella Download.",
+    "found": "Trovati {{found}} su {{total}}",
+    "openPage": "Apri pagina",
+    "got": "Trovato",
+    "openDownloads": "Apri la cartella Download"
+  },
+  "update": {
+    "held": "Questo aggiornamento ti aspetta: aggiunge o cambia file che non vengono da Modrinth o CurseForge.",
+    "lookHeading_one": "{{count}} file che non viene da Modrinth o CurseForge",
+    "lookHeading_other": "{{count}} file che non vengono da Modrinth o CurseForge",
+    "catalogue_one": "{{count}} file da Modrinth o CurseForge",
+    "catalogue_other": "{{count}} file da Modrinth o CurseForge",
+    "lookNote": "Le mod sono programmi che girano sul tuo computer. Accetta questo aggiornamento se ti fidi di chi ha creato questi file.",
+    "changeAdded": "Nuovo",
+    "changeUpdated": "Aggiornato",
+    "originModrinth": "Da Modrinth",
+    "originCurseForge": "Da CurseForge",
+    "originUploaded": "Caricato da chi gestisce il server",
+    "originWeb": "Da {{host}}",
+    "originWebUnknown": "Da un altro sito web",
+    "originPack": "Dentro il file del pack",
+    "originPackServer": "Dentro il file del pack del server",
+    "title": "Aggiornamento pronto: {{from}} → {{to}}",
+    "titleNew": "Aggiornamento pronto: {{to}}",
+    "updateAndPlay": "Aggiorna e gioca",
+    "playOld": "Gioca {{version}}",
+    "playInstalled": "Gioca con ciò che hai",
+    "update": "Aggiorna",
+    "added_one": "+{{count}} aggiunta",
+    "added_other": "+{{count}} aggiunte",
+    "updated_one": "{{count}} aggiornata",
+    "updated_other": "{{count}} aggiornate",
+    "removed_one": "{{count}} rimossa",
+    "removed_other": "{{count}} rimosse",
+    "sameFiles": "Stesse mod, nuova versione",
+    "showNames": "Mostra cosa è cambiato",
+    "hideNames": "Nascondi cosa è cambiato",
+    "addedHeading": "Aggiunte",
+    "updatedHeading": "Aggiornate",
+    "removedHeading": "Rimosse",
+    "kept_one": "Abbiamo tenuto la tua versione di {{count}} file",
+    "kept_other": "Abbiamo tenuto la tua versione di {{count}} file",
+    "setAside_one": "Abbiamo spostato {{count}} mod vecchia in mods-before-link",
+    "setAside_other": "Abbiamo spostato {{count}} mod vecchie in mods-before-link",
+    "updatedTo": "Aggiornato alla {{version}}",
+    "checkFailed": "Impossibile cercare aggiornamenti"
+  },
+  "restore": {
+    "menu": "Torna com’era…",
+    "undoMenu": "Annulla il ritorno…",
+    "updateAgain": "Aggiorna di nuovo",
+    "title": "Riportare {{name}} com’era?",
+    "undoes": "Questo annulla: {{list}}",
+    "safe": "I tuoi mondi, screenshot e impostazioni del gioco restano come sono.",
+    "size": "Il punto di ripristino occupa {{size}}.",
+    "serverWarning": "{{server}} usa le mod più nuove. Finché non aggiorni di nuovo, potresti non riuscire a entrare.",
+    "confirm": "Torna indietro",
+    "done": "{{name}} è tornata com’era.",
+    "heldServer": "Hai ripristinato le mod precedenti. {{server}} ne usa di più nuove, quindi potresti non riuscire a entrare.",
+    "held": "Gli aggiornamenti sono in pausa perché hai ripristinato la versione precedente.",
+    "change": {
+      "packUpdate": "aggiornato a {{to}}",
+      "installed": "installato {{name}}",
+      "removed": "rimosso {{name}}"
+    },
+    "more": "e altri {{count}}",
+    "plateAction": "Torna indietro"
+  },
+  "progress": {
+    "install_minecraft": "Installazione di Minecraft {{version}}",
+    "download_java": "Download di Java {{version}}",
+    "install_loader": "Preparazione di {{loader}} {{version}}",
+    "check_pack": "Controllo dei file di {{name}}",
+    "sync_pack": "Aggiornamento di {{name}}",
+    "install_pack": "Installazione di {{name}}",
+    "install_content": "Aggiunta di {{name}}",
+    "server_pack_wait": "Il server sta preparando il modpack…"
+  },
+  "activity": {
+    "discord": "Unisciti al nostro Discord",
+    "discordHint": "Unisciti al Discord di Perland per chiedere aiuto e parlare con altri giocatori",
+    "title": "Attività",
+    "restart": "Riavvia ora",
+    "open": "Mostra attività",
+    "close": "Nascondi attività",
+    "empty": "Per ora non succede niente. Premi Gioca e qui comparirà quello che scrive il gioco.",
+    "log": "Log del gioco",
+    "instances": "Istanze con attività",
+    "logEmpty": "Il gioco non ha ancora scritto niente.",
+    "crashTitle": "Chiusura imprevista di {{name}}",
+    "crashCode": "Codice di uscita {{code}}",
+    "raiseMemory": "Porta a {{gb}} GB",
+    "fixMemorySettings": "Impostazioni della memoria",
+    "fixRecommendedJava": "Usa il Java consigliato",
+    "fixJavaSettings": "Impostazioni di Java",
+    "fixFindMod": "Cerca {{name}}",
+    "fixDisableMod": "Disattiva {{name}}",
+    "fixRepair": "Ripara e gioca",
+    "fixUpdateDrivers": "Aggiorna i driver",
+    "modTurnedOff": "{{name}} è disattivata. Premi Gioca per riprovare.",
+    "javaReset": "Di nuovo sul Java consigliato. Premi Gioca per riprovare.",
+    "memoryRaised": "Ora la memoria è di {{gb}} GB. Premi Gioca per riprovare.",
+    "failedTitle": "Impossibile avviare {{name}}",
+    "copyForSupport": "Copia per l’assistenza",
+    "stopped": "Fermato",
+    "jumpToEnd": "Vai all’ultima riga",
+    "fullScreen": "Schermo intero",
+    "leaveFullScreen": "Esci dallo schermo intero",
+    "resize": "Trascina per rendere Attività più alta o più bassa"
+  },
+  "newInstance": {
+    "title": "Nuova istanza",
+    "name": "Nome",
+    "namePlaceholder": "Minecraft {{version}}",
+    "version": "Versione di Minecraft",
+    "showSnapshots": "Mostra gli snapshot",
+    "loader": "Mod loader",
+    "loaderNone": "Nessuno",
+    "loaderFabric": "Fabric",
+    "loaderQuilt": "Quilt",
+    "loaderForge": "Forge",
+    "loaderNeoForge": "NeoForge",
+    "loaderVersion": "Versione del loader",
+    "stable": "{{version}} (stabile)",
+    "beta": "{{version}} (beta)",
+    "noLoaderForVersion": "{{loader}} non è ancora disponibile per questa versione di Minecraft. Scegli un’altra versione di Minecraft oppure Nessuno.",
+    "packLink": "Incolla il link di un pack",
+    "mrpack": "Importa un file .mrpack",
+    "create": "Crea istanza",
+    "creating": "Creazione…",
+    "namePlaceholderFallback": "La mia istanza",
+    "modeVersion": "Scegli una versione",
+    "modeImport": "Da un altro launcher",
+    "linkLabel": "Link del pack",
+    "linkPlaceholder": "https://…/pack.toml",
+    "linkHint": "Incolla un link a pack.toml, oppure modrinth: e il nome di un progetto.",
+    "linkFrom": "Da {{host}}",
+    "addPack": "Aggiungi pack",
+    "adding": "Aggiunta…",
+    "filePick": "Scegli un file .mrpack",
+    "fileNone": "Nessun file scelto",
+    "fileFilter": "Modpack",
+    "packNote": "Le mod del pack si scaricano la prima volta che premi Gioca."
+  },
+  "import": {
+    "choose": "Scegli cartella…",
+    "hint": "Nell’altro launcher apri la cartella dell’istanza (di solito clic destro → Apri cartella) e sceglila qui. Prima chiudi il gioco nell’altro launcher.",
+    "size": "Copieremo {{size}}: le tue mod, i mondi, le impostazioni e i dati delle mappe. La cartella originale non viene toccata.",
+    "submit": "Importa",
+    "importing": "Importazione…",
+    "copying": "Copia in corso… {{done}} di {{total}}",
+    "pickTitle": "Scegli la cartella dell’istanza",
+    "reading": "Lettura della cartella…",
+    "done": "{{name}} è pronta",
+    "keepsMemoryAndArgs": "Mantiene la sua memoria ({{gb}} GB) e i suoi argomenti Java.",
+    "keepsMemory": "Mantiene la sua memoria ({{gb}} GB).",
+    "keepsArgs": "Mantiene i suoi argomenti Java.",
+    "memoryTooHigh": "Aveva {{wanted}} GB di memoria, più di quanto permetta il launcher, quindi avrà {{gb}} GB.",
+    "memoryTooLow": "Aveva {{wanted}} GB di memoria, meno di quanto serva al launcher, quindi avrà {{gb}} GB.",
+    "keepsPlaytime": "Le sue {{time}} di gioco si sommano al tuo tempo di gioco."
+  },
+  "instanceSettings": {
+    "title": "Impostazioni dell’istanza",
+    "game": "Gioco",
+    "memory": "Memoria",
+    "memoryValue": "{{gb}} GB",
+    "memoryHint": "Questo computer ha {{total}} GB.",
+    "memoryHintUnknown": "Non siamo riusciti a leggere la memoria di questo computer. Scegli una quantità che sai di poter dedicare.",
+    "memoryHigh": "È più della metà della memoria di questo computer. Altre app potrebbero rallentare.",
+    "java": "Java",
+    "javaAuto": "Automatico (consigliato)",
+    "javaCustom": "Un’installazione di Java che scelgo io",
+    "javaUsesAuto": "Java {{major}} · Automatico (il Java ufficiale di Mojang, gestito da Perland)",
+    "javaUsesAutoUnknown": "Automatico (il Java ufficiale di Mojang, gestito da Perland)",
+    "javaOnComputer": "Java su questo computer",
+    "javaSearching": "Ricerca di Java su questo computer…",
+    "javaNoneFound": "Non abbiamo trovato Java su questo computer. Usa Sfoglia… per sceglierne uno.",
+    "javaBrowse": "Sfoglia…",
+    "javaChecking": "Controllo di questo Java…",
+    "javaFits": "Giusto per questa versione",
+    "javaRecommended": "Alternativa consigliata",
+    "javaSuggestTemurin": "Vuoi usare un tuo Java? Ti consigliamo Eclipse Temurin {{required}} di Adoptium.",
+    "javaGetTemurin": "Scarica Temurin {{required}}",
+    "javaTooOld": "Minecraft {{minecraft}} richiede Java {{required}}. Java {{major}} è troppo vecchio, quindi il gioco non partirà.",
+    "javaNewer": "Minecraft {{minecraft}} è fatto per Java {{required}}. Java {{major}} è più recente e potrebbe non funzionare, soprattutto con le mod.",
+    "javaAnyway": "Usa comunque questo Java",
+    "javaFiles": "Programma Java",
+    "javaArgs": "Argomenti Java",
+    "javaArgsHint": "Facoltativo, per giocatori esperti. Separali con spazi e metti tra virgolette i valori che contengono spazi. La memoria si imposta qui sopra.",
+    "window": "Finestra del gioco",
+    "windowDefault": "Quella del gioco",
+    "windowSize": "Dimensione personalizzata",
+    "windowFullscreen": "Schermo intero",
+    "windowWidth": "Larghezza",
+    "windowHeight": "Altezza",
+    "windowHint": "In pixel: almeno {{minWidth}} × {{minHeight}}, al massimo {{max}} per lato.",
+    "windowInvalid": "Usa almeno {{minWidth}} × {{minHeight}} e al massimo {{max}} per lato.",
+    "windowOldVersions": "Minecraft 1.5.2 e precedenti si aprono sempre con la loro dimensione.",
+    "applyNote": "Le modifiche si applicano la prossima volta che premi Gioca.",
+    "updates": "Aggiornamenti",
+    "updatesAuto": "Automatici",
+    "updatesAsk": "Chiedimelo",
+    "updatesPinned": "Non aggiornare",
+    "gameFromPack": "Il pack sceglie la versione di Minecraft e il loader.",
+    "jumpLabel": "In questa pagina",
+    "contentMoreModded": "Apri una scheda per trovarne altri, o dai un’occhiata in Mod e altro.",
+    "contentVanilla": "I pacchetti di risorse funzionano su qualsiasi istanza. Mod e shader richiedono un loader.",
+    "loaderHint": "Mod e shader richiedono un loader. Fabric funziona con la maggior parte."
+  },
+  "damaged": {
+    "title": "Impossibile aprire “{{id}}”",
+    "deleteTitle": "Eliminare “{{id}}”?",
+    "deleteBody": "Elimina la cartella e tutto ciò che contiene. Non si può annullare."
+  },
+  "mods": {
+    "screenTitle": "Mod e pack",
+    "tabs": {
+      "mod": "Mod",
+      "resource_pack": "Pacchetti di risorse",
+      "shader": "Shader"
+    },
+    "count_one": "{{count}} mod",
+    "count_other": "{{count}} mod",
+    "add": "Aggiungi mod",
+    "empty": "Ancora nessuna mod. Aggiungi file .jar o trascinali in un punto qualsiasi del launcher.",
+    "vanillaNote": "Le mod richiedono un mod loader: Fabric, Quilt, Forge o NeoForge. Scegline uno per questa istanza o parti da un modpack.",
+    "chooseLoader": "Scegli un loader",
+    "running": "Ferma il gioco per attivare, disattivare o rimuovere mod. Le nuove mod che aggiungi si applicano la prossima volta che premi Gioca.",
+    "toggle": "Usa {{name}}",
+    "remove": "Rimuovi {{name}}",
+    "removeTitle": "Rimuovere {{name}}?",
+    "removeBody": "Il file viene eliminato dalla cartella mods di questa istanza.",
+    "removeConfirm": "Rimuovi",
+    "busy": "Sto ancora aggiungendo gli ultimi file. Trascinali di nuovo tra un attimo.",
+    "skipped": "Saltati (non sono .jar): {{names}}",
+    "pickTitle": "Scegli le mod",
+    "jarFiles": "File delle mod",
+    "fromPackTitle": "Dal pack",
+    "additionsTitle": "Le tue aggiunte",
+    "fromPack": "Pack",
+    "optionalNote": "Le mod facoltative cambiano la prossima volta che giochi.",
+    "noAdditions": "Le mod che aggiungi compaiono qui. Gli aggiornamenti non le toccano mai.",
+    "packEmpty": "Le mod di questo pack compaiono dopo la prima partita."
+  },
+  "drop": {
+    "toAdd": "Rilascia per aggiungere {{what}}",
+    "toImport": "Rilascia per importare un modpack",
+    "importNote": "Si apre Nuova istanza con il modpack, pronto da aggiungere.",
+    "reading": "Rilascia per aggiungere questi file",
+    "nothing": "Qui non c’è niente da aggiungere",
+    "nothingNote": "Il launcher accetta mod (.jar), pacchetti di risorse e di shader (.zip) e modpack (.mrpack).",
+    "addsTo": "Si aggiunge a",
+    "chooseAfter": "Sceglierai l’istanza dopo averli rilasciati.",
+    "retarget": "Per aggiungerli altrove, tieni i file sopra un’istanza della barra.",
+    "noInstance": "Prima crea un’istanza",
+    "noInstanceNote": "Mod e pack vanno dentro un’istanza. Rilascia un modpack (.mrpack) per crearne una.",
+    "needsLoader": "{{name}} è vanilla, quindi mod e pacchetti di shader vengono saltati: richiedono un mod loader.",
+    "other_one": "{{count}} file non è una mod né un pack e verrà saltato.",
+    "other_other": "{{count}} file non sono mod né pack e verranno saltati.",
+    "kinds": {
+      "mod_one": "{{count}} mod",
+      "mod_other": "{{count}} mod",
+      "resource_pack_one": "{{count}} pacchetto di risorse",
+      "resource_pack_other": "{{count}} pacchetti di risorse",
+      "shader_pack_one": "{{count}} pacchetto di shader",
+      "shader_pack_other": "{{count}} pacchetti di shader"
+    },
+    "added_one": "Aggiunto {{what}} a {{name}}",
+    "added_other": "Aggiunti {{what}} a {{name}}",
+    "addedNothing": "Non è stato aggiunto niente a {{name}}",
+    "nothingAdded": "Non è stato aggiunto niente",
+    "skipped": "Saltati: {{list}}",
+    "skipItem": "{{name}} ({{reason}})",
+    "reasons": {
+      "not_content": "non è una mod né un pack",
+      "not_a_pack": "non è un pacchetto di risorse né di shader",
+      "needs_loader_mod": "le mod richiedono un mod loader",
+      "needs_loader_shader": "gli shader richiedono un mod loader",
+      "exists": "c’è già",
+      "managed": "arriva con il pack",
+      "modpack": "rilascia il modpack da solo per importarlo"
+    },
+    "show": "Mostra",
+    "chooseTitle": "A quale istanza aggiungerlo?",
+    "chooseBody": "Hai rilasciato {{what}}.",
+    "instance": "Istanza",
+    "add": "Aggiungi"
+  },
+  "packs": {
+    "findResourcePacks": "Trova pacchetti di risorse",
+    "findShaders": "Trova shader",
+    "yours": "I tuoi pack",
+    "folder": "Cartella",
+    "remove": "Rimuovi {{name}}",
+    "removeTitle": "Rimuovere {{name}}?",
+    "removeBody": "Il file viene eliminato da questa istanza.",
+    "running": "Chiudi il gioco per rimuovere i pack.",
+    "empty": {
+      "resource_pack": "Ancora nessun pacchetto di risorse. Trovane qualcuno o trascina file .zip in un punto qualsiasi del launcher.",
+      "shader": "Ancora nessuno shader. Trovane qualcuno o trascina file .zip in un punto qualsiasi del launcher."
+    },
+    "shadersNeedLoader": "Gli shader richiedono un mod loader: Fabric, Quilt, Forge o NeoForge."
+  },
+  "accounts": {
+    "title": "Account",
+    "inUse": "In uso",
+    "use": "Usa",
+    "remove": "Rimuovi",
+    "editSkin": "Modifica skin",
+    "removeTitle": "Rimuovere {{name}}?",
+    "removeBody": "Puoi aggiungerlo di nuovo quando vuoi. I tuoi mondi restano dove sono.",
+    "removeBodyMicrosoft": "Puoi accedere di nuovo quando vuoi. I tuoi mondi restano dove sono.",
+    "removeBodyPending": "I tuoi mondi restano dove sono.",
+    "removeNext": "Al suo posto verrà usato {{name}}.",
+    "removeNone": "Non resterà nessun account. Per giocare serve un account.",
+    "nowUsing": "Ora è in uso {{name}}.",
+    "addTitle": "Aggiungi un account",
+    "addOffline": "Aggiungi account offline",
+    "offlineName": "Nome del giocatore",
+    "offlineHint": "Da 3 a 16 lettere, numeri o trattini bassi. Gli altri giocatori vedono questo nome.",
+    "microsoft": "Accedi con Microsoft",
+    "microsoftAdd": "Aggiungi account Microsoft",
+    "microsoftWhy": "Ti serve un account Microsoft che possieda Minecraft: Java Edition.",
+    "microsoftWaiting": "Completa l’accesso nel browser.",
+    "microsoftWindow": "Completa l’accesso nella finestra di Microsoft.",
+    "microsoftExchanging": "Accesso in corso…",
+    "microsoftSignedIn": "Hai effettuato l’accesso come {{name}}.",
+    "steps": {
+      "label": "Passaggi dell’accesso",
+      "microsoft": "Account Microsoft",
+      "xbox": "Xbox Live",
+      "xsts": "Accesso Xbox per Minecraft",
+      "minecraft": "Accesso a Minecraft",
+      "profile": "Possesso del gioco e profilo",
+      "state": {
+        "done": "fatto",
+        "running": "in corso",
+        "pending": "non raggiunto",
+        "fault": "fermo qui",
+        "waiting": "in attesa di approvazione"
+      }
+    },
+    "promptTitle": "Accedi per giocare",
+    "promptBody": "Perland Launcher ha bisogno di un account Microsoft che possieda Minecraft: Java Edition.",
+    "promptSignedIn": "Accesso effettuato. Premi di nuovo Gioca.",
+    "kindMicrosoft": "Account Microsoft",
+    "kindOffline": "Account offline",
+    "empty": "Ancora nessun account.",
+    "totalPlayed": "Tempo di gioco su questo computer: {{time}}"
+  },
+  "perland": {
+    "title": "Account Perland",
+    "withPerland": "Continua con Perland",
+    "waiting": "Completa l’accesso nel browser",
+    "exchanging": "Accesso in corso…",
+    "reopen": "Riapri la pagina",
+    "pagePitch": "Sulla pagina di Perland sceglierai GitHub, Discord o un codice via email.",
+    "waitingHint": "La pagina di Perland è aperta nel browser. Torna qui quando hai finito.",
+    "canceledHint": "Non è cambiato niente. Puoi riprovare quando vuoi.",
+    "tryAgain": "Riprova",
+    "viaDiscord": "Discord",
+    "viaGithub": "GitHub",
+    "signOut": "Esci",
+    "player": "Giocatore Perland",
+    "signedIn": "Hai effettuato l’accesso a Perland come {{name}}.",
+    "signedOut": "Hai effettuato la disconnessione da Perland.",
+    "minecraft": {
+      "title": "Account Minecraft",
+      "pitch": "Collega il tuo account Minecraft per vedere i tuoi progressi su ogni server.",
+      "link": "Collega account Minecraft",
+      "instructions": "Scrivi {{command}} su un server Perland.",
+      "copy": "Copia comando",
+      "copied": "Comando copiato",
+      "expiresIn": "Scade tra {{time}}",
+      "expired": "Il codice è scaduto.",
+      "newCode": "Ottieni un nuovo codice",
+      "linked": "Collegato a {{name}}",
+      "unlink": "Scollega",
+      "linkedAnnounce": "Il tuo account Minecraft {{name}} è collegato."
+    }
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "languageSystem": "Come questo computer",
+    "memory": "Memoria per le nuove istanze",
+    "memoryEach": "Ogni istanza può avere la sua quantità.",
+    "memoryFor": "Cambiala per {{name}}",
+    "personalizeHint": "Temi, colori, carattere, icone e transizioni sono in Personalizza.",
+    "personalizeLink": "Personalizza",
+    "minimize": "Riduci a icona mentre giochi",
+    "minimizeHint": "Il launcher ritorna quando il gioco si chiude.",
+    "graphics": {
+      "label": "Scheda grafica",
+      "automatic": "Automatica",
+      "dedicated": "Dedicata (più prestazioni)",
+      "integrated": "Integrata (risparmia batteria)",
+      "performance": "Più prestazioni",
+      "saving": "Meno consumi",
+      "hint": "La scheda grafica su cui gira Minecraft. Si applica la prossima volta che avvii una partita.",
+      "found": "Trovate: {{cards}}.",
+      "single": "Questo computer ha una sola scheda grafica.",
+      "unsupported": "Su questo computer la scheda grafica la sceglie il sistema."
+    },
+    "theme": "Tema",
+    "themes": {
+      "laminate": "Laminato",
+      "stone": "Pietra",
+      "night": "Notte",
+      "forest": "Foresta"
+    },
+    "font": "Carattere del testo",
+    "fontHyperlegible": "Facile da leggere",
+    "fontSystem": "Quello del computer",
+    "transitions": "Transizioni tra le schermate",
+    "transitionsOptions": {
+      "stepped": "Arcade",
+      "smooth": "Fluide",
+      "off": "Disattivate"
+    },
+    "iconShape": "Icone delle istanze",
+    "iconSquare": "Quadrate",
+    "iconRound": "Rotonde",
+    "dataFolder": "Cartella dei dati",
+    "about": "Informazioni",
+    "version": "Versione {{version}}",
+    "devBuild": "Versione di sviluppo",
+    "betaBuild": "Versione beta",
+    "license": "Software libero con licenza GNU General Public License v3.",
+    "licenseLink": "Leggi la licenza",
+    "source": "Codice sorgente",
+    "notOfficial": "Non è un prodotto ufficiale di Minecraft. Non approvato da Mojang o Microsoft né associato a loro.",
+    "updates": {
+      "title": "Aggiornamenti del launcher",
+      "channel": "Canale degli aggiornamenti",
+      "stable": "Stabile",
+      "beta": "Beta",
+      "stableHint": "Versioni collaudate.",
+      "betaHint": "Le novità per primo, con qualche imperfezione.",
+      "stableFromBeta": "Passerai alla stabile quando sarà più recente della tua beta.",
+      "off": "Gli aggiornamenti sono disattivati nelle versioni di sviluppo.",
+      "idle": "Cerca aggiornamenti quando apri il launcher.",
+      "checking": "Ricerca aggiornamenti…",
+      "downloading": "Download dell’aggiornamento…",
+      "percent": "{{percent}}%",
+      "ready": "La versione {{version}} è pronta. Si installa quando chiudi il launcher.",
+      "upToDate": "Aggiornato · {{version}}",
+      "check": "Controlla ora",
+      "restart": "Riavvia ora",
+      "busy": "Prima aspetta che finiscano partite e installazioni.",
+      "whatsNew": "Novità"
+    },
+    "help": {
+      "title": "Aiuto",
+      "body": "Hai un problema o hai trovato un bug? Chiedi sul server Discord di Perland; puoi allegare la diagnostica qui sotto.",
+      "discord": "Chiedi aiuto su Discord"
+    },
+    "diagnostics": {
+      "title": "Diagnostica",
+      "body": "Salva i tuoi log e le impostazioni delle istanze in un .zip per chi ti aiuta. I tuoi account e i nomi delle tue cartelle personali restano fuori.",
+      "export": "Esporta diagnostica",
+      "saved": "Diagnostica salvata",
+      "show": "Mostra nella cartella"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "share": "Condividi dati anonimi",
+      "shareHint": "Le segnalazioni di errori e i conteggi d’uso ci aiutano a risolvere i problemi prima. Non dicono mai chi sei.",
+      "whatIsSent": "Cosa viene inviato"
+    }
+  },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "{{count}} modifica è in attesa per {{server}}.",
+      "waiting_other": "{{count}} modifiche sono in attesa per {{server}}.",
+      "waitingBody": "Il tuo server, e chiunque ci giochi, le riceve quando le applichi.",
+      "clean": "Le mod che aggiungi qui vanno su {{server}} quando le applichi. Quelle che servono solo a te, come Sodium, restano su questo computer.",
+      "behind": "Il modpack di {{server}} è cambiato da quando hai iniziato. Aggiorna le tue modifiche prima di applicarle.",
+      "stale": "Ora {{server}} usa una versione del modpack diversa da quella per cui hai fatto queste modifiche. Scartale in Perland e poi aggiungile di nuovo.",
+      "readOnly": "{{server}} usa il suo modpack così com’è pubblicato, quindi le mod che aggiungi restano su questo computer.",
+      "others_one": "Anche {{name}} ha {{count}} modifica in attesa.",
+      "others_other": "Anche {{name}} ha {{count}} modifiche in attesa.",
+      "undeployed": "Le tue ultime modifiche sono salvate, ma {{server}} non le ha ancora prese.",
+      "undeployedBody": "Applica di nuovo per inviarle al server.",
+      "readFailed": "Impossibile leggere il modpack di {{server}}. Le mod che aggiungi ora restano su questo computer.",
+      "loading": "Lettura del modpack del tuo server…"
+    },
+    "apply": "Applica al server…",
+    "openPanel": "Apri in Perland",
+    "catchUp": "Aggiorna",
+    "waitingTitle": "In attesa di essere applicate",
+    "onServerTitle": "Sul server",
+    "localTitle": "Solo sul tuo computer",
+    "localEmpty": "Ancora niente. Qui vanno le mod che servono solo a te, come Sodium o una minimappa.",
+    "serverEmpty": "Il server non usa ancora nessuna mod.",
+    "added": "Aggiunta per tutti",
+    "neededBy": "Serve a {{names}}",
+    "removed": "Rimossa per tutti",
+    "version": "Versione {{version}}",
+    "clientOnly": "Solo sui computer dei giocatori",
+    "serverOnly": "Solo sul server",
+    "undo": "Annulla",
+    "undoLabel": "Annulla {{name}}",
+    "keepLocal": "Solo per me",
+    "keepLocalLabel": "Tieni {{name}} solo su questo computer",
+    "remove": "Rimuovi {{name}} dal server",
+    "dialog": {
+      "title_one": "Applicare {{count}} modifica a {{server}}?",
+      "title_other": "Applicare {{count}} modifiche a {{server}}?",
+      "resendTitle": "Inviare le modifiche salvate a {{server}}?",
+      "adds": "Aggiunge",
+      "removes": "Rimuove",
+      "with": "con {{names}}",
+      "when": "Quando",
+      "nextRestart": "Al prossimo avvio",
+      "nextRestartHint": "Il server le prende al prossimo avvio. Un server addormentato si avvia quando qualcuno entra.",
+      "now": "Ora",
+      "nowHint": "I giocatori sul server ricevono un avviso, poi il server si riavvia.",
+      "everyone": "Tutti quelli che giocano, anche tu, ricevono le nuove mod la prossima volta che premono Gioca.",
+      "confirm": "Applica",
+      "applying": "Applicazione…"
+    },
+    "done": {
+      "now": "{{server}} usa le nuove mod.",
+      "later": "Salvato. {{server}} le userà al prossimo avvio.",
+      "body": "Premi Gioca per riceverle."
+    },
+    "browse": {
+      "add": "Aggiungi al server",
+      "adding": "Aggiunta…",
+      "hint": "Resta in attesa nella scheda Mod finché non la applichi a {{server}}.",
+      "localHint": "Questa mod funziona solo sul tuo computer, quindi resta qui.",
+      "waiting": "In attesa di essere applicata su {{server}}",
+      "onServer": "Già su {{server}}",
+      "added": "{{name}} aspetta di essere applicata",
+      "addedBody": "Applicala a {{server}} dalla scheda Mod.",
+      "open": "Apri Mod",
+      "row": "Aggiungi…"
+    }
+  },
+  "friends": {
+    "menu": "Gioca con gli amici…",
+    "title": "Gioca a {{name}} con gli amici",
+    "intro": "Il tuo server gratuito usa queste mod e impostazioni. I tuoi amici ricevono le stesse quando aprono il tuo link d’invito.",
+    "whatGoes": "Cosa riceve il server",
+    "mods": "Mod",
+    "modsCount_one": "{{count}} mod",
+    "modsCount_other": "{{count}} mod",
+    "memory": "Richiede {{need}} GB di memoria. Un server gratuito ha {{have}} GB.",
+    "settings": "Impostazioni",
+    "settingsCount_one": "{{count}} file di impostazioni delle mod",
+    "settingsCount_other": "{{count}} file di impostazioni delle mod",
+    "stays": "Mondi, pacchetti di risorse e shader restano sul tuo computer.",
+    "loading": "Controllo delle tue mod…",
+    "notOnModrinth_one": "I server gratuiti usano solo mod di Modrinth. {{count}} delle tue mod non c’è: {{names}}.",
+    "notOnModrinth_other": "I server gratuiti usano solo mod di Modrinth. {{count}} delle tue mod non ci sono: {{names}}.",
+    "tooHeavy": "Le tue mod richiedono {{need}} GB di memoria. I server gratuiti hanno {{have}} GB.",
+    "tooBig": "Le tue impostazioni sono troppo grandi per un server gratuito.",
+    "running": "Prima chiudi il gioco.",
+    "vanillaIntro": "Il tuo server gratuito usa Minecraft {{version}}, come questa istanza. I tuoi amici entrano con quella versione.",
+    "modrinthIntro": "Usa {{pack}} così com’è pubblicato su Modrinth. Le mod che hai aggiunto tu restano sul tuo computer.",
+    "version": "Minecraft {{version}}",
+    "oldVersion": "I server gratuiti non possono usare Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "Novità: gioca con gli amici",
+    "hintPlay": "Ottieni un server con le tue mod o condividi il modpack. I tuoi amici avranno le stesse mod.",
+    "hintInvite": "Manda un link ai tuoi amici: avranno le stesse mod ed entreranno in questo server.",
+    "hintLater": "Non ora",
+    "hintShow": "Fammi vedere",
+    "play": "Gioca con gli amici",
+    "invite": "Invita amici",
+    "inviteTitle": "Invita amici su {{name}}",
+    "inviteMods": "Manda questo link ai tuoi amici. Perland Launcher installa loro lo stesso gioco e le stesse mod, poi li porta su questo server.",
+    "inviteVanilla": "Manda questo link ai tuoi amici. Perland Launcher installa loro la stessa versione di Minecraft, poi li porta su questo server.",
+    "inviteLink": "Link d’invito",
+    "inviteCopied": "Link d’invito copiato",
+    "inviteOnly": "Possono entrare solo i giocatori che aggiungi.",
+    "otherLauncher": "Gli amici con un altro launcher possono aprire il link nel browser: la pagina mostra l’indirizzo.",
+    "title": "Gioca a {{name}} con gli amici",
+    "how": "Come vuoi giocare?",
+    "online": "Gioca insieme online",
+    "free": "Gratis",
+    "onlineHint": "Prendi un server con le tue mod. Manda un link ai tuoi amici: lo aprono ed entrano con te, mod comprese. Niente da installare a mano.",
+    "file": "Condividi solo il modpack",
+    "fileHint": "Manda ai tuoi amici un file che prepara le stesse mod nel loro launcher. Utile se hai già un server o se vogliono giocare per conto loro.",
+    "signedOut": "Prima accedi a Perland.",
+    "hasServer": "Hai già un server gratuito.",
+    "unavailable": "Al momento Perland non può creare un server per questa istanza.",
+    "linked": "Questa istanza gioca già su un server.",
+    "checking": "Controllo del tuo account Perland…",
+    "running": "Prima chiudi il gioco."
+  },
+  "share": {
+    "menu": "Condividi…",
+    "title": "Condividi {{name}}",
+    "intro": "Salva un file che i tuoi amici aprono in Perland Launcher per avere la tua stessa configurazione.",
+    "loading": "Ricerca delle tue mod…",
+    "whatGoesIn": "Cosa contiene",
+    "mods": "Mod",
+    "modsCount_one": "{{count}} mod",
+    "modsCount_other": "{{count}} mod",
+    "settings": "Impostazioni",
+    "settingsDetail": "Impostazioni del gioco e delle mod",
+    "resourcePacks": "Pacchetti di risorse",
+    "resourcePacksCount_one": "{{count}} pacchetto di risorse",
+    "resourcePacksCount_other": "{{count}} pacchetti di risorse",
+    "shaderPacks": "Shader",
+    "shaderPacksCount_one": "{{count}} shader",
+    "shaderPacksCount_other": "{{count}} shader",
+    "worlds": "Mondi",
+    "worldsCount_one": "{{count}} mondo, {{size}}",
+    "worldsCount_other": "{{count}} mondi, {{size}}",
+    "modsAll": "Tutte le mod si scaricano da Modrinth, quindi il file resta leggero.",
+    "modsLinked_one": "{{count}} mod si scarica da Modrinth.",
+    "modsLinked_other": "{{count}} mod si scaricano da Modrinth.",
+    "modsEmbedded_one": "{{count}} non è su Modrinth, quindi va dentro il file.",
+    "modsEmbedded_other": "{{count}} non sono su Modrinth, quindi vanno dentro il file.",
+    "modsNone_one": "Questa mod non è su Modrinth, quindi va dentro il file.",
+    "modsNone_other": "Queste {{count}} mod non sono su Modrinth, quindi vanno dentro il file.",
+    "size": "Circa {{size}}.",
+    "versionOnly": "Ci vanno solo la versione di Minecraft e il loader.",
+    "pickSomething": "Attiva almeno una cosa da condividere.",
+    "running": "Ferma il gioco per condividerla.",
+    "tooBig": "È troppo grande per condividerla in un solo file. Lascia fuori i mondi.",
+    "save": "Salva file…",
+    "saving": "Salvataggio…",
+    "saved": "Fatto. I tuoi amici lo aprono in Perland Launcher.",
+    "show": "Mostra nella cartella"
+  },
+  "dataSharing": {
+    "title": "Ci aiuti a migliorare Perland?",
+    "changed": "Abbiamo cambiato come funziona: ora il launcher condivide dati anonimi solo se dici di sì. Finché non scegli, non viene inviato niente.",
+    "why": "Quando qualcosa va storto sul tuo computer, di solito non lo veniamo mai a sapere. Se condividi dati anonimi, il launcher ci invia segnalazioni di errori e qualche conteggio d’uso, come quante partite sono state avviate. Così troviamo e risolviamo i problemi prima, e vediamo quali funzioni vengono usate davvero.",
+    "removed": "Prima che qualcosa lasci il tuo computer, il launcher toglie nomi, account, indirizzi e percorsi dei file, e non c’è nessun ID che possa risalire a te. Il nostro server conserva solo i totali.",
+    "choice": "Decidi tu, e il launcher funziona allo stesso modo in ogni caso. Puoi cambiare idea quando vuoi in Impostazioni → Privacy.",
+    "whatIsSent": "Guarda tutto ciò che viene inviato",
+    "share": "Condividi dati anonimi",
+    "dontShare": "Non condividere"
+  },
+  "firstRun": {
+    "welcomeTitle": "Ti diamo il benvenuto su Perland",
+    "welcomeBody": "Un launcher gratuito per Minecraft, pronto in pochi clic.",
+    "start": "Iniziamo",
+    "languageTitle": "Scegli la tua lingua",
+    "accountTitle": "Chi gioca?",
+    "offlineTitle": "Oppure gioca offline",
+    "skip": "Salta per ora",
+    "skipLater": "Puoi accedere più tardi. Te lo chiederemo quando premi Gioca.",
+    "instanceTitle": "La tua prima istanza",
+    "instanceBody": "Inizia con il Minecraft più recente, o scegli una versione.",
+    "latestRelease": "Il Minecraft più recente ({{version}})",
+    "chooseVersion": "Scegli una versione",
+    "finish": "Inizia a giocare",
+    "browseInstead": "Oppure parti da un modpack della community",
+    "step": "Passo {{n}} di {{total}}"
+  },
+  "closeGuard": {
+    "title": "C’è ancora un gioco aperto",
+    "body": "Se esci dal launcher, il gioco si ferma. Riduci a icona il launcher per continuare a giocare.",
+    "minimize": "Riduci a icona",
+    "quit": "Esci e ferma i giochi"
+  },
+  "join": {
+    "title": "Entra in un server",
+    "relinkTitle": "Usa un nuovo link d’invito",
+    "linkLabel": "Link d’invito",
+    "linkPlaceholder": "https://play.perland.online/…",
+    "check": "Controlla link",
+    "from": "Da {{host}}",
+    "add": "Aggiungi server",
+    "adding": "Aggiunta…",
+    "open": "Apri",
+    "useLink": "Usa questo link",
+    "mismatch": "Questo link è per {{new}}, non per {{old}}.",
+    "inviteOnly": "Solo su invito: chiedi al proprietario di aggiungerti ({{name}})",
+    "inviteOnlyNoAccount": "Solo su invito: chiedi al proprietario di aggiungerti",
+    "inviteOnlyOwner": "Solo su invito: entrano solo i giocatori che aggiungi",
+    "versionLabel": "Versione",
+    "versionLine": "Minecraft {{version}}",
+    "vanilla": "Minecraft {{version}} vanilla",
+    "packLabel": "Modpack",
+    "packMods_one": "{{count}} mod",
+    "packMods_other": "{{count}} mod",
+    "note": "Le mod del server si scaricano la prima volta che premi Gioca.",
+    "copyAddress": "Copia indirizzo",
+    "linkTitle": "Collega a un server",
+    "link": "Collega",
+    "linking": "Collegamento…",
+    "linkNote": "Le tue mod, i mondi e le impostazioni restano. Se hai un’altra versione di una mod che usa il server, la tua viene spostata nella cartella mods-before-link.",
+    "linkVersion": "Questo server usa Minecraft {{version}} con {{loader}}. Collegandola, questa istanza passa a quella versione, quindi prima fai un backup dei tuoi mondi.",
+    "linkVersionVanilla": "Questo server usa Minecraft {{version}} vanilla. Collegandola, questa istanza passa a quella versione, quindi prima fai un backup dei tuoi mondi.",
+    "suggestions": "Dai tuoi server"
+  },
+  "trust": {
+    "title": "Prima di entrare in {{name}}",
+    "runBy": "Gestito da {{team}}",
+    "installs_one": "Entrando installi il modpack di questo server sul tuo computer: {{count}} file.",
+    "installs_other": "Entrando installi il modpack di questo server sul tuo computer: {{count}} file.",
+    "installsNamed_one": "Entrando installi {{pack}} sul tuo computer: {{count}} file.",
+    "installsNamed_other": "Entrando installi {{pack}} sul tuo computer: {{count}} file.",
+    "modrinthPack": "Entrando installi un modpack di Modrinth sul tuo computer.",
+    "sourcesHeading": "Da dove arrivano",
+    "fromModrinth": "Da Modrinth",
+    "fromCurseforge": "Da CurseForge",
+    "fromWeb": "Da altri siti scelti da chi gestisce il server",
+    "fromUploaded": "Caricati da chi gestisce il server",
+    "fromOther": "Da una fonte che il launcher non conosce ancora",
+    "sourcesUnknown": "Il launcher non è riuscito a leggere da dove arrivano questi file.",
+    "programs": "Le mod sono programmi: girano sul tuo computer con i tuoi stessi permessi. Entra solo nei server di cui ti fidi, e lascia aggiornare il pack solo ai server di cui ti fidi.",
+    "autoUpdate": "Aggiorna automaticamente il pack di questo server",
+    "autoUpdateHint": "Gli aggiornamenti si installano quando premi Gioca. I file che non vengono da Modrinth o CurseForge aspettano sempre che tu li controlli prima.",
+    "trustAndPlay": "Fidati e gioca",
+    "trustAndAdd": "Fidati e aggiungi",
+    "trustAndLink": "Fidati e collega",
+    "trustAndUse": "Fidati e usa questo link",
+    "trustAndOpen": "Fidati e apri",
+    "notNow": "Non ora",
+    "checking": "Controllo del server…",
+    "settingsHeading": "Fiducia",
+    "trusted": "Ti fidi di questo server, quindi il suo modpack si installa su questo computer.",
+    "untrusted": "Non hai ancora detto di fidarti di questo server. Il launcher te lo chiede prima di installare qualcosa da lì.",
+    "stop": "Non fidarti più di questo server",
+    "stopped": "La prossima volta che giochi, il launcher te lo chiederà di nuovo prima di installare qualcosa da questo server. I file già installati restano.",
+    "running": "Ferma il gioco per cambiarlo."
+  },
+  "server": {
+    "online": "Online",
+    "onlinePlayers": "Online · {{online}} su {{max}}",
+    "onlineCount": "Online · {{online}}",
+    "starting": "In avvio",
+    "sleeping": "Addormentato · entra per svegliarlo",
+    "offline": "Spento",
+    "unknown": "Sconosciuto",
+    "statusLabel": "Stato del server: {{status}}",
+    "address": "Indirizzo",
+    "noAddress": "Ancora nessun indirizzo",
+    "copyAddress": "Copia l’indirizzo del server",
+    "addressCopied": "Indirizzo copiato",
+    "deadLink": "Questo link d’invito non funziona più",
+    "useNewLink": "Usa un nuovo link",
+    "updated": "Server aggiornato · si aggiorna quando giochi",
+    "playAndJoin": "Gioca ed entra nel server",
+    "copyLink": "Copia link d’invito",
+    "settingsTitle": "Server",
+    "settingsHost": "Invito da {{host}}",
+    "settingsCopyLink": "Copia link",
+    "relinkRunning": "Ferma il gioco per usare un nuovo link.",
+    "linkToServer": "Collega a un server",
+    "linkSettingsBody": "Collega questa istanza a un server Perland e si aggiornerà insieme al server.",
+    "linkRunning": "Ferma il gioco per collegare questa istanza.",
+    "manage": {
+      "menu": "Gestisci collegamento al server",
+      "title": "Collegamento al server",
+      "checking": "Controllo del server…",
+      "invite": "Link d’invito",
+      "inviteCopied": "Link d’invito copiato",
+      "change": "Cambia link",
+      "unlink": "Scollega",
+      "unlinking": "Scollegamento…",
+      "running": "Ferma il gioco per cambiare o togliere il collegamento.",
+      "unlinkTitle": "Scollegare {{name}} dal suo server?",
+      "unlinkBody": "{{name}} mantiene mondi, mod e impostazioni, ma smette di seguire {{server}}: Gioca non la aggiornerà più dal server. Puoi collegarla di nuovo a un server più avanti.",
+      "unlinked": "{{name}} non segue più nessun server"
+    }
+  },
+  "servers": {
+    "open": "Server",
+    "title": "Server",
+    "subtitle": "Trova un server Perland e premi Gioca.",
+    "public": "Server pubblici",
+    "yours": {
+      "title": "I tuoi server",
+      "owner": "Proprietario",
+      "invited": "Invitato",
+      "unfollow": "Non seguire più",
+      "remove": "Togli {{name}} da “I tuoi server”",
+      "removeTitle": "Togliere {{name}} da “I tuoi server”?",
+      "removeBody": "Non comparirà più qui. Le tue istanze restano come sono. Per riaverlo, riapri il suo link d’invito.",
+      "removeConfirm": "Togli",
+      "removeFollowedBody": "Smetti di seguirlo, quindi non comparirà più qui. Premi Gioca sulla sua scheda in “Server pubblici” per riaggiungerlo.",
+      "manage": "Gestisci in Perland",
+      "manageHere": "Gestisci",
+      "more": "Altro per {{name}}",
+      "nudge": "Accedi con Perland per creare e tenere i tuoi server.",
+      "signIn": "Accedi"
+    },
+    "stats": {
+      "achievements_one": "{{count}} progresso",
+      "achievements_other": "{{count}} progressi",
+      "played": "{{time}} di gioco",
+      "label": "Le tue statistiche su questo server:"
+    },
+    "sleeping": "Addormentato, Gioca lo sveglia",
+    "starting": "In avvio",
+    "playing": "{{online}} / {{max}} in gioco",
+    "playingCount": "{{online}} in gioco",
+    "joining": "Connessione…",
+    "joinFromMinecraft": "Entra da Minecraft",
+    "noMatch": "Nessun server corrisponde. Prova con meno filtri.",
+    "clearFilters": "Togli i filtri",
+    "empty": "Ancora nessun server pubblico.",
+    "loadMore": "Carica altri",
+    "vanilla": "Vanilla",
+    "latestVersion": "(più recente)",
+    "sort": "Ordina per",
+    "sorts": {
+      "players": "Più giocatori",
+      "newest": "Più recenti",
+      "name": "Nome A–Z"
+    },
+    "any": "Qualsiasi",
+    "modded": "Mod",
+    "withMods": "Con mod",
+    "withoutMods": "Senza mod",
+    "minecraft": "Versione di Minecraft",
+    "hasRoom": "Con posti liberi",
+    "categoryLabel": "Categoria",
+    "languageLabel": "Lingua",
+    "regionLabel": "Regione",
+    "category": {
+      "survival": "Sopravvivenza",
+      "smp": "SMP",
+      "creative": "Creativa",
+      "modded-tech": "Mod/Tecnologia",
+      "magic": "Magia",
+      "adventure-rpg": "Avventura/GDR",
+      "skyblock": "Skyblock",
+      "minigames": "Minigiochi",
+      "pvp": "PvP",
+      "roleplay": "Roleplay"
+    },
+    "language": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "freeServer": {
+    "email": {
+      "title": "Aggiungi un’email",
+      "lead": "I server gratuiti richiedono un’email verificata. Ti invieremo un codice.",
+      "emailLabel": "Email",
+      "sendCode": "Invia codice",
+      "codeSent": "Abbiamo inviato un codice di 6 cifre a {{email}}.",
+      "codeLabel": "Codice",
+      "verify": "Verifica",
+      "resend": "Invia un nuovo codice",
+      "resendIn": "Invia un nuovo codice tra {{seconds}} s",
+      "otherEmail": "Usa un’altra email",
+      "triesLeft_one": "{{message}} Ti resta {{count}} tentativo.",
+      "triesLeft_other": "{{message}} Ti restano {{count}} tentativi.",
+      "codeUsedUp": "Quel codice non si può più usare. Chiedine uno nuovo.",
+      "verified": "La tua email è verificata. Premi Crea per creare il tuo server."
+    },
+    "entry": {
+      "lead_one": "Un server gratuito tutto tuo, per massimo {{count}} giocatore.",
+      "lead_other": "Un server gratuito tutto tuo, per massimo {{count}} giocatori.",
+      "create": "Crea un server per gli amici",
+      "addEmail": "Aggiungi un’email"
+    },
+    "reason": {
+      "emailRequired": "I server gratuiti richiedono un’email verificata sul tuo account Perland. Aggiungine una e riprova.",
+      "exists": "Un altro account con la tua email ha già un server gratuito.",
+      "running": "Un server è già in fase di creazione.",
+      "retry": "Potrai creare un altro server tra {{time}}.",
+      "full": "I server gratuiti sono al completo. Riprova più tardi.",
+      "hostFull": "Perland è al completo in questo momento. Riprova tra qualche minuto.",
+      "paused": "I nuovi server gratuiti sono in pausa. Riprova più tardi.",
+      "blocked": "Non puoi creare un server gratuito.",
+      "other": "Al momento non puoi creare un server."
+    },
+    "time": {
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minuti",
+      "hours_one": "{{count}} ora",
+      "hours_other": "{{count}} ore",
+      "days_one": "{{count}} giorno",
+      "days_other": "{{count}} giorni"
+    },
+    "limits": {
+      "players_one": "Fino a {{count}} giocatore.",
+      "players_other": "Fino a {{count}} giocatori.",
+      "memory": "{{vanilla}} GB di memoria per vanilla, {{modded}} GB con le mod.",
+      "sleep": "Si addormenta quando nessuno gioca e si sveglia quando qualcuno entra.",
+      "unused_one": "Viene eliminato dopo {{count}} giorno senza giocatori.",
+      "unused_other": "Viene eliminato dopo {{count}} giorni senza giocatori."
+    },
+    "pick": {
+      "title": "Crea un server per gli amici",
+      "what": "A cosa giocare",
+      "vanilla": "Vanilla",
+      "vanillaHint": "Il Minecraft più recente.",
+      "modpack": "Un modpack",
+      "pack": "Modpack",
+      "packHint": "Uno dei tuoi modpack da Esplora. I tuoi amici lo ricevono quando entrano.",
+      "noPacks": "Prima installa un modpack da Esplora.",
+      "browse": "Vai a Esplora",
+      "name": "Nome del server",
+      "nameHint": "I tuoi amici lo vedono nella pagina d’invito.",
+      "nameInvalid": "Usa solo lettere, numeri, - e _, fino a 32.",
+      "refused": "Impossibile creare il server con queste scelte. Prova un altro nome o un altro modpack.",
+      "versionRefused": "I server gratuiti non possono usare questa versione. Scegline un’altra.",
+      "packRefused": "Questo modpack non può diventare un server gratuito. Reinstallalo da Esplora.",
+      "create": "Crea"
+    },
+    "options": {
+      "title": "Opzioni",
+      "summary_one": "{{mode}}, {{difficulty}}, fino a {{count}} giocatore",
+      "summary_other": "{{mode}}, {{difficulty}}, fino a {{count}} giocatori",
+      "hardcore": "Estrema",
+      "hardcoreHint": "La modalità Estrema è sempre a Difficile.",
+      "maxPlayersHint": "Da 1 a {{max}}.",
+      "maxPlayersInvalid": "Scegli un numero da 1 a {{max}}.",
+      "whitelistHint": "Possono entrare solo i giocatori che aggiungi in Gestisci → Giocatori.",
+      "onlineMode": "Modalità online",
+      "onlineModeHint": "Possono entrare solo i giocatori con un account Microsoft.",
+      "onlineModeOff": "Chiunque può entrare con qualsiasi nome, anche il tuo, e la whitelist controlla solo i nomi.",
+      "seed": "Seme del mondo",
+      "seedHint": "Lascialo vuoto per un mondo casuale.",
+      "seedInvalid": "Usa un seme più corto.",
+      "motd": "Messaggio nella lista dei server",
+      "motdHint": "Quello che i tuoi amici vedono sotto il nome nella loro lista dei server.",
+      "motdInvalid": "Usa un messaggio più corto, senza §.",
+      "refused": "I server gratuiti non possono usare questa opzione. Scegline un’altra."
+    },
+    "creating": {
+      "title": "Creazione del tuo server…",
+      "hint": "Può volerci un minuto o due. Puoi chiudere questa finestra; il server compare in “I tuoi server” quando è pronto.",
+      "lost": "Stiamo ancora creando il tuo server…",
+      "lostHint": "La risposta ci ha messo troppo, quindi il launcher sta controllando.",
+      "gaveUp": "Il tuo server è ancora in preparazione.",
+      "gaveUpBody": "Comparirà in “I tuoi server”."
+    },
+    "ready": {
+      "title": "Il tuo server è pronto",
+      "share": "Manda questo link ai tuoi amici per farli entrare.",
+      "link": "Link d’invito",
+      "copyLink": "Copia link",
+      "linkCopied": "Link copiato",
+      "addressHint": "I tuoi amici entrano da Minecraft con questo indirizzo.",
+      "address": "Indirizzo",
+      "copyAddress": "Copia indirizzo",
+      "addressCopied": "Indirizzo copiato",
+      "playNow": "Gioca ora",
+      "starting": "Avvio…"
+    },
+    "unsupported": {
+      "not_found": "Questo modpack non è più su Modrinth.",
+      "not_modpack": "Questo non è un modpack.",
+      "loader": "I server gratuiti non possono usare il loader di questo modpack.",
+      "too_large": "Questo modpack è troppo grande per un server gratuito."
+    },
+    "card": {
+      "creating": "In creazione…",
+      "deleting": "In eliminazione…",
+      "deletes": "Verrà eliminato il {{date}} se nessuno gioca.",
+      "outOfSpace": "Ha finito lo spazio e resta spento."
+    },
+    "delete": {
+      "action": "Elimina server",
+      "key": "Elimina {{name}}",
+      "title": "Eliminare {{name}}?",
+      "body": "Anche il mondo viene eliminato. Dopo potrai creare un nuovo server.",
+      "confirm": "Elimina server",
+      "deleting": "Eliminazione…",
+      "notDeleted": "Il tuo server è ancora in preparazione, quindi non si può eliminare. Riprova tra un minuto."
+    }
+  },
+  "teamServer": {
+    "entry": {
+      "lead": "Crea un server per te e i tuoi amici, sul tuo server gratuito o su uno dei tuoi team.",
+      "leadTeams": "Crea un server su uno dei tuoi team.",
+      "create": "Crea un server"
+    },
+    "title": "Crea un server",
+    "where": "Dove",
+    "free": "Il tuo server gratuito",
+    "type": "Tipo di server",
+    "types": {
+      "vanilla": "Vanilla",
+      "paper": "Paper",
+      "fabric": "Fabric",
+      "forge": "Forge",
+      "neoforge": "NeoForge",
+      "quilt": "Quilt"
+    },
+    "loaderVersion": "Versione del loader",
+    "stable": "{{version}}",
+    "recommended": "{{version}} (consigliata)",
+    "beta": "{{version}} (beta)",
+    "noVersions": "Questo tipo di server non ha versioni da scegliere al momento.",
+    "noLoader": "Non c’è ancora un loader per Minecraft {{version}}. Scegli un’altra versione.",
+    "memory": "Memoria",
+    "memoryGb": "{{count}} GB",
+    "memoryHint": "Più memoria regge più mod e più giocatori.",
+    "nameHint": "Solo lettere, numeri, - e _, fino a 32. Il tuo team lo vede in Gestisci.",
+    "vanillaIntro": "Usa Minecraft {{version}}, come questa istanza. I tuoi amici entrano con quella versione.",
+    "loaderIntro": "Usa Minecraft {{version}} con {{loader}} {{loaderVersion}}, come questa istanza.",
+    "modrinthIntro": "Usa {{pack}} così com’è pubblicato su Modrinth. Le mod che hai aggiunto tu restano sul tuo computer.",
+    "packIntro": "Il server usa queste mod e impostazioni.",
+    "memoryLine": "Richiede {{need}} GB di memoria.",
+    "needsMemory": "Le tue mod richiedono {{need}} GB di memoria. Scegline almeno tanti.",
+    "notOnModrinth_one": "I server usano solo mod di Modrinth. {{count}} delle tue mod non c’è: {{names}}.",
+    "notOnModrinth_other": "I server usano solo mod di Modrinth. {{count}} delle tue mod non ci sono: {{names}}.",
+    "oldVersion": "I server non possono usare Minecraft {{version}}.",
+    "locked": "Il piano del tuo team non lo include.",
+    "refused": "Impossibile creare il server con queste scelte. Prova un altro nome o un’altra versione.",
+    "versionRefused": "Questa versione non si può usare. Scegline un’altra.",
+    "packRefused": "Questo modpack non può diventare un server. Reinstallalo da Esplora.",
+    "noServers": "Il piano del tuo team non ha spazio per un altro server.",
+    "tooBig": "Il piano del tuo team non ha spazio per un server di queste dimensioni.",
+    "tooHeavy": "Questo modpack richiede {{need}} GB di memoria. Scegline almeno tanti.",
+    "nameTaken": "Il tuo team ha già un server con quel nome.",
+    "packTooBig": "Le tue impostazioni sono troppo grandi per un server.",
+    "optionRefused": "Il server non può usare questa opzione. Scegline un’altra.",
+    "unsupported": {
+      "not_found": "Questo modpack non è più su Modrinth.",
+      "not_modpack": "Questo non è un modpack.",
+      "loader": "I server non possono usare il loader di questo modpack.",
+      "too_large": "Questo modpack è troppo grande per caricarlo.",
+      "unsafe": "Questo modpack contiene file che un server non accetta.",
+      "not_on_modrinth": "I server usano solo mod di Modrinth."
+    },
+    "ready": {
+      "title": "Il tuo server è pronto",
+      "hint": "Il tuo server è acceso. Apri Gestisci per cambiarne le impostazioni e aggiungere giocatori.",
+      "noRoom": "Il tuo server è pronto, ma ora il tuo team non ha spazio per accenderlo. Spegni un altro server per avviarlo.",
+      "hostFull": "Il tuo server è pronto, ma Perland è al completo in questo momento. Avvialo tra qualche minuto.",
+      "manage": "Gestisci"
+    }
+  },
+  "shaderMod": {
+    "missing": "Gli shader funzionano tramite {{mod}}, e questa istanza non ce l’ha ancora.",
+    "noVersion": "Gli shader funzionano tramite {{mod}}, ma {{mod}} non ha ancora una versione per questa istanza.",
+    "add": "Aggiungi {{mod}}",
+    "adding": "Aggiunta di {{mod}}…",
+    "open": "Apri la pagina di {{mod}}"
+  },
+  "whatsNew": {
+    "title": "Novità",
+    "version": "{{version}} · {{date}}",
+    "next": "Prossimo aggiornamento",
+    "kind": {
+      "new": "Novità",
+      "improved": "Migliorato",
+      "fixed": "Corretto"
+    },
+    "all": "Tutti gli aggiornamenti",
+    "close": "Ho capito",
+    "empty": "Ancora nessuna nota."
+  },
+  "news": {
+    "label": "Notizie",
+    "title": "Notizie da {{name}}",
+    "lineLabel": "Notizie: {{line}}",
+    "lineLabelNew": "Notizie: {{line}}, nuova",
+    "new": "Nuova",
+    "now": "Ora",
+    "today": "Oggi {{time}}",
+    "tomorrow": "Domani {{time}}",
+    "posted": "Pubblicata il {{date}}",
+    "showMore": "Mostra di più",
+    "close": "Chiudi",
+    "loadFailed": "Impossibile caricare altre notizie.",
+    "retry": "Riprova",
+    "modpack": {
+      "title": "Modpack aggiornato",
+      "added_one": "{{count}} mod aggiunta",
+      "added_other": "{{count}} mod aggiunte",
+      "removed_one": "{{count}} rimossa",
+      "removed_other": "{{count}} rimosse",
+      "updated_one": "{{count}} aggiornata",
+      "updated_other": "{{count}} aggiornate",
+      "changed": "Il modpack è cambiato.",
+      "andMore": "e altre {{count}}",
+      "line": "Modpack aggiornato: {{summary}}",
+      "addedList": "Aggiunte",
+      "removedList": "Rimosse",
+      "updatedList": "Aggiornate"
+    }
+  },
+  "loading": {
+    "skin": "Recupero della tua skin…",
+    "skins": "Preparazione dello studio delle skin…",
+    "instances": "Caricamento delle tue istanze…",
+    "settings": "Caricamento delle tue impostazioni…",
+    "instance": "Caricamento delle impostazioni di questa istanza…",
+    "slow": "Ci sta mettendo più del solito.",
+    "goHome": "Vai alla home"
+  },
+  "skins": {
+    "tab": {
+      "create": "Crea",
+      "paint": "Dipingi",
+      "catalog": "Catalogo"
+    },
+    "create": {
+      "categories": "Categorie",
+      "category": {
+        "looks": "Look",
+        "body": "Corpo",
+        "face": "Viso",
+        "hair": "Capelli",
+        "tops": "Parte superiore",
+        "bottoms": "Pantaloni",
+        "shoes": "Scarpe",
+        "hats": "Cappelli",
+        "accessories": "Accessori"
+      },
+      "slot": {
+        "eyes": "Occhi",
+        "brows": "Sopracciglia",
+        "mouth": "Bocca",
+        "face_detail": "Dettagli del viso",
+        "beard": "Barba",
+        "glasses": "Occhiali",
+        "neck": "Collo",
+        "back": "Schiena",
+        "hands": "Mani",
+        "belt": "Cintura"
+      },
+      "count_one": "{{count}} stile",
+      "count_other": "{{count}} stili",
+      "expression": "Espressione",
+      "surprise": "Sorprendimi",
+      "surpriseNote": "Un outfit a caso. Il tuo colore della pelle resta, e Annulla ti ridà quello che avevi.",
+      "on": "Indossato",
+      "empty": "Ancora niente qui. I nuovi pezzi arrivano con gli aggiornamenti del catalogo.",
+      "colours": "Colori di {{name}}",
+      "noColours": "{{name}} ha i suoi colori.",
+      "pick": "Indossa un pezzo, o scegline uno che hai addosso per cambiarne i colori.",
+      "quickColour": "{{area}}: {{value}}",
+      "toColours": "Colori",
+      "takeOff": "Togli",
+      "takeOffNamed": "Togli {{name}}",
+      "bake": "Rendili parte della skin",
+      "bakeTitle": "Rendere ogni pezzo parte della skin?",
+      "bakeBody": "I tuoi pezzi diventano il tuo disegno, esattamente come appaiono ora. Potrai dipingerci sopra in Dipingi, ma non cambiarne più i colori qui. Annulla li riporta.",
+      "lookTitle": "Indossare {{name}}?",
+      "lookBody": "Sostituisce i pezzi che indossi. Il tuo disegno resta.",
+      "lookConfirm": "Indossalo",
+      "wearing": "Indossi",
+      "wearingNone": "Nessun pezzo addosso",
+      "unavailable": "Pezzo non più disponibile",
+      "unavailableNote": "Il catalogo di Perland non ha più questo pezzo. Resta in questa lista, ma sparisce dalla tua skin finita alla prossima modifica.",
+      "paintingCovers": "Il tuo disegno copre questo pezzo. Crea una nuova skin dai pezzi per ripartire da zero.",
+      "paintingCoversAction": "Crea dai pezzi",
+      "trying": "Anteprima",
+      "tryHint": "Non lo indossi ancora. Fai clic per indossarlo.",
+      "loading": "Caricamento dei pezzi…",
+      "pieceLoading": "Caricamento…",
+      "pieceOffline": "Pezzo",
+      "pieceOfflineNote": "Il catalogo di Perland non è raggiungibile, quindi il nome di questo pezzo non è noto. Resta indossato.",
+      "armsNeedCatalog": "Per cambiare le braccia serve il catalogo di Perland, che disegna i tuoi pezzi per le altre braccia. Riprova quando sei online."
+    },
+    "catalog": {
+      "search": "Cerca look",
+      "searchPlaceholder": "Cerca look…",
+      "tags": "Tag",
+      "all": "Tutti",
+      "looks": "Look",
+      "none": "Nessun look corrisponde a questa ricerca.",
+      "by": "Di Perland",
+      "byTag": "Di Perland · {{tag}}",
+      "pieces": "Pezzi",
+      "figure": "{{name}} su un manichino. Trascina intorno per girarlo.",
+      "add": "Aggiungi al mio guardaroba",
+      "adding": "Aggiunta…",
+      "addNote": "Ogni pezzo e colore resta modificabile",
+      "loading": "Caricamento del catalogo…",
+      "unavailable": "Il catalogo delle skin di Perland non è raggiungibile al momento. Riprova quando sei online.",
+      "cached": "Mostriamo il catalogo salvato",
+      "tooNew": "Aggiorna il launcher per vedere i pezzi più recenti.",
+      "count_one": "{{count}} look",
+      "count_other": "{{count}} look",
+      "sort": "Ordine",
+      "sortFeatured": "In evidenza",
+      "sortName": "Dalla A alla Z",
+      "arms": "Braccia",
+      "armsClassic": "Classiche",
+      "armsSlim": "Sottili",
+      "random": "Look a caso",
+      "shelves": "Look per tag",
+      "seeAll": "Vedi tutti",
+      "seeAllTag": "Vedi tutti i look {{tag}}",
+      "shelfBack": "Look {{tag}} precedenti",
+      "shelfForward": "Altri look {{tag}}",
+      "allLooks": "Tutti i look",
+      "showMore": "Mostra altri look",
+      "clear": "Togli ricerca e filtri",
+      "empty": "Ancora nessun look qui. Ne arrivano di nuovi con gli aggiornamenti del catalogo.",
+      "back": "Torna ai look",
+      "previous": "Look precedente",
+      "next": "Look successivo",
+      "position": "{{n}} di {{count}}",
+      "wears": "Cosa indossa",
+      "base": "Corpo e viso",
+      "colours": "Colori: {{names}}",
+      "slot": {
+        "body": "Corpo",
+        "eyes": "Occhi",
+        "brows": "Sopracciglia",
+        "mouth": "Bocca",
+        "face_detail": "Dettaglio del viso",
+        "beard": "Barba",
+        "bottom": "Pantaloni",
+        "shoes": "Scarpe",
+        "top": "Parte superiore",
+        "belt": "Cintura",
+        "hands": "Mani",
+        "neck": "Collo",
+        "back": "Schiena",
+        "hair": "Capelli",
+        "glasses": "Occhiali",
+        "hat": "Cappello"
+      },
+      "customize": "Personalizza",
+      "have": "Nel tuo guardaroba"
+    },
+    "title": "Skin",
+    "hotbar": "Strumenti",
+    "tools": "Strumento",
+    "tool": {
+      "pencil": "Matita",
+      "eraser": "Gomma",
+      "fill": "Riempi",
+      "picker": "Contagocce",
+      "shade": "Sfuma",
+      "noise": "Rumore"
+    },
+    "mirror": "Specchio",
+    "undo": "Annulla",
+    "redo": "Ripeti",
+    "wardrobe": "Guardaroba",
+    "wardrobeOf": "Guardaroba di {{name}}",
+    "switchAccount": "Mostra il guardaroba di",
+    "new": "Nuova",
+    "import": "Importa",
+    "newStarter": "Il Perlander",
+    "newBlank": "Manichino vuoto",
+    "newFromAccount": "La mia skin attuale",
+    "newPieces": "Crea dai pezzi",
+    "piecesName": "Il mio personaggio",
+    "hexOf": "Colore esadecimale di {{name}}",
+    "moreColoursOf": "Altri colori per {{name}}",
+    "starterName": "Il Perlander",
+    "blankName": "Nuova skin",
+    "currentName": "Skin di {{name}}",
+    "copyName": "{{name}} copia",
+    "empty": "Il tuo guardaroba è vuoto. Crea una nuova skin o importa un PNG.",
+    "emptyDefault": "Il tuo account usa la skin predefinita di Minecraft. Crea una nuova skin o importa un PNG.",
+    "wearing": "Indossata",
+    "model": {
+      "classic": "Braccia classiche",
+      "slim": "Braccia sottili"
+    },
+    "moreFor": "Altro per {{name}}",
+    "rename": "Rinomina…",
+    "duplicate": "Duplica",
+    "moveUp": "Sposta su",
+    "moveDown": "Sposta giù",
+    "moved": "{{name}} spostata in posizione {{position}} di {{count}}",
+    "reorderHint": "Trascina una skin, o premi Alt e le frecce, per cambiarne la posizione.",
+    "export": "Esporta PNG…",
+    "delete": "Elimina…",
+    "renameTitle": "Rinomina la skin",
+    "renameSave": "Salva",
+    "name": "Nome",
+    "deleteTitle": "Eliminare {{name}}?",
+    "deleteBody": "Viene eliminata da questo computer. Se la indossi in Minecraft, resta sul tuo account.",
+    "deleteConfirm": "Elimina",
+    "parts": "Parti",
+    "opacity": "Opacità",
+    "opacityValue": "{{value}}%",
+    "layerEverywhere": "{{layer}} su tutte le parti",
+    "layer": {
+      "base": "Skin",
+      "outer": "Esterno"
+    },
+    "part": {
+      "head": "Testa",
+      "body": "Corpo",
+      "rightArm": "Braccio destro",
+      "leftArm": "Braccio sinistro",
+      "rightLeg": "Gamba destra",
+      "leftLeg": "Gamba sinistra"
+    },
+    "poseLabel": "Posa",
+    "toSlim": "Passa alle braccia sottili",
+    "toClassic": "Passa alle braccia classiche",
+    "animation": "Animazione",
+    "animationHint": "Disattivala per tenere il manichino dritto e fermo, senza niente che si sovrapponga, pronto da dipingere.",
+    "pose": {
+      "still": "In piedi",
+      "walk": "Camminata",
+      "run": "Corsa",
+      "crouch": "Accovacciato",
+      "sit": "Seduto",
+      "wave": "Saluto",
+      "boat": "In barca",
+      "horse": "A cavallo"
+    },
+    "paintOn": "Dipingi su",
+    "zoomIn": "Avvicina",
+    "zoomOut": "Allontana",
+    "resetView": "Ripristina la vista",
+    "stageLabel": "Il tuo manichino in 3D. Trascina sopra per dipingere, intorno per girarlo, usa la rotellina per lo zoom e trascina con Maiusc per spostarlo.",
+    "stageHint": "Trascina sul manichino per dipingere, intorno (o con il tasto destro) per girarlo. Rotellina per lo zoom, Maiusc + trascina per spostarlo.",
+    "stageHintTurn": "Trascina il manichino, o trascina con il tasto destro, per girarlo. Rotellina per lo zoom, Maiusc + trascina per spostarlo.",
+    "piecesOnTop": "I pezzi sono sopra. Toglili o rendili parte della skin per dipingerci sopra.",
+    "stageLabelTurn": "Il tuo manichino in 3D. Trascinalo per girarlo, usa la rotellina per lo zoom e trascina con Maiusc per spostarlo.",
+    "wear": "Indossa questa skin",
+    "wearingNow": "Cambio skin in corso…",
+    "worn": "Indossi {{name}}",
+    "wornBody": "Minecraft la mostra la prossima volta che entri in un mondo.",
+    "offlineNote": "Gli account offline non possono cambiare la skin in Minecraft. Puoi comunque modificarla ed esportare il PNG.",
+    "noAccountNote": "Accedi con Microsoft per indossare una skin in Minecraft. Puoi comunque modificarla ed esportare il PNG.",
+    "noCurrent": "Questo account non ha ancora una skin sua.",
+    "texture": "Texture",
+    "textureLabel": "La texture piatta della skin. Trascina sopra per dipingere.",
+    "colours": "Colori",
+    "hex": "Colore esadecimale",
+    "moreColours": "Altri colori…",
+    "recent": "Recenti",
+    "recentColour": "Colore recente {{value}}",
+    "presetColour": "Colore {{value}}",
+    "saved": "Salvata",
+    "saving": "Salvataggio…",
+    "pngFilter": "PNG della skin",
+    "exported": "{{name}} esportata",
+    "history": {
+      "title": "Cronologia",
+      "close": "Chiudi la cronologia",
+      "list": "Versioni precedenti",
+      "about": "Una versione viene salvata quando inizi a modificare, lasci una skin che hai cambiato, la indossi o la esporti.",
+      "empty": "Ancora nessuna versione precedente. Ne viene salvata una appena cambi questa skin.",
+      "now": "Ora",
+      "today": "Oggi, {{time}}",
+      "yesterday": "Ieri, {{time}}",
+      "onDay": "{{date}}, {{time}}",
+      "reason": {
+        "edited": "Modificata",
+        "worn": "Indossata",
+        "exported": "Esportata",
+        "restored": "Ripristinata"
+      },
+      "previewing": "Versione: {{when}}",
+      "previewNote": "Dagli un’occhiata. Non puoi dipingere finché non torni indietro.",
+      "back": "Torna a ora",
+      "copy": "Crea una copia",
+      "restore": "Ripristina questa versione",
+      "restoreShort": "Ripristina",
+      "restored": "Versione ripristinata",
+      "restoredBody": "La tua skin è tornata alla versione: {{when}}. Annulla la riporta indietro.",
+      "copyName": "{{name}} ({{when}})",
+      "clear": "Cancella la cronologia",
+      "clearTitle": "Cancellare la cronologia di {{name}}?",
+      "clearBody": "Tutte le versioni precedenti di questa skin vengono eliminate. La skin resta com’è ora. Non si può annullare.",
+      "clearConfirm": "Cancella la cronologia",
+      "plainTitle": "Ripristinare come skin dipinta semplice?",
+      "plainBody": "Questa skin indossa pezzi del catalogo. La versione diventa una skin dipinta semplice: ciò che indossava viene dipinto e i suoi pezzi non si possono più cambiare in Crea. Annulla la riporta indietro.",
+      "plainConfirm": "Ripristina",
+      "plainNote": "Ripristinare una versione la rende una skin dipinta semplice, senza i suoi pezzi."
+    }
+  },
+  "errors": {
+    "team_server_too_big": {
+      "message": "Il piano del tuo team non ha spazio per un server di queste dimensioni."
+    },
+    "server_name_taken": {
+      "message": "Il tuo team ha già un server con quel nome."
+    },
+    "invalid_team_server": {
+      "message": "Impossibile creare il server con queste scelte."
+    },
+    "offline_name_invalid": {
+      "message": "I nomi dei giocatori devono avere da 3 a 16 lettere, numeri o trattini bassi."
+    },
+    "accounts_damaged": {
+      "message": "Il tuo file degli account è danneggiato.",
+      "fix": "Elimina accounts.json dalla cartella dei dati e aggiungi di nuovo i tuoi account."
+    },
+    "offline_locked": {
+      "message": "Gli account offline sono disponibili solo nelle versioni di sviluppo.",
+      "fix": "Accedi con Microsoft per giocare."
+    },
+    "microsoft_awaiting_approval": {
+      "message": "Minecraft non ha ancora approvato Perland Launcher, quindi ha rifiutato l’accesso. Il tuo account Microsoft è a posto: potrai giocare appena sarà approvato."
+    },
+    "microsoft_not_configured": {
+      "message": "L’accesso con Microsoft non è configurato in questa versione."
+    },
+    "microsoft_sign_in_again": {
+      "message": "Accedi di nuovo con Microsoft per continuare a giocare.",
+      "fix": "Accedi"
+    },
+    "minecraft_not_owned": {
+      "message": "Questo account Microsoft non possiede Minecraft: Java Edition.",
+      "fix": "Accedi con l’account che l’ha comprato, o acquistalo su minecraft.net."
+    },
+    "minecraft_no_profile": {
+      "message": "Questo account possiede Minecraft ma non ha ancora scelto un nome da giocatore.",
+      "fix": "Sceglilo su minecraft.net, poi accedi di nuovo."
+    },
+    "xbox_no_profile": {
+      "message": "Questo account Microsoft non ha ancora un profilo Xbox.",
+      "fix": "Accedi una volta su xbox.com per crearne uno, poi riprova."
+    },
+    "xbox_region_blocked": {
+      "message": "Xbox Live non è disponibile nel tuo paese, quindi questo account non può accedere."
+    },
+    "xbox_age_verification": {
+      "message": "Questo account deve completare la verifica dell’età adulta su xbox.com prima di poter accedere."
+    },
+    "xbox_child_account": {
+      "message": "Questo è un account per bambini. Prima un adulto deve aggiungerlo a una famiglia Microsoft."
+    },
+    "microsoft_rate_limited": {
+      "message": "Microsoft sta ricevendo troppi accessi in questo momento. Riprova tra un minuto."
+    },
+    "no_account": {
+      "message": "Aggiungi un account prima di giocare.",
+      "fix": "Apri Account e aggiungine uno."
+    },
+    "disk_io": {
+      "message": "Impossibile leggere o scrivere un file del launcher.",
+      "fix": "Controlla che ci sia spazio libero sul disco e che la cartella del launcher non sia di sola lettura."
+    },
+    "disk_write_failed": {
+      "message": "Impossibile salvare un file del launcher.",
+      "fix": "Controlla che ci sia spazio libero sul disco e che la cartella del launcher non sia di sola lettura."
+    },
+    "download_no_url": {
+      "message": "Questo file non ha un indirizzo di download.",
+      "fix": "Riprova più tardi."
+    },
+    "download_corrupt": {
+      "message": "{{file}} si è danneggiato durante il download.",
+      "fix": "Riprova. Se continua a succedere, il file sul server potrebbe essere rovinato."
+    },
+    "host_unreachable": {
+      "message": "Impossibile raggiungere {{host}}.",
+      "fix": "Controlla la tua connessione a internet."
+    },
+    "download_restarted": {
+      "message": "Il download è dovuto ripartire da capo.",
+      "fix": "Riprova."
+    },
+    "host_trouble": {
+      "message": "{{host}} ha dei problemi in questo momento.",
+      "fix": "Riprova tra qualche minuto."
+    },
+    "download_rejected": {
+      "message": "{{host}} ha rifiutato il download.",
+      "fix": "Riprova più tardi."
+    },
+    "connection_dropped": {
+      "message": "La connessione si è interrotta durante un download.",
+      "fix": "Controlla la tua connessione a internet e riprova."
+    },
+    "http_client_failed": {
+      "message": "Il launcher non è riuscito ad avviare la sua connessione di rete.",
+      "fix": "Riavvia il launcher."
+    },
+    "offline": {
+      "message": "Sembra che tu sia offline, e questo non è mai stato scaricato prima.",
+      "fix": "Connettiti a internet e riprova."
+    },
+    "unsafe_game_data": {
+      "message": "L’elenco dei file di Minecraft contiene qualcosa di non sicuro, quindi è stato saltato.",
+      "fix": "Riprova più tardi."
+    },
+    "library_unverifiable": {
+      "message": "Impossibile verificare che un file scaricato sia autentico.",
+      "fix": "Riprova più tardi."
+    },
+    "no_client_download": {
+      "message": "Minecraft {{version}} non ha un download del gioco.",
+      "fix": "Scegli un’altra versione."
+    },
+    "minecraft_version_not_found": {
+      "message": "Minecraft {{version}} non esiste.",
+      "fix": "Scegli una versione dall’elenco."
+    },
+    "mojang_mismatch": {
+      "message": "Mojang ha inviato una versione diversa da quella richiesta.",
+      "fix": "Riprova più tardi."
+    },
+    "no_asset_index": {
+      "message": "A {{version}} manca l’elenco delle risorse del gioco.",
+      "fix": "Scegli un’altra versione."
+    },
+    "natives_extract_failed": {
+      "message": "Impossibile estrarre le librerie native di Minecraft.",
+      "fix": "Chiudi ogni Minecraft aperto e riprova."
+    },
+    "version_in_use": {
+      "message": "Un’altra copia di questa versione di Minecraft è in esecuzione.",
+      "fix": "Chiudila e riprova."
+    },
+    "archive_invalid": {
+      "message": "{{file}} non è un archivio valido.",
+      "fix": "Premi di nuovo Gioca per scaricarlo di nuovo."
+    },
+    "instance_not_found": {
+      "message": "Questa istanza non esiste più."
+    },
+    "instance_damaged": {
+      "message": "Il file delle impostazioni di “{{id}}” è danneggiato.",
+      "fix": "Elimina l’istanza e creala di nuovo."
+    },
+    "instance_id_invalid": {
+      "message": "Impossibile trovare quell’istanza."
+    },
+    "instance_busy": {
+      "message": "Ferma il gioco prima di modificare questa istanza."
+    },
+    "already_running": {
+      "message": "Questa istanza è già in esecuzione."
+    },
+    "name_invalid": {
+      "message": "I nomi devono avere da 1 a 64 caratteri."
+    },
+    "memory_out_of_range": {
+      "message": "La memoria deve essere tra {{min}} e {{max}} MB."
+    },
+    "java_unavailable": {
+      "message": "Non esiste un Java ufficiale ({{component}}) per questo computer.",
+      "fix": "Scegli un’installazione di Java nelle impostazioni dell’istanza."
+    },
+    "java_start_failed": {
+      "message": "Impossibile avviare Java.",
+      "fix": "Rimetti Java su automatico nelle impostazioni dell’istanza."
+    },
+    "java_path_missing": {
+      "message": "Il Java scelto non è stato trovato.",
+      "fix": "Scegli di nuovo Java nelle impostazioni dell’istanza, o rimettilo su automatico."
+    },
+    "java_test_failed": {
+      "message": "Non sembra un Java funzionante.",
+      "fix": "Scegli il programma java nella cartella bin di un’installazione di Java."
+    },
+    "jvm_args_unclosed_quote": {
+      "message": "Una virgoletta negli argomenti Java non è chiusa.",
+      "fix": "Aggiungi la virgoletta di chiusura, o togli quella di apertura."
+    },
+    "jvm_arg_not_option": {
+      "message": "“{{arg}}” non è un’opzione Java. Ogni argomento inizia con un trattino.",
+      "fix": "Toglilo, o aggiungi il trattino che manca."
+    },
+    "jvm_arg_not_allowed": {
+      "message": "“{{arg}}” non si può usare qui. Il launcher imposta il class path, la classe principale e come si avvia Java.",
+      "fix": "Toglilo dagli argomenti Java."
+    },
+    "jvm_args_memory": {
+      "message": "La memoria si imposta con il cursore, non negli argomenti Java.",
+      "fix": "Toglilo e sposta invece il cursore della memoria."
+    },
+    "jvm_args_too_long": {
+      "message": "Gli argomenti Java sono troppo lunghi (più di {{max}} caratteri).",
+      "fix": "Togli gli argomenti che non ti servono."
+    },
+    "no_game_arguments": {
+      "message": "{{version}} non dice come avviare il gioco.",
+      "fix": "Scegli un’altra versione."
+    },
+    "game_files_missing": {
+      "message": "Mancano {{count}} file del gioco.",
+      "fix": "Premi di nuovo Gioca per riparare l’istanza."
+    },
+    "crash_out_of_memory": {
+      "message": "Minecraft ha esaurito la memoria.",
+      "fix": "Dagli più memoria e premi di nuovo Gioca."
+    },
+    "crash_graphics_driver": {
+      "message": "Il driver della scheda grafica ha fatto crashare il gioco.",
+      "fix": "Aggiorna il driver della scheda grafica, riavvia il computer e premi di nuovo Gioca."
+    },
+    "crash_java_too_old": {
+      "message": "Questo gioco richiede Java {{required}} o più recente.",
+      "fix": "Passa a un Java più recente e premi di nuovo Gioca."
+    },
+    "crash_java_too_new": {
+      "message": "Questa versione di Minecraft richiede un Java più vecchio.",
+      "fix": "Usa il Java consigliato e premi di nuovo Gioca."
+    },
+    "crash_mod_missing_dependency": {
+      "message": "{{mod}} richiede {{missing}}, che non è installata.",
+      "fix": "Aggiungila e premi di nuovo Gioca."
+    },
+    "crash_mods_clash": {
+      "message": "{{mod}} e {{other}} non funzionano insieme.",
+      "fix": "Disattivane una e premi di nuovo Gioca."
+    },
+    "crash_mod_wrong_version": {
+      "message": "{{mod}} è fatta per un’altra versione di Minecraft.",
+      "fix": "Disattivala, o prendi la versione fatta per questo gioco."
+    },
+    "crash_mod_failed": {
+      "message": "{{mod}} si è rotta mentre il gioco si caricava.",
+      "fix": "Disattivala e premi di nuovo Gioca."
+    },
+    "crash_mod_file_damaged": {
+      "message": "Il file di {{mod}} è danneggiato.",
+      "fix": "Disattivala e scaricala di nuovo."
+    },
+    "crash_game_files_damaged": {
+      "message": "Alcuni file del gioco sono danneggiati.",
+      "fix": "Riparali e gioca di nuovo."
+    },
+    "version_invalid": {
+      "message": "“{{value}}” non è una versione valida.",
+      "fix": "Scegli una versione dall’elenco."
+    },
+    "loader_unsupported": {
+      "message": "{{loader}} non è supportato.",
+      "fix": "Scegli un altro loader."
+    },
+    "loader_version_not_found": {
+      "message": "{{loader}} {{loader_version}} non è disponibile per Minecraft {{version}}.",
+      "fix": "Scegli una versione del loader dall’elenco."
+    },
+    "loader_installer_invalid": {
+      "message": "Impossibile leggere l’installer del mod loader.",
+      "fix": "Riprova. Se continua a succedere, scegli un’altra versione del loader."
+    },
+    "loader_too_old": {
+      "message": "Questa versione del loader è troppo vecchia per il launcher.",
+      "fix": "Scegli una versione di Minecraft più recente, o un altro loader."
+    },
+    "loader_processor_failed": {
+      "message": "La preparazione del mod loader non è riuscita.",
+      "fix": "Riprova. Se continua a succedere, copia i dettagli e chiedi aiuto."
+    },
+    "loader_output_corrupt": {
+      "message": "Un file creato dal mod loader è uscito danneggiato.",
+      "fix": "Riprova."
+    },
+    "meta_cache_missing": {
+      "message": "Manca un elenco di download salvato.",
+      "fix": "Connettiti a internet e riprova."
+    },
+    "meta_not_found": {
+      "message": "Un elenco di versioni non è stato trovato sul server.",
+      "fix": "Controlla che questa versione esista."
+    },
+    "meta_checksum": {
+      "message": "Un elenco di versioni scaricato era danneggiato.",
+      "fix": "Riprova tra un minuto."
+    },
+    "meta_unexpected": {
+      "message": "Un server ha inviato dati che il launcher non capisce.",
+      "fix": "Riprova più tardi."
+    },
+    "settings_damaged": {
+      "message": "Impossibile leggere le impostazioni del launcher, quindi si usano quelle predefinite.",
+      "fix": "Reimposta le tue preferenze nelle Impostazioni."
+    },
+    "log_write_stopped": {
+      "message": "Il log del gioco ha smesso di essere salvato su disco.",
+      "fix": "Controlla lo spazio libero sul disco. Il gioco continua a girare."
+    },
+    "diagnostics_path_invalid": {
+      "message": "La diagnostica viene salvata come file .zip.",
+      "fix": "Scegli un nome di file che finisca con .zip."
+    },
+    "share_path_invalid": {
+      "message": "Le istanze condivise vengono salvate come file .mrpack.",
+      "fix": "Scegli un nome di file che finisca con .mrpack."
+    },
+    "free_server_mods_not_on_modrinth": {
+      "message": "I server gratuiti usano solo mod di Modrinth."
+    },
+    "share_too_large": {
+      "message": "È troppo grande per condividerla in un solo file.",
+      "fix": "Lascia fuori i mondi o i file grandi."
+    },
+    "skin_invalid": {
+      "message": "Quel file non è una skin di Minecraft.",
+      "fix": "Scegli un PNG di skin da 64 × 64 o 64 × 32 pixel."
+    },
+    "skin_not_found": {
+      "message": "Quella skin non è più nel tuo guardaroba."
+    },
+    "skin_rejected": {
+      "message": "Minecraft non ha accettato questa skin.",
+      "fix": "Riprova tra un minuto. Se continua a succedere, esporta il PNG e controlla che sia 64 × 64."
+    },
+    "skin_offline_account": {
+      "message": "Gli account offline non possono cambiare la skin in Minecraft.",
+      "fix": "Esporta il PNG, o passa a un account Microsoft per indossarla."
+    },
+    "skin_version_not_found": {
+      "message": "Quella versione della skin non è più conservata."
+    },
+    "skin_catalog_unavailable": {
+      "message": "Impossibile raggiungere il catalogo delle skin di Perland. Controlla la connessione e riprova."
+    },
+    "mod_not_jar": {
+      "message": "Come mod si possono aggiungere solo file .jar."
+    },
+    "mod_exists": {
+      "message": "{{file}} è già in questa istanza."
+    },
+    "mod_not_found": {
+      "message": "{{file}} non è più in questa istanza."
+    },
+    "mod_name_invalid": {
+      "message": "Non è un nome di file di mod."
+    },
+    "mod_managed": {
+      "message": "{{file}} arriva con il pack, quindi è il pack a decidere se è attiva.",
+      "fix": "Ciò che aggiungi tu si può disattivare o rimuovere."
+    },
+    "pack_invalid": {
+      "message": "Il file del pack {{file}} è danneggiato o non è un pack.",
+      "fix": "Controlla il link, o chiedi all’autore del pack."
+    },
+    "mrpack_corrupt": {
+      "message": "Questo file .mrpack è danneggiato ({{file}}).",
+      "message_archive": "Questo file .mrpack è danneggiato.",
+      "fix": "Scarica di nuovo il pack."
+    },
+    "pack_unsupported": {
+      "message": "Questo pack usa qualcosa che il launcher non sa ancora gestire: {{what}}.",
+      "fix": "Chiedi all’autore del pack, o prova un altro pack."
+    },
+    "pack_unsafe_path": {
+      "message": "Il pack ha provato a scrivere fuori dalla sua cartella ({{path}}).",
+      "fix": "Non usare questo pack e avvisa il suo autore."
+    },
+    "pack_not_found": {
+      "message": "Quel pack non è stato trovato.",
+      "fix": "Controlla il link e riprova."
+    },
+    "pack_link_invalid": {
+      "message": "Non sembra il link di un pack.",
+      "fix": "I link dei pack iniziano con https:// e di solito finiscono con pack.toml."
+    },
+    "no_pack": {
+      "message": "Questa istanza non viene da un pack."
+    },
+    "not_enough_space": {
+      "message": "Spazio libero insufficiente: servono {{needed_mb}} MB, liberi {{free_mb}} MB.",
+      "fix": "Libera un po’ di spazio e riprova."
+    },
+    "instance_locked": {
+      "message": "Un’altra finestra di Perland Launcher sta usando questa istanza.",
+      "fix": "Chiudi l’altra finestra, o aspetta che finisca."
+    },
+    "instance_folder_in_use": {
+      "message": "Un altro programma sta usando la cartella di questa istanza.",
+      "fix": "Chiudi ogni finestra o programma che usa la cartella, poi riprova."
+    },
+    "restore_point_gone": {
+      "message": "Non c’è niente a cui tornare."
+    },
+    "restore_failed": {
+      "message": "Impossibile tornare com’era.",
+      "fix": "Chiudi ogni finestra che mostra la cartella dell’istanza, poi riprova."
+    },
+    "art_file_invalid": {
+      "message": "Quel file non si può usare come immagine dell’istanza.",
+      "fix": "Scegli un’immagine PNG, JPEG o WebP."
+    },
+    "banner_focus_invalid": {
+      "message": "Quella posizione è fuori dall’immagine."
+    },
+    "banner_zoom_invalid": {
+      "message": "Quello zoom è fuori dai limiti."
+    },
+    "banner_aspect_invalid": {
+      "message": "La forma di quello sfondo è fuori dai limiti."
+    },
+    "window_size_invalid": {
+      "message": "La finestra deve essere almeno {{minWidth}} × {{minHeight}} e al massimo {{max}} per lato."
+    },
+    "import_not_instance": {
+      "message": "Questa cartella non sembra un’istanza di Minecraft.",
+      "fix": "Scegli la cartella dell’istanza vera e propria: quella con dentro mods, saves o config."
+    },
+    "import_inside_launcher": {
+      "message": "Quella cartella appartiene a Perland Launcher stesso.",
+      "fix": "Scegli una cartella del tuo altro launcher."
+    },
+    "import_busy": {
+      "message": "Un’altra importazione è ancora in corso.",
+      "fix": "Aspetta che finisca, o annullala."
+    },
+    "import_cancelled": {
+      "message": "L’importazione è stata annullata."
+    },
+    "manual_downloads_needed": {
+      "message": "Ci sono {{count}} file da scaricare a mano.",
+      "fix": "Scaricali da CurseForge, poi riprova."
+    },
+    "update_check_failed": {
+      "message": "Impossibile cercare aggiornamenti.",
+      "fix": "Puoi comunque giocare la versione che hai."
+    },
+    "pack_path_is_folder": {
+      "message": "Il pack vuole mettere un file dove hai una cartella ({{path}}).",
+      "fix": "Sposta o rinomina quella cartella, poi riprova."
+    },
+    "sync_cancelled": {
+      "message": "L’aggiornamento è stato annullato."
+    },
+    "update_download_failed": {
+      "message": "Impossibile scaricare l’aggiornamento. Hai ancora la {{version}}.",
+      "fix": "Riprova ad aggiornare più tardi."
+    },
+    "invite_link_invalid": {
+      "message": "Non è un link d’invito di Perland.",
+      "fix": "I link d’invito sono fatti così: https://play.perland.online/ seguito da un codice lungo."
+    },
+    "invite_pack_link": {
+      "message": "Questo è il link al modpack di un server, non il suo link d’invito.",
+      "fix": "Nella pagina d’invito del server, scegli Apri in Perland Launcher, o copia l’indirizzo della pagina."
+    },
+    "invite_server_address": {
+      "message": "Questo è l’indirizzo del server, non il suo link d’invito.",
+      "fix": "Incolla invece il link d’invito: l’indirizzo della pagina da cui l’hai preso."
+    },
+    "invite_gone": {
+      "message": "Questo link d’invito non funziona più. Chiedine uno nuovo al proprietario.",
+      "fix": "Usa un nuovo link d’invito."
+    },
+    "invite_unsupported": {
+      "message": "Non puoi ancora entrare in questo server dal launcher. Entra con l’indirizzo {{address}}."
+    },
+    "invite_site_unreachable": {
+      "message": "Impossibile raggiungere il sito Perland del server su {{host}}.",
+      "fix": "Controlla il link, o riprova più tardi."
+    },
+    "invite_rate_limited": {
+      "message": "Troppe richieste. Riprova tra un minuto."
+    },
+    "link_has_pack": {
+      "message": "Questa istanza riceve già le sue mod da un modpack.",
+      "fix": "Collega un’istanza vanilla o importata, o entra nel server con una nuova istanza."
+    },
+    "server_trust_needed": {
+      "message": "Conferma che ti fidi di questo server prima che il suo modpack venga installato."
+    },
+    "server_pack_unavailable": {
+      "message": "Il modpack del server non è disponibile al momento.",
+      "fix": "Riprova più tardi, o avvisa il proprietario del server."
+    },
+    "server_pack_pending": {
+      "message": "Il server sta ancora preparando il modpack. Riprova tra un minuto."
+    },
+    "server_address_unknown": {
+      "message": "Impossibile ottenere l’indirizzo del server, quindi non è nella lista dei server del gioco."
+    },
+    "server_list_failed": {
+      "message": "Impossibile aggiungere il server alla lista dei server del gioco.",
+      "fix": "Aggiungi {{address}} a mano in Multigiocatore."
+    },
+    "server_list_closed": {
+      "message": "La lista dei server non è ancora aperta. Ripassa presto."
+    },
+    "server_wake_failed": {
+      "message": "Impossibile svegliare il server. Il gioco proverà comunque a entrare."
+    },
+    "world_continue_unsupported": {
+      "message": "Questa versione di Minecraft non può aprire un mondo direttamente.",
+      "fix": "Premi Gioca e scegli il mondo in Giocatore singolo."
+    },
+    "player_accounts_closed": {
+      "message": "Gli account Perland non sono ancora aperti."
+    },
+    "sign_in_unavailable": {
+      "message": "Quel metodo di accesso non è disponibile."
+    },
+    "sign_in_failed": {
+      "message": "Non siamo riusciti a farti accedere. Riprova."
+    },
+    "sign_in_timed_out": {
+      "message": "L’accesso ci ha messo troppo. Riprova."
+    },
+    "sign_in_expired": {
+      "message": "Quell’accesso è scaduto prima di finire. Riprova."
+    },
+    "sign_in_client_refused": {
+      "message": "Questo Perland non accetta accessi da questo launcher."
+    },
+    "sign_in_incompatible": {
+      "message": "Questo Perland usa un metodo di accesso che questo launcher non supporta ancora.",
+      "fix": "Aggiorna il launcher"
+    },
+    "sign_in_canceled": {
+      "message": "Hai annullato l’accesso."
+    },
+    "launcher_update_required": {
+      "message": "Aggiorna Perland Launcher per registrarti.",
+      "fix": "Aggiorna Perland Launcher dalle Impostazioni."
+    },
+    "email_in_use": {
+      "message": "Quell’email è già su un altro account Perland.",
+      "fix": "Usa un’altra email, o accedi con quell’account."
+    },
+    "invalid_email": {
+      "message": "Controlla l’indirizzo email."
+    },
+    "invalid_code": {
+      "message": "Quel codice non è giusto."
+    },
+    "too_many_codes": {
+      "message": "Aspetta {{retryAfter}} secondi prima di chiedere un altro codice."
+    },
+    "email_unavailable": {
+      "message": "Impossibile inviare l’email. Riprova tra un momento."
+    },
+    "perland_signed_out": {
+      "message": "La tua sessione di Perland è stata chiusa."
+    },
+    "account_disabled": {
+      "message": "Questo account Perland è disattivato.",
+      "fix": "Contatta l’assistenza di Perland."
+    },
+    "player_servers_closed": {
+      "message": "I tuoi server non sono disponibili al momento."
+    },
+    "too_many_player_servers": {
+      "message": "Hai troppi server salvati. Prima smetti di seguirne qualcuno."
+    },
+    "forget_unsupported": {
+      "message": "Questo Perland non può ancora togliere server dalla tua lista. Riprova dopo che si sarà aggiornato."
+    },
+    "email_required": {
+      "message": "I server gratuiti richiedono un’email verificata sul tuo account."
+    },
+    "free_server_exists": {
+      "message": "Hai già un server gratuito."
+    },
+    "too_many_free_servers": {
+      "message": "Non puoi ancora creare un altro server."
+    },
+    "free_servers_full": {
+      "message": "I server gratuiti sono al completo. Riprova più tardi."
+    },
+    "invalid_free_server": {
+      "message": "Controlla il nome del server: solo lettere, numeri, - e _, fino a 32."
+    },
+    "modpack_unsupported": {
+      "message": "Questo modpack non può girare su un server gratuito."
+    },
+    "modpack_too_heavy": {
+      "message": "Questo modpack richiede {{required}} GB; i server gratuiti hanno {{limit}} GB."
+    },
+    "free_server_over_disk": {
+      "message": "Il tuo server ha finito lo spazio, quindi resta spento."
+    },
+    "host_full": {
+      "message": "Perland è al completo in questo momento. Riprova tra qualche minuto."
+    },
+    "free_servers_paused": {
+      "message": "I nuovi server gratuiti sono in pausa. Riprova più tardi."
+    },
+    "free_server_blocked": {
+      "message": "Non puoi creare un server gratuito."
+    },
+    "versions_unavailable": {
+      "message": "Perland non è riuscito a controllare le versioni di Minecraft. Riprova tra un momento."
+    },
+    "server_not_running": {
+      "message": "Il server non è acceso. Prima avvialo."
+    },
+    "server_console_unavailable": {
+      "message": "Il server non può ricevere comandi al momento. Riprova tra un minuto."
+    },
+    "too_many_commands": {
+      "message": "Troppi comandi tutti insieme. Aspetta qualche secondo e riprova."
+    },
+    "server_console_timeout": {
+      "message": "Il server ci ha messo troppo a rispondere. Riprova."
+    },
+    "command_needs_confirmation": {
+      "message": "Questo comando spegne il server."
+    },
+    "team_quota_full": {
+      "message": "Il tuo piano non ha spazio per accendere un altro server al momento."
+    },
+    "plan_feature_locked": {
+      "message": "Il tuo piano non lo include."
+    },
+    "settings_changed": {
+      "message": "Qualcun altro ha cambiato le impostazioni. Ricaricale e riprova."
+    },
+    "version_change_needs_confirmation": {
+      "message": "Cambiare la versione o il software richiede la tua conferma."
+    },
+    "data_loss_needs_confirmation": {
+      "message": "Questa modifica può cancellare parti del tuo mondo. Conferma che vuoi procedere."
+    },
+    "mojang_unavailable": {
+      "message": "Il servizio account di Minecraft non risponde. Riprova tra un minuto."
+    },
+    "too_many_streams": {
+      "message": "Ci sono troppe viste del log aperte. Chiudine una e riprova."
+    },
+    "too_many_diagnoses": {
+      "message": "Ci sono già due controlli in corso. Aspetta che uno finisca."
+    },
+    "managed_by_source": {
+      "message": "È il modpack a impostarlo, quindi non si può cambiare qui."
+    },
+    "server_not_found": {
+      "message": "Quel server non è stato trovato."
+    },
+    "manage_forbidden": {
+      "message": "Il tuo ruolo o il tuo piano non lo permette."
+    },
+    "safety_backup_failed": {
+      "message": "Perland non è riuscito a salvare un backup prima di questa modifica, quindi non è cambiato niente. Riprova, o cambialo in Perland."
+    },
+    "apply_failed": {
+      "message": "La modifica è stata salvata, ma il server non si è avviato con essa. Prova di nuovo ad avviarlo."
+    },
+    "compose_not_editable": {
+      "message": "Le impostazioni di questo server si possono cambiare solo in Perland."
+    },
+    "pack_draft_changed": {
+      "message": "Nel frattempo sono cambiati il modpack del server o le modifiche in attesa.",
+      "fix": "Controlla cosa è in attesa, poi riprova."
+    },
+    "pack_draft_empty": {
+      "message": "Non ci sono modifiche in attesa per il server."
+    },
+    "pack_draft_review": {
+      "message": "Il tuo team chiede una revisione prima che le modifiche arrivino al server. Chiedi a un compagno di team di approvarle in Perland."
+    },
+    "pack_held": {
+      "message": "Il modpack del tuo server va controllato in Perland prima che questa modifica possa passare."
+    },
+    "pack_busy": {
+      "message": "Il tuo server sta già ricevendo una modifica.",
+      "fix": "Riprova tra un minuto."
+    },
+    "pack_not_deployed": {
+      "message": "Le tue modifiche sono salvate nel modpack del server, ma il server non le ha ancora prese.",
+      "fix": "Scegli di nuovo Applica al server per inviarle."
+    },
+    "pack_mod_refused": {
+      "message": "Questa mod non si può aggiungere al modpack del server. Potrebbe non funzionare con la sua versione di Minecraft o il suo loader."
+    },
+    "minecraft_link_closed": {
+      "message": "Il collegamento non è disponibile al momento."
+    },
+    "launcher_update_failed": {
+      "message": "Impossibile cercare aggiornamenti del launcher.",
+      "fix": "Puoi continuare a giocare. Riproverà la prossima volta che apri il launcher."
+    },
+    "launcher_update_invalid": {
+      "message": "L’aggiornamento del launcher non ha superato il controllo di sicurezza, quindi non è stato installato.",
+      "fix": "Riprova più tardi. Se continua a succedere, faccelo sapere."
+    },
+    "launcher_update_busy": {
+      "message": "Aspetta che finiscano partite e installazioni prima di riavviare per aggiornare.",
+      "fix": "L’aggiornamento si installa anche quando chiudi il launcher."
+    },
+    "internal": {
+      "message": "Qualcosa è andato storto.",
+      "fix": "Riavvia il launcher. Se continua a succedere, copia i dettagli per l’assistenza."
+    },
+    "skins_open_failed": {
+      "message": "Lo studio delle skin non si è aperto.",
+      "fix": "Riprova. Se continua a succedere, riavvia il launcher."
+    },
+    "screen_failed": {
+      "message": "Questa schermata ha avuto un problema.",
+      "fix": "Torna alla home e riprova. Se continua a succedere, riavvia il launcher."
+    },
+    "browse_rate_limited": {
+      "message": "Troppe ricerche. Riprova tra {{seconds}} s."
+    },
+    "content_not_found": {
+      "message": "Quel progetto non è stato trovato.",
+      "fix": "Potrebbe essere stato rimosso."
+    },
+    "content_incompatible": {
+      "message": "{{name}} non ha una versione per questa istanza.",
+      "fix": "Prova un’altra istanza, o una nuova."
+    },
+    "content_dependency_missing": {
+      "message": "Richiede {{name}}, che non ha una versione per questa istanza."
+    },
+    "content_conflict": {
+      "message": "Non funziona insieme a {{name}}.",
+      "fix": "Se vuoi questo, prima togli {{name}}."
+    },
+    "content_needs_loader": {
+      "message": "Questo richiede un mod loader.",
+      "fix": "Scegli un’istanza con Fabric, Quilt, Forge o NeoForge."
+    },
+    "content_already_installed": {
+      "message": "{{name}} è già in questa istanza."
+    },
+    "content_busy": {
+      "message": "Aspetta che {{name}} finisca di aggiornarsi."
+    },
+    "content_installing": {
+      "message": "Aspetta che il download finisca."
+    },
+    "content_plan_expired": {
+      "message": "Ci è voluto troppo. Riprova a installarlo."
+    },
+    "image_refused": {
+      "message": "Quell’immagine non si può mostrare."
+    },
+    "link_refused": {
+      "message": "Quel link non si può aprire."
+    }
+  },
+  "browse": {
+    "title": "Mod e altro",
+    "open": "Mod e altro",
+    "findMods": "Trova mod",
+    "browseModpacks": "Esplora i modpack",
+    "kinds": {
+      "modpack": "Modpack",
+      "mod": "Mod",
+      "resource_pack": "Pacchetti di risorse",
+      "shader": "Shader"
+    },
+    "placeholders": {
+      "modpack": "Cerca modpack",
+      "mod": "Cerca mod",
+      "resource_pack": "Cerca pacchetti di risorse",
+      "shader": "Cerca shader"
+    },
+    "search": "Cerca",
+    "sort": "Ordina per",
+    "sorts": {
+      "relevance": "Più pertinenti",
+      "downloads": "Download",
+      "follows": "Follower",
+      "newest": "Più recenti",
+      "updated": "Aggiornati di recente"
+    },
+    "minecraft": "Minecraft",
+    "anyVersion": "Qualsiasi versione",
+    "loader": "Loader",
+    "anyLoader": "Qualsiasi loader",
+    "categories": "Categorie",
+    "moreCategories": "Altre",
+    "fewerCategories": "Meno",
+    "scope": "Aggiunta a {{name}} · {{game}}",
+    "dropScope": "Esplora tutto",
+    "needsLoader": {
+      "mod": "{{name}} non può ancora usare mod. Le serve un mod loader.",
+      "shader": "{{name}} non può ancora usare shader. Le serve un mod loader."
+    },
+    "by": "di {{author}}",
+    "downloads_one": "{{shown}} download",
+    "downloads_other": "{{shown}} download",
+    "downloads_many": "{{shown}} download",
+    "follows_one": "{{shown}} follower",
+    "follows_other": "{{shown}} follower",
+    "follows_many": "{{shown}} follower",
+    "installed": "Installato",
+    "install": "Installa",
+    "loadMore": "Carica altri",
+    "end": "Non c’è altro",
+    "nothing": "Nessun risultato per “{{query}}”",
+    "empty": "Ancora niente qui",
+    "clearFilters": "Togli i filtri",
+    "offline": "Sei offline. Per esplorare serve internet.",
+    "rateLimited": "Troppe ricerche. Riprovo tra {{seconds}} s",
+    "results_one": "{{shown}} risultato",
+    "results_other": "{{shown}} risultati",
+    "results_many": "{{shown}} risultati"
+  },
+  "project": {
+    "back": "Torna ai risultati",
+    "serverToo": "Serve anche al server",
+    "gallery": "Galleria",
+    "galleryImage": "Immagine {{n}} di {{total}}",
+    "links": "Link",
+    "source": "Codice sorgente",
+    "issues": "Segnala un problema",
+    "wiki": "Wiki",
+    "license": "Licenza: {{license}}",
+    "version": "Versione",
+    "noVersions": "Nessuna versione va bene per questa istanza.",
+    "installTo": "Installa in",
+    "newInstance": "Nuova istanza",
+    "needsLoader": "Richiede un mod loader",
+    "noVersion": "Nessuna versione per questa istanza",
+    "install": "Installa",
+    "installing": "Aggiunta…",
+    "createInstance": "Crea istanza",
+    "creating": "Creazione…",
+    "alreadyThere": "Già in {{name}}"
+  },
+  "install": {
+    "titleExisting": "Aggiungi {{name}} a {{instance}}",
+    "titleNew": "Nuova istanza: {{name}} · {{game}}",
+    "neededBy": "serve a {{name}}",
+    "forShaders": "serve per gli shader",
+    "alreadyHave": "Già presenti: {{names}}",
+    "inPack": "{{name}} (dal pack)",
+    "total": "{{size}} in totale",
+    "confirm": "Installa",
+    "added": "{{name}} aggiunto a {{instance}}",
+    "addedMore_one": "{{name}} e {{count}} altro aggiunti a {{instance}}",
+    "addedMore_other": "{{name}} e altri {{count}} aggiunti a {{instance}}",
+    "addedMore_many": "{{name}} e altri {{count}} aggiunti a {{instance}}",
+    "restart": "Riavvia il gioco per usarlo.",
+    "turnOnResourcePack": "Attivalo in Opzioni › Pacchetti di risorse.",
+    "turnOnShader": "Attivalo in Opzioni › Impostazioni grafiche › Pacchetti di shader.",
+    "open": "Apri"
+  },
+  "categories": {
+    "adventure": "Avventura",
+    "cursed": "Strani",
+    "decoration": "Decorazione",
+    "economy": "Economia",
+    "equipment": "Equipaggiamento",
+    "food": "Cibo",
+    "game-mechanics": "Meccaniche di gioco",
+    "library": "Librerie",
+    "magic": "Magia",
+    "management": "Gestione",
+    "minigame": "Minigiochi",
+    "mobs": "Creature",
+    "optimization": "Ottimizzazione",
+    "social": "Social",
+    "storage": "Contenitori",
+    "technology": "Tecnologia",
+    "transportation": "Trasporti",
+    "utility": "Utilità",
+    "worldgen": "Generazione del mondo",
+    "audio": "Audio",
+    "blocks": "Blocchi",
+    "combat": "Combattimento",
+    "entities": "Entità",
+    "environment": "Ambiente",
+    "fonts": "Caratteri",
+    "gui": "Menu",
+    "items": "Oggetti",
+    "realistic": "Realistici",
+    "simplistic": "Semplici",
+    "themed": "A tema",
+    "tweaks": "Ritocchi",
+    "vanilla-like": "Stile vanilla",
+    "atmosphere": "Atmosfera",
+    "bloom": "Bloom",
+    "cartoon": "Cartoon",
+    "colored-lighting": "Luci colorate",
+    "fantasy": "Fantasy",
+    "foliage": "Vegetazione",
+    "path-tracing": "Path tracing",
+    "reflections": "Riflessi",
+    "shadows": "Ombre",
+    "challenging": "Impegnativi",
+    "kitchen-sink": "Di tutto",
+    "lightweight": "Leggeri",
+    "multiplayer": "Multigiocatore",
+    "quests": "Missioni"
+  },
+  "time": {
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days_one": "{{count}} giorno",
+    "days_other": "{{count}} giorni",
+    "years_one": "{{count}} anno",
+    "years_other": "{{count}} anni"
+  },
+  "medals": {
+    "screenTitle": "Medaglie e progressi",
+    "steps": "Livelli",
+    "tier1": "Rame",
+    "tier2": "Ferro",
+    "tier3": "Oro",
+    "tier4": "Diamante",
+    "locked": "Bloccata",
+    "earned": "Ottenuta",
+    "progress": "{{value}} di {{goal}}",
+    "next": "Prossimo: {{tier}} a {{goal}}",
+    "top": "Livello massimo",
+    "time": {
+      "name": "Tempo di gioco",
+      "goal": "Gioca {{goal}} su questo computer"
+    },
+    "regular": {
+      "name": "Habitué del server",
+      "goal": "Gioca {{goal}} su un server Perland"
+    },
+    "achiever": {
+      "name": "Cacciatore di progressi",
+      "goal_one": "Ottieni {{count}} progresso",
+      "goal_other": "Ottieni {{count}} progressi diversi"
+    },
+    "traveler": {
+      "name": "Viaggiatore",
+      "goal_one": "Ottieni un progresso su un server Perland",
+      "goal_other": "Ottieni progressi su {{count}} server"
+    },
+    "diamonds": {
+      "name": "Diamanti!",
+      "goal": "Scava un diamante"
+    },
+    "nether": {
+      "name": "Nel Nether",
+      "goal": "Vai nel Nether"
+    },
+    "end": {
+      "name": "L’End",
+      "goal": "Vai nell’End"
+    },
+    "elytra": {
+      "name": "Ali",
+      "goal": "Trova delle elitre"
+    },
+    "hero": {
+      "name": "Eroe del villaggio",
+      "goal": "Salva un villaggio da un’incursione"
+    },
+    "dragon": {
+      "name": "Ammazzadraghi",
+      "goal": "Sconfiggi il drago dell’Ender"
+    },
+    "wither": {
+      "name": "Evocatore del Wither",
+      "goal": "Evoca il Wither"
+    },
+    "firstGame": {
+      "name": "Prima partita",
+      "goal": "Gioca per la prima volta dal launcher"
+    },
+    "theme": {
+      "name": "Il mio stile",
+      "goal": "Cambia il tema del launcher"
+    },
+    "decorator": {
+      "name": "Decoratore",
+      "goal": "Dai a un’istanza un’immagine tua"
+    },
+    "tailor": {
+      "name": "Sarto",
+      "goal": "Crea una skin nell’editor delle skin"
+    },
+    "instanceTime": {
+      "name": "Fedele a un’istanza",
+      "goal": "Gioca {{goal}} in una stessa istanza"
+    },
+    "collector": {
+      "name": "Collezionista",
+      "goal_one": "Abbi 1 istanza",
+      "goal_other": "Abbi {{count}} istanze"
+    },
+    "modpacks": {
+      "name": "Modpacker",
+      "goal_one": "Installa 1 modpack",
+      "goal_other": "Installa {{count}} modpack"
+    },
+    "modder": {
+      "name": "Modder",
+      "goal_one": "Installa 1 mod da Esplora",
+      "goal_other": "Installa {{count}} mod da Esplora"
+    },
+    "versions": {
+      "name": "Viaggiatore nel tempo",
+      "goal_one": "Gioca a 1 versione di Minecraft",
+      "goal_other": "Gioca a {{count}} versioni di Minecraft"
+    },
+    "days": {
+      "name": "Costante",
+      "goal_one": "Gioca in 1 giorno",
+      "goal_other": "Gioca in {{count}} giorni diversi"
+    },
+    "marathon": {
+      "name": "Maratona",
+      "goal": "Gioca {{goal}} di fila"
+    },
+    "doctor": {
+      "name": "Dottore",
+      "goal": "Risolvi un crash con il controllo dei crash"
+    },
+    "completionist": {
+      "name": "Completista",
+      "goal": "Ottieni al livello massimo ogni altra medaglia che non richiede un account"
+    },
+    "earnedTitle": "Medaglie ottenute",
+    "lockedTitle": "Medaglie da ottenere",
+    "perlandHint": "Quelle con l’etichetta “Account e server Perland” si ottengono sui server creati su Perland, con il tuo account Perland e il tuo account Minecraft collegati (nel tuo profilo, in Account, premi “Collega account Minecraft”, copia il codice che ti dà e scrivi /perland link CODICE nella chat di un server Perland).",
+    "perlandTag": "Account e server Perland",
+    "signIn": "Accedi",
+    "earnedOn": "Ottenuta il {{date}}",
+    "earnedOf": "{{earned}} di {{total}} medaglie",
+    "savedAccount": "Le tue medaglie sono salvate nel tuo account Perland: le tieni anche se reinstalli il launcher o cambi computer.",
+    "savedLocal": "Le tue medaglie sono salvate solo su questo computer. Accedi a Perland per salvarle nel tuo account e tenerle se reinstalli il launcher.",
+    "mcTitle": "Progressi di Minecraft",
+    "mcHint": "I progressi del gioco stesso (il menu Progressi) che hai su ogni server Perland. Ti serve il tuo account Perland con il tuo account Minecraft collegato (nel tuo profilo, in Account, premi “Collega account Minecraft”, copia il codice che ti dà e scrivi /perland link CODICE nella chat di un server Perland).",
+    "mcDialogHint": "Sono i progressi del menu Progressi del gioco. Quelli bloccati non li hai ancora su questo server.",
+    "medalsTitle": "Medaglie",
+    "medalsHint": "Le dà Perland Launcher. Alcune si ottengono usando il launcher; quelle con l’etichetta “Account e server Perland”, giocando sui server Perland.",
+    "linkAccounts": "Collega gli account"
+  },
+  "achievements": {
+    "title": "Progressi su {{server}}",
+    "listLabel": "Elenco dei progressi",
+    "open": "Guarda i tuoi progressi su {{server}}",
+    "count": "{{earned}} di {{total}}",
+    "notYet": "Non ancora",
+    "gotIt": "Ottenuto",
+    "modNote": "I progressi delle mod mostrano un nome ricavato dal loro ID.",
+    "serverKeeps": "Il server conserva i tuoi progressi. Si aggiornano dopo che hai giocato.",
+    "tabs": {
+      "story": "Minecraft",
+      "nether": "Nether",
+      "end": "End",
+      "adventure": "Avventura",
+      "husbandry": "Agricoltura",
+      "other": "Altro"
+    },
+    "how": {
+      "story": {
+        "root": "Entra nel server e inizia a giocare.",
+        "mine_stone": "Scava la pietra con un piccone.",
+        "upgrade_tools": "Crea un piccone di pietra.",
+        "smelt_iron": "Fondi il ferro grezzo in un lingotto in una fornace.",
+        "obtain_armor": "Indossa un qualsiasi pezzo di armatura di ferro.",
+        "lava_bucket": "Riempi un secchio di lava.",
+        "iron_tools": "Crea un piccone di ferro.",
+        "deflect_arrow": "Para una freccia o un altro proiettile con uno scudo.",
+        "form_obsidian": "Ottieni un blocco di ossidiana.",
+        "mine_diamond": "Ottieni un diamante.",
+        "enter_the_nether": "Costruisci e accendi un portale del Nether, poi attraversalo.",
+        "shiny_gear": "Indossa un qualsiasi pezzo di armatura di diamante.",
+        "enchant_item": "Incanta un oggetto con un tavolo per incantesimi.",
+        "cure_zombie_villager": "Colpisci un villico zombi con una pozione di debolezza da lancio, poi dagli una mela d’oro.",
+        "follow_ender_eye": "Lancia occhi di Ender per trovare una fortezza ed entraci.",
+        "enter_the_end": "Attraversa il portale dell’End di una fortezza."
+      },
+      "nether": {
+        "root": "Raggiungi il Nether.",
+        "return_to_sender": "Uccidi un ghast rispedendogli la sua palla di fuoco.",
+        "find_bastion": "Entra nelle rovine di un bastione.",
+        "obtain_ancient_debris": "Scava dei detriti antichi.",
+        "fast_travel": "Percorri 7 km nel Sopramondo spostandoti attraverso il Nether.",
+        "find_fortress": "Entra in una fortezza del Nether.",
+        "obtain_crying_obsidian": "Ottieni un blocco di ossidiana piangente.",
+        "distract_piglin": "Dai dell’oro a un piglin arrabbiato per calmarlo.",
+        "ride_strider": "Cavalca uno strider tenendo in mano una canna con fungo distorto.",
+        "uneasy_alliance": "Porta un ghast nel Sopramondo e uccidilo lì.",
+        "loot_bastion": "Apri una cassa nelle rovine di un bastione.",
+        "use_lodestone": "Usa una bussola su una calamita.",
+        "netherite_armor": "Indossa un’armatura completa di netherite.",
+        "get_wither_skull": "Ottieni un teschio di scheletro wither.",
+        "obtain_blaze_rod": "Uccidi un blaze e raccogli la sua verga.",
+        "charge_respawn_anchor": "Carica completamente un’ancora della rinascita con la pietra luminosa.",
+        "ride_strider_in_overworld_lava": "Fai un lungo tragitto sulla lava del Sopramondo in sella a uno strider.",
+        "explore_nether": "Visita tutti i biomi del Nether.",
+        "summon_wither": "Costruisci ed evoca il Wither.",
+        "brew_potion": "Prepara una pozione in un alambicco.",
+        "create_beacon": "Costruisci e posiziona un faro funzionante.",
+        "all_potions": "Abbi addosso tutti insieme gli effetti di ogni pozione che si può preparare.",
+        "create_full_beacon": "Alimenta un faro con una piramide completa di quattro livelli.",
+        "all_effects": "Abbi addosso tutti insieme gli effetti di stato del gioco."
+      },
+      "end": {
+        "root": "Raggiungi l’End.",
+        "kill_dragon": "Sconfiggi il drago dell’Ender.",
+        "dragon_egg": "Raccogli l’uovo di drago.",
+        "enter_end_gateway": "Lancia una perla di Ender in un varco dell’End per raggiungere le isole esterne.",
+        "respawn_dragon": "Fai tornare il drago dell’Ender con quattro cristalli dell’End.",
+        "dragon_breath": "Raccogli del soffio di drago in un’ampolla di vetro.",
+        "find_end_city": "Entra in una città dell’End.",
+        "elytra": "Trova delle elitre su una nave dell’End.",
+        "levitate": "Sali di 50 blocchi fluttuando dopo il colpo di uno shulker."
+      },
+      "adventure": {
+        "root": "Inizia a esplorare il mondo.",
+        "voluntary_exile": "Uccidi il capitano di un’incursione.",
+        "spyglass_at_parrot": "Guarda un pappagallo con un cannocchiale.",
+        "kill_a_mob": "Uccidi una qualsiasi creatura ostile.",
+        "read_power_of_chiseled_bookshelf": "Leggi il segnale di una libreria intagliata con un comparatore.",
+        "trade": "Commercia con un villico.",
+        "trim_with_any_armor_pattern": "Aggiungi una decorazione a un’armatura su un tavolo da forgiatura.",
+        "honey_block_slide": "Scivola lungo il lato di un blocco di miele per rallentare una caduta.",
+        "ol_betsy": "Spara con una balestra.",
+        "lightning_rod_with_villager_no_fire": "Usa un parafulmine per proteggere un villico da un fulmine, senza fuoco.",
+        "fall_from_world_height": "Cadi dalla cima del mondo fino al fondo e sopravvivi.",
+        "salvage_sherd": "Spazzola sabbia o ghiaia sospetta per trovare un coccio di vaso.",
+        "avoid_vibration": "Muoviti accovacciato vicino a un sensore di sculk o a un warden senza attivarlo.",
+        "sleep_in_bed": "Dormi in un letto.",
+        "hero_of_the_village": "Difendi un villaggio e vinci un’incursione.",
+        "spyglass_at_ghast": "Guarda un ghast con un cannocchiale.",
+        "throw_trident": "Lancia un tridente contro qualcosa.",
+        "kill_mob_near_sculk_catalyst": "Uccidi una creatura vicino a un catalizzatore di sculk.",
+        "shoot_arrow": "Colpisci qualcosa con una freccia.",
+        "kill_all_mobs": "Uccidi una creatura ostile di ogni tipo.",
+        "totem_of_undying": "Sfuggi alla morte grazie a un totem dell’immortalità.",
+        "summon_iron_golem": "Costruisci un golem di ferro.",
+        "trade_at_world_height": "Commercia con un villico al limite di costruzione.",
+        "trim_with_all_exclusive_armor_patterns": "Usa almeno una volta ognuna delle decorazioni rare per armature.",
+        "two_birds_one_arrow": "Uccidi due phantom con una sola freccia perforante.",
+        "whos_the_pillager_now": "Uccidi un predone con una balestra.",
+        "arbalistic": "Uccidi cinque creature diverse con un solo colpo di balestra.",
+        "craft_decorated_pot_using_only_sherds": "Crea un vaso decorato con quattro cocci di vaso.",
+        "adventuring_time": "Visita tutti i biomi del Sopramondo.",
+        "play_jukebox_in_meadows": "Suona un disco in un jukebox in una prateria.",
+        "walk_on_powder_snow_with_leather_boots": "Cammina sulla neve farinosa con gli stivali di pelle.",
+        "spyglass_at_dragon": "Guarda il drago dell’Ender con un cannocchiale.",
+        "very_very_frightening": "Colpisci un villico con un fulmine di un tridente con Incanalamento.",
+        "sniper_duel": "Uccidi uno scheletro con una freccia da almeno 50 blocchi di distanza.",
+        "bullseye": "Colpisci il centro di un bersaglio da almeno 30 blocchi di distanza."
+      },
+      "husbandry": {
+        "root": "Inizia a coltivare e a prenderti cura degli animali.",
+        "safely_harvest_honey": "Prendi il miele da un alveare con un falò sotto.",
+        "breed_an_animal": "Fai riprodurre due animali.",
+        "allay_deliver_item_to_player": "Fatti portare un oggetto da un allay.",
+        "ride_a_boat_with_a_goat": "Naviga su una barca con una capra a bordo.",
+        "tame_an_animal": "Addomestica un animale.",
+        "make_a_sign_glow": "Usa una sacca d’inchiostro luminoso su un cartello.",
+        "fishy_business": "Pesca un pesce con una canna da pesca.",
+        "silk_touch_nest": "Sposta un nido d’api con le api dentro usando Tocco di velluto.",
+        "tadpole_in_a_bucket": "Cattura un girino con un secchio d’acqua.",
+        "obtain_sniffer_egg": "Ottieni un uovo di sniffer.",
+        "plant_seed": "Pianta un seme.",
+        "wax_on": "Cera un blocco di rame con un favo.",
+        "bred_all_animals": "Fai riprodurre un esemplare di ogni animale che si può riprodurre.",
+        "allay_deliver_cake_to_note_block": "Fai lasciare una torta a un allay vicino a un blocco sonoro.",
+        "complete_catalogue": "Addomestica un gatto di ogni tipo.",
+        "tactical_fishing": "Cattura un pesce con un secchio d’acqua.",
+        "leash_all_frog_variants": "Lega con un guinzaglio ognuno dei tre tipi di rana.",
+        "feed_snifflet": "Dai da mangiare a un cucciolo di sniffer.",
+        "balanced_diet": "Mangia tutto ciò che si può mangiare.",
+        "obtain_netherite_hoe": "Potenzia una zappa di diamante a netherite.",
+        "wax_off": "Togli la cera da un blocco di rame con un’ascia.",
+        "axolotl_in_a_bucket": "Cattura un axolotl con un secchio d’acqua.",
+        "froglights": "Abbi nell’inventario tutti e tre i tipi di luce di rana.",
+        "plant_any_sniffer_seed": "Pianta un seme dissotterrato da uno sniffer.",
+        "kill_axolotl_target": "Fai squadra con un axolotl e vinci uno scontro."
+      }
+    }
+  },
+  "advancements": {
+    "story": {
+      "root": "Minecraft",
+      "mine_stone": "Età della pietra",
+      "upgrade_tools": "Un passo avanti",
+      "smelt_iron": "Roba di ferro",
+      "obtain_armor": "In tenuta",
+      "lava_bucket": "Roba che scotta",
+      "iron_tools": "Piccone di ferro",
+      "deflect_arrow": "Oggi no, grazie",
+      "form_obsidian": "Ice Bucket Challenge",
+      "mine_diamond": "Diamanti!",
+      "enter_the_nether": "Dobbiamo andare più a fondo",
+      "shiny_gear": "Coprimi di diamanti",
+      "enchant_item": "Incantatore",
+      "cure_zombie_villager": "Dottore degli zombi",
+      "follow_ender_eye": "Occhio spia",
+      "enter_the_end": "La fine?"
+    },
+    "nether": {
+      "root": "Nether",
+      "return_to_sender": "Rispedire al mittente",
+      "find_bastion": "Bei tempi andati",
+      "obtain_ancient_debris": "Nascosti nelle profondità",
+      "fast_travel": "Bolla subspaziale",
+      "find_fortress": "Una fortezza terribile",
+      "obtain_crying_obsidian": "Chi sta tagliando le cipolle?",
+      "distract_piglin": "Che luccichio!",
+      "ride_strider": "Questa barca ha le zampe",
+      "uneasy_alliance": "Alleanza scomoda",
+      "loot_bastion": "Maiali da guerra",
+      "use_lodestone": "Calamita, portami a casa",
+      "netherite_armor": "Coprimi di detriti",
+      "get_wither_skull": "Scheletro spaventoso",
+      "obtain_blaze_rod": "Nel fuoco",
+      "charge_respawn_anchor": "Non proprio “sette” vite",
+      "ride_strider_in_overworld_lava": "Come a casa",
+      "explore_nether": "Mete turistiche bollenti",
+      "summon_wither": "Cime appassite",
+      "brew_potion": "Distilleria locale",
+      "create_beacon": "Un faro per casa",
+      "all_potions": "Un cocktail furioso",
+      "create_full_beacon": "Faro supremo",
+      "all_effects": "Come siamo arrivati qui?"
+    },
+    "end": {
+      "root": "End",
+      "kill_dragon": "Libera l’End",
+      "dragon_egg": "La prossima generazione",
+      "enter_end_gateway": "Fuga remota",
+      "respawn_dragon": "La fine... di nuovo...",
+      "dragon_breath": "Ti serve una mentina",
+      "find_end_city": "La città alla fine del gioco",
+      "elytra": "Il cielo è il limite",
+      "levitate": "Che vista da quassù"
+    },
+    "adventure": {
+      "root": "Avventura",
+      "voluntary_exile": "Esilio volontario",
+      "spyglass_at_parrot": "È un uccello?",
+      "kill_a_mob": "Cacciatore di mostri",
+      "read_power_of_chiseled_bookshelf": "Il potere dei libri",
+      "trade": "Che affare!",
+      "trim_with_any_armor_pattern": "Un nuovo look",
+      "honey_block_slide": "Situazione appiccicosa",
+      "ol_betsy": "La vecchia Betsy",
+      "lightning_rod_with_villager_no_fire": "Protezione da sovratensione",
+      "fall_from_world_height": "Grotte e dirupi",
+      "salvage_sherd": "Rispetto per i resti",
+      "avoid_vibration": "Furtività 100",
+      "sleep_in_bed": "Sogni d’oro",
+      "hero_of_the_village": "Eroe del villaggio",
+      "spyglass_at_ghast": "È un pallone?",
+      "throw_trident": "Uno scherzo da lancio",
+      "kill_mob_near_sculk_catalyst": "Si diffonde",
+      "shoot_arrow": "Prendi la mira",
+      "kill_all_mobs": "Mostri cacciati",
+      "totem_of_undying": "Postmortale",
+      "summon_iron_golem": "Manodopera",
+      "trade_at_world_height": "Mercante stellare",
+      "trim_with_all_exclusive_armor_patterns": "Forgiare con stile",
+      "two_birds_one_arrow": "Due piccioni con una freccia",
+      "whos_the_pillager_now": "Chi è il predone adesso?",
+      "arbalistic": "Balestriere esperto",
+      "craft_decorated_pot_using_only_sherds": "Restauro accurato",
+      "adventuring_time": "Tempo di avventure",
+      "play_jukebox_in_meadows": "Tutti insieme appassionatamente",
+      "walk_on_powder_snow_with_leather_boots": "Leggero come un coniglio",
+      "spyglass_at_dragon": "È un aereo?",
+      "very_very_frightening": "Molto, molto spaventoso",
+      "sniper_duel": "Duello tra cecchini",
+      "bullseye": "Centro!"
+    },
+    "husbandry": {
+      "root": "Agricoltura",
+      "safely_harvest_honey": "Miele senza punture",
+      "breed_an_animal": "I pappagalli e i pipistrelli",
+      "allay_deliver_item_to_player": "Hai un amico in me",
+      "ride_a_boat_with_a_goat": "Galleggia, capretta!",
+      "tame_an_animal": "Migliori amici per sempre",
+      "make_a_sign_glow": "Guarda come brilla!",
+      "fishy_business": "Affari loschi",
+      "silk_touch_nest": "Trasloco ronzante",
+      "tadpole_in_a_bucket": "Secchio, secchio",
+      "obtain_sniffer_egg": "Odore interessante",
+      "plant_seed": "Un posto per seminare",
+      "wax_on": "Dai la cera",
+      "bred_all_animals": "A due a due",
+      "allay_deliver_cake_to_note_block": "Canzone di compleanno",
+      "complete_catalogue": "Un catalogo completo",
+      "tactical_fishing": "Pesca tattica",
+      "leash_all_frog_variants": "Quando la banda arriva saltellando",
+      "feed_snifflet": "Piccole annusate",
+      "balanced_diet": "Una dieta equilibrata",
+      "obtain_netherite_hoe": "Dedizione seria",
+      "wax_off": "Togli la cera",
+      "axolotl_in_a_bucket": "Il predatore più tenero",
+      "froglights": "Con i nostri poteri combinati!",
+      "plant_any_sniffer_seed": "Seminare il passato",
+      "kill_axolotl_target": "Il potere curativo dell’amicizia!"
+    }
+  },
+  "manage": {
+    "version": "Minecraft {{version}}",
+    "morePerland": "Altro in Perland",
+    "sections": "Sezioni",
+    "tabs": {
+      "players": "Giocatori",
+      "console": "Console",
+      "settings": "Impostazioni"
+    },
+    "state": {
+      "running": "Acceso · {{count}} in gioco",
+      "runningNoCount": "Acceso",
+      "asleep": "Addormentato · si sveglia quando qualcuno entra",
+      "stopped": "Spento",
+      "starting": "Avvio…",
+      "stopping": "Spegnimento…",
+      "crashed": "Si è bloccato",
+      "unknown": "Non si sa al momento"
+    },
+    "action": {
+      "start": "Avvia",
+      "startAgain": "Avvia di nuovo",
+      "stop": "Spegni",
+      "restart": "Riavvia",
+      "starting": "Avvio…",
+      "stopping": "Spegnimento…",
+      "restarting": "Riavvio…",
+      "stopTitle": "Spegnere {{name}}?",
+      "stopBody": "Tutti quelli che stanno giocando vengono fatti uscire.",
+      "restartTitle": "Riavviare {{name}}?",
+      "restartBody": "Tutti quelli che stanno giocando vengono fatti uscire. Il server torna tra un minuto o due."
+    },
+    "address": "Indirizzo",
+    "noAddress": "Ancora nessun indirizzo",
+    "pendingRestart": "Riavvia per applicare le impostazioni salvate.",
+    "loadFailed": "Non siamo riusciti a leggere questo server.",
+    "cause": {
+      "aMod": "Una mod",
+      "aPlugin": "Un plugin",
+      "subjectPart": " in {{subject}}",
+      "unknown": "Il server si è fermato per un errore{{subjectPart}}.",
+      "out_of_memory": "Il server ha esaurito la memoria e si è fermato.",
+      "mod_missing_dependency": "{{subject}} richiede un’altra mod che non è installata.",
+      "mod_incompatible": "{{subject}} non funziona con questa versione di Minecraft o con un’altra mod.",
+      "client_only_mod": "{{subject}} funziona solo nel gioco, non su un server. Toglila dal server.",
+      "mixin_apply_failed": "{{subject}} va in conflitto con il gioco o con un’altra mod.",
+      "plugin_load_failed": "{{subject}} non si è caricato.",
+      "plugin_missing_dependency": "{{subject}} richiede un altro plugin che non è installato.",
+      "java_version_mismatch": "Questa versione di Minecraft richiede un Java diverso da quello del server.",
+      "version_not_available": "Quella versione di Minecraft non è disponibile per questo server.",
+      "source_download_failed": "Il server non è riuscito a scaricare ciò che gli serve per avviarsi. Spesso basta avviarlo di nuovo.",
+      "config_load_failed": "Impossibile leggere un file di impostazioni{{subjectPart}}.",
+      "port_bind_failed": "Il server non è riuscito ad aprire la sua connessione. Di solito basta avviarlo di nuovo.",
+      "installer_failed": "Impossibile installare i file di gioco del server. Avviarlo di nuovo potrebbe funzionare."
+    },
+    "players": {
+      "online": "In gioco ora",
+      "onlineEmpty": "Nessuno sta giocando ora.",
+      "kick": "Espelli",
+      "kickName": "Espelli {{name}}",
+      "whitelist": "Whitelist",
+      "whitelistAdd": "Aggiungi alla whitelist",
+      "whitelistEmpty": "Ancora nessuno nella whitelist.",
+      "add": "Aggiungi",
+      "remove": "Togli",
+      "removeName": "Togli {{name}}",
+      "whitelistOff": "La whitelist è disattivata — attivala in Impostazioni",
+      "whitelistOn": "La whitelist è attiva",
+      "admins": "Admin",
+      "adminsHint": "Gli admin possono usare tutti i comandi del gioco.",
+      "adminsEmpty": "Ancora nessun admin.",
+      "makeAdmin": "Rendi admin",
+      "removeAdmin": "Togli admin",
+      "removeAdminName": "Togli admin: {{name}}",
+      "bans": "Ban",
+      "banAdd": "Banna un giocatore",
+      "ban": "Banna",
+      "unban": "Sbanna",
+      "unbanName": "Sbanna {{name}}",
+      "bansEmpty": "Nessuno è bannato.",
+      "bansNeedRunning": "Avvia il server per cambiare i ban.",
+      "banTitle": "Bannare {{name}}?",
+      "banTitleMany": "Bannare {{count}} giocatori?",
+      "banBody": "Vengono fatti uscire e non possono tornare finché non li sbanni.",
+      "namePlaceholder": "Nome Minecraft",
+      "namesHint": "Nomi Minecraft. Separane più di uno con spazi o virgole.",
+      "tooMany": "Fino a 50 nomi alla volta.",
+      "starting": "Gli elenchi compaiono quando il server ha finito di avviarsi.",
+      "unreadable": "Non siamo riusciti a leggere alcuni elenchi, quindi potrebbero sembrare vuoti.",
+      "loading": "Lettura degli elenchi…"
+    },
+    "result": {
+      "added": "{{name}} è stato aggiunto.",
+      "already_listed": "{{name}} è già nell’elenco.",
+      "removed": "{{name}} è stato tolto.",
+      "not_listed": "{{name}} non era nell’elenco.",
+      "opped": "{{name}} ora è admin.",
+      "already_op": "{{name}} è già admin.",
+      "deopped": "{{name}} non è più admin.",
+      "not_op": "{{name}} non era admin.",
+      "banned": "{{name}} è bannato.",
+      "already_banned": "{{name}} era già bannato.",
+      "pardoned": "{{name}} può entrare di nuovo.",
+      "not_banned": "{{name}} non era bannato.",
+      "kicked": "{{name}} è stato fatto uscire.",
+      "not_found": "Non esiste nessun giocatore di Minecraft chiamato {{name}}.",
+      "failed": "{{name}}: non ha funzionato.",
+      "failedWith": "{{name}}: non ha funzionato ({{message}}).",
+      "skipped": "{{name}} è stato saltato perché quello prima non è andato a buon fine.",
+      "wrong_uuid": "{{name}} risulta con un altro account. Riprova tra un momento.",
+      "ok": "{{name}}: fatto.",
+      "other": "{{name}}: inviato al server."
+    },
+    "console": {
+      "log": "Console del server",
+      "empty": "Qui compaiono le nuove righe del server.",
+      "jumpToLatest": "Vai alle ultime",
+      "command": "Comando",
+      "commandHint": "Scrivilo come nel gioco, senza la barra.",
+      "send": "Invia",
+      "sending": "Invio…",
+      "reply": "Il server ha risposto",
+      "noReply": "Fatto. Il server non ha risposto niente.",
+      "notRunning": "Avvia il server per usare la console.",
+      "ended": "Il log in diretta si è fermato.",
+      "reconnect": "Riconnetti",
+      "confirmTitle": "Questo spegne il server. Eseguirlo?",
+      "confirmBody": "Tutti quelli che stanno giocando vengono fatti uscire.",
+      "confirm": "Eseguilo"
+    },
+    "settings": {
+      "motd": "Nome nella lista dei server",
+      "motdHint": "Quello che i giocatori vedono sotto il nome nella loro lista dei server.",
+      "motdReadOnly": "Questo nome ha dei colori, quindi cambialo in Perland.",
+      "editInPerland": "Modifica in Perland",
+      "mode": "Modalità di gioco",
+      "modes": {
+        "survival": "Sopravvivenza",
+        "creative": "Creativa",
+        "adventure": "Avventura",
+        "spectator": "Spettatore"
+      },
+      "difficulty": "Difficoltà",
+      "difficulties": {
+        "peaceful": "Pacifica",
+        "easy": "Facile",
+        "normal": "Normale",
+        "hard": "Difficile"
+      },
+      "maxPlayers": "Giocatori massimi",
+      "maxPlayersInvalid": "Scegli un numero da 1 a 1000.",
+      "pvp": "PvP",
+      "pvpHint": "I giocatori possono ferirsi a vicenda.",
+      "whitelist": "Whitelist",
+      "whitelistHint": "Possono entrare solo i giocatori nella whitelist.",
+      "version": "Versione di Minecraft",
+      "versionHint": "Per esempio 1.21.1. I giocatori hanno bisogno della stessa versione.",
+      "applyLegend": "Quando applicare",
+      "applyNow": "Riavvia ora per applicare",
+      "applyLater": "Applica al prossimo riavvio",
+      "locked": "Il tuo piano non include la modifica di questa impostazione.",
+      "panelOnly": "Per ora le impostazioni di questo server si possono cambiare solo in Perland.",
+      "upgrade": "Migliora il piano",
+      "changed": "Qualcuno ha cambiato queste impostazioni. Abbiamo caricato quelle nuove.",
+      "saved": "Salvato.",
+      "savedRestarted": "Salvato. Il server si è riavviato con le modifiche.",
+      "savedPending": "Salvato. Si applica al prossimo riavvio.",
+      "versionTitle": "Cambiare la versione di Minecraft?",
+      "versionBody": "Il server si avvia con la nuova versione. I giocatori hanno bisogno di quella versione per entrare.",
+      "versionConfirm": "Cambia versione",
+      "dataLossTitle": "Questo può cancellare parti del tuo mondo",
+      "dataLossBody": "Passare a questa versione può togliere blocchi, oggetti o intere zone che il tuo mondo ha ora. Se hai dubbi, prima fai un backup in Perland.",
+      "dataLossConfirm": "Cambiala comunque"
+    }
+  }
+}

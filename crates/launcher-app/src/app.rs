@@ -491,8 +491,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         let telemetry = &self.config.telemetry;
         telemetry.set_sharing(settings.anonymous_data.shares());
         let locale = match settings.language {
-            Some(launcher_core::settings::Lang::En) => "en".to_string(),
-            Some(launcher_core::settings::Lang::Es) => "es".to_string(),
+            Some(lang) => lang.tag().to_string(),
             None => launcher_core::telemetry::os_locale().unwrap_or_default(),
         };
         telemetry.set_locale(&locale);

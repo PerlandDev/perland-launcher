@@ -216,6 +216,12 @@ fn window_title(language: Language) -> &'static str {
     match language {
         Language::En => "Sign in with Microsoft",
         Language::Es => "Iniciar sesión con Microsoft",
+        Language::Ca => "Inicia la sessió amb Microsoft",
+        Language::Fr => "Se connecter avec Microsoft",
+        Language::De => "Mit Microsoft anmelden",
+        Language::Ru => "Вход через Microsoft",
+        Language::Pt => "Entrar com a Microsoft",
+        Language::It => "Accedi con Microsoft",
     }
 }
 

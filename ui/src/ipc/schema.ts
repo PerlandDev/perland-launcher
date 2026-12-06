@@ -551,7 +551,7 @@ export const accountReady = z.strictObject({
   ready: z.boolean(),
 });
 
-export const lang = z.enum(['en', 'es']);
+export const lang = z.enum(['en', 'es', 'ca', 'fr', 'de', 'it', 'pt', 'ru']);
 export const channel = z.enum(['stable', 'beta']);
 /** A theme swaps the neutrals only; the first key is the default. */
 export const theme = z.enum(['laminate', 'stone', 'night', 'forest', 'nether', 'end', 'cherry', 'custom']);
