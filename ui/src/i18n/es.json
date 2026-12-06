@@ -100,6 +100,8 @@
     "languageLink": "Cámbialo en Configuración"
   },
   "rail": {
+    "help": "Pedir ayuda en Discord",
+    "helpShort": "Ayuda en Discord",
     "more": "Más opciones para {{name}}",
     "label": "Instancias",
     "newInstance": "Nueva instancia",
@@ -676,6 +678,11 @@
       "restart": "Reiniciar ahora",
       "busy": "Espera a que terminen los juegos y las instalaciones.",
       "whatsNew": "Novedades del launcher"
+    },
+    "help": {
+      "title": "Ayuda",
+      "body": "¿Te trabaste o encontraste un error? Pregunta en el servidor de Discord de Perland; puedes adjuntar el diagnóstico de abajo.",
+      "discord": "Pedir ayuda en Discord"
     },
     "diagnostics": {
       "title": "Diagnóstico",

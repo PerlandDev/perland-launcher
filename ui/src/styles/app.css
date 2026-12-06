@@ -1962,6 +1962,10 @@
   .rail-key:hover:not(:disabled) {
     --face-ink: var(--color-ink);
   }
+  /* The help key keeps the rail's bottom corner, under the list and New however few instances there are. */
+  .rail-help {
+    margin-top: auto;
+  }
   /* Wide, the keys stretch to the plates' width with their icon centred over the cabinet icons
      (0.75rem gutter + 1.125rem = the 3.5rem slot's centre) and their words starting where the names do. */
   .rail[data-wide] {

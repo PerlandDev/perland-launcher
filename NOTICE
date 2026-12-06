@@ -20,6 +20,8 @@ Bundled fonts (SIL Open Font License 1.1):
   Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, by the Braille Institute of America
 
 Icons: pixelarticons by Gerrit Halfmann (MIT License)
+The Discord logo (ui/src/ui/DiscordLogo.tsx): its path from simple-icons (CC0 1.0). "Discord" and its
+logo are trademarks of Discord Inc. This project is not affiliated with Discord.
 
 Perland Launcher Setup (crates/perland-setup) bundles, in crates/perland-setup/assets:
   Bungee-Regular.ttf and AtkinsonHyperlegibleNext.ttf (SIL Open Font License 1.1, licence texts
