@@ -173,20 +173,24 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
               an 8-letter name (CREATIVE, SURVIVAL, MODPACKS) at full size down to the side-by-side floor (55rem,
               or 64rem when the icon plate shows); a longer word shrinks the type to fit. */}
           {/* The mod count rides the key as a flat tag once known; nothing for none or while it loads. Just above the
-              side-by-side floor its 2rem would shrink an 8-letter name, so there the count gives way to the name. */}
+              side-by-side floor its 2rem would shrink an 8-letter name, so there the count gives way to the name.
+              Stacked, the keys' row is as wide as Home gets: with every key labelled it needs 51.5rem, so under 52rem
+              the friends key keeps only its icon, and under 44rem (below the wide rail at the 960 px minimum) the
+              count goes too. Play and its column never shrink. */}
           <Button size="lg" className="px-4" icon={<Package />} onClick={() => navigate({ name: 'mods', id: instance.id })}>
             {t('home.mods')}
             {modCount ? (
               <>
                 {' '}
-                <span className={`tag tabular ${icon ? '@min-[64rem]:@max-[66rem]:hidden' : '@min-[55rem]:@max-[57rem]:hidden'}`}>
+                <span className={`tag tabular @max-[44rem]:hidden ${icon ? '@min-[64rem]:@max-[66rem]:hidden' : '@min-[55rem]:@max-[57rem]:hidden'}`}>
                   {modCount}
                 </span>
               </>
             ) : null}
           </Button>
           {/* Friends, out of the ⋯ menu (spec 2026-12-06): a raised key, never lit. Just above the side-by-side floor its
-              label gives way like the mod count, so the name keeps its size; the name and title stay. */}
+              label gives way like the mod count, so the name keeps its size, and stacked under 52rem it gives way so the
+              row fits; the name and title stay. */}
           {actions.friends && (
             <div className="relative">
               {/* The first time Home shows the key, a hint stands over it until it's answered or the key is used. */}
@@ -202,7 +206,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
                   actions.friends?.onSelect();
                 }}
               >
-                <span className={icon ? '@min-[64rem]:@max-[80rem]:sr-only' : '@min-[55rem]:@max-[72rem]:sr-only'}>{actions.friends.label}</span>
+                <span className={`@max-[52rem]:sr-only ${icon ? '@min-[64rem]:@max-[80rem]:sr-only' : '@min-[55rem]:@max-[72rem]:sr-only'}`}>{actions.friends.label}</span>
               </Button>
             </div>
           )}
