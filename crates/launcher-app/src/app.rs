@@ -156,6 +156,9 @@ pub struct AppCore<R: Runner, H: Host> {
     pub(crate) last_share: Mutex<Option<PathBuf>>,
     /// Per instance: the plan the Share dialog showed, taken by the export that follows.
     pub(crate) share_plans: Mutex<HashMap<String, launcher_core::share::SharePlan>>,
+    /// Server-pack writes, one at a time per instance, and servers known not to be the
+    /// player's (see `server_pack.rs`).
+    pub(crate) pack_state: Mutex<crate::server_pack::PackState>,
     /// The running import from another launcher, if any (see `import.rs`): one at a time.
     pub(crate) import_slot: Mutex<Option<Cancel>>,
     /// Per running game: when it started, until its time is counted (see `runs.rs`).
@@ -277,6 +280,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             last_export: Mutex::new(None),
             last_share: Mutex::new(None),
             share_plans: Mutex::new(HashMap::new()),
+            pack_state: Mutex::new(Default::default()),
             import_slot: Mutex::new(None),
             playing_since: Mutex::new(HashMap::new()),
             perland: tokio::sync::Mutex::new(PerlandState::default()),

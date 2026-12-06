@@ -29,6 +29,7 @@ mod public_servers;
 mod restore;
 pub mod runner;
 mod runs;
+mod server_pack;
 mod servers;
 mod share;
 pub mod skins;

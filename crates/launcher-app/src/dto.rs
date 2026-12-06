@@ -1660,3 +1660,74 @@ pub struct MedalsView {
     pub medals: Vec<MedalView>,
     pub saved_to_account: bool,
 }
+
+/// A server's modpack as the Mods tab of its instance shows it, for a server the player runs
+/// (server-managed modpacks spec §6.3).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackView {
+    /// False when the Engine can't edit this server's modpack: adds stay on this computer.
+    pub editable: bool,
+    pub tenant_id: String,
+    pub stack: String,
+    /// The player's draft: changes that reach the server when they apply it.
+    pub waiting: Vec<ServerPackChange>,
+    /// The mods the server runs, by name.
+    pub on_server: Vec<ServerPackMod>,
+    /// Teammates' drafts of the same pack.
+    pub others: Vec<ServerPackOther>,
+    /// The Engine's warning codes about the draft (`needed_by`, …).
+    pub warnings: Vec<String>,
+    /// The server's modpack changed since the draft started: bring it up to date first.
+    pub behind: bool,
+    /// The draft follows a branch the server no longer uses.
+    pub stale: bool,
+}
+
+/// One line of the player's draft.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackChange {
+    /// `add`, `remove`, `update`, `set` or `upload`.
+    pub op: String,
+    pub name: String,
+    pub file: String,
+    pub project_id: Option<String>,
+    pub version_id: Option<String>,
+    pub version_number: Option<String>,
+    /// Added by the Engine because another mod needs it.
+    pub dependency: bool,
+    pub required_by: Vec<String>,
+    /// What Undo takes back.
+    pub paths: Vec<String>,
+}
+
+/// One mod the server runs.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackMod {
+    pub file: String,
+    pub name: String,
+    pub filename: String,
+    /// `client`, `server` or `both`.
+    pub side: String,
+    pub project_id: Option<String>,
+    pub version_number: Option<String>,
+    pub icon_url: Option<String>,
+    pub removable: bool,
+}
+
+/// A teammate's draft of the same pack.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackOther {
+    pub author: String,
+    pub item_count: u32,
+}
+
+/// What Apply did: `applied` (the server runs it now) or `pending` (at its next start).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackApplied {
+    pub result: String,
+}

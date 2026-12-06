@@ -1,0 +1,862 @@
+//! A server's modpack managed from the launcher (server-managed modpacks spec §6.2-6.6): on an
+//! instance that joins a server the player runs, the Mods tab reads the server's pack and the
+//! player's Mod Studio draft, stages adds and removals onto that draft, undoes them, and applies
+//! the draft (publish, then deploy). Every write goes through the team's JWT, one at a time per
+//! instance. Nothing here installs a mod on this computer: after Apply, the instance's next Play
+//! syncs to the server's new pack like any server instance.
+use std::{
+    collections::HashMap,
+    sync::Arc,
+    time::{Duration, Instant},
+};
+
+use launcher_core::{
+    instances::{Instance, ServerManage},
+    perland::{Apply, PackDraft, PackMods, PackOp},
+    ErrorCode, LauncherError, Result,
+};
+
+use crate::{
+    app::AppCore,
+    dto::{ServerPackApplied, ServerPackChange, ServerPackMod, ServerPackOther, ServerPackView},
+    events::Host,
+    manage::{studio_mismatch, StudioAnswer, StudioCall},
+    runner::Runner,
+    servers::server_source,
+};
+
+/// How long "not the player's server" is believed before Your servers is asked again.
+const NOT_OWNED_FOR: Duration = Duration::from_secs(10 * 60);
+
+/// Per instance: the write lock, and when the launcher last learned it isn't the player's.
+#[derive(Default)]
+pub(crate) struct PackState {
+    writes: HashMap<String, Arc<tokio::sync::Mutex<()>>>,
+    not_owned: HashMap<String, Instant>,
+}
+
+fn empty_draft() -> LauncherError {
+    LauncherError::network(
+        ErrorCode::PackDraftEmpty,
+        "There are no changes waiting for the server.",
+    )
+}
+
+fn not_yours() -> LauncherError {
+    LauncherError::auth(
+        ErrorCode::ManageForbidden,
+        "You can't change this server's modpack.",
+    )
+}
+
+/// The draft's lines as the Mods tab lists them.
+fn waiting_of(draft: &PackDraft) -> Vec<ServerPackChange> {
+    draft
+        .items
+        .iter()
+        .map(|item| ServerPackChange {
+            op: item.op.clone(),
+            name: item.name.clone(),
+            file: item.file.clone(),
+            project_id: item.project_id.clone(),
+            version_id: item.version_id.clone(),
+            version_number: item.version_number.clone(),
+            dependency: !item.requested,
+            required_by: item.required_by.clone(),
+            paths: item.paths.clone(),
+        })
+        .collect()
+}
+
+/// What the server runs: the pack read at the draft, without the draft's own adds.
+fn on_server_of(mods: &PackMods, draft: &PackDraft) -> Vec<ServerPackMod> {
+    let added: Vec<&str> = draft
+        .items
+        .iter()
+        .filter(|i| i.op == "add" || i.op == "upload")
+        .map(|i| i.file.as_str())
+        .collect();
+    let mut list: Vec<ServerPackMod> = mods
+        .mods
+        .iter()
+        .filter(|m| !added.contains(&m.file.as_str()))
+        .map(|m| ServerPackMod {
+            file: m.file.clone(),
+            name: m.name.clone(),
+            filename: m.filename.clone(),
+            side: m.side.clone(),
+            project_id: m.project_id.clone(),
+            version_number: m.version_number.clone(),
+            icon_url: m.icon_url.clone(),
+            removable: m.file.ends_with(".pw.toml") || m.origin == "uploaded",
+        })
+        .collect();
+    list.sort_by_key(|m| m.name.to_lowercase());
+    list
+}
+
+pub(crate) fn view_of(manage: &ServerManage, mods: &PackMods, draft: &PackDraft) -> ServerPackView {
+    let head = draft.draft.as_ref();
+    ServerPackView {
+        editable: true,
+        tenant_id: manage.tenant_id.clone(),
+        stack: manage.stack.clone(),
+        waiting: waiting_of(draft),
+        on_server: on_server_of(mods, draft),
+        others: draft
+            .others
+            .iter()
+            .map(|o| ServerPackOther {
+                author: o.author.clone(),
+                item_count: o.item_count,
+            })
+            .collect(),
+        warnings: draft.warnings.iter().map(|w| w.code.clone()).collect(),
+        behind: head.is_some_and(|d| d.base_moved),
+        stale: head.is_some_and(|d| d.stale),
+    }
+}
+
+fn not_editable(manage: &ServerManage) -> ServerPackView {
+    ServerPackView {
+        editable: false,
+        tenant_id: manage.tenant_id.clone(),
+        stack: manage.stack.clone(),
+        waiting: vec![],
+        on_server: vec![],
+        others: vec![],
+        warnings: vec![],
+        behind: false,
+        stale: false,
+    }
+}
+
+/// An answer that means the player no longer runs the server, or isn't signed in.
+fn lost(e: &LauncherError) -> bool {
+    matches!(
+        e.code,
+        ErrorCode::ManageForbidden | ErrorCode::PerlandSignedOut | ErrorCode::PlayerAccountsClosed
+    )
+}
+
+impl<R: Runner, H: Host> AppCore<R, H> {
+    /// One studio call on `manage`'s server with its team's JWT.
+    async fn studio_call(&self, manage: &ServerManage, call: StudioCall) -> Result<StudioAnswer> {
+        let api = self.runner.stack();
+        let stack = manage.stack.clone();
+        self.with_jwt(&manage.tenant_id, |engine, jwt| {
+            api.studio(engine, jwt, stack.clone(), call.clone())
+        })
+        .await
+    }
+
+    async fn read_mods(&self, manage: &ServerManage) -> Result<PackMods> {
+        match self.studio_call(manage, StudioCall::Mods).await? {
+            StudioAnswer::Mods(mods) => Ok(mods),
+            _ => Err(studio_mismatch()),
+        }
+    }
+
+    async fn read_draft(&self, manage: &ServerManage) -> Result<PackDraft> {
+        match self.studio_call(manage, StudioCall::Draft).await? {
+            StudioAnswer::Draft(draft) => Ok(draft),
+            _ => Err(studio_mismatch()),
+        }
+    }
+
+    fn pack_lock(&self, id: &str) -> Arc<tokio::sync::Mutex<()>> {
+        let mut state = self.pack_state.lock().unwrap_or_else(|e| e.into_inner());
+        state.writes.entry(id.to_string()).or_default().clone()
+    }
+
+    /// The team and server behind instance `id`, when it joins a server the player runs: the
+    /// link's `manage`, else an owner card of Your servers (or the free server's) with the same
+    /// invite, which is then kept on the link. `None` for any other instance, and signed out.
+    async fn pack_owner(&self, id: &str) -> Result<Option<ServerManage>> {
+        if self.perland_session().await.is_none() {
+            return Ok(None);
+        }
+        let instance: Instance = self.instances.load(id).await?;
+        let Some((link, _)) = server_source(&instance) else {
+            return Ok(None);
+        };
+        if let Some(manage) = instance.server.as_ref().and_then(|s| s.manage.clone()) {
+            return Ok(Some(manage));
+        }
+        let canonical = link.canonical();
+        {
+            let state = self.pack_state.lock().unwrap_or_else(|e| e.into_inner());
+            if state
+                .not_owned
+                .get(&canonical)
+                .is_some_and(|at| at.elapsed() < NOT_OWNED_FOR)
+            {
+                return Ok(None);
+            }
+        }
+        let found = self.find_owner(&canonical).await;
+        match found {
+            Some(manage) => {
+                let keep = manage.clone();
+                self.update_server(id, true, move |server| {
+                    if let Some(link) = server {
+                        link.manage = Some(keep);
+                    }
+                })
+                .await?;
+                Ok(Some(manage))
+            }
+            None => {
+                self.pack_state
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .not_owned
+                    .insert(canonical, Instant::now());
+                Ok(None)
+            }
+        }
+    }
+
+    /// An owner card with this invite in Your servers, or the free server's card.
+    async fn find_owner(&self, canonical: &str) -> Option<ServerManage> {
+        let (yours, free) = tokio::join!(self.your_servers(), self.free_server());
+        let from_yours = yours.ok().flatten().and_then(|page| {
+            page.servers
+                .into_iter()
+                .filter(|c| c.relation == "owner" && c.card.invite.as_deref() == Some(canonical))
+                .find_map(|c| c.manage)
+        });
+        let from_free = || {
+            free.ok()
+                .flatten()
+                .and_then(|page| page.server)
+                .and_then(|card| {
+                    let same = card.card.invite.as_deref() == Some(canonical);
+                    same.then_some(card.manage).flatten()
+                })
+        };
+        from_yours.or_else(from_free).map(|m| ServerManage {
+            tenant_id: m.tenant_id,
+            stack: m.stack,
+        })
+    }
+
+    /// The player no longer runs the server behind `id`: forget it on the link.
+    async fn forget_owner(&self, id: &str) {
+        let forgot = self
+            .update_server(id, true, |server| {
+                if let Some(link) = server {
+                    link.manage = None;
+                }
+            })
+            .await;
+        if let Err(e) = forgot {
+            tracing::warn!(code = ?e.code, "couldn't forget a server's team");
+        }
+    }
+
+    /// The server's modpack and the player's draft, for instance `id`'s Mods tab. `None` when
+    /// it isn't the instance of a server the player runs (or they're signed out); not editable
+    /// when the Engine can't edit that server's modpack.
+    pub async fn server_pack(&self, id: &str) -> Result<Option<ServerPackView>> {
+        let Some(manage) = self.pack_owner(id).await? else {
+            return Ok(None);
+        };
+        match self.pack_view(&manage).await {
+            Ok(view) => Ok(Some(view)),
+            Err(e) if e.code == ErrorCode::ServerNotFound => Ok(Some(not_editable(&manage))),
+            Err(e) if lost(&e) => {
+                if e.code == ErrorCode::ManageForbidden {
+                    self.forget_owner(id).await;
+                }
+                Ok(None)
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    async fn pack_view(&self, manage: &ServerManage) -> Result<ServerPackView> {
+        let mods = self.read_mods(manage).await?;
+        let draft = self.read_draft(manage).await?;
+        Ok(view_of(manage, &mods, &draft))
+    }
+
+    async fn owned(&self, id: &str) -> Result<ServerManage> {
+        self.pack_owner(id).await?.ok_or_else(not_yours)
+    }
+
+    /// `ops` onto the player's draft at the pack's current commit. A draft that moved meanwhile
+    /// (another tab, the panel) is read again and the write sent once more.
+    async fn stage(&self, id: &str, ops: Vec<PackOp>) -> Result<ServerPackView> {
+        let manage = self.owned(id).await?;
+        let lock = self.pack_lock(id);
+        let _held = lock.lock().await;
+        let mut tries = 0;
+        loop {
+            let base = self.read_mods(&manage).await?.commit;
+            let call = StudioCall::Stage {
+                base,
+                ops: ops.clone(),
+            };
+            match self.studio_call(&manage, call).await {
+                Err(e) if e.code == ErrorCode::PackDraftChanged && tries == 0 => tries += 1,
+                Err(e) => return Err(e),
+                Ok(_) => return self.pack_view(&manage).await,
+            }
+        }
+    }
+
+    /// Stage adding Modrinth project `project_id` (at `version_id`, else the newest that runs)
+    /// to the server's modpack. The Engine adds what it needs.
+    pub async fn server_pack_add(
+        &self,
+        id: &str,
+        project_id: &str,
+        version_id: Option<String>,
+    ) -> Result<ServerPackView> {
+        let op = PackOp::Add {
+            project_id: project_id.to_string(),
+            version_id: version_id.filter(|v| !v.trim().is_empty()),
+        };
+        self.stage(id, vec![op]).await
+    }
+
+    /// Stage removing the server's mod `file` (its metafile, or an uploaded jar).
+    pub async fn server_pack_remove(&self, id: &str, file: &str) -> Result<ServerPackView> {
+        let op = PackOp::Remove {
+            file: file.to_string(),
+        };
+        self.stage(id, vec![op]).await
+    }
+
+    /// Take `paths` of the draft back to what the server has.
+    pub async fn server_pack_undo(&self, id: &str, paths: Vec<String>) -> Result<ServerPackView> {
+        let manage = self.owned(id).await?;
+        let lock = self.pack_lock(id);
+        let _held = lock.lock().await;
+        let mut tries = 0;
+        loop {
+            let draft = self.read_draft(&manage).await?;
+            let Some(head) = draft.draft else {
+                return self.pack_view(&manage).await;
+            };
+            let call = StudioCall::Revert {
+                change: head.id,
+                paths: paths.clone(),
+                expected_head: head.head,
+            };
+            match self.studio_call(&manage, call).await {
+                Err(e) if e.code == ErrorCode::PackDraftChanged && tries == 0 => tries += 1,
+                Err(e) => return Err(e),
+                Ok(_) => return self.pack_view(&manage).await,
+            }
+        }
+    }
+
+    /// Bring the draft up to date with the server's newer commits.
+    pub async fn server_pack_catch_up(&self, id: &str) -> Result<ServerPackView> {
+        let manage = self.owned(id).await?;
+        let lock = self.pack_lock(id);
+        let _held = lock.lock().await;
+        let draft = self.read_draft(&manage).await?;
+        if let Some(head) = draft.draft {
+            self.studio_call(&manage, StudioCall::Restack { change: head.id })
+                .await?;
+        }
+        self.pack_view(&manage).await
+    }
+
+    /// Apply the draft: publish it, then deploy the commit now (`now`: a running server is
+    /// warned and restarted) or at the server's next start.
+    pub async fn server_pack_apply(&self, id: &str, when: &str) -> Result<ServerPackApplied> {
+        let apply = if when == "now" {
+            Apply::Now
+        } else {
+            Apply::NextRestart
+        };
+        let manage = self.owned(id).await?;
+        let lock = self.pack_lock(id);
+        let _held = lock.lock().await;
+        let draft = self.read_draft(&manage).await?;
+        let head = match draft.draft {
+            Some(head) if !draft.items.is_empty() => head,
+            _ => return Err(empty_draft()),
+        };
+        let call = StudioCall::Publish {
+            change: head.id,
+            expected_head: head.head,
+        };
+        let commit = match self.studio_call(&manage, call).await? {
+            StudioAnswer::Commit(commit) if !commit.is_empty() => commit,
+            _ => return Err(studio_mismatch()),
+        };
+        let result = match self
+            .studio_call(&manage, StudioCall::Deploy { commit, apply })
+            .await?
+        {
+            StudioAnswer::Deployed(result) => result,
+            _ => return Err(studio_mismatch()),
+        };
+        Ok(ServerPackApplied {
+            result: if result == "applied" {
+                "applied"
+            } else {
+                "pending"
+            }
+            .into(),
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use launcher_core::{
+        accounts::BuildKind,
+        instances::{ServerLink, SourceRef},
+        invite::Url,
+        perland::{
+            DraftItem, DraftRef, ManageRefCore, Membership, OtherDraft, PackMod, Profile, Relation,
+            Saved, Session, StackItem, YourServer,
+        },
+        public_list::PublicServer,
+    };
+
+    use super::*;
+    use crate::{
+        app::tests::{core, TestCore},
+        dto::NewInstance,
+        testing::{invite, player_token},
+    };
+
+    const C1: &str = "1111111111111111111111111111111111111111";
+    const C2: &str = "2222222222222222222222222222222222222222";
+
+    fn sign_in(core: &TestCore) {
+        core.perland_store
+            .save(&Session {
+                engine: Url::parse("https://api.example.com").unwrap(),
+                token: player_token('s'),
+                profile: Profile {
+                    name: "Steve".into(),
+                    email: None,
+                    discord: true,
+                    github: false,
+                    minecraft: None,
+                },
+                client: None,
+            })
+            .unwrap();
+    }
+
+    fn team() -> ServerManage {
+        ServerManage {
+            tenant_id: "t-a".into(),
+            stack: "survival".into(),
+        }
+    }
+
+    /// A server instance of invite `c`, with `manage` on its link.
+    async fn server_instance(core: &TestCore, c: char, manage: Option<ServerManage>) -> String {
+        let made = core
+            .instance_create(NewInstance {
+                name: "Survival".into(),
+                minecraft: "1.20.1".into(),
+                loader: None,
+            })
+            .await
+            .unwrap();
+        let mut instance = core.instances.load(&made.id).await.unwrap();
+        instance.source = SourceRef::Perland {
+            invite: invite(c),
+            engine: "https://api.example.com/".into(),
+        };
+        instance.server = Some(ServerLink {
+            address: None,
+            name: "Survival".into(),
+            accent: None,
+            whitelisted: false,
+            last_status: None,
+            last_seen: None,
+            gone: false,
+            join: None,
+            manage,
+        });
+        core.instances.save(&instance).await.unwrap();
+        made.id
+    }
+
+    fn pack_mod(file: &str, name: &str) -> PackMod {
+        PackMod {
+            file: file.into(),
+            name: name.into(),
+            filename: format!("{name}.jar"),
+            side: "both".into(),
+            origin: "modrinth".into(),
+            ..PackMod::default()
+        }
+    }
+
+    fn mods(commit: &str, list: Vec<PackMod>) -> Result<StudioAnswer> {
+        Ok(StudioAnswer::Mods(PackMods {
+            commit: commit.into(),
+            mods: list,
+        }))
+    }
+
+    fn draft(items: Vec<DraftItem>) -> Result<StudioAnswer> {
+        Ok(StudioAnswer::Draft(PackDraft {
+            draft: Some(DraftRef {
+                id: "c1".into(),
+                head: "h1".into(),
+                saved: true,
+                base_moved: false,
+                stale: false,
+            }),
+            items,
+            warnings: vec![],
+            others: vec![],
+        }))
+    }
+
+    fn no_draft() -> Result<StudioAnswer> {
+        Ok(StudioAnswer::Draft(PackDraft::default()))
+    }
+
+    fn add_item(file: &str, name: &str, requested: bool) -> DraftItem {
+        DraftItem {
+            op: "add".into(),
+            file: file.into(),
+            name: name.into(),
+            project_id: Some(format!("P-{name}")),
+            requested,
+            paths: vec![file.into()],
+            ..DraftItem::default()
+        }
+    }
+
+    fn changed() -> Result<StudioAnswer> {
+        Err(LauncherError::network(ErrorCode::PackDraftChanged, "moved"))
+    }
+
+    fn saved() -> Result<StudioAnswer> {
+        Ok(StudioAnswer::Saved(Saved {
+            result: "saved".into(),
+            head: Some("h2".into()),
+            code: None,
+        }))
+    }
+
+    #[tokio::test]
+    async fn server_pack_none_when_signed_out() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        assert_eq!(core.server_pack(&id).await.unwrap(), None);
+        assert!(runner.stack.studio_calls.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn server_pack_none_for_a_plain_instance() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let made = core
+            .instance_create(NewInstance {
+                name: "Mine".into(),
+                minecraft: "1.20.1".into(),
+                loader: None,
+            })
+            .await
+            .unwrap();
+        assert_eq!(core.server_pack(&made.id).await.unwrap(), None);
+        assert!(runner.stack.studio_calls.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn server_pack_groups_draft_and_pack() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        let mut flywheel = add_item("mods/flywheel.pw.toml", "Flywheel", false);
+        flywheel.required_by = vec!["Create".into()];
+        let remove = DraftItem {
+            op: "remove".into(),
+            file: "mods/waystones.pw.toml".into(),
+            name: "Waystones".into(),
+            requested: true,
+            paths: vec!["mods/waystones.pw.toml".into()],
+            ..DraftItem::default()
+        };
+        let mut answer = draft(vec![
+            add_item("mods/create.pw.toml", "Create", true),
+            flywheel,
+            remove,
+        ]);
+        if let Ok(StudioAnswer::Draft(d)) = &mut answer {
+            d.others = vec![OtherDraft {
+                author: "ana".into(),
+                item_count: 2,
+            }];
+            d.draft.as_mut().unwrap().base_moved = true;
+        }
+        runner.stack.serve_studio([
+            mods(
+                C1,
+                vec![
+                    pack_mod("mods/create.pw.toml", "Create"),
+                    pack_mod("mods/flywheel.pw.toml", "Flywheel"),
+                    pack_mod("mods/zeta.pw.toml", "Zeta"),
+                    pack_mod("mods/alpha.pw.toml", "alpha"),
+                ],
+            ),
+            answer,
+        ]);
+        let view = core.server_pack(&id).await.unwrap().unwrap();
+        assert!(view.editable && view.behind && !view.stale);
+        assert_eq!(
+            (view.tenant_id.as_str(), view.stack.as_str()),
+            ("t-a", "survival")
+        );
+        assert_eq!(view.waiting.len(), 3);
+        assert!(!view.waiting[0].dependency);
+        assert!(view.waiting[1].dependency);
+        assert_eq!(view.waiting[1].required_by, ["Create"]);
+        assert_eq!(view.waiting[2].op, "remove");
+        // The draft's own adds aren't on the server yet; the rest by name.
+        let names: Vec<_> = view.on_server.iter().map(|m| m.name.as_str()).collect();
+        assert_eq!(names, ["alpha", "Zeta"]);
+        assert!(view.on_server[0].removable);
+        assert_eq!(view.others[0].author, "ana");
+        assert_eq!(runner.stack.studio_names(), ["mods", "draft"]);
+        let calls = runner.stack.calls.lock().unwrap();
+        assert!(calls
+            .iter()
+            .all(|c| c.route != "studio" || c.tenant.as_deref() == Some("t-a")));
+    }
+
+    #[tokio::test]
+    async fn server_pack_not_editable_on_404() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        // Nothing queued: GET mods answers ServerNotFound.
+        let view = core.server_pack(&id).await.unwrap().unwrap();
+        assert!(!view.editable);
+        assert!(view.on_server.is_empty() && view.waiting.is_empty());
+        assert_eq!(runner.stack.studio_names(), ["mods"]);
+    }
+
+    #[tokio::test]
+    async fn server_pack_forgets_a_lost_owner() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner
+            .stack
+            .serve_studio([Err(LauncherError::auth(ErrorCode::ManageForbidden, "no"))]);
+        assert_eq!(core.server_pack(&id).await.unwrap(), None);
+        let link = core.instances.load(&id).await.unwrap().server.unwrap();
+        assert_eq!(link.manage, None);
+    }
+
+    #[tokio::test]
+    async fn server_pack_finds_the_owner_through_your_servers() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', None).await;
+        let server = PublicServer {
+            token: "A".repeat(43),
+            name: "Survival".into(),
+            ..PublicServer::default()
+        };
+        *runner.player.servers.lock().unwrap() = Ok(vec![YourServer {
+            server,
+            relation: Relation::Owner,
+            following: false,
+            manage: Some(ManageRefCore {
+                tenant_id: "t-a".into(),
+                stack: "survival".into(),
+            }),
+        }]);
+        *runner.stack.memberships.lock().unwrap() = Ok(vec![Membership {
+            tenant_id: "t-a".into(),
+            tenant_name: "alpha".into(),
+            display_name: "Alpha".into(),
+            role: "owner".into(),
+            plan: None,
+        }]);
+        runner.stack.serve_all(
+            "t-a",
+            Ok(vec![StackItem {
+                stack_name: "survival".into(),
+                status: "running".into(),
+                ..StackItem::default()
+            }]),
+        );
+        runner.stack.serve_studio([mods(C1, vec![]), no_draft()]);
+        let view = core.server_pack(&id).await.unwrap().unwrap();
+        assert_eq!(view.stack, "survival");
+        let link = core.instances.load(&id).await.unwrap().server.unwrap();
+        assert_eq!(link.manage, Some(team()), "kept for next time");
+    }
+
+    #[tokio::test]
+    async fn server_pack_none_for_a_server_the_player_doesnt_run() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'B', None).await;
+        *runner.player.servers.lock().unwrap() = Ok(vec![]);
+        assert_eq!(core.server_pack(&id).await.unwrap(), None);
+        let asked = runner.player.calls_to("servers").len();
+        // Not asked again for a while.
+        assert_eq!(core.server_pack(&id).await.unwrap(), None);
+        assert_eq!(runner.player.calls_to("servers").len(), asked);
+        assert!(runner.stack.studio_calls.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn stage_sends_base_and_ops() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner
+            .stack
+            .serve_studio([mods(C1, vec![]), saved(), mods(C2, vec![]), draft(vec![])]);
+        core.server_pack_add(&id, "P", Some("V".into()))
+            .await
+            .unwrap();
+        let calls = runner.stack.studio_calls.lock().unwrap().clone();
+        assert_eq!(
+            calls[1].1,
+            StudioCall::Stage {
+                base: C1.into(),
+                ops: vec![PackOp::Add {
+                    project_id: "P".into(),
+                    version_id: Some("V".into()),
+                }],
+            }
+        );
+        assert_eq!(calls[1].0, "survival");
+    }
+
+    #[tokio::test]
+    async fn stage_retries_once_on_pack_changed() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner.stack.serve_studio([
+            mods(C1, vec![]),
+            changed(),
+            mods(C2, vec![]),
+            saved(),
+            mods(C2, vec![]),
+            draft(vec![]),
+        ]);
+        core.server_pack_remove(&id, "mods/x.pw.toml")
+            .await
+            .unwrap();
+        let calls = runner.stack.studio_calls.lock().unwrap().clone();
+        assert!(matches!(&calls[3].1, StudioCall::Stage { base, .. } if base == C2));
+
+        // A second refusal is answered.
+        runner
+            .stack
+            .serve_studio([mods(C1, vec![]), changed(), mods(C2, vec![]), changed()]);
+        let error = core
+            .server_pack_remove(&id, "mods/x.pw.toml")
+            .await
+            .unwrap_err();
+        assert_eq!(error.code, ErrorCode::PackDraftChanged);
+    }
+
+    #[tokio::test]
+    async fn undo_sends_draft_head() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner.stack.serve_studio([
+            draft(vec![add_item("mods/a.pw.toml", "A", true)]),
+            Ok(StudioAnswer::Head("h2".into())),
+            mods(C1, vec![]),
+            draft(vec![]),
+        ]);
+        core.server_pack_undo(&id, vec!["mods/a.pw.toml".into()])
+            .await
+            .unwrap();
+        let calls = runner.stack.studio_calls.lock().unwrap().clone();
+        assert_eq!(
+            calls[1].1,
+            StudioCall::Revert {
+                change: "c1".into(),
+                paths: vec!["mods/a.pw.toml".into()],
+                expected_head: "h1".into(),
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn apply_publishes_then_deploys_next_restart() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner.stack.serve_studio([
+            draft(vec![add_item("mods/a.pw.toml", "A", true)]),
+            Ok(StudioAnswer::Commit("m1".into())),
+            Ok(StudioAnswer::Deployed("pending".into())),
+        ]);
+        let applied = core.server_pack_apply(&id, "next_restart").await.unwrap();
+        assert_eq!(applied.result, "pending");
+        let calls = runner.stack.studio_calls.lock().unwrap().clone();
+        assert_eq!(
+            calls[1].1,
+            StudioCall::Publish {
+                change: "c1".into(),
+                expected_head: "h1".into(),
+            }
+        );
+        assert_eq!(
+            calls[2].1,
+            StudioCall::Deploy {
+                commit: "m1".into(),
+                apply: Apply::NextRestart,
+            }
+        );
+
+        runner.stack.serve_studio([
+            draft(vec![add_item("mods/a.pw.toml", "A", true)]),
+            Ok(StudioAnswer::Commit("m2".into())),
+            Ok(StudioAnswer::Deployed("applied".into())),
+        ]);
+        assert_eq!(
+            core.server_pack_apply(&id, "now").await.unwrap().result,
+            "applied"
+        );
+        assert!(matches!(
+            runner.stack.studio_calls.lock().unwrap()[5].1,
+            StudioCall::Deploy {
+                apply: Apply::Now,
+                ..
+            }
+        ));
+    }
+
+    #[tokio::test]
+    async fn apply_refuses_without_a_draft() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner.stack.serve_studio([no_draft()]);
+        let error = core.server_pack_apply(&id, "now").await.unwrap_err();
+        assert_eq!(error.code, ErrorCode::PackDraftEmpty);
+        assert_eq!(runner.stack.studio_names(), ["draft"]);
+    }
+
+    #[tokio::test]
+    async fn writes_refuse_a_server_the_player_doesnt_run() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'B', None).await;
+        *runner.player.servers.lock().unwrap() = Ok(vec![]);
+        let error = core.server_pack_add(&id, "P", None).await.unwrap_err();
+        assert_eq!(error.code, ErrorCode::ManageForbidden);
+        assert!(runner.stack.studio_calls.lock().unwrap().is_empty());
+    }
+}
