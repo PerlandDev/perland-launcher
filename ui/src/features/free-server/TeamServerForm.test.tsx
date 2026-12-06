@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import i18n from '../../i18n';
 import { createMockBackend, type MockOptions } from '../../ipc/mock';
@@ -257,6 +257,18 @@ describe('Play this with friends on a team', () => {
       { request: { tenantId: MOCK_TEAM_TENANT, id: 'asalith-fields', name: 'Asalith-Fields', memoryGb: 3, settings: null } },
     ]);
     expect(sent(calls, 'friends_create')).toEqual([]);
+  });
+
+  it('links the instance to the new server and offers Play now', async () => {
+    const { box, user, calls } = await friends(TEAMS);
+    await user.click(within(box).getByRole('radio', { name: 'Builders' }));
+    await user.selectOptions(await within(box).findByRole('combobox', { name: 'Memory' }), '3');
+    await user.click(within(box).getByRole('button', { name: 'Create' }));
+    expect(await screen.findByRole('heading', { name: 'Your server is ready' }, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Manage' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Play now' }));
+    await waitFor(() => expect(sent(calls, 'play')).toEqual([{ id: 'asalith-fields', join: true }]));
+    await waitFor(() => expect(routeSnapshot()).toEqual({ name: 'home', id: 'asalith-fields' }));
   });
 
   it('drops the free server\'s refusal when Where changes', async () => {

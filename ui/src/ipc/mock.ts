@@ -1048,6 +1048,8 @@ function linkMade(state: MockState, id: string, invite: string, tenantId: string
           ...i,
           source: { kind: 'perland', invite, engine: 'https://api.example.com/' },
           updatePolicy: 'auto',
+          // As the core: the player made this server, so it is trusted and its modpack installs without asking.
+          serverTrust: { server: 'address:play.example.com:25570', at: Math.floor(Date.now() / 1000) },
           server: {
             address: { host: 'play.example.com', port: 25570 },
             name,

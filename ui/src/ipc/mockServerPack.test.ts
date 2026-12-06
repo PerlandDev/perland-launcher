@@ -83,6 +83,8 @@ describe('mock server pack', () => {
     const cozy = listing.instances.find((i) => i.id === 'cozy-pack')!;
     expect(cozy.source.kind).toBe('perland');
     expect(cozy.server?.manage).not.toBeNull();
+    // The player made the server, so its modpack installs without the trust prompt.
+    expect(cozy.serverTrust).toBeDefined();
     expect(((await b.handle('server_pack', { id: 'cozy-pack' })) as ServerPackView).editable).toBe(true);
   });
 
