@@ -1,0 +1,3209 @@
+{
+  "app": {
+    "name": "Perland Launcher"
+  },
+  "common": {
+    "askOnDiscord": "Спросить в Discord",
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "save": "Сохранить",
+    "saving": "Сохранение…",
+    "saved": "Сохранено",
+    "delete": "Удалить",
+    "rename": "Переименовать",
+    "openFolder": "Открыть папку",
+    "back": "Назад",
+    "backTitle": "{{label}} (Alt+←)",
+    "comingSoon": "Скоро",
+    "details": "Подробности",
+    "hideDetails": "Скрыть подробности",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "retry": "Повторить",
+    "loading": "Загрузка…",
+    "continue": "Продолжить",
+    "dismiss": "Скрыть"
+  },
+  "titlebar": {
+    "skins": "Скины",
+    "minimize": "Свернуть",
+    "maximize": "Развернуть",
+    "restore": "Восстановить",
+    "close": "Закрыть",
+    "profile": "{{name}}, ваш профиль",
+    "achievements": "Медали и достижения",
+    "settings": "Настройки",
+    "personalize": "Оформление",
+    "personalizeNew": "Новое",
+    "noAccount": "Добавить аккаунт"
+  },
+  "personalize": {
+    "title": "Оформление",
+    "subtitle": "Выберите, как выглядит лаунчер. Всё меняется сразу.",
+    "previewHint": "Так лаунчер выглядит сейчас.",
+    "previewButton": "Обычная кнопка",
+    "previewRunning": "Запущено",
+    "room": "Темы",
+    "roomHint": "Материал всего лаунчера: фон, панели, кнопки и пейзажи ваших сборок.",
+    "rooms": {
+      "laminate": "Ламинат",
+      "stone": "Камень",
+      "night": "Ночь",
+      "forest": "Лес",
+      "nether": "Незер",
+      "end": "Энд",
+      "cherry": "Вишня"
+    },
+    "customize": "Настроить тему",
+    "customizeHint": "Выберите свои цвета для фона и кнопок.",
+    "customizeOn": "Ваши цвета",
+    "new": "Новое",
+    "accent": "Цвет кнопок",
+    "accentHint": "Цвет кнопки «Играть» и кнопок действий. Зелёного, красного и синего здесь нет: ими лаунчер показывает, что что-то работает, сломалось или в пути.",
+    "accents": {
+      "room": "Как в теме",
+      "amber": "Янтарный",
+      "orange": "Оранжевый",
+      "pink": "Розовый",
+      "violet": "Фиолетовый",
+      "cyan": "Бирюзовый",
+      "bone": "Костяной"
+    },
+    "yourColours": "Ваши цвета",
+    "yourColoursHint": "Выберите фон, потом кнопки. Предлагаются только цвета, которые хорошо читаются вместе.",
+    "background": "Фон",
+    "buttons": "Кнопки",
+    "hues": {
+      "slate": "Сланцевый",
+      "red": "Красный",
+      "orange": "Оранжевый",
+      "amber": "Янтарный",
+      "yellow": "Жёлтый",
+      "lime": "Лаймовый",
+      "green": "Зелёный",
+      "teal": "Сине-зелёный",
+      "cyan": "Бирюзовый",
+      "sky": "Небесный",
+      "blue": "Синий",
+      "violet": "Фиолетовый",
+      "pink": "Розовый",
+      "magenta": "Пурпурный",
+      "grey": "Серый",
+      "bone": "Костяной"
+    },
+    "tones": {
+      "veryDark": "очень тёмный",
+      "dark": "тёмный",
+      "light": "светлый",
+      "mid": "средний",
+      "bold": "насыщенный"
+    },
+    "oldColours": "Ваши прежние цвета плохо читались вместе, поэтому лаунчер их не использует. Выберите новые здесь.",
+    "languageHint": "Ищете язык?",
+    "languageLink": "Он меняется в настройках"
+  },
+  "rail": {
+    "more": "Ещё для {{name}}",
+    "label": "Сборки",
+    "newInstance": "Новая сборка",
+    "playing": "Идёт игра",
+    "preparing": "Подготовка",
+    "damaged": "Требует внимания",
+    "expand": "Показать названия",
+    "collapse": "Скрыть названия",
+    "find": "Найти сборку",
+    "findNone": "Сборки с таким названием нет.",
+    "moved": "{{name}} теперь на месте {{position}} из {{count}}"
+  },
+  "places": {
+    "label": "Разделы"
+  },
+  "quickJump": {
+    "open": "Поиск",
+    "openTitle": "{{label}} ({{keys}})",
+    "title": "Перейти",
+    "placeholder": "Раздел, сборка или настройка",
+    "results": "Результаты",
+    "home": "Главная",
+    "none": "Ничего не найдено по запросу «{{query}}».",
+    "count_one": "{{count}} результат",
+    "count_few": "{{count}} результата",
+    "count_many": "{{count}} результатов",
+    "count_other": "{{count}} результата",
+    "keyUp": "Стрелка вверх",
+    "keyDown": "Стрелка вниз",
+    "keyEnter": "Enter",
+    "keyEsc": "Esc",
+    "hintMove": "выбор",
+    "hintOpen": "открыть",
+    "hintClose": "закрыть"
+  },
+  "profile": {
+    "title": "Ваш профиль",
+    "skin": "Ваш скин",
+    "wardrobe_one": "{{count}} скин в гардеробе.",
+    "wardrobe_few": "{{count}} скина в гардеробе.",
+    "wardrobe_many": "{{count}} скинов в гардеробе.",
+    "wardrobe_other": "{{count}} скина в гардеробе.",
+    "wardrobeEmpty": "Гардероб пока пуст.",
+    "looks_one": "{{count}} готовый образ в каталоге.",
+    "looks_few": "{{count}} готовых образа в каталоге.",
+    "looks_many": "{{count}} готовых образов в каталоге.",
+    "looks_other": "{{count}} готового образа в каталоге.",
+    "more": "Ещё для {{name}}",
+    "morePerland": "Ещё для аккаунта Perland",
+    "medals": {
+      "latest": "Последняя",
+      "next": "Следующая",
+      "none": "Медалей пока нет. Первая появится после первой игры.",
+      "achievements_one": "{{count}} достижение Minecraft",
+      "achievements_few": "{{count}} достижения Minecraft",
+      "achievements_many": "{{count}} достижений Minecraft",
+      "achievements_other": "{{count}} достижения Minecraft",
+      "onServers_one": "на {{count}} сервере Perland",
+      "onServers_few": "на {{count}} серверах Perland",
+      "onServers_many": "на {{count}} серверах Perland",
+      "onServers_other": "на {{count}} сервера Perland"
+    },
+    "setup": {
+      "title": "Завершите настройку",
+      "playingAs": "Вы играете как {{name}}",
+      "done": "готово",
+      "todo": "осталось",
+      "microsoftWhy": "Войдите, чтобы носить свои скины в Minecraft. На аккаунте должна быть Minecraft: Java Edition.",
+      "perlandWhy": "Войдите, чтобы создавать серверы и сохранять медали в аккаунте."
+    }
+  },
+  "home": {
+    "changeSkin": "Сменить скин",
+    "emptyTitle": "Сборок пока нет",
+    "emptyBody": "Сборка — это один набор Minecraft: версия, загрузчик модов и свои миры.",
+    "emptyAction": "Создать сборку",
+    "minecraftLine": "Minecraft {{version}}",
+    "loaderLine": "{{loader}} {{version}}",
+    "vanilla": "Ванилла",
+    "mods": "Моды и пакеты",
+    "more": "Другие действия",
+    "checkUpdates": "Проверить обновления",
+    "instanceSettings": "Настройки сборки",
+    "renameTitle": "Переименовать сборку",
+    "nameLabel": "Название",
+    "deleteTitle": "Удалить {{name}}?",
+    "deleteBody": "Сборка будет удалена со всем содержимым, включая миры и скриншоты. Отменить это нельзя.",
+    "deleteConfirm": "Удалить сборку",
+    "deleteForget": "Убрать и из «Ваших серверов»",
+    "deleteForgetHint": "{{name}} пропадёт из «Ваших серверов». Ссылка-приглашение вернёт его.",
+    "continue": "Продолжить",
+    "continueTo": "Продолжить: {{name}}",
+    "played": "Сыграно: {{time}}"
+  },
+  "image": {
+    "menu": "Сменить картинку…",
+    "title": "Сменить картинку",
+    "body": "Значок отмечает сборку, а фон заполняет экран за её названием.",
+    "iconSection": "Значок",
+    "backgroundSection": "Фон",
+    "tabLandscapes": "Стандартные",
+    "tabShots": "Ваши скриншоты",
+    "pack": "Фон модпака",
+    "packHint": "Картинка, которая идёт с модпаком.",
+    "packLocked": "Только для сборок из модпака.",
+    "packNoArt": "У этого модпака нет своей картинки.",
+    "landscape": "Пейзаж {{n}}",
+    "generatedIcon": "Буквы",
+    "generatedIconHint": "Из названия сборки.",
+    "packIcon": "Значок модпака",
+    "packIconNone": "У этого модпака нет своего значка.",
+    "upload": "Загрузить свою…",
+    "uploadIcon": "Загрузить свой…",
+    "uploadHintBackground": "PNG, JPEG или WebP. Лучше всего 1920 × 1080 или больше.",
+    "uploadHintIcon": "PNG, JPEG или WebP. Лучше квадратный.",
+    "screenshot": "Скриншот {{name}}",
+    "noScreenshots": "Здесь появятся скриншоты, сделанные в игре (F2).",
+    "moreScreenshots": "Показать все ({{count}})",
+    "adjust": "Настроить фон",
+    "adjustTitle": "Настроить фон",
+    "adjustHint": "Перетащите картинку, чтобы сдвинуть её, а масштабом приблизьте или отдалите.",
+    "zoom": "Масштаб",
+    "zoomIn": "Приблизить",
+    "zoomOut": "Отдалить",
+    "zoomValue": "{{value}} %",
+    "edges": "Края",
+    "edgesDark": "Тёмные",
+    "edgesPixel": "Пиксельные",
+    "positionX": "Слева направо",
+    "positionY": "Сверху вниз",
+    "reset": "Сбросить",
+    "pickTitle": "Выберите картинку",
+    "fileFilter": "Изображения",
+    "done": "Готово"
+  },
+  "play": {
+    "play": "Играть",
+    "stop": "Остановить",
+    "stopping": "Остановка…",
+    "cancel": "Отмена",
+    "cancelLabel": "Отменить: {{label}}",
+    "queued": "Ждём другую загрузку…",
+    "preparing": "Подготовка…",
+    "files_one": "{{done}} из {{total}} файла",
+    "files_few": "{{done}} из {{total}} файлов",
+    "files_many": "{{done}} из {{total}} файлов",
+    "files_other": "{{done}} из {{total}} файла",
+    "filesShort": "{{done}}/{{total}}",
+    "noAccount": "Добавьте аккаунт, чтобы играть",
+    "signIn": "Войдите, чтобы играть",
+    "checking": "Проверка обновлений…",
+    "asking": "Есть обновление",
+    "syncing": "Обновление…",
+    "waking": "Запускаем сервер…"
+  },
+  "manual": {
+    "title": "Скачайте эти файлы вручную",
+    "body": "Их авторы разрешают скачивать только с CurseForge. Откройте каждую страницу и скачайте файл. Мы найдём его в папке «Загрузки».",
+    "found": "Найдено {{found}} из {{total}}",
+    "openPage": "Открыть страницу",
+    "got": "Найдено",
+    "openDownloads": "Открыть «Загрузки»"
+  },
+  "update": {
+    "held": "Это обновление ждёт вас: оно добавляет или меняет файлы не с Modrinth и не с CurseForge.",
+    "lookHeading_one": "{{count}} файл не с Modrinth и не с CurseForge",
+    "lookHeading_few": "{{count}} файла не с Modrinth и не с CurseForge",
+    "lookHeading_many": "{{count}} файлов не с Modrinth и не с CurseForge",
+    "lookHeading_other": "{{count}} файла не с Modrinth и не с CurseForge",
+    "catalogue_one": "{{count}} файл с Modrinth или CurseForge",
+    "catalogue_few": "{{count}} файла с Modrinth или CurseForge",
+    "catalogue_many": "{{count}} файлов с Modrinth или CurseForge",
+    "catalogue_other": "{{count}} файла с Modrinth или CurseForge",
+    "lookNote": "Моды — это программы, которые работают на вашем компьютере. Принимайте обновление, если доверяете авторам этих файлов.",
+    "changeAdded": "Новое",
+    "changeUpdated": "Обновлено",
+    "originModrinth": "С Modrinth",
+    "originCurseForge": "С CurseForge",
+    "originUploaded": "Загружено владельцем сервера",
+    "originWeb": "С {{host}}",
+    "originWebUnknown": "С другого сайта",
+    "originPack": "Внутри файла модпака",
+    "originPackServer": "Внутри файла модпака сервера",
+    "title": "Есть обновление: {{from}} → {{to}}",
+    "titleNew": "Есть обновление: {{to}}",
+    "updateAndPlay": "Обновить и играть",
+    "playOld": "Играть в {{version}}",
+    "playInstalled": "Играть в то, что есть",
+    "update": "Обновить",
+    "added_one": "+{{count}} добавлен",
+    "added_few": "+{{count}} добавлено",
+    "added_many": "+{{count}} добавлено",
+    "added_other": "+{{count}} добавлено",
+    "updated_one": "{{count}} обновлён",
+    "updated_few": "{{count}} обновлено",
+    "updated_many": "{{count}} обновлено",
+    "updated_other": "{{count}} обновлено",
+    "removed_one": "{{count}} удалён",
+    "removed_few": "{{count}} удалено",
+    "removed_many": "{{count}} удалено",
+    "removed_other": "{{count}} удалено",
+    "sameFiles": "Те же моды, новая версия",
+    "showNames": "Показать, что изменилось",
+    "hideNames": "Скрыть, что изменилось",
+    "addedHeading": "Добавлено",
+    "updatedHeading": "Обновлено",
+    "removedHeading": "Удалено",
+    "kept_one": "Оставили вашу версию {{count}} файла",
+    "kept_few": "Оставили вашу версию {{count}} файлов",
+    "kept_many": "Оставили вашу версию {{count}} файлов",
+    "kept_other": "Оставили вашу версию {{count}} файла",
+    "setAside_one": "Перенесли {{count}} старый мод в mods-before-link",
+    "setAside_few": "Перенесли {{count}} старых мода в mods-before-link",
+    "setAside_many": "Перенесли {{count}} старых модов в mods-before-link",
+    "setAside_other": "Перенесли {{count}} старого мода в mods-before-link",
+    "updatedTo": "Обновлено до {{version}}",
+    "checkFailed": "Не удалось проверить обновления"
+  },
+  "restore": {
+    "menu": "Вернуть как было…",
+    "undoMenu": "Отменить возврат…",
+    "updateAgain": "Обновить снова",
+    "title": "Вернуть {{name}} как было?",
+    "undoes": "Будет отменено: {{list}}",
+    "safe": "Ваши миры, скриншоты и настройки игры останутся как есть.",
+    "size": "Точка восстановления занимает {{size}}.",
+    "serverWarning": "На {{server}} стоят более новые моды. Пока вы снова не обновитесь, войти может не получиться.",
+    "confirm": "Вернуть",
+    "done": "{{name}}: всё как было.",
+    "heldServer": "Вы вернулись к прежним модам. На {{server}} стоят более новые, поэтому войти может не получиться.",
+    "held": "Обновления на паузе, потому что вы вернулись назад.",
+    "change": {
+      "packUpdate": "обновление до {{to}}",
+      "installed": "установка {{name}}",
+      "removed": "удаление {{name}}"
+    },
+    "more": "и ещё {{count}}",
+    "plateAction": "Вернуть"
+  },
+  "progress": {
+    "install_minecraft": "Установка Minecraft {{version}}",
+    "download_java": "Загрузка Java {{version}}",
+    "install_loader": "Настройка {{loader}} {{version}}",
+    "check_pack": "Проверка файлов {{name}}",
+    "sync_pack": "Обновление {{name}}",
+    "install_pack": "Установка {{name}}",
+    "install_content": "Добавление {{name}}",
+    "server_pack_wait": "Сервер готовит модпак…"
+  },
+  "activity": {
+    "discord": "Наш Discord",
+    "discordHint": "Заходите в Discord Perland: там помогут и можно пообщаться с другими игроками",
+    "title": "Активность",
+    "updateReady": "Обновление готово · установится при закрытии",
+    "updateReadyBusy": "Обновление готово · дождитесь конца игр и установок",
+    "restart": "Перезапустить",
+    "open": "Показать активность",
+    "close": "Скрыть активность",
+    "empty": "Сейчас ничего не происходит. Нажмите «Играть», и здесь появится вывод игры.",
+    "log": "Журнал игры",
+    "instances": "Сборки с активностью",
+    "logEmpty": "Игра пока ничего не вывела.",
+    "crashTitle": "{{name}}: игра неожиданно закрылась",
+    "crashCode": "Код выхода {{code}}",
+    "raiseMemory": "Поднять до {{gb}} ГБ",
+    "fixMemorySettings": "Настройки памяти",
+    "fixRecommendedJava": "Взять рекомендуемую Java",
+    "fixJavaSettings": "Настройки Java",
+    "fixFindMod": "Найти {{name}}",
+    "fixDisableMod": "Выключить {{name}}",
+    "fixRepair": "Починить и играть",
+    "fixUpdateDrivers": "Обновить драйверы",
+    "modTurnedOff": "{{name}} выключен. Нажмите «Играть», чтобы попробовать снова.",
+    "javaReset": "Снова рекомендуемая Java. Нажмите «Играть», чтобы попробовать снова.",
+    "memoryRaised": "Теперь памяти {{gb}} ГБ. Нажмите «Играть», чтобы попробовать снова.",
+    "failedTitle": "{{name}} не запускается",
+    "copyForSupport": "Скопировать для поддержки",
+    "stopped": "Остановлено",
+    "jumpToEnd": "К последней строке"
+  },
+  "newInstance": {
+    "title": "Новая сборка",
+    "name": "Название",
+    "namePlaceholder": "Minecraft {{version}}",
+    "version": "Версия Minecraft",
+    "showSnapshots": "Показать снапшоты",
+    "loader": "Загрузчик модов",
+    "loaderNone": "Нет",
+    "loaderFabric": "Fabric",
+    "loaderQuilt": "Quilt",
+    "loaderForge": "Forge",
+    "loaderNeoForge": "NeoForge",
+    "loaderVersion": "Версия загрузчика",
+    "stable": "{{version}} (стабильная)",
+    "beta": "{{version}} (бета)",
+    "noLoaderForVersion": "{{loader}} пока нет для этой версии Minecraft. Выберите другую версию или «Нет».",
+    "packLink": "Вставить ссылку на модпак",
+    "mrpack": "Импортировать файл .mrpack",
+    "create": "Создать сборку",
+    "creating": "Создание…",
+    "namePlaceholderFallback": "Моя сборка",
+    "modeVersion": "Выбрать версию",
+    "modeImport": "Из другого лаунчера",
+    "linkLabel": "Ссылка на модпак",
+    "linkPlaceholder": "https://…/pack.toml",
+    "linkHint": "Вставьте ссылку на pack.toml или modrinth: и название проекта.",
+    "linkFrom": "С {{host}}",
+    "addPack": "Добавить модпак",
+    "adding": "Добавление…",
+    "filePick": "Выбрать файл .mrpack",
+    "fileNone": "Файл не выбран",
+    "fileFilter": "Модпаки",
+    "packNote": "Моды модпака скачаются при первом нажатии «Играть»."
+  },
+  "import": {
+    "choose": "Выбрать папку…",
+    "hint": "В другом лаунчере откройте папку сборки (обычно правый клик → «Открыть папку») и выберите её здесь. Сначала закройте игру в том лаунчере.",
+    "size": "Скопируем {{size}}: ваши моды, миры, настройки и данные карт. Исходная папка не изменится.",
+    "submit": "Импортировать",
+    "importing": "Импорт…",
+    "copying": "Копирование… {{done}} из {{total}}",
+    "pickTitle": "Выберите папку сборки",
+    "reading": "Читаем папку…",
+    "done": "{{name}}: всё готово",
+    "keepsMemoryAndArgs": "Память ({{gb}} ГБ) и аргументы Java сохранены.",
+    "keepsMemory": "Память ({{gb}} ГБ) сохранена.",
+    "keepsArgs": "Аргументы Java сохранены.",
+    "memoryTooHigh": "У сборки было {{wanted}} ГБ памяти — больше, чем позволяет лаунчер, поэтому будет {{gb}} ГБ.",
+    "memoryTooLow": "У сборки было {{wanted}} ГБ памяти — меньше, чем нужно лаунчеру, поэтому будет {{gb}} ГБ.",
+    "keepsPlaytime": "{{time}} игры в ней добавлены к вашему общему времени."
+  },
+  "instanceSettings": {
+    "title": "Настройки сборки",
+    "game": "Игра",
+    "memory": "Память",
+    "memoryValue": "{{gb}} ГБ",
+    "memoryHint": "На этом компьютере {{total}} ГБ.",
+    "memoryHintUnknown": "Не удалось узнать память компьютера. Выберите объём, который точно можно выделить.",
+    "memoryHigh": "Это больше половины памяти компьютера. Другие программы могут тормозить.",
+    "java": "Java",
+    "javaAuto": "Автоматически (рекомендуется)",
+    "javaCustom": "Выбрать Java самому",
+    "javaUsesAuto": "Java {{major}} · Автоматически (официальная Java от Mojang, управляет Perland)",
+    "javaUsesAutoUnknown": "Автоматически (официальная Java от Mojang, управляет Perland)",
+    "javaOnComputer": "Java на этом компьютере",
+    "javaSearching": "Ищем Java на компьютере…",
+    "javaNoneFound": "Java на компьютере не найдена. Нажмите «Обзор…», чтобы выбрать.",
+    "javaBrowse": "Обзор…",
+    "javaChecking": "Проверяем эту Java…",
+    "javaFits": "Подходит для этой версии",
+    "javaRecommended": "Рекомендуемая замена",
+    "javaSuggestTemurin": "Хотите свою Java? Советуем Eclipse Temurin {{required}} от Adoptium.",
+    "javaGetTemurin": "Скачать Temurin {{required}}",
+    "javaTooOld": "Minecraft {{minecraft}} нужна Java {{required}}. Java {{major}} слишком старая, игра не запустится.",
+    "javaNewer": "Minecraft {{minecraft}} сделан для Java {{required}}. Java {{major}} новее и может не работать, особенно с модами.",
+    "javaAnyway": "Всё равно использовать эту Java",
+    "javaFiles": "Программа Java",
+    "javaArgs": "Аргументы Java",
+    "javaArgsHint": "Необязательно, для опытных игроков. Разделяйте пробелами, а значения с пробелами берите в кавычки. Память задаётся выше.",
+    "window": "Окно игры",
+    "windowDefault": "Как в игре",
+    "windowSize": "Свой размер",
+    "windowFullscreen": "Полный экран",
+    "windowWidth": "Ширина",
+    "windowHeight": "Высота",
+    "windowHint": "В пикселях: от {{minWidth}} × {{minHeight}}, не больше {{max}} по каждой стороне.",
+    "windowInvalid": "Нужно от {{minWidth}} × {{minHeight}} и не больше {{max}} по каждой стороне.",
+    "windowOldVersions": "Minecraft 1.5.2 и старше всегда открывается в своём размере.",
+    "applyNote": "Изменения вступят в силу при следующем нажатии «Играть».",
+    "updates": "Обновления",
+    "updatesAuto": "Автоматически",
+    "updatesAsk": "Спрашивать",
+    "updatesPinned": "Не обновлять",
+    "gameFromPack": "Версию Minecraft и загрузчик выбирает модпак.",
+    "jumpLabel": "На этой странице",
+    "contentMoreModded": "Откройте вкладку, чтобы найти ещё, или загляните в «Моды и другое».",
+    "contentVanilla": "Пакеты ресурсов работают в любой сборке. Моды и шейдеры требуют загрузчика.",
+    "loaderHint": "Моды и шейдеры требуют загрузчика. Fabric подходит для большинства."
+  },
+  "damaged": {
+    "title": "Не удаётся открыть «{{id}}»",
+    "deleteTitle": "Удалить «{{id}}»?",
+    "deleteBody": "Папка будет удалена со всем содержимым. Отменить это нельзя."
+  },
+  "mods": {
+    "screenTitle": "Моды и пакеты",
+    "tabs": {
+      "mod": "Моды",
+      "resource_pack": "Пакеты ресурсов",
+      "shader": "Шейдеры"
+    },
+    "count_one": "{{count}} мод",
+    "count_few": "{{count}} мода",
+    "count_many": "{{count}} модов",
+    "count_other": "{{count}} мода",
+    "add": "Добавить моды",
+    "empty": "Модов пока нет. Добавьте файлы .jar или перетащите их в любое место лаунчера.",
+    "vanillaNote": "Модам нужен загрузчик: Fabric, Quilt, Forge или NeoForge. Выберите его для этой сборки или начните с модпака.",
+    "chooseLoader": "Выбрать загрузчик",
+    "running": "Остановите игру, чтобы включать, выключать или удалять моды. Новые моды заработают при следующем нажатии «Играть».",
+    "toggle": "Использовать {{name}}",
+    "remove": "Удалить {{name}}",
+    "removeTitle": "Удалить {{name}}?",
+    "removeBody": "Файл будет удалён из папки модов этой сборки.",
+    "removeConfirm": "Удалить",
+    "busy": "Ещё добавляем прошлые файлы. Перетащите эти чуть позже.",
+    "skipped": "Пропущено (не .jar): {{names}}",
+    "pickTitle": "Выберите моды",
+    "jarFiles": "Файлы модов",
+    "fromPackTitle": "Из модпака",
+    "additionsTitle": "Ваши добавления",
+    "fromPack": "Модпак",
+    "optionalNote": "Необязательные моды изменятся при следующей игре.",
+    "noAdditions": "Здесь появятся добавленные вами моды. Обновления их не трогают.",
+    "packEmpty": "Моды этого модпака появятся после первого запуска."
+  },
+  "drop": {
+    "toAdd": "Отпустите, чтобы добавить {{what}}",
+    "toImport": "Отпустите, чтобы импортировать модпак",
+    "importNote": "Откроется «Новая сборка» с ним, всё готово.",
+    "reading": "Отпустите, чтобы добавить эти файлы",
+    "nothing": "Здесь нечего добавить",
+    "nothingNote": "Лаунчер принимает моды (.jar), пакеты ресурсов и шейдеров (.zip) и модпаки (.mrpack).",
+    "addsTo": "Куда",
+    "chooseAfter": "Сборку выберете после того, как отпустите.",
+    "retarget": "Чтобы добавить в другую, держите файлы над сборкой на панели.",
+    "noInstance": "Сначала создайте сборку",
+    "noInstanceNote": "Моды и пакеты добавляются в сборку. Перетащите модпак (.mrpack), чтобы создать сборку из него.",
+    "needsLoader": "{{name}} — ванилла, поэтому моды и пакеты шейдеров пропущены: им нужен загрузчик.",
+    "other_one": "{{count}} файл — не мод и не пакет, он будет пропущен.",
+    "other_few": "{{count}} файла — не моды и не пакеты, они будут пропущены.",
+    "other_many": "{{count}} файлов — не моды и не пакеты, они будут пропущены.",
+    "other_other": "{{count}} файла — не моды и не пакеты, они будут пропущены.",
+    "kinds": {
+      "mod_one": "{{count}} мод",
+      "mod_few": "{{count}} мода",
+      "mod_many": "{{count}} модов",
+      "mod_other": "{{count}} мода",
+      "resource_pack_one": "{{count}} пакет ресурсов",
+      "resource_pack_few": "{{count}} пакета ресурсов",
+      "resource_pack_many": "{{count}} пакетов ресурсов",
+      "resource_pack_other": "{{count}} пакета ресурсов",
+      "shader_pack_one": "{{count}} пакет шейдеров",
+      "shader_pack_few": "{{count}} пакета шейдеров",
+      "shader_pack_many": "{{count}} пакетов шейдеров",
+      "shader_pack_other": "{{count}} пакета шейдеров"
+    },
+    "added_one": "В {{name}} добавлено: {{what}}",
+    "added_few": "В {{name}} добавлено: {{what}}",
+    "added_many": "В {{name}} добавлено: {{what}}",
+    "added_other": "В {{name}} добавлено: {{what}}",
+    "addedNothing": "В {{name}} ничего не добавлено",
+    "nothingAdded": "Ничего не добавлено",
+    "skipped": "Пропущено: {{list}}",
+    "skipItem": "{{name}} ({{reason}})",
+    "reasons": {
+      "not_content": "не мод и не пакет",
+      "not_a_pack": "не пакет ресурсов или шейдеров",
+      "needs_loader_mod": "модам нужен загрузчик",
+      "needs_loader_shader": "шейдерам нужен загрузчик",
+      "exists": "уже есть",
+      "managed": "входит в модпак",
+      "modpack": "перетащите модпак отдельно, чтобы импортировать"
+    },
+    "show": "Показать",
+    "chooseTitle": "В какую сборку добавить?",
+    "chooseBody": "Вы перетащили: {{what}}.",
+    "instance": "Сборка",
+    "add": "Добавить"
+  },
+  "packs": {
+    "findResourcePacks": "Найти пакеты ресурсов",
+    "findShaders": "Найти шейдеры",
+    "yours": "Ваши пакеты",
+    "folder": "Папка",
+    "remove": "Удалить {{name}}",
+    "removeTitle": "Удалить {{name}}?",
+    "removeBody": "Файл будет удалён из этой сборки.",
+    "running": "Остановите игру, чтобы удалять пакеты.",
+    "empty": {
+      "resource_pack": "Пакетов ресурсов пока нет. Найдите их или перетащите файлы .zip в любое место лаунчера.",
+      "shader": "Шейдеров пока нет. Найдите их или перетащите файлы .zip в любое место лаунчера."
+    },
+    "shadersNeedLoader": "Шейдерам нужен загрузчик: Fabric, Quilt, Forge или NeoForge."
+  },
+  "accounts": {
+    "title": "Аккаунты",
+    "inUse": "Используется",
+    "use": "Использовать",
+    "remove": "Удалить",
+    "editSkin": "Изменить скин",
+    "removeTitle": "Удалить {{name}}?",
+    "removeBody": "Его можно добавить снова в любой момент. Ваши миры останутся на месте.",
+    "removeBodyMicrosoft": "Войти снова можно в любой момент. Ваши миры останутся на месте.",
+    "removeBodyPending": "Ваши миры останутся на месте.",
+    "removeNext": "Вместо него будет использоваться {{name}}.",
+    "removeNone": "Аккаунтов не останется. Чтобы играть, нужен аккаунт.",
+    "nowUsing": "Теперь используется {{name}}.",
+    "addTitle": "Добавить аккаунт",
+    "addOffline": "Добавить офлайн-аккаунт",
+    "offlineName": "Ник",
+    "offlineHint": "3–16 латинских букв, цифр или подчёркиваний. Этот ник видят другие игроки.",
+    "microsoft": "Войти через Microsoft",
+    "microsoftAdd": "Добавить аккаунт Microsoft",
+    "microsoftWhy": "Нужен аккаунт Microsoft с купленной Minecraft: Java Edition.",
+    "microsoftWaiting": "Завершите вход в браузере.",
+    "microsoftWindow": "Завершите вход в окне Microsoft.",
+    "microsoftExchanging": "Выполняем вход…",
+    "microsoftSignedIn": "Вы вошли как {{name}}.",
+    "steps": {
+      "label": "Этапы входа",
+      "microsoft": "Аккаунт Microsoft",
+      "xbox": "Xbox Live",
+      "xsts": "Доступ Xbox для Minecraft",
+      "minecraft": "Вход в Minecraft",
+      "profile": "Покупка игры и профиль",
+      "state": {
+        "done": "готово",
+        "running": "выполняется",
+        "pending": "не дошли",
+        "fault": "остановилось здесь",
+        "waiting": "ждёт одобрения"
+      }
+    },
+    "promptTitle": "Войдите, чтобы играть",
+    "promptBody": "Perland Launcher нужен аккаунт Microsoft с купленной Minecraft: Java Edition.",
+    "promptSignedIn": "Вход выполнен. Нажмите «Играть» ещё раз.",
+    "kindMicrosoft": "Аккаунт Microsoft",
+    "kindOffline": "Офлайн-аккаунт",
+    "empty": "Аккаунтов пока нет.",
+    "totalPlayed": "Время в игре на этом компьютере: {{time}}"
+  },
+  "perland": {
+    "title": "Аккаунт Perland",
+    "withPerland": "Продолжить с Perland",
+    "waiting": "Завершите вход в браузере",
+    "exchanging": "Выполняем вход…",
+    "reopen": "Открыть страницу снова",
+    "pagePitch": "На странице Perland можно выбрать GitHub, Discord или код по почте.",
+    "waitingHint": "Страница Perland открыта в браузере. Возвращайтесь сюда, когда закончите.",
+    "canceledHint": "Ничего не изменилось. Можно попробовать ещё раз в любой момент.",
+    "tryAgain": "Повторить",
+    "viaDiscord": "Discord",
+    "viaGithub": "GitHub",
+    "signOut": "Выйти",
+    "player": "Игрок Perland",
+    "signedIn": "Вы вошли в Perland как {{name}}.",
+    "signedOut": "Вы вышли из Perland.",
+    "minecraft": {
+      "title": "Аккаунт Minecraft",
+      "pitch": "Привяжите аккаунт Minecraft, чтобы видеть свои достижения на каждом сервере.",
+      "link": "Привязать аккаунт Minecraft",
+      "instructions": "Введите {{command}} на сервере Perland.",
+      "copy": "Копировать команду",
+      "copied": "Команда скопирована",
+      "expiresIn": "Истекает через {{time}}",
+      "expired": "Срок действия кода истёк.",
+      "newCode": "Получить новый код",
+      "linked": "Привязан к {{name}}",
+      "unlink": "Отвязать",
+      "linkedAnnounce": "Ваш аккаунт Minecraft {{name}} привязан."
+    }
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": "Язык",
+    "languageSystem": "Как на этом компьютере",
+    "memory": "Память для новых сборок",
+    "memoryEach": "У каждой сборки может быть свой объём.",
+    "memoryFor": "Изменить для {{name}}",
+    "personalizeHint": "Темы, цвета, шрифт, значки и переходы — в разделе «Оформление».",
+    "personalizeLink": "Оформление",
+    "minimize": "Сворачивать во время игры",
+    "minimizeHint": "Лаунчер вернётся, когда игра закроется.",
+    "graphics": {
+      "label": "Видеокарта",
+      "automatic": "Автоматически",
+      "dedicated": "Дискретная (выше производительность)",
+      "integrated": "Встроенная (экономит батарею)",
+      "performance": "Выше производительность",
+      "saving": "Меньше энергии",
+      "hint": "Видеокарта, на которой работает Minecraft. Применится при следующем запуске игры.",
+      "found": "Найдено: {{cards}}.",
+      "single": "На этом компьютере только одна видеокарта.",
+      "unsupported": "На этом компьютере видеокарту выбирает система."
+    },
+    "theme": "Тема",
+    "themes": {
+      "laminate": "Ламинат",
+      "stone": "Камень",
+      "night": "Ночь",
+      "forest": "Лес"
+    },
+    "font": "Шрифт текста",
+    "fontHyperlegible": "Легко читаемый",
+    "fontSystem": "Как на компьютере",
+    "transitions": "Переходы между экранами",
+    "transitionsOptions": {
+      "stepped": "Аркадные",
+      "smooth": "Плавные",
+      "off": "Выкл."
+    },
+    "iconShape": "Значки сборок",
+    "iconSquare": "Квадратные",
+    "iconRound": "Круглые",
+    "dataFolder": "Папка данных",
+    "about": "О программе",
+    "version": "Версия {{version}}",
+    "devBuild": "Сборка для разработчиков",
+    "betaBuild": "Бета-версия",
+    "license": "Свободная программа под лицензией GNU General Public License v3.",
+    "licenseLink": "Прочитать лицензию",
+    "source": "Исходный код",
+    "notOfficial": "Не является официальным продуктом Minecraft. Не одобрено Mojang или Microsoft и не связано с ними.",
+    "updates": {
+      "title": "Обновления лаунчера",
+      "channel": "Канал обновлений",
+      "stable": "Стабильный",
+      "beta": "Бета",
+      "stableHint": "Проверенные выпуски.",
+      "betaHint": "Новые версии раньше всех, но бывают шероховатости.",
+      "stableFromBeta": "Вы перейдёте на стабильный канал, когда он станет новее вашей беты.",
+      "off": "В версиях для разработчиков обновления выключены.",
+      "idle": "Проверяет обновления при запуске лаунчера.",
+      "checking": "Проверка обновлений…",
+      "downloading": "Загрузка обновления…",
+      "percent": "{{percent}}%",
+      "ready": "Версия {{version}} готова. Установится, когда вы закроете лаунчер.",
+      "upToDate": "Последняя версия · {{version}}",
+      "check": "Проверить",
+      "restart": "Перезапустить",
+      "busy": "Сначала дождитесь конца игр и установок.",
+      "whatsNew": "Что нового"
+    },
+    "help": {
+      "title": "Помощь",
+      "body": "Застряли или нашли баг? Спросите на Discord-сервере Perland — можно приложить диагностику ниже.",
+      "discord": "Помощь в Discord"
+    },
+    "diagnostics": {
+      "title": "Диагностика",
+      "body": "Сохраняет журналы и настройки сборок в .zip для того, кто вам помогает. Ваши аккаунты и названия личных папок туда не попадут.",
+      "export": "Экспортировать диагностику",
+      "saved": "Диагностика сохранена",
+      "show": "Показать в папке"
+    },
+    "privacy": {
+      "title": "Конфиденциальность",
+      "share": "Отправлять анонимные данные",
+      "shareHint": "Отчёты об ошибках и статистика использования помогают нам быстрее чинить проблемы. Они никогда не раскрывают, кто вы.",
+      "whatIsSent": "Что отправляется"
+    }
+  },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "{{count}} изменение ждёт отправки на {{server}}.",
+      "waiting_few": "{{count}} изменения ждут отправки на {{server}}.",
+      "waiting_many": "{{count}} изменений ждут отправки на {{server}}.",
+      "waiting_other": "{{count}} изменения ждут отправки на {{server}}.",
+      "waitingBody": "Ваш сервер и все, кто на нём играет, получат их, когда вы примените.",
+      "clean": "Моды, добавленные здесь, попадут на {{server}}, когда вы их примените. Моды только для вас, например Sodium, останутся на этом компьютере.",
+      "behind": "Модпак {{server}} изменился с тех пор, как вы начали. Обновите свои изменения, прежде чем применять.",
+      "stale": "{{server}} теперь использует другую версию модпака, чем та, для которой сделаны эти изменения. Отмените их в Perland и добавьте заново.",
+      "readOnly": "{{server}} запускает модпак как он опубликован, поэтому добавленные вами моды останутся на этом компьютере.",
+      "others_one": "У {{name}} тоже ждёт {{count}} изменение.",
+      "others_few": "У {{name}} тоже ждут {{count}} изменения.",
+      "others_many": "У {{name}} тоже ждут {{count}} изменений.",
+      "others_other": "У {{name}} тоже ждут {{count}} изменения.",
+      "undeployed": "Ваши последние изменения сохранены, но {{server}} их ещё не получил.",
+      "undeployedBody": "Примените ещё раз, чтобы отправить их на сервер.",
+      "readFailed": "Не удалось прочитать модпак {{server}}. Моды, которые вы добавите сейчас, останутся на этом компьютере.",
+      "loading": "Читаем модпак вашего сервера…"
+    },
+    "apply": "Применить на сервере…",
+    "openPanel": "Открыть в Perland",
+    "catchUp": "Обновить изменения",
+    "waitingTitle": "Ждут применения",
+    "onServerTitle": "На сервере",
+    "localTitle": "Только на вашем компьютере",
+    "localEmpty": "Пока ничего. Сюда идут моды только для вас, например Sodium или миникарта.",
+    "serverEmpty": "На сервере пока нет модов.",
+    "added": "Добавлено для всех",
+    "neededBy": "Нужен для {{names}}",
+    "removed": "Удалено для всех",
+    "version": "Версия {{version}}",
+    "clientOnly": "Только на компьютерах игроков",
+    "serverOnly": "Только на сервере",
+    "undo": "Отменить",
+    "undoLabel": "Отменить {{name}}",
+    "keepLocal": "Только для меня",
+    "keepLocalLabel": "Оставить {{name}} только на этом компьютере",
+    "remove": "Убрать {{name}} с сервера",
+    "dialog": {
+      "title_one": "Применить {{count}} изменение на {{server}}?",
+      "title_few": "Применить {{count}} изменения на {{server}}?",
+      "title_many": "Применить {{count}} изменений на {{server}}?",
+      "title_other": "Применить {{count}} изменения на {{server}}?",
+      "resendTitle": "Отправить сохранённые изменения на {{server}}?",
+      "adds": "Добавит",
+      "removes": "Уберёт",
+      "with": "вместе с {{names}}",
+      "when": "Когда",
+      "nextRestart": "При следующем запуске",
+      "nextRestartHint": "Сервер подхватит их при следующем запуске. Спящий сервер запускается, когда кто-то заходит.",
+      "now": "Сейчас",
+      "nowHint": "Игроки на сервере получат предупреждение, затем он перезапустится.",
+      "everyone": "Все игроки, включая вас, получат новые моды при следующем нажатии «Играть».",
+      "confirm": "Применить",
+      "applying": "Применяем…"
+    },
+    "done": {
+      "now": "На {{server}} работают новые моды.",
+      "later": "Сохранено. {{server}} возьмёт их при следующем запуске.",
+      "body": "Нажмите «Играть», чтобы получить их."
+    },
+    "browse": {
+      "add": "Добавить на сервер",
+      "adding": "Добавление…",
+      "hint": "Он подождёт на вкладке «Моды», пока вы не примените его на {{server}}.",
+      "localHint": "Этот мод работает только на вашем компьютере, поэтому остаётся здесь.",
+      "waiting": "Ждёт применения на {{server}}",
+      "onServer": "Уже на {{server}}",
+      "added": "{{name}} ждёт применения",
+      "addedBody": "Примените его на {{server}} на вкладке «Моды».",
+      "open": "Открыть «Моды»",
+      "row": "Добавить…"
+    }
+  },
+  "friends": {
+    "menu": "Играть с друзьями…",
+    "title": "Играть в {{name}} с друзьями",
+    "intro": "На вашем бесплатном сервере будут эти моды и настройки. Друзья получат то же самое, когда откроют вашу ссылку-приглашение.",
+    "whatGoes": "Что получит сервер",
+    "mods": "Моды",
+    "modsCount_one": "{{count}} мод",
+    "modsCount_few": "{{count}} мода",
+    "modsCount_many": "{{count}} модов",
+    "modsCount_other": "{{count}} мода",
+    "memory": "Нужно {{need}} ГБ памяти. У бесплатного сервера {{have}} ГБ.",
+    "settings": "Настройки",
+    "settingsCount_one": "{{count}} файл настроек модов",
+    "settingsCount_few": "{{count}} файла настроек модов",
+    "settingsCount_many": "{{count}} файлов настроек модов",
+    "settingsCount_other": "{{count}} файла настроек модов",
+    "stays": "Миры, пакеты ресурсов и шейдеры остаются на вашем компьютере.",
+    "loading": "Проверяем ваши моды…",
+    "notOnModrinth_one": "Бесплатные серверы запускают только моды с Modrinth. Одного вашего мода там нет: {{names}}.",
+    "notOnModrinth_few": "Бесплатные серверы запускают только моды с Modrinth. {{count}} ваших мода там не найдены: {{names}}.",
+    "notOnModrinth_many": "Бесплатные серверы запускают только моды с Modrinth. {{count}} ваших модов там не найдены: {{names}}.",
+    "notOnModrinth_other": "Бесплатные серверы запускают только моды с Modrinth. {{count}} ваших мода там не найдены: {{names}}.",
+    "tooHeavy": "Вашим модам нужно {{need}} ГБ памяти. У бесплатных серверов {{have}} ГБ.",
+    "tooBig": "Ваши настройки слишком большие для бесплатного сервера.",
+    "running": "Сначала остановите игру.",
+    "vanillaIntro": "На вашем бесплатном сервере будет Minecraft {{version}}, как в этой сборке. Друзья зайдут на этой версии.",
+    "modrinthIntro": "Запускает {{pack}} как он опубликован на Modrinth. Моды, которые вы добавили сами, остаются на вашем компьютере.",
+    "version": "Minecraft {{version}}",
+    "oldVersion": "Бесплатные серверы не поддерживают Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "Новое: играйте с друзьями",
+    "hintPlay": "Получите сервер с вашими модами или поделитесь модпаком. У друзей будут те же моды.",
+    "hintInvite": "Отправьте друзьям одну ссылку: у них будут те же моды, и они зайдут на этот сервер.",
+    "hintLater": "Не сейчас",
+    "hintShow": "Показать",
+    "play": "Играть с друзьями",
+    "invite": "Пригласить друзей",
+    "inviteTitle": "Пригласить друзей в {{name}}",
+    "inviteMods": "Отправьте друзьям эту ссылку. Perland Launcher установит им ту же игру и моды и подключит к этому серверу.",
+    "inviteVanilla": "Отправьте друзьям эту ссылку. Perland Launcher установит им ту же версию Minecraft и подключит к этому серверу.",
+    "inviteLink": "Ссылка-приглашение",
+    "inviteCopied": "Ссылка-приглашение скопирована",
+    "inviteOnly": "Зайти могут только добавленные вами игроки.",
+    "otherLauncher": "Друзья с другим лаунчером могут открыть ссылку в браузере: там указан адрес.",
+    "title": "Играть в {{name}} с друзьями",
+    "how": "Как хотите играть?",
+    "online": "Играть вместе по сети",
+    "free": "Бесплатно",
+    "onlineHint": "Получите сервер с вашими модами. Отправьте друзьям одну ссылку: они нажмут её и зайдут к вам со всеми модами. Ничего не нужно ставить вручную.",
+    "file": "Просто поделиться модпаком",
+    "fileHint": "Отправьте друзьям файл, который настроит те же моды в их лаунчере. Подходит, если сервер у вас уже есть или они хотят играть сами.",
+    "signedOut": "Сначала войдите в Perland.",
+    "hasServer": "У вас уже есть бесплатный сервер.",
+    "unavailable": "Perland сейчас не может создать сервер для этой сборки.",
+    "linked": "Эта сборка уже играет на сервере.",
+    "checking": "Проверяем ваш аккаунт Perland…",
+    "running": "Сначала остановите игру."
+  },
+  "share": {
+    "menu": "Поделиться…",
+    "title": "Поделиться {{name}}",
+    "intro": "Сохраните файл: друзья откроют его в Perland Launcher и получат такую же сборку.",
+    "loading": "Смотрим ваши моды…",
+    "whatGoesIn": "Что войдёт",
+    "mods": "Моды",
+    "modsCount_one": "{{count}} мод",
+    "modsCount_few": "{{count}} мода",
+    "modsCount_many": "{{count}} модов",
+    "modsCount_other": "{{count}} мода",
+    "settings": "Настройки",
+    "settingsDetail": "Настройки игры и модов",
+    "resourcePacks": "Пакеты ресурсов",
+    "resourcePacksCount_one": "{{count}} пакет ресурсов",
+    "resourcePacksCount_few": "{{count}} пакета ресурсов",
+    "resourcePacksCount_many": "{{count}} пакетов ресурсов",
+    "resourcePacksCount_other": "{{count}} пакета ресурсов",
+    "shaderPacks": "Пакеты шейдеров",
+    "shaderPacksCount_one": "{{count}} пакет шейдеров",
+    "shaderPacksCount_few": "{{count}} пакета шейдеров",
+    "shaderPacksCount_many": "{{count}} пакетов шейдеров",
+    "shaderPacksCount_other": "{{count}} пакета шейдеров",
+    "worlds": "Миры",
+    "worldsCount_one": "{{count}} мир, {{size}}",
+    "worldsCount_few": "{{count}} мира, {{size}}",
+    "worldsCount_many": "{{count}} миров, {{size}}",
+    "worldsCount_other": "{{count}} мира, {{size}}",
+    "modsAll": "Все моды скачиваются с Modrinth, поэтому файл небольшой.",
+    "modsLinked_one": "{{count}} мод скачивается с Modrinth.",
+    "modsLinked_few": "{{count}} мода скачиваются с Modrinth.",
+    "modsLinked_many": "{{count}} модов скачиваются с Modrinth.",
+    "modsLinked_other": "{{count}} мода скачиваются с Modrinth.",
+    "modsEmbedded_one": "{{count}} мод не найден на Modrinth, поэтому он войдёт в файл.",
+    "modsEmbedded_few": "{{count}} мода не найдены на Modrinth, поэтому они войдут в файл.",
+    "modsEmbedded_many": "{{count}} модов не найдены на Modrinth, поэтому они войдут в файл.",
+    "modsEmbedded_other": "{{count}} мода не найдены на Modrinth, поэтому они войдут в файл.",
+    "modsNone_one": "Этого мода нет на Modrinth, поэтому он войдёт в файл.",
+    "modsNone_few": "Этих {{count}} модов нет на Modrinth, поэтому они войдут в файл.",
+    "modsNone_many": "Этих {{count}} модов нет на Modrinth, поэтому они войдут в файл.",
+    "modsNone_other": "Этих {{count}} модов нет на Modrinth, поэтому они войдут в файл.",
+    "size": "Примерно {{size}}.",
+    "versionOnly": "Войдут только версия Minecraft и загрузчик.",
+    "pickSomething": "Включите хотя бы что-нибудь одно.",
+    "running": "Остановите игру, чтобы поделиться.",
+    "tooBig": "Слишком много для одного файла. Уберите миры.",
+    "save": "Сохранить файл…",
+    "saving": "Сохранение…",
+    "saved": "Сохранено. Друзья открывают его в Perland Launcher.",
+    "show": "Показать в папке"
+  },
+  "dataSharing": {
+    "title": "Поможете сделать Perland лучше?",
+    "changed": "Мы изменили правила: теперь лаунчер отправляет анонимные данные, только если вы согласны. Пока вы не выберете, ничего не отправляется.",
+    "why": "Когда у вас что-то ломается, мы обычно об этом не узнаём. Если вы делитесь анонимными данными, лаунчер присылает нам отчёты об ошибках и немного статистики, например сколько раз запускали игру. Так мы быстрее находим и чиним проблемы и видим, какими функциями реально пользуются.",
+    "removed": "Прежде чем что-то уйдёт с вашего компьютера, лаунчер убирает имена, аккаунты, адреса и пути к файлам, и нет никакого ID, по которому можно выйти на вас. Наш сервер хранит только общие итоги.",
+    "choice": "Решать вам: лаунчер работает одинаково в обоих случаях. Передумать можно в любой момент в «Настройки → Конфиденциальность».",
+    "whatIsSent": "Посмотреть всё, что отправляется",
+    "share": "Отправлять анонимные данные",
+    "dontShare": "Не отправлять"
+  },
+  "firstRun": {
+    "welcomeTitle": "Добро пожаловать в Perland",
+    "welcomeBody": "Бесплатный лаунчер для Minecraft. Готов за пару кликов.",
+    "start": "Поехали",
+    "languageTitle": "Выберите язык",
+    "accountTitle": "Кто играет?",
+    "offlineTitle": "Или играйте офлайн",
+    "skip": "Пропустить",
+    "skipLater": "Войти можно позже — кнопка «Играть» попросит об этом.",
+    "instanceTitle": "Ваша первая сборка",
+    "instanceBody": "Начните с самой новой версии Minecraft или выберите другую.",
+    "latestRelease": "Новейший Minecraft ({{version}})",
+    "chooseVersion": "Выбрать версию",
+    "finish": "Начать играть",
+    "browseInstead": "Или начните с модпака сообщества",
+    "step": "Шаг {{n}} из {{total}}"
+  },
+  "closeGuard": {
+    "title": "Игра ещё запущена",
+    "body": "Если выйти из лаунчера, игра остановится. Чтобы продолжить играть, лучше сверните лаунчер.",
+    "minimize": "Свернуть",
+    "quit": "Выйти и остановить игры"
+  },
+  "join": {
+    "title": "Зайти на сервер",
+    "relinkTitle": "Новая ссылка-приглашение",
+    "linkLabel": "Ссылка-приглашение",
+    "linkPlaceholder": "https://play.perland.online/…",
+    "check": "Проверить ссылку",
+    "from": "С {{host}}",
+    "add": "Добавить сервер",
+    "adding": "Добавление…",
+    "open": "Открыть",
+    "useLink": "Использовать ссылку",
+    "mismatch": "Эта ссылка для {{new}}, а не для {{old}}.",
+    "inviteOnly": "Только по приглашению: попросите владельца добавить вас ({{name}})",
+    "inviteOnlyNoAccount": "Только по приглашению: попросите владельца добавить вас",
+    "inviteOnlyOwner": "Только по приглашению: зайти могут только добавленные вами игроки",
+    "versionLabel": "Версия",
+    "versionLine": "Minecraft {{version}}",
+    "vanilla": "Ванильный Minecraft {{version}}",
+    "packLabel": "Модпак",
+    "packMods_one": "{{count}} мод",
+    "packMods_few": "{{count}} мода",
+    "packMods_many": "{{count}} модов",
+    "packMods_other": "{{count}} мода",
+    "note": "Моды сервера скачаются при первом нажатии «Играть».",
+    "copyAddress": "Копировать адрес",
+    "linkTitle": "Привязать к серверу",
+    "link": "Привязать",
+    "linking": "Привязываем…",
+    "linkNote": "Ваши моды, миры и настройки останутся. Если у вас другая версия мода, который стоит на сервере, ваша переедет в папку mods-before-link.",
+    "linkVersion": "На этом сервере Minecraft {{version}} с {{loader}}. Привязка переведёт сборку на эту версию, поэтому сначала сделайте копию миров.",
+    "linkVersionVanilla": "На этом сервере ванильный Minecraft {{version}}. Привязка переведёт сборку на эту версию, поэтому сначала сделайте копию миров.",
+    "suggestions": "Из ваших серверов"
+  },
+  "trust": {
+    "title": "Прежде чем зайти на {{name}}",
+    "runBy": "Владелец: {{team}}",
+    "installs_one": "При входе на ваш компьютер установится модпак этого сервера: {{count}} файл.",
+    "installs_few": "При входе на ваш компьютер установится модпак этого сервера: {{count}} файла.",
+    "installs_many": "При входе на ваш компьютер установится модпак этого сервера: {{count}} файлов.",
+    "installs_other": "При входе на ваш компьютер установится модпак этого сервера: {{count}} файла.",
+    "installsNamed_one": "При входе на ваш компьютер установится {{pack}}: {{count}} файл.",
+    "installsNamed_few": "При входе на ваш компьютер установится {{pack}}: {{count}} файла.",
+    "installsNamed_many": "При входе на ваш компьютер установится {{pack}}: {{count}} файлов.",
+    "installsNamed_other": "При входе на ваш компьютер установится {{pack}}: {{count}} файла.",
+    "modrinthPack": "При входе на ваш компьютер установится модпак с Modrinth.",
+    "sourcesHeading": "Откуда они",
+    "fromModrinth": "С Modrinth",
+    "fromCurseforge": "С CurseForge",
+    "fromWeb": "С других сайтов, выбранных владельцем сервера",
+    "fromUploaded": "Загружено владельцем сервера",
+    "fromOther": "Из источника, который лаунчер пока не знает",
+    "sourcesUnknown": "Лаунчеру не удалось узнать, откуда эти файлы.",
+    "programs": "Моды — это программы: они работают на вашем компьютере с теми же правами, что и вы. Заходите только на серверы, которым доверяете, и разрешайте обновлять модпак только им.",
+    "autoUpdate": "Обновлять модпак сервера автоматически",
+    "autoUpdateHint": "Обновления ставятся, когда вы нажимаете «Играть». Файлы не с Modrinth и не с CurseForge всегда ждут, пока вы их посмотрите.",
+    "trustAndPlay": "Доверять и играть",
+    "trustAndAdd": "Доверять и добавить",
+    "trustAndLink": "Доверять и привязать",
+    "trustAndUse": "Доверять и использовать ссылку",
+    "trustAndOpen": "Доверять и открыть",
+    "notNow": "Не сейчас",
+    "checking": "Проверяем сервер…",
+    "settingsHeading": "Доверие",
+    "trusted": "Вы доверяете этому серверу, поэтому его модпак устанавливается на этот компьютер.",
+    "untrusted": "Вы ещё не сказали, что доверяете этому серверу. Лаунчер спросит, прежде чем что-то с него устанавливать.",
+    "stop": "Перестать доверять серверу",
+    "stopped": "В следующий раз лаунчер снова спросит, прежде чем что-то устанавливать с этого сервера. Уже установленные файлы останутся.",
+    "running": "Остановите игру, чтобы изменить это."
+  },
+  "server": {
+    "online": "В сети",
+    "onlinePlayers": "В сети · {{online}}/{{max}}",
+    "onlineCount": "В сети · {{online}}",
+    "starting": "Запускается",
+    "sleeping": "Спит · зайдите, чтобы разбудить",
+    "offline": "Не в сети",
+    "unknown": "Неизвестно",
+    "statusLabel": "Статус сервера: {{status}}",
+    "address": "Адрес",
+    "noAddress": "Адреса пока нет",
+    "copyAddress": "Копировать адрес сервера",
+    "addressCopied": "Адрес скопирован",
+    "deadLink": "Ссылка-приглашение больше не работает",
+    "useNewLink": "Новая ссылка",
+    "updated": "Сервер обновился · обновится, когда начнёте играть",
+    "playAndJoin": "Играть и зайти на сервер",
+    "copyLink": "Копировать ссылку-приглашение",
+    "settingsTitle": "Сервер",
+    "settingsHost": "Приглашение с {{host}}",
+    "settingsCopyLink": "Копировать ссылку",
+    "relinkRunning": "Остановите игру, чтобы использовать новую ссылку.",
+    "linkToServer": "Привязать к серверу",
+    "linkSettingsBody": "Привяжите сборку к серверу Perland, и она будет обновляться вместе с ним.",
+    "linkRunning": "Остановите игру, чтобы привязать сборку.",
+    "manage": {
+      "menu": "Привязка к серверу",
+      "title": "Привязка к серверу",
+      "checking": "Проверяем сервер…",
+      "invite": "Ссылка-приглашение",
+      "inviteCopied": "Ссылка-приглашение скопирована",
+      "change": "Сменить ссылку",
+      "unlink": "Отвязать",
+      "unlinking": "Отвязываем…",
+      "running": "Остановите игру, чтобы изменить или убрать привязку.",
+      "unlinkTitle": "Отвязать {{name}} от сервера?",
+      "unlinkBody": "{{name}} сохранит миры, моды и настройки, но перестанет следовать за {{server}}: «Играть» больше не будет обновлять сборку с сервера. Позже её можно снова привязать к серверу.",
+      "unlinked": "{{name}}: привязка к серверу снята"
+    }
+  },
+  "servers": {
+    "open": "Серверы",
+    "title": "Серверы",
+    "subtitle": "Найдите сервер Perland и нажмите «Играть».",
+    "public": "Открытые серверы",
+    "yours": {
+      "title": "Ваши серверы",
+      "owner": "Владелец",
+      "invited": "Приглашены",
+      "unfollow": "Отписаться",
+      "remove": "Убрать {{name}} из «Ваших серверов»",
+      "removeTitle": "Убрать {{name}} из «Ваших серверов»?",
+      "removeBody": "Сервер пропадёт отсюда. Ваши сборки не изменятся. Чтобы вернуть его, снова откройте ссылку-приглашение.",
+      "removeConfirm": "Убрать",
+      "removeFollowedBody": "Вы отпишетесь, и сервер пропадёт отсюда. Чтобы вернуть его, нажмите «Играть» на его карточке в «Открытых серверах».",
+      "manage": "Управлять в Perland",
+      "manageHere": "Управлять",
+      "more": "Ещё для {{name}}",
+      "nudge": "Войдите в Perland, чтобы создавать и сохранять свои серверы.",
+      "signIn": "Войти"
+    },
+    "stats": {
+      "achievements_one": "{{count}} достижение",
+      "achievements_few": "{{count}} достижения",
+      "achievements_many": "{{count}} достижений",
+      "achievements_other": "{{count}} достижения",
+      "played": "Сыграно: {{time}}",
+      "label": "Ваша статистика на этом сервере:"
+    },
+    "sleeping": "Спит, «Играть» разбудит",
+    "starting": "Запускается",
+    "playing": "Играют {{online}} / {{max}}",
+    "playingCount": "Играют: {{online}}",
+    "joining": "Заходим…",
+    "joinFromMinecraft": "Зайти из Minecraft",
+    "noMatch": "Ничего не найдено. Уберите часть фильтров.",
+    "clearFilters": "Сбросить фильтры",
+    "empty": "Открытых серверов пока нет.",
+    "loadMore": "Показать ещё",
+    "vanilla": "Ванилла",
+    "latestVersion": "(последняя)",
+    "sort": "Сортировка",
+    "sorts": {
+      "players": "Больше игроков",
+      "newest": "Сначала новые",
+      "name": "По названию А–Я"
+    },
+    "any": "Любой",
+    "modded": "Моды",
+    "withMods": "С модами",
+    "withoutMods": "Без модов",
+    "minecraft": "Версия Minecraft",
+    "hasRoom": "Есть места",
+    "categoryLabel": "Категория",
+    "languageLabel": "Язык",
+    "regionLabel": "Регион",
+    "category": {
+      "survival": "Выживание",
+      "smp": "SMP",
+      "creative": "Творчество",
+      "modded-tech": "Моды/Техника",
+      "magic": "Магия",
+      "adventure-rpg": "Приключения/RPG",
+      "skyblock": "Скайблок",
+      "minigames": "Мини-игры",
+      "pvp": "PvP",
+      "roleplay": "Ролевые игры"
+    },
+    "language": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "freeServer": {
+    "email": {
+      "title": "Добавьте почту",
+      "lead": "Для бесплатных серверов нужна подтверждённая почта. Мы пришлём вам код.",
+      "emailLabel": "Почта",
+      "sendCode": "Отправить код",
+      "codeSent": "Мы отправили 6-значный код на {{email}}.",
+      "codeLabel": "Код",
+      "verify": "Подтвердить",
+      "resend": "Отправить новый код",
+      "resendIn": "Новый код через {{seconds}} с",
+      "otherEmail": "Другая почта",
+      "triesLeft_one": "{{message}} Осталась {{count}} попытка.",
+      "triesLeft_few": "{{message}} Осталось {{count}} попытки.",
+      "triesLeft_many": "{{message}} Осталось {{count}} попыток.",
+      "triesLeft_other": "{{message}} Осталось {{count}} попытки.",
+      "codeUsedUp": "Этот код больше не подходит. Запросите новый.",
+      "verified": "Почта подтверждена. Нажмите «Создать», чтобы сделать сервер."
+    },
+    "entry": {
+      "lead_one": "Ваш собственный бесплатный сервер до {{count}} игрока.",
+      "lead_few": "Ваш собственный бесплатный сервер до {{count}} игроков.",
+      "lead_many": "Ваш собственный бесплатный сервер до {{count}} игроков.",
+      "lead_other": "Ваш собственный бесплатный сервер до {{count}} игрока.",
+      "create": "Создать сервер для друзей",
+      "addEmail": "Добавить почту"
+    },
+    "reason": {
+      "emailRequired": "Для бесплатных серверов в аккаунте Perland нужна подтверждённая почта. Добавьте её и попробуйте снова.",
+      "exists": "У другого аккаунта с вашей почтой уже есть бесплатный сервер.",
+      "running": "Сервер создаётся прямо сейчас.",
+      "retry": "Создать ещё один сервер можно через {{time}}.",
+      "full": "Бесплатные серверы сейчас заняты. Попробуйте позже.",
+      "hostFull": "Perland сейчас переполнен. Попробуйте через несколько минут.",
+      "paused": "Создание бесплатных серверов приостановлено. Попробуйте позже.",
+      "blocked": "Вы не можете создать бесплатный сервер.",
+      "other": "Сейчас нельзя создать сервер."
+    },
+    "time": {
+      "minutes_one": "{{count}} минуту",
+      "minutes_few": "{{count}} минуты",
+      "minutes_many": "{{count}} минут",
+      "minutes_other": "{{count}} минуты",
+      "hours_one": "{{count}} час",
+      "hours_few": "{{count}} часа",
+      "hours_many": "{{count}} часов",
+      "hours_other": "{{count}} часа",
+      "days_one": "{{count}} день",
+      "days_few": "{{count}} дня",
+      "days_many": "{{count}} дней",
+      "days_other": "{{count}} дня"
+    },
+    "limits": {
+      "players_one": "До {{count}} игрока.",
+      "players_few": "До {{count}} игроков.",
+      "players_many": "До {{count}} игроков.",
+      "players_other": "До {{count}} игрока.",
+      "memory": "{{vanilla}} ГБ памяти для ванильной игры, {{modded}} ГБ с модами.",
+      "sleep": "Засыпает, когда никто не играет, и просыпается, когда кто-то заходит.",
+      "unused_one": "Удаляется после {{count}} дня без игроков.",
+      "unused_few": "Удаляется после {{count}} дней без игроков.",
+      "unused_many": "Удаляется после {{count}} дней без игроков.",
+      "unused_other": "Удаляется после {{count}} дня без игроков."
+    },
+    "pick": {
+      "title": "Создать сервер для друзей",
+      "what": "Во что играть",
+      "vanilla": "Ванилла",
+      "vanillaHint": "Новейший Minecraft.",
+      "modpack": "Модпак",
+      "pack": "Модпак",
+      "packHint": "Один из ваших модпаков из «Обзора». Друзья получат его, когда зайдут.",
+      "noPacks": "Сначала установите модпак из «Обзора».",
+      "browse": "Перейти в «Обзор»",
+      "name": "Название сервера",
+      "nameHint": "Друзья увидят его на странице приглашения.",
+      "nameInvalid": "Только латинские буквы, цифры, - и _, до 32 символов.",
+      "refused": "Не удалось создать сервер с такими настройками. Попробуйте другое название или модпак.",
+      "versionRefused": "Бесплатные серверы не поддерживают эту версию. Выберите другую.",
+      "packRefused": "Из этого модпака нельзя сделать бесплатный сервер. Переустановите его из «Обзора».",
+      "create": "Создать"
+    },
+    "options": {
+      "title": "Параметры",
+      "summary_one": "{{mode}}, {{difficulty}}, до {{count}} игрока",
+      "summary_few": "{{mode}}, {{difficulty}}, до {{count}} игроков",
+      "summary_many": "{{mode}}, {{difficulty}}, до {{count}} игроков",
+      "summary_other": "{{mode}}, {{difficulty}}, до {{count}} игрока",
+      "hardcore": "Хардкор",
+      "hardcoreHint": "В хардкоре сложность всегда «Сложная».",
+      "maxPlayersHint": "От 1 до {{max}}.",
+      "maxPlayersInvalid": "Выберите число от 1 до {{max}}.",
+      "whitelistHint": "Зайти смогут только игроки, которых вы добавите в «Управление → Игроки».",
+      "onlineMode": "Онлайн-режим",
+      "onlineModeHint": "Зайти смогут только игроки с аккаунтом Microsoft.",
+      "onlineModeOff": "Зайти может кто угодно под любым ником, даже вашим, а белый список проверяет только ники.",
+      "seed": "Сид мира",
+      "seedHint": "Оставьте пустым для случайного мира.",
+      "seedInvalid": "Сид слишком длинный.",
+      "motd": "Сообщение в списке серверов",
+      "motdHint": "Что друзья увидят под названием в своём списке серверов.",
+      "motdInvalid": "Сообщение должно быть короче и без §.",
+      "refused": "Бесплатные серверы не поддерживают этот параметр. Выберите другой."
+    },
+    "creating": {
+      "title": "Создаём ваш сервер…",
+      "hint": "Это может занять минуту-другую. Окно можно закрыть: сервер появится в «Ваших серверах», когда будет готов.",
+      "lost": "Всё ещё создаём ваш сервер…",
+      "lostHint": "Ответ шёл слишком долго, поэтому лаунчер проверяет, как дела.",
+      "gaveUp": "Ваш сервер ещё настраивается.",
+      "gaveUpBody": "Он появится в «Ваших серверах»."
+    },
+    "ready": {
+      "title": "Ваш сервер готов",
+      "share": "Отправьте эту ссылку друзьям, чтобы они смогли зайти.",
+      "link": "Ссылка-приглашение",
+      "copyLink": "Копировать ссылку",
+      "linkCopied": "Ссылка скопирована",
+      "addressHint": "Друзья заходят из Minecraft по этому адресу.",
+      "address": "Адрес",
+      "copyAddress": "Копировать адрес",
+      "addressCopied": "Адрес скопирован",
+      "playNow": "Играть сейчас",
+      "starting": "Запускается…"
+    },
+    "unsupported": {
+      "not_found": "Этого модпака больше нет на Modrinth.",
+      "not_modpack": "Это не модпак.",
+      "loader": "Бесплатные серверы не поддерживают загрузчик этого модпака.",
+      "too_large": "Этот модпак слишком большой для бесплатного сервера."
+    },
+    "card": {
+      "creating": "Создаётся…",
+      "deleting": "Удаляется…",
+      "deletes": "Будет удалён {{date}}, если никто не зайдёт поиграть.",
+      "outOfSpace": "Закончилось место, сервер остаётся выключенным."
+    },
+    "delete": {
+      "action": "Удалить сервер",
+      "key": "Удалить {{name}}",
+      "title": "Удалить {{name}}?",
+      "body": "Мир тоже будет удалён. Потом можно создать новый сервер.",
+      "confirm": "Удалить сервер",
+      "deleting": "Удаление…",
+      "notDeleted": "Сервер ещё настраивается, поэтому удалить его пока нельзя. Попробуйте через минуту."
+    }
+  },
+  "teamServer": {
+    "entry": {
+      "lead": "Создайте сервер для себя и друзей — на своём бесплатном сервере или в одной из ваших команд.",
+      "leadTeams": "Создайте сервер в одной из ваших команд.",
+      "create": "Создать сервер"
+    },
+    "title": "Создать сервер",
+    "where": "Где",
+    "free": "Ваш бесплатный сервер",
+    "type": "Тип сервера",
+    "types": {
+      "vanilla": "Ванилла",
+      "paper": "Paper",
+      "fabric": "Fabric",
+      "forge": "Forge",
+      "neoforge": "NeoForge",
+      "quilt": "Quilt"
+    },
+    "loaderVersion": "Версия загрузчика",
+    "stable": "{{version}}",
+    "recommended": "{{version}} (рекомендуется)",
+    "beta": "{{version}} (бета)",
+    "noVersions": "Для этого типа сервера сейчас нет версий на выбор.",
+    "noLoader": "Для Minecraft {{version}} загрузчика пока нет. Выберите другую версию.",
+    "memory": "Память",
+    "memoryGb": "{{count}} ГБ",
+    "memoryHint": "Чем больше памяти, тем больше модов и игроков потянет сервер.",
+    "nameHint": "Только латинские буквы, цифры, - и _, до 32 символов. Команда увидит его в «Управлении».",
+    "vanillaIntro": "Запускает Minecraft {{version}}, как в этой сборке. Друзья зайдут на этой версии.",
+    "loaderIntro": "Запускает Minecraft {{version}} с {{loader}} {{loaderVersion}}, как в этой сборке.",
+    "modrinthIntro": "Запускает {{pack}} как он опубликован на Modrinth. Моды, которые вы добавили сами, остаются на вашем компьютере.",
+    "packIntro": "На сервере будут эти моды и настройки.",
+    "memoryLine": "Нужно {{need}} ГБ памяти.",
+    "needsMemory": "Вашим модам нужно {{need}} ГБ памяти. Выберите не меньше.",
+    "notOnModrinth_one": "Серверы запускают только моды с Modrinth. Одного вашего мода там нет: {{names}}.",
+    "notOnModrinth_few": "Серверы запускают только моды с Modrinth. {{count}} ваших мода там не найдены: {{names}}.",
+    "notOnModrinth_many": "Серверы запускают только моды с Modrinth. {{count}} ваших модов там не найдены: {{names}}.",
+    "notOnModrinth_other": "Серверы запускают только моды с Modrinth. {{count}} ваших мода там не найдены: {{names}}.",
+    "oldVersion": "Серверы не поддерживают Minecraft {{version}}.",
+    "locked": "Тариф вашей команды этого не включает.",
+    "refused": "Не удалось создать сервер с такими настройками. Попробуйте другое название или версию.",
+    "versionRefused": "Эту версию нельзя использовать. Выберите другую.",
+    "packRefused": "Из этого модпака нельзя сделать сервер. Переустановите его из «Обзора».",
+    "noServers": "В тарифе вашей команды нет места для ещё одного сервера.",
+    "tooBig": "В тарифе вашей команды нет места для сервера такого размера.",
+    "tooHeavy": "Этому модпаку нужно {{need}} ГБ памяти. Выберите не меньше.",
+    "nameTaken": "У вашей команды уже есть сервер с таким названием.",
+    "packTooBig": "Ваши настройки слишком большие для сервера.",
+    "optionRefused": "Сервер не поддерживает этот параметр. Выберите другой.",
+    "unsupported": {
+      "not_found": "Этого модпака больше нет на Modrinth.",
+      "not_modpack": "Это не модпак.",
+      "loader": "Серверы не поддерживают загрузчик этого модпака.",
+      "too_large": "Этот модпак слишком большой для загрузки.",
+      "unsafe": "В модпаке есть файлы, которые сервер не принимает.",
+      "not_on_modrinth": "Серверы запускают только моды с Modrinth."
+    },
+    "ready": {
+      "title": "Ваш сервер готов",
+      "hint": "Сервер работает. Откройте «Управление», чтобы изменить настройки и добавить игроков.",
+      "noRoom": "Сервер готов, но у вашей команды сейчас нет места, чтобы его запустить. Остановите другой сервер.",
+      "hostFull": "Сервер готов, но Perland сейчас переполнен. Запустите его через несколько минут.",
+      "manage": "Управление"
+    }
+  },
+  "shaderMod": {
+    "missing": "Шейдеры работают через {{mod}}, а в этой сборке его пока нет.",
+    "noVersion": "Шейдеры работают через {{mod}}, но у {{mod}} пока нет версии для этой сборки.",
+    "add": "Добавить {{mod}}",
+    "adding": "Добавляем {{mod}}…",
+    "open": "Открыть страницу {{mod}}"
+  },
+  "whatsNew": {
+    "title": "Что нового",
+    "version": "{{version}} · {{date}}",
+    "next": "Следующее обновление",
+    "kind": {
+      "new": "Новое",
+      "improved": "Улучшено",
+      "fixed": "Исправлено"
+    },
+    "all": "Все обновления",
+    "close": "Понятно",
+    "empty": "Заметок пока нет."
+  },
+  "news": {
+    "label": "Новости",
+    "title": "Новости {{name}}",
+    "lineLabel": "Новости: {{line}}",
+    "lineLabelNew": "Новости: {{line}}, новое",
+    "new": "Новое",
+    "now": "Сейчас",
+    "today": "Сегодня {{time}}",
+    "tomorrow": "Завтра {{time}}",
+    "posted": "Опубликовано {{date}}",
+    "showMore": "Показать ещё",
+    "close": "Закрыть",
+    "loadFailed": "Не удалось загрузить ещё новости.",
+    "retry": "Повторить",
+    "modpack": {
+      "title": "Модпак обновлён",
+      "added_one": "{{count}} мод добавлен",
+      "added_few": "{{count}} мода добавлено",
+      "added_many": "{{count}} модов добавлено",
+      "added_other": "{{count}} мода добавлено",
+      "removed_one": "{{count}} удалён",
+      "removed_few": "{{count}} удалено",
+      "removed_many": "{{count}} удалено",
+      "removed_other": "{{count}} удалено",
+      "updated_one": "{{count}} обновлён",
+      "updated_few": "{{count}} обновлено",
+      "updated_many": "{{count}} обновлено",
+      "updated_other": "{{count}} обновлено",
+      "changed": "Модпак изменился.",
+      "andMore": "и ещё {{count}}",
+      "line": "Модпак обновлён: {{summary}}",
+      "addedList": "Добавлено",
+      "removedList": "Удалено",
+      "updatedList": "Обновлено"
+    }
+  },
+  "loading": {
+    "skin": "Загружаем ваш скин…",
+    "skins": "Готовим студию скинов…",
+    "instances": "Загружаем ваши сборки…",
+    "settings": "Загружаем настройки…",
+    "instance": "Загружаем настройки сборки…",
+    "slow": "Это дольше обычного.",
+    "goHome": "На главную"
+  },
+  "skins": {
+    "tab": {
+      "create": "Создать",
+      "paint": "Рисовать",
+      "catalog": "Каталог"
+    },
+    "create": {
+      "categories": "Категории",
+      "category": {
+        "looks": "Образы",
+        "body": "Тело",
+        "face": "Лицо",
+        "hair": "Волосы",
+        "tops": "Верх",
+        "bottoms": "Низ",
+        "shoes": "Обувь",
+        "hats": "Головные уборы",
+        "accessories": "Аксессуары"
+      },
+      "slot": {
+        "eyes": "Глаза",
+        "brows": "Брови",
+        "mouth": "Рот",
+        "face_detail": "Детали лица",
+        "beard": "Борода",
+        "glasses": "Очки",
+        "neck": "Шея",
+        "back": "Спина",
+        "hands": "Руки",
+        "belt": "Пояс"
+      },
+      "count_one": "{{count}} вариант",
+      "count_few": "{{count}} варианта",
+      "count_many": "{{count}} вариантов",
+      "count_other": "{{count}} варианта",
+      "expression": "Выражение лица",
+      "surprise": "Удиви меня",
+      "surpriseNote": "Случайный наряд. Цвет кожи останется, а «Отменить» вернёт то, что было.",
+      "on": "Надето",
+      "empty": "Здесь пока пусто. Новые детали появляются с обновлениями каталога.",
+      "colours": "Цвета: {{name}}",
+      "noColours": "У {{name}} свои цвета.",
+      "pick": "Наденьте деталь или выберите надетую, чтобы изменить её цвета.",
+      "quickColour": "{{area}}: {{value}}",
+      "toColours": "Цвета",
+      "takeOff": "Снять",
+      "takeOffNamed": "Снять {{name}}",
+      "bake": "Сделать частью скина",
+      "bakeTitle": "Сделать все детали частью скина?",
+      "bakeBody": "Детали станут вашим рисунком в точности как сейчас. В «Рисовать» их можно закрасить, но менять их цвета здесь уже не получится. «Отменить» вернёт их.",
+      "lookTitle": "Надеть {{name}}?",
+      "lookBody": "Он заменит надетые детали. Ваш рисунок останется.",
+      "lookConfirm": "Надеть",
+      "wearing": "Надето",
+      "wearingNone": "Ничего не надето",
+      "unavailable": "Деталь больше недоступна",
+      "unavailableNote": "Этой детали больше нет в каталоге Perland. Она останется в списке, но пропадёт из готового скина при следующем изменении.",
+      "paintingCovers": "Ваш рисунок закрывает эту деталь. Соберите новый скин из деталей, чтобы начать с чистого листа.",
+      "paintingCoversAction": "Собрать из деталей",
+      "trying": "Примерка",
+      "tryHint": "Ещё не надето. Нажмите, чтобы надеть.",
+      "loading": "Загружаем детали…",
+      "pieceLoading": "Загрузка…",
+      "pieceOffline": "Деталь",
+      "pieceOfflineNote": "Каталог Perland недоступен, поэтому название детали неизвестно. Она остаётся надетой.",
+      "armsNeedCatalog": "Чтобы сменить руки, нужен каталог Perland — он перерисует детали под другие руки. Попробуйте, когда будете в сети."
+    },
+    "catalog": {
+      "search": "Поиск образов",
+      "searchPlaceholder": "Поиск образов…",
+      "tags": "Теги",
+      "all": "Все",
+      "looks": "Образы",
+      "none": "Таких образов не найдено.",
+      "by": "От Perland",
+      "byTag": "От Perland · {{tag}}",
+      "pieces": "Детали",
+      "figure": "{{name}} на фигуре. Тяните вокруг, чтобы повернуть.",
+      "add": "Добавить в гардероб",
+      "adding": "Добавление…",
+      "addNote": "Все детали и цвета можно будет менять",
+      "loading": "Загружаем каталог…",
+      "unavailable": "Каталог скинов Perland сейчас недоступен. Попробуйте, когда будете в сети.",
+      "cached": "Показан сохранённый каталог",
+      "tooNew": "Обновите лаунчер, чтобы увидеть новейшие детали.",
+      "count_one": "{{count}} образ",
+      "count_few": "{{count}} образа",
+      "count_many": "{{count}} образов",
+      "count_other": "{{count}} образа",
+      "sort": "Порядок",
+      "sortFeatured": "Избранные",
+      "sortName": "От А до Я",
+      "arms": "Руки",
+      "armsClassic": "Классические",
+      "armsSlim": "Тонкие",
+      "random": "Случайный образ",
+      "shelves": "Образы по тегам",
+      "seeAll": "Все",
+      "seeAllTag": "Все образы: {{tag}}",
+      "shelfBack": "Предыдущие образы: {{tag}}",
+      "shelfForward": "Ещё образы: {{tag}}",
+      "allLooks": "Все образы",
+      "showMore": "Показать ещё образы",
+      "clear": "Сбросить поиск и фильтры",
+      "empty": "Образов пока нет. Новые появляются с обновлениями каталога.",
+      "back": "К образам",
+      "previous": "Предыдущий образ",
+      "next": "Следующий образ",
+      "position": "{{n}} из {{count}}",
+      "wears": "Что надето",
+      "base": "Тело и лицо",
+      "colours": "Цвета: {{names}}",
+      "slot": {
+        "body": "Тело",
+        "eyes": "Глаза",
+        "brows": "Брови",
+        "mouth": "Рот",
+        "face_detail": "Деталь лица",
+        "beard": "Борода",
+        "bottom": "Низ",
+        "shoes": "Обувь",
+        "top": "Верх",
+        "belt": "Пояс",
+        "hands": "Руки",
+        "neck": "Шея",
+        "back": "Спина",
+        "hair": "Волосы",
+        "glasses": "Очки",
+        "hat": "Головной убор"
+      },
+      "customize": "Настроить",
+      "have": "В вашем гардеробе"
+    },
+    "title": "Скины",
+    "hotbar": "Инструменты",
+    "tools": "Инструмент",
+    "tool": {
+      "pencil": "Карандаш",
+      "eraser": "Ластик",
+      "fill": "Заливка",
+      "picker": "Пипетка",
+      "shade": "Тень",
+      "noise": "Шум"
+    },
+    "mirror": "Зеркало",
+    "undo": "Отменить",
+    "redo": "Повторить",
+    "wardrobe": "Гардероб",
+    "wardrobeOf": "Гардероб {{name}}",
+    "switchAccount": "Показать гардероб",
+    "new": "Новый",
+    "import": "Импорт",
+    "newStarter": "Перландец",
+    "newBlank": "Пустая фигура",
+    "newFromAccount": "Мой текущий скин",
+    "newPieces": "Собрать из деталей",
+    "piecesName": "Мой персонаж",
+    "hexOf": "HEX-цвет для {{name}}",
+    "moreColoursOf": "Другие цвета для {{name}}",
+    "starterName": "Перландец",
+    "blankName": "Новый скин",
+    "currentName": "Скин {{name}}",
+    "copyName": "{{name}} (копия)",
+    "empty": "Гардероб пуст. Начните новый скин или импортируйте PNG.",
+    "emptyDefault": "На вашем аккаунте стандартный скин Minecraft. Начните новый скин или импортируйте PNG.",
+    "wearing": "Надет",
+    "model": {
+      "classic": "Классические руки",
+      "slim": "Тонкие руки"
+    },
+    "moreFor": "Ещё для {{name}}",
+    "rename": "Переименовать…",
+    "duplicate": "Дублировать",
+    "moveUp": "Выше",
+    "moveDown": "Ниже",
+    "moved": "{{name}} теперь на месте {{position}} из {{count}}",
+    "reorderHint": "Перетащите скин или нажмите Alt и стрелки, чтобы переместить его.",
+    "export": "Экспорт PNG…",
+    "delete": "Удалить…",
+    "renameTitle": "Переименовать скин",
+    "renameSave": "Сохранить",
+    "name": "Название",
+    "deleteTitle": "Удалить {{name}}?",
+    "deleteBody": "Он будет удалён с этого компьютера. Скин, который вы носите в Minecraft, останется на аккаунте.",
+    "deleteConfirm": "Удалить",
+    "parts": "Части",
+    "opacity": "Непрозрачность",
+    "opacityValue": "{{value}}%",
+    "layerEverywhere": "{{layer}} на всех частях",
+    "layer": {
+      "base": "Основной слой",
+      "outer": "Внешний слой"
+    },
+    "part": {
+      "head": "Голова",
+      "body": "Туловище",
+      "rightArm": "Правая рука",
+      "leftArm": "Левая рука",
+      "rightLeg": "Правая нога",
+      "leftLeg": "Левая нога"
+    },
+    "poseLabel": "Поза",
+    "toSlim": "Тонкие руки",
+    "toClassic": "Классические руки",
+    "animation": "Анимация",
+    "animationHint": "Выключите, чтобы фигура стояла ровно и неподвижно, ничего не перекрывая, — так удобнее рисовать.",
+    "pose": {
+      "still": "Стоит",
+      "walk": "Идёт",
+      "run": "Бежит",
+      "crouch": "Крадётся",
+      "sit": "Сидит",
+      "wave": "Машет",
+      "boat": "В лодке",
+      "horse": "На лошади"
+    },
+    "paintOn": "Рисовать на",
+    "zoomIn": "Приблизить",
+    "zoomOut": "Отдалить",
+    "resetView": "Сбросить вид",
+    "stageLabel": "Ваша фигура в 3D. Тяните по ней, чтобы рисовать, вокруг неё — чтобы повернуть, колесо — масштаб, Shift и перетаскивание — сдвинуть.",
+    "stageHint": "Тяните по фигуре, чтобы рисовать, вокруг неё (или правой кнопкой) — чтобы повернуть. Колесо — масштаб, Shift и перетаскивание — сдвиг.",
+    "stageHintTurn": "Тяните фигуру (или правой кнопкой), чтобы повернуть. Колесо — масштаб, Shift и перетаскивание — сдвиг.",
+    "piecesOnTop": "Сверху надеты детали. Снимите их или сделайте частью скина, чтобы рисовать поверх.",
+    "stageLabelTurn": "Ваша фигура в 3D. Тяните, чтобы повернуть, колесо — масштаб, Shift и перетаскивание — сдвинуть.",
+    "wear": "Надеть этот скин",
+    "wearingNow": "Надеваем…",
+    "worn": "Теперь на вас {{name}}",
+    "wornBody": "Minecraft покажет его, когда вы в следующий раз зайдёте в мир.",
+    "offlineNote": "Офлайн-аккаунты не могут менять скин в Minecraft. Но его можно редактировать и экспортировать в PNG.",
+    "noAccountNote": "Войдите через Microsoft, чтобы носить скин в Minecraft. Но его можно редактировать и экспортировать в PNG.",
+    "noCurrent": "На этом аккаунте пока нет своего скина.",
+    "texture": "Текстура",
+    "textureLabel": "Плоская текстура скина. Тяните по ней, чтобы рисовать.",
+    "colours": "Цвета",
+    "hex": "HEX-цвет",
+    "moreColours": "Другие цвета…",
+    "recent": "Недавние",
+    "recentColour": "Недавний цвет {{value}}",
+    "presetColour": "Цвет {{value}}",
+    "saved": "Сохранено",
+    "saving": "Сохранение…",
+    "pngFilter": "PNG скина",
+    "exported": "{{name}} экспортирован",
+    "history": {
+      "title": "История",
+      "close": "Закрыть историю",
+      "list": "Прежние версии",
+      "about": "Версия сохраняется, когда вы начинаете редактировать, уходите из изменённого скина, надеваете или экспортируете его.",
+      "empty": "Прежних версий пока нет. Первая сохранится, как только вы измените скин.",
+      "now": "Сейчас",
+      "today": "Сегодня, {{time}}",
+      "yesterday": "Вчера, {{time}}",
+      "onDay": "{{date}}, {{time}}",
+      "reason": {
+        "edited": "Изменён",
+        "worn": "Надет",
+        "exported": "Экспортирован",
+        "restored": "Восстановлен"
+      },
+      "previewing": "Версия от {{when}}",
+      "previewNote": "Посмотрите её. Рисовать нельзя, пока вы не вернётесь.",
+      "back": "Вернуться к текущей",
+      "copy": "Сделать копию",
+      "restore": "Восстановить эту версию",
+      "restoreShort": "Восстановить",
+      "restored": "Версия восстановлена",
+      "restoredBody": "Скин вернулся к состоянию {{when}}. «Отменить» вернёт как было.",
+      "copyName": "{{name}} ({{when}})",
+      "clear": "Очистить историю",
+      "clearTitle": "Очистить историю {{name}}?",
+      "clearBody": "Все прежние версии этого скина будут удалены. Сам скин останется как сейчас. Отменить это нельзя.",
+      "clearConfirm": "Очистить историю",
+      "plainTitle": "Восстановить как обычный нарисованный скин?",
+      "plainBody": "На этом скине надеты детали из каталога. Версия станет обычным нарисованным скином: детали будут нарисованы прямо на нём, и менять их в «Создать» уже не получится. «Отменить» вернёт как было.",
+      "plainConfirm": "Восстановить",
+      "plainNote": "Восстановление версии превратит скин в обычный нарисованный, без деталей."
+    }
+  },
+  "errors": {
+    "team_server_too_big": {
+      "message": "В тарифе вашей команды нет места для сервера такого размера."
+    },
+    "server_name_taken": {
+      "message": "У вашей команды уже есть сервер с таким названием."
+    },
+    "invalid_team_server": {
+      "message": "Не удалось создать сервер с такими настройками."
+    },
+    "offline_name_invalid": {
+      "message": "Ник должен состоять из 3–16 латинских букв, цифр или подчёркиваний."
+    },
+    "accounts_damaged": {
+      "message": "Файл аккаунтов повреждён.",
+      "fix": "Удалите accounts.json из папки данных и добавьте аккаунты заново."
+    },
+    "offline_locked": {
+      "message": "Офлайн-аккаунты доступны только в версиях для разработчиков.",
+      "fix": "Войдите через Microsoft, чтобы играть."
+    },
+    "microsoft_awaiting_approval": {
+      "message": "Minecraft ещё не одобрил Perland Launcher, поэтому вход отклонён. С вашим аккаунтом Microsoft всё в порядке: играть можно будет сразу после одобрения."
+    },
+    "microsoft_not_configured": {
+      "message": "В этой версии вход через Microsoft не настроен."
+    },
+    "microsoft_sign_in_again": {
+      "message": "Войдите через Microsoft ещё раз, чтобы продолжить играть.",
+      "fix": "Войти"
+    },
+    "minecraft_not_owned": {
+      "message": "На этом аккаунте Microsoft нет Minecraft: Java Edition.",
+      "fix": "Войдите с аккаунта, на котором она куплена, или купите её на minecraft.net."
+    },
+    "minecraft_no_profile": {
+      "message": "На этом аккаунте есть Minecraft, но ник ещё не выбран.",
+      "fix": "Выберите его на minecraft.net и войдите снова."
+    },
+    "xbox_no_profile": {
+      "message": "У этого аккаунта Microsoft пока нет профиля Xbox.",
+      "fix": "Войдите один раз на xbox.com, чтобы создать его, и попробуйте снова."
+    },
+    "xbox_region_blocked": {
+      "message": "Xbox Live недоступен в вашей стране, поэтому с этого аккаунта войти нельзя."
+    },
+    "xbox_age_verification": {
+      "message": "Этому аккаунту нужно подтвердить возраст на xbox.com, прежде чем входить."
+    },
+    "xbox_child_account": {
+      "message": "Это детский аккаунт. Сначала взрослый должен добавить его в семью Microsoft."
+    },
+    "microsoft_rate_limited": {
+      "message": "У Microsoft сейчас слишком много входов. Попробуйте через минуту."
+    },
+    "no_account": {
+      "message": "Добавьте аккаунт, прежде чем играть.",
+      "fix": "Откройте «Аккаунты» и добавьте его."
+    },
+    "disk_io": {
+      "message": "Не удалось прочитать или записать файл лаунчера.",
+      "fix": "Проверьте, что на диске есть место и папка лаунчера не только для чтения."
+    },
+    "disk_write_failed": {
+      "message": "Не удалось сохранить файл лаунчера.",
+      "fix": "Проверьте, что на диске есть место и папка лаунчера не только для чтения."
+    },
+    "download_no_url": {
+      "message": "У этого файла нет адреса для загрузки.",
+      "fix": "Попробуйте позже."
+    },
+    "download_corrupt": {
+      "message": "{{file}} повредился при загрузке.",
+      "fix": "Попробуйте снова. Если повторяется, возможно, файл на сервере битый."
+    },
+    "host_unreachable": {
+      "message": "Не удалось подключиться к {{host}}.",
+      "fix": "Проверьте подключение к интернету."
+    },
+    "download_restarted": {
+      "message": "Загрузку пришлось начать заново.",
+      "fix": "Попробуйте снова."
+    },
+    "host_trouble": {
+      "message": "У {{host}} сейчас проблемы.",
+      "fix": "Попробуйте через несколько минут."
+    },
+    "download_rejected": {
+      "message": "{{host}} отказал в загрузке.",
+      "fix": "Попробуйте позже."
+    },
+    "connection_dropped": {
+      "message": "Соединение прервалось во время загрузки.",
+      "fix": "Проверьте подключение к интернету и попробуйте снова."
+    },
+    "http_client_failed": {
+      "message": "Лаунчер не смог установить сетевое соединение.",
+      "fix": "Перезапустите лаунчер."
+    },
+    "offline": {
+      "message": "Похоже, вы не в сети, а это ещё ни разу не скачивалось.",
+      "fix": "Подключитесь к интернету и попробуйте снова."
+    },
+    "unsafe_game_data": {
+      "message": "В списке файлов Minecraft есть что-то небезопасное, поэтому он пропущен.",
+      "fix": "Попробуйте позже."
+    },
+    "library_unverifiable": {
+      "message": "Не удалось проверить подлинность скачанного файла.",
+      "fix": "Попробуйте позже."
+    },
+    "no_client_download": {
+      "message": "Для Minecraft {{version}} нет загрузки игры.",
+      "fix": "Выберите другую версию."
+    },
+    "minecraft_version_not_found": {
+      "message": "Minecraft {{version}} не существует.",
+      "fix": "Выберите версию из списка."
+    },
+    "mojang_mismatch": {
+      "message": "Mojang прислал не ту версию, которую запросили.",
+      "fix": "Попробуйте позже."
+    },
+    "no_asset_index": {
+      "message": "У {{version}} нет списка ресурсов игры.",
+      "fix": "Выберите другую версию."
+    },
+    "natives_extract_failed": {
+      "message": "Не удалось распаковать нативные библиотеки Minecraft.",
+      "fix": "Закройте запущенный Minecraft и попробуйте снова."
+    },
+    "version_in_use": {
+      "message": "Уже запущена другая копия этой версии Minecraft.",
+      "fix": "Закройте её и попробуйте снова."
+    },
+    "archive_invalid": {
+      "message": "{{file}} — неправильный архив.",
+      "fix": "Нажмите «Играть» ещё раз, чтобы скачать его заново."
+    },
+    "instance_not_found": {
+      "message": "Этой сборки больше нет."
+    },
+    "instance_damaged": {
+      "message": "Файл настроек «{{id}}» повреждён.",
+      "fix": "Удалите сборку и создайте её заново."
+    },
+    "instance_id_invalid": {
+      "message": "Эта сборка не найдена."
+    },
+    "instance_busy": {
+      "message": "Остановите игру, прежде чем менять эту сборку."
+    },
+    "already_running": {
+      "message": "Эта сборка уже запущена."
+    },
+    "name_invalid": {
+      "message": "Название должно быть длиной от 1 до 64 символов."
+    },
+    "memory_out_of_range": {
+      "message": "Памяти должно быть от {{min}} до {{max}} МБ."
+    },
+    "java_unavailable": {
+      "message": "Для этого компьютера нет официальной Java ({{component}}).",
+      "fix": "Выберите установленную Java в настройках сборки."
+    },
+    "java_start_failed": {
+      "message": "Не удалось запустить Java.",
+      "fix": "Верните автоматический выбор Java в настройках сборки."
+    },
+    "java_path_missing": {
+      "message": "Выбранная Java не найдена.",
+      "fix": "Выберите Java снова в настройках сборки или верните автоматический выбор."
+    },
+    "java_test_failed": {
+      "message": "Похоже, это не рабочая Java.",
+      "fix": "Выберите программу java в папке bin установленной Java."
+    },
+    "jvm_args_unclosed_quote": {
+      "message": "В аргументах Java не закрыта кавычка.",
+      "fix": "Добавьте закрывающую кавычку или уберите открывающую."
+    },
+    "jvm_arg_not_option": {
+      "message": "«{{arg}}» — не параметр Java. Каждый аргумент начинается с дефиса.",
+      "fix": "Уберите его или добавьте недостающий дефис."
+    },
+    "jvm_arg_not_allowed": {
+      "message": "«{{arg}}» здесь использовать нельзя. Путь к классам, главный класс и способ запуска Java задаёт лаунчер.",
+      "fix": "Уберите его из аргументов Java."
+    },
+    "jvm_args_memory": {
+      "message": "Память задаётся ползунком, а не в аргументах Java.",
+      "fix": "Уберите его и передвиньте ползунок памяти."
+    },
+    "jvm_args_too_long": {
+      "message": "Аргументы Java слишком длинные (больше {{max}} символов).",
+      "fix": "Уберите ненужные аргументы."
+    },
+    "no_game_arguments": {
+      "message": "В {{version}} не указано, как запускать игру.",
+      "fix": "Выберите другую версию."
+    },
+    "game_files_missing": {
+      "message": "Не хватает файлов игры: {{count}}.",
+      "fix": "Нажмите «Играть» ещё раз, чтобы починить сборку."
+    },
+    "crash_out_of_memory": {
+      "message": "Minecraft не хватило памяти.",
+      "fix": "Дайте ему больше памяти и нажмите «Играть» снова."
+    },
+    "crash_graphics_driver": {
+      "message": "Игра вылетела из-за драйвера видеокарты.",
+      "fix": "Обновите драйвер видеокарты, перезагрузите компьютер и нажмите «Играть» снова."
+    },
+    "crash_java_too_old": {
+      "message": "Этой игре нужна Java {{required}} или новее.",
+      "fix": "Переключитесь на более новую Java и нажмите «Играть» снова."
+    },
+    "crash_java_too_new": {
+      "message": "Этой версии Minecraft нужна более старая Java.",
+      "fix": "Используйте рекомендуемую Java и нажмите «Играть» снова."
+    },
+    "crash_mod_missing_dependency": {
+      "message": "{{mod}} нужен {{missing}}, а он не установлен.",
+      "fix": "Добавьте его и нажмите «Играть» снова."
+    },
+    "crash_mods_clash": {
+      "message": "{{mod}} и {{other}} не работают вместе.",
+      "fix": "Выключите один из них и нажмите «Играть» снова."
+    },
+    "crash_mod_wrong_version": {
+      "message": "{{mod}} сделан для другой версии Minecraft.",
+      "fix": "Выключите его или скачайте версию для этой игры."
+    },
+    "crash_mod_failed": {
+      "message": "{{mod}} сломался во время загрузки игры.",
+      "fix": "Выключите его и нажмите «Играть» снова."
+    },
+    "crash_mod_file_damaged": {
+      "message": "Файл {{mod}} повреждён.",
+      "fix": "Выключите его и скачайте заново."
+    },
+    "crash_game_files_damaged": {
+      "message": "Некоторые файлы игры повреждены.",
+      "fix": "Почините их и играйте снова."
+    },
+    "version_invalid": {
+      "message": "«{{value}}» — неправильная версия.",
+      "fix": "Выберите версию из списка."
+    },
+    "loader_unsupported": {
+      "message": "{{loader}} не поддерживается.",
+      "fix": "Выберите другой загрузчик."
+    },
+    "loader_version_not_found": {
+      "message": "{{loader}} {{loader_version}} нет для Minecraft {{version}}.",
+      "fix": "Выберите версию загрузчика из списка."
+    },
+    "loader_installer_invalid": {
+      "message": "Не удалось прочитать установщик загрузчика модов.",
+      "fix": "Попробуйте снова. Если повторяется, выберите другую версию загрузчика."
+    },
+    "loader_too_old": {
+      "message": "Эта версия загрузчика слишком старая для лаунчера.",
+      "fix": "Выберите более новую версию Minecraft или другой загрузчик."
+    },
+    "loader_processor_failed": {
+      "message": "Не удалось настроить загрузчик модов.",
+      "fix": "Попробуйте снова. Если повторяется, скопируйте подробности и попросите помощи."
+    },
+    "loader_output_corrupt": {
+      "message": "Файл, собранный загрузчиком модов, получился повреждённым.",
+      "fix": "Попробуйте снова."
+    },
+    "meta_cache_missing": {
+      "message": "Сохранённый список загрузок пропал.",
+      "fix": "Подключитесь к интернету и попробуйте снова."
+    },
+    "meta_not_found": {
+      "message": "Список версий не найден на сервере.",
+      "fix": "Проверьте, что эта версия существует."
+    },
+    "meta_checksum": {
+      "message": "Скачанный список версий повреждён.",
+      "fix": "Попробуйте через минуту."
+    },
+    "meta_unexpected": {
+      "message": "Сервер прислал данные, которые лаунчер не понимает.",
+      "fix": "Попробуйте позже."
+    },
+    "settings_damaged": {
+      "message": "Не удалось прочитать настройки лаунчера, поэтому используются стандартные.",
+      "fix": "Задайте свои настройки заново в «Настройках»."
+    },
+    "log_write_stopped": {
+      "message": "Журнал игры перестал сохраняться на диск.",
+      "fix": "Проверьте свободное место на диске. Игра продолжает работать."
+    },
+    "diagnostics_path_invalid": {
+      "message": "Диагностика сохраняется в файл .zip.",
+      "fix": "Выберите имя файла, которое заканчивается на .zip."
+    },
+    "share_path_invalid": {
+      "message": "Сборки для обмена сохраняются в файл .mrpack.",
+      "fix": "Выберите имя файла, которое заканчивается на .mrpack."
+    },
+    "free_server_mods_not_on_modrinth": {
+      "message": "Бесплатные серверы запускают только моды с Modrinth."
+    },
+    "share_too_large": {
+      "message": "Слишком много для одного файла.",
+      "fix": "Уберите миры или большие файлы."
+    },
+    "skin_invalid": {
+      "message": "Этот файл — не скин Minecraft.",
+      "fix": "Выберите PNG скина размером 64 × 64 или 64 × 32 пикселя."
+    },
+    "skin_not_found": {
+      "message": "Этого скина больше нет в вашем гардеробе."
+    },
+    "skin_rejected": {
+      "message": "Minecraft не принял этот скин.",
+      "fix": "Попробуйте через минуту. Если повторяется, экспортируйте PNG и проверьте, что он 64 × 64."
+    },
+    "skin_offline_account": {
+      "message": "Офлайн-аккаунты не могут менять скин в Minecraft.",
+      "fix": "Экспортируйте PNG или переключитесь на аккаунт Microsoft, чтобы носить его."
+    },
+    "skin_version_not_found": {
+      "message": "Эта версия скина больше не хранится."
+    },
+    "skin_catalog_unavailable": {
+      "message": "Не удалось подключиться к каталогу скинов Perland. Проверьте соединение и попробуйте снова."
+    },
+    "mod_not_jar": {
+      "message": "Как моды можно добавлять только файлы .jar."
+    },
+    "mod_exists": {
+      "message": "{{file}} уже есть в этой сборке."
+    },
+    "mod_not_found": {
+      "message": "{{file}} больше нет в этой сборке."
+    },
+    "mod_name_invalid": {
+      "message": "Это не имя файла мода."
+    },
+    "mod_managed": {
+      "message": "{{file}} входит в модпак, поэтому включён он или нет, решает модпак.",
+      "fix": "Выключать и удалять можно то, что вы добавили сами."
+    },
+    "pack_invalid": {
+      "message": "Файл модпака {{file}} повреждён или это не модпак.",
+      "fix": "Проверьте ссылку или спросите автора модпака."
+    },
+    "mrpack_corrupt": {
+      "message": "Этот файл .mrpack повреждён ({{file}}).",
+      "message_archive": "Этот файл .mrpack повреждён.",
+      "fix": "Скачайте модпак заново."
+    },
+    "pack_unsupported": {
+      "message": "Модпак использует то, что лаунчер пока не умеет: {{what}}.",
+      "fix": "Спросите автора модпака или попробуйте другой."
+    },
+    "pack_unsafe_path": {
+      "message": "Модпак пытался записать файлы за пределами своей папки ({{path}}).",
+      "fix": "Не используйте этот модпак и сообщите его автору."
+    },
+    "pack_not_found": {
+      "message": "Модпак не найден.",
+      "fix": "Проверьте ссылку и попробуйте снова."
+    },
+    "pack_link_invalid": {
+      "message": "Это не похоже на ссылку на модпак.",
+      "fix": "Ссылки на модпаки начинаются с https:// и обычно заканчиваются на pack.toml."
+    },
+    "no_pack": {
+      "message": "Эта сборка сделана не из модпака."
+    },
+    "not_enough_space": {
+      "message": "Не хватает места: нужно {{needed_mb}} МБ, свободно {{free_mb}} МБ.",
+      "fix": "Освободите место и попробуйте снова."
+    },
+    "instance_locked": {
+      "message": "Эту сборку использует другое окно Perland Launcher.",
+      "fix": "Закройте другое окно или дождитесь, пока оно закончит."
+    },
+    "instance_folder_in_use": {
+      "message": "Папку этой сборки использует другая программа.",
+      "fix": "Закройте окна и программы, которые используют папку, и попробуйте снова."
+    },
+    "restore_point_gone": {
+      "message": "Возвращаться не к чему."
+    },
+    "restore_failed": {
+      "message": "Не удалось вернуть как было.",
+      "fix": "Закройте окна, в которых открыта папка сборки, и попробуйте снова."
+    },
+    "art_file_invalid": {
+      "message": "Этот файл нельзя использовать как картинку сборки.",
+      "fix": "Выберите изображение PNG, JPEG или WebP."
+    },
+    "banner_focus_invalid": {
+      "message": "Эта точка за пределами картинки."
+    },
+    "banner_zoom_invalid": {
+      "message": "Такой масштаб недопустим."
+    },
+    "banner_aspect_invalid": {
+      "message": "Такая форма фона недопустима."
+    },
+    "window_size_invalid": {
+      "message": "Окно должно быть не меньше {{minWidth}} × {{minHeight}} и не больше {{max}} по каждой стороне."
+    },
+    "import_not_instance": {
+      "message": "Эта папка не похожа на сборку Minecraft.",
+      "fix": "Выберите саму папку сборки — ту, где лежат mods, saves или config."
+    },
+    "import_inside_launcher": {
+      "message": "Эта папка принадлежит самому Perland Launcher.",
+      "fix": "Выберите папку из другого лаунчера."
+    },
+    "import_busy": {
+      "message": "Ещё идёт другой импорт.",
+      "fix": "Дождитесь его окончания или отмените."
+    },
+    "import_cancelled": {
+      "message": "Импорт отменён."
+    },
+    "manual_downloads_needed": {
+      "message": "Файлов, которые нужно скачать вручную: {{count}}.",
+      "fix": "Скачайте их с CurseForge и попробуйте снова."
+    },
+    "update_check_failed": {
+      "message": "Не удалось проверить обновления.",
+      "fix": "Можно играть в версию, которая у вас есть."
+    },
+    "pack_path_is_folder": {
+      "message": "Модпак хочет положить файл туда, где у вас папка ({{path}}).",
+      "fix": "Переместите или переименуйте эту папку и попробуйте снова."
+    },
+    "sync_cancelled": {
+      "message": "Обновление отменено."
+    },
+    "update_download_failed": {
+      "message": "Не удалось скачать обновление. У вас остаётся {{version}}.",
+      "fix": "Попробуйте обновиться позже."
+    },
+    "invite_link_invalid": {
+      "message": "Это не ссылка-приглашение Perland.",
+      "fix": "Ссылки-приглашения выглядят как https://play.perland.online/ и длинный код."
+    },
+    "invite_pack_link": {
+      "message": "Это ссылка на модпак сервера, а не ссылка-приглашение.",
+      "fix": "На странице приглашения сервера выберите «Открыть в Perland Launcher» или скопируйте адрес страницы."
+    },
+    "invite_server_address": {
+      "message": "Это адрес сервера, а не ссылка-приглашение.",
+      "fix": "Вставьте ссылку-приглашение — адрес страницы, откуда вы её получили."
+    },
+    "invite_gone": {
+      "message": "Эта ссылка-приглашение больше не работает. Попросите у владельца новую.",
+      "fix": "Использовать новую ссылку."
+    },
+    "invite_unsupported": {
+      "message": "На этот сервер пока нельзя зайти из лаунчера. Заходите по адресу {{address}}."
+    },
+    "invite_site_unreachable": {
+      "message": "Не удалось открыть сайт сервера в Perland по адресу {{host}}.",
+      "fix": "Проверьте ссылку или попробуйте позже."
+    },
+    "invite_rate_limited": {
+      "message": "Слишком много запросов. Попробуйте через минуту."
+    },
+    "link_has_pack": {
+      "message": "Эта сборка уже получает моды из модпака.",
+      "fix": "Привяжите ванильную или импортированную сборку или зайдите на сервер как новая сборка."
+    },
+    "server_trust_needed": {
+      "message": "Подтвердите, что доверяете этому серверу, прежде чем ставить его модпак."
+    },
+    "server_pack_unavailable": {
+      "message": "Модпак сервера сейчас недоступен.",
+      "fix": "Попробуйте позже или сообщите владельцу сервера."
+    },
+    "server_pack_pending": {
+      "message": "Сервер ещё готовит модпак. Попробуйте через минуту."
+    },
+    "server_address_unknown": {
+      "message": "Не удалось получить адрес сервера, поэтому его нет в списке серверов игры."
+    },
+    "server_list_failed": {
+      "message": "Не удалось добавить сервер в список серверов игры.",
+      "fix": "Добавьте {{address}} в «Сетевой игре» вручную."
+    },
+    "server_list_closed": {
+      "message": "Список серверов ещё не открыт. Загляните позже."
+    },
+    "server_wake_failed": {
+      "message": "Не удалось разбудить сервер. Игра всё равно попробует зайти."
+    },
+    "world_continue_unsupported": {
+      "message": "Эта версия Minecraft не умеет сразу открывать мир.",
+      "fix": "Нажмите «Играть» и выберите мир в «Одиночной игре»."
+    },
+    "player_accounts_closed": {
+      "message": "Аккаунты Perland пока не открыты."
+    },
+    "sign_in_unavailable": {
+      "message": "Этот способ входа недоступен."
+    },
+    "sign_in_failed": {
+      "message": "Не удалось войти. Попробуйте снова."
+    },
+    "sign_in_timed_out": {
+      "message": "Вход занял слишком много времени. Попробуйте снова."
+    },
+    "sign_in_expired": {
+      "message": "Время на вход истекло. Попробуйте снова."
+    },
+    "sign_in_client_refused": {
+      "message": "Этот Perland не принимает вход из этого лаунчера."
+    },
+    "sign_in_incompatible": {
+      "message": "Этот Perland использует способ входа, который лаунчер пока не поддерживает.",
+      "fix": "Обновите лаунчер"
+    },
+    "sign_in_canceled": {
+      "message": "Вход отменён."
+    },
+    "launcher_update_required": {
+      "message": "Обновите Perland Launcher, чтобы зарегистрироваться.",
+      "fix": "Обновите Perland Launcher в «Настройках»."
+    },
+    "email_in_use": {
+      "message": "Эта почта уже привязана к другому аккаунту Perland.",
+      "fix": "Укажите другую почту или войдите в тот аккаунт."
+    },
+    "invalid_email": {
+      "message": "Проверьте адрес почты."
+    },
+    "invalid_code": {
+      "message": "Неверный код."
+    },
+    "too_many_codes": {
+      "message": "Подождите {{retryAfter}} с, прежде чем запрашивать новый код."
+    },
+    "email_unavailable": {
+      "message": "Не удалось отправить письмо. Попробуйте чуть позже."
+    },
+    "perland_signed_out": {
+      "message": "Вы вышли из Perland."
+    },
+    "account_disabled": {
+      "message": "Этот аккаунт Perland отключён.",
+      "fix": "Напишите в поддержку Perland."
+    },
+    "player_servers_closed": {
+      "message": "«Ваши серверы» сейчас недоступны."
+    },
+    "too_many_player_servers": {
+      "message": "У вас сохранено слишком много серверов. Сначала отпишитесь от некоторых."
+    },
+    "forget_unsupported": {
+      "message": "Этот Perland пока не умеет убирать серверы из списка. Попробуйте после его обновления."
+    },
+    "email_required": {
+      "message": "Для бесплатных серверов в аккаунте нужна подтверждённая почта."
+    },
+    "free_server_exists": {
+      "message": "У вас уже есть бесплатный сервер."
+    },
+    "too_many_free_servers": {
+      "message": "Пока нельзя создать ещё один сервер."
+    },
+    "free_servers_full": {
+      "message": "Бесплатные серверы сейчас заняты. Попробуйте позже."
+    },
+    "invalid_free_server": {
+      "message": "Проверьте название сервера: только латинские буквы, цифры, - и _, до 32 символов."
+    },
+    "modpack_unsupported": {
+      "message": "Этот модпак не может работать на бесплатном сервере."
+    },
+    "modpack_too_heavy": {
+      "message": "Этому модпаку нужно {{required}} ГБ, а у бесплатных серверов {{limit}} ГБ."
+    },
+    "free_server_over_disk": {
+      "message": "На сервере закончилось место, поэтому он остаётся выключенным."
+    },
+    "host_full": {
+      "message": "Perland сейчас переполнен. Попробуйте через несколько минут."
+    },
+    "free_servers_paused": {
+      "message": "Создание бесплатных серверов приостановлено. Попробуйте позже."
+    },
+    "free_server_blocked": {
+      "message": "Вы не можете создать бесплатный сервер."
+    },
+    "versions_unavailable": {
+      "message": "Perland сейчас не может проверить версии Minecraft. Попробуйте чуть позже."
+    },
+    "server_not_running": {
+      "message": "Сервер не запущен. Сначала запустите его."
+    },
+    "server_console_unavailable": {
+      "message": "Сервер сейчас не принимает команды. Попробуйте через минуту."
+    },
+    "too_many_commands": {
+      "message": "Слишком много команд сразу. Подождите несколько секунд и попробуйте снова."
+    },
+    "server_console_timeout": {
+      "message": "Сервер слишком долго не отвечал. Попробуйте снова."
+    },
+    "command_needs_confirmation": {
+      "message": "Эта команда останавливает сервер."
+    },
+    "team_quota_full": {
+      "message": "В вашем тарифе сейчас нет места, чтобы запустить ещё один сервер."
+    },
+    "plan_feature_locked": {
+      "message": "Ваш тариф этого не включает."
+    },
+    "settings_changed": {
+      "message": "Кто-то другой изменил настройки. Обновите их и попробуйте снова."
+    },
+    "version_change_needs_confirmation": {
+      "message": "Смену версии или ядра нужно подтвердить."
+    },
+    "data_loss_needs_confirmation": {
+      "message": "Это изменение может стереть части вашего мира. Подтвердите, что хотите продолжить."
+    },
+    "mojang_unavailable": {
+      "message": "Сервис аккаунтов Minecraft не отвечает. Попробуйте через минуту."
+    },
+    "too_many_streams": {
+      "message": "Открыто слишком много журналов. Закройте один и попробуйте снова."
+    },
+    "too_many_diagnoses": {
+      "message": "Уже идут две проверки. Дождитесь окончания одной."
+    },
+    "managed_by_source": {
+      "message": "Это задаёт модпак, поэтому здесь это не изменить."
+    },
+    "server_not_found": {
+      "message": "Сервер не найден."
+    },
+    "manage_forbidden": {
+      "message": "Ваша роль или тариф этого не позволяют."
+    },
+    "safety_backup_failed": {
+      "message": "Perland не смог сделать резервную копию перед изменением, поэтому ничего не изменилось. Попробуйте снова или измените это в Perland."
+    },
+    "apply_failed": {
+      "message": "Изменение сохранено, но сервер с ним не запустился. Нажмите «Запустить» ещё раз."
+    },
+    "compose_not_editable": {
+      "message": "Настройки этого сервера можно менять только в Perland."
+    },
+    "pack_draft_changed": {
+      "message": "Модпак сервера или ожидающие изменения тем временем поменялись.",
+      "fix": "Проверьте, что ожидает применения, и попробуйте снова."
+    },
+    "pack_draft_empty": {
+      "message": "Нет изменений, ожидающих отправки на сервер."
+    },
+    "pack_draft_review": {
+      "message": "Ваша команда требует проверки, прежде чем изменения попадут на сервер. Попросите участника команды одобрить их в Perland."
+    },
+    "pack_held": {
+      "message": "Модпак вашего сервера нужно проверить в Perland, прежде чем это изменение пройдёт."
+    },
+    "pack_busy": {
+      "message": "Ваш сервер уже принимает изменение.",
+      "fix": "Попробуйте через минуту."
+    },
+    "pack_not_deployed": {
+      "message": "Ваши изменения сохранены в модпаке сервера, но сервер их ещё не принял.",
+      "fix": "Снова выберите «Применить на сервере», чтобы отправить их."
+    },
+    "pack_mod_refused": {
+      "message": "Этот мод нельзя добавить в модпак сервера. Возможно, он не работает на его версии Minecraft или загрузчике."
+    },
+    "minecraft_link_closed": {
+      "message": "Привязка сейчас недоступна."
+    },
+    "launcher_update_failed": {
+      "message": "Не удалось проверить обновления лаунчера.",
+      "fix": "Можно продолжать играть. Лаунчер попробует снова при следующем запуске."
+    },
+    "launcher_update_invalid": {
+      "message": "Обновление лаунчера не прошло проверку безопасности, поэтому не установлено.",
+      "fix": "Попробуйте позже. Если повторяется, сообщите нам."
+    },
+    "launcher_update_busy": {
+      "message": "Дождитесь конца игр и установок, прежде чем перезапускать для обновления.",
+      "fix": "Обновление также установится, когда вы закроете лаунчер."
+    },
+    "internal": {
+      "message": "Что-то пошло не так.",
+      "fix": "Перезапустите лаунчер. Если повторяется, скопируйте подробности для поддержки."
+    },
+    "skins_open_failed": {
+      "message": "Студия скинов не открылась.",
+      "fix": "Попробуйте снова. Если повторяется, перезапустите лаунчер."
+    },
+    "screen_failed": {
+      "message": "На этом экране возникла проблема.",
+      "fix": "Вернитесь на главную и попробуйте снова. Если повторяется, перезапустите лаунчер."
+    },
+    "browse_rate_limited": {
+      "message": "Слишком много поисков. Попробуйте через {{seconds}} с."
+    },
+    "content_not_found": {
+      "message": "Проект не найден.",
+      "fix": "Возможно, его удалили."
+    },
+    "content_incompatible": {
+      "message": "У {{name}} нет версии для этой сборки.",
+      "fix": "Попробуйте другую сборку или новую."
+    },
+    "content_dependency_missing": {
+      "message": "Нужен {{name}}, а для этой сборки у него нет версии."
+    },
+    "content_conflict": {
+      "message": "Не работает вместе с {{name}}.",
+      "fix": "Сначала удалите {{name}}, если хотите этот."
+    },
+    "content_needs_loader": {
+      "message": "Нужен загрузчик модов.",
+      "fix": "Выберите сборку с Fabric, Quilt, Forge или NeoForge."
+    },
+    "content_already_installed": {
+      "message": "{{name}} уже есть в этой сборке."
+    },
+    "content_busy": {
+      "message": "Дождитесь, пока {{name}} обновится."
+    },
+    "content_installing": {
+      "message": "Дождитесь окончания загрузки."
+    },
+    "content_plan_expired": {
+      "message": "Слишком долго. Попробуйте установить снова."
+    },
+    "image_refused": {
+      "message": "Эту картинку нельзя показать."
+    },
+    "link_refused": {
+      "message": "Эту ссылку нельзя открыть."
+    }
+  },
+  "browse": {
+    "title": "Моды и другое",
+    "open": "Моды и другое",
+    "findMods": "Найти моды",
+    "browseModpacks": "Смотреть модпаки",
+    "kinds": {
+      "modpack": "Модпаки",
+      "mod": "Моды",
+      "resource_pack": "Пакеты ресурсов",
+      "shader": "Шейдеры"
+    },
+    "placeholders": {
+      "modpack": "Поиск модпаков",
+      "mod": "Поиск модов",
+      "resource_pack": "Поиск пакетов ресурсов",
+      "shader": "Поиск шейдеров"
+    },
+    "search": "Поиск",
+    "sort": "Сортировка",
+    "sorts": {
+      "relevance": "Лучшее совпадение",
+      "downloads": "Загрузки",
+      "follows": "Подписчики",
+      "newest": "Новые",
+      "updated": "Недавно обновлённые"
+    },
+    "minecraft": "Minecraft",
+    "anyVersion": "Любая версия",
+    "loader": "Загрузчик",
+    "anyLoader": "Любой загрузчик",
+    "categories": "Категории",
+    "moreCategories": "Ещё",
+    "fewerCategories": "Меньше",
+    "scope": "Добавление в {{name}} · {{game}}",
+    "dropScope": "Смотреть всё",
+    "needsLoader": {
+      "mod": "{{name}} пока не может запускать моды. Нужен загрузчик модов.",
+      "shader": "{{name}} пока не может запускать шейдеры. Нужен загрузчик модов."
+    },
+    "by": "от {{author}}",
+    "downloads_one": "{{shown}} загрузка",
+    "downloads_few": "{{shown}} загрузки",
+    "downloads_many": "{{shown}} загрузок",
+    "downloads_other": "{{shown}} загрузки",
+    "follows_one": "{{shown}} подписчик",
+    "follows_few": "{{shown}} подписчика",
+    "follows_many": "{{shown}} подписчиков",
+    "follows_other": "{{shown}} подписчика",
+    "installed": "Установлено",
+    "install": "Установить",
+    "loadMore": "Показать ещё",
+    "end": "Больше ничего нет",
+    "nothing": "По запросу «{{query}}» ничего не найдено",
+    "empty": "Здесь пока пусто",
+    "clearFilters": "Сбросить фильтры",
+    "offline": "Вы не в сети. Для обзора нужен интернет.",
+    "rateLimited": "Слишком много поисков. Повтор через {{seconds}} с",
+    "results_one": "{{shown}} результат",
+    "results_few": "{{shown}} результата",
+    "results_many": "{{shown}} результатов",
+    "results_other": "{{shown}} результата"
+  },
+  "project": {
+    "back": "К результатам",
+    "serverToo": "Нужен и на сервере",
+    "gallery": "Галерея",
+    "galleryImage": "Картинка {{n}} из {{total}}",
+    "links": "Ссылки",
+    "source": "Исходный код",
+    "issues": "Сообщить о проблеме",
+    "wiki": "Вики",
+    "license": "Лицензия: {{license}}",
+    "version": "Версия",
+    "noVersions": "Нет версии, подходящей для этой сборки.",
+    "installTo": "Установить в",
+    "newInstance": "Новая сборка",
+    "needsLoader": "Нужен загрузчик модов",
+    "noVersion": "Нет версии для этой сборки",
+    "install": "Установить",
+    "installing": "Добавление…",
+    "createInstance": "Создать сборку",
+    "creating": "Создание…",
+    "alreadyThere": "Уже есть в {{name}}"
+  },
+  "install": {
+    "titleExisting": "Добавить {{name}} в {{instance}}",
+    "titleNew": "Новая сборка: {{name}} · {{game}}",
+    "neededBy": "нужен для {{name}}",
+    "forShaders": "нужен для шейдеров",
+    "alreadyHave": "Уже есть: {{names}}",
+    "inPack": "{{name}} (из модпака)",
+    "total": "Всего {{size}}",
+    "confirm": "Установить",
+    "added": "{{name}} добавлен в {{instance}}",
+    "addedMore_one": "В {{instance}} добавлены {{name}} и ещё {{count}}",
+    "addedMore_few": "В {{instance}} добавлены {{name}} и ещё {{count}}",
+    "addedMore_many": "В {{instance}} добавлены {{name}} и ещё {{count}}",
+    "addedMore_other": "В {{instance}} добавлены {{name}} и ещё {{count}}",
+    "restart": "Перезапустите игру, чтобы им пользоваться.",
+    "turnOnResourcePack": "Включите его в «Настройки › Пакеты ресурсов».",
+    "turnOnShader": "Включите его в «Настройки › Настройки графики › Шейдеры».",
+    "open": "Открыть"
+  },
+  "categories": {
+    "adventure": "Приключения",
+    "cursed": "Проклятое",
+    "decoration": "Декор",
+    "economy": "Экономика",
+    "equipment": "Снаряжение",
+    "food": "Еда",
+    "game-mechanics": "Игровая механика",
+    "library": "Библиотека",
+    "magic": "Магия",
+    "management": "Управление",
+    "minigame": "Мини-игра",
+    "mobs": "Мобы",
+    "optimization": "Оптимизация",
+    "social": "Общение",
+    "storage": "Хранение",
+    "technology": "Техника",
+    "transportation": "Транспорт",
+    "utility": "Утилиты",
+    "worldgen": "Генерация мира",
+    "audio": "Звук",
+    "blocks": "Блоки",
+    "combat": "Бой",
+    "entities": "Сущности",
+    "environment": "Окружение",
+    "fonts": "Шрифты",
+    "gui": "Меню",
+    "items": "Предметы",
+    "realistic": "Реализм",
+    "simplistic": "Простые",
+    "themed": "Тематические",
+    "tweaks": "Мелкие правки",
+    "vanilla-like": "Как ванилла",
+    "atmosphere": "Атмосфера",
+    "bloom": "Свечение",
+    "cartoon": "Мультяшные",
+    "colored-lighting": "Цветное освещение",
+    "fantasy": "Фэнтези",
+    "foliage": "Листва",
+    "path-tracing": "Трассировка путей",
+    "reflections": "Отражения",
+    "shadows": "Тени",
+    "challenging": "Сложные",
+    "kitchen-sink": "Всё подряд",
+    "lightweight": "Лёгкие",
+    "multiplayer": "Сетевая игра",
+    "quests": "Квесты"
+  },
+  "time": {
+    "minutes": "{{count}} мин",
+    "hours": "{{count}} ч",
+    "days_one": "{{count}} день",
+    "days_few": "{{count}} дня",
+    "days_many": "{{count}} дней",
+    "days_other": "{{count}} дня",
+    "years_one": "{{count}} год",
+    "years_few": "{{count}} года",
+    "years_many": "{{count}} лет",
+    "years_other": "{{count}} года"
+  },
+  "medals": {
+    "screenTitle": "Медали и достижения",
+    "steps": "Уровни",
+    "tier1": "Медь",
+    "tier2": "Железо",
+    "tier3": "Золото",
+    "tier4": "Алмаз",
+    "locked": "Не получена",
+    "earned": "Получена",
+    "progress": "{{value}} из {{goal}}",
+    "next": "Дальше: {{tier}} за {{goal}}",
+    "top": "Высший уровень",
+    "time": {
+      "name": "Время в игре",
+      "goal": "Сыграйте {{goal}} на этом компьютере"
+    },
+    "regular": {
+      "name": "Завсегдатай сервера",
+      "goal": "Сыграйте {{goal}} на одном сервере Perland"
+    },
+    "achiever": {
+      "name": "Охотник за достижениями",
+      "goal_one": "Получите {{count}} достижение",
+      "goal_few": "Получите {{count}} разных достижения",
+      "goal_many": "Получите {{count}} разных достижений",
+      "goal_other": "Получите {{count}} разных достижения"
+    },
+    "traveler": {
+      "name": "Путешественник",
+      "goal_one": "Получите достижение на сервере Perland",
+      "goal_few": "Получите достижения на {{count}} серверах",
+      "goal_many": "Получите достижения на {{count}} серверах",
+      "goal_other": "Получите достижения на {{count}} сервера"
+    },
+    "diamonds": {
+      "name": "Алмазы!",
+      "goal": "Добудьте алмаз"
+    },
+    "nether": {
+      "name": "В Незер",
+      "goal": "Попадите в Незер"
+    },
+    "end": {
+      "name": "Конец",
+      "goal": "Попадите в Энд"
+    },
+    "elytra": {
+      "name": "Крылья",
+      "goal": "Найдите элитры"
+    },
+    "hero": {
+      "name": "Герой деревни",
+      "goal": "Спасите деревню от набега"
+    },
+    "dragon": {
+      "name": "Драконоборец",
+      "goal": "Победите Эндер-дракона"
+    },
+    "wither": {
+      "name": "Призыватель Иссушителя",
+      "goal": "Призовите Иссушителя"
+    },
+    "firstGame": {
+      "name": "Первая игра",
+      "goal": "Сыграйте впервые через лаунчер"
+    },
+    "theme": {
+      "name": "Мой стиль",
+      "goal": "Смените тему лаунчера"
+    },
+    "decorator": {
+      "name": "Декоратор",
+      "goal": "Поставьте сборке свою картинку"
+    },
+    "tailor": {
+      "name": "Портной",
+      "goal": "Сделайте скин в редакторе скинов"
+    },
+    "instanceTime": {
+      "name": "Верность сборке",
+      "goal": "Сыграйте {{goal}} в одной сборке"
+    },
+    "collector": {
+      "name": "Коллекционер",
+      "goal_one": "Заведите {{count}} сборку",
+      "goal_few": "Заведите {{count}} сборки",
+      "goal_many": "Заведите {{count}} сборок",
+      "goal_other": "Заведите {{count}} сборки"
+    },
+    "modpacks": {
+      "name": "Модпакер",
+      "goal_one": "Установите {{count}} модпак",
+      "goal_few": "Установите {{count}} модпака",
+      "goal_many": "Установите {{count}} модпаков",
+      "goal_other": "Установите {{count}} модпака"
+    },
+    "modder": {
+      "name": "Моддер",
+      "goal_one": "Установите {{count}} мод из «Обзора»",
+      "goal_few": "Установите {{count}} мода из «Обзора»",
+      "goal_many": "Установите {{count}} модов из «Обзора»",
+      "goal_other": "Установите {{count}} мода из «Обзора»"
+    },
+    "versions": {
+      "name": "Путешественник во времени",
+      "goal_one": "Сыграйте в {{count}} версию Minecraft",
+      "goal_few": "Сыграйте в {{count}} версии Minecraft",
+      "goal_many": "Сыграйте в {{count}} версий Minecraft",
+      "goal_other": "Сыграйте в {{count}} версии Minecraft"
+    },
+    "days": {
+      "name": "Постоянный игрок",
+      "goal_one": "Играйте {{count}} день",
+      "goal_few": "Играйте {{count}} разных дня",
+      "goal_many": "Играйте {{count}} разных дней",
+      "goal_other": "Играйте {{count}} разных дня"
+    },
+    "marathon": {
+      "name": "Марафон",
+      "goal": "Сыграйте {{goal}} без перерыва"
+    },
+    "doctor": {
+      "name": "Доктор",
+      "goal": "Исправьте вылет с помощью проверки вылетов"
+    },
+    "completionist": {
+      "name": "Перфекционист",
+      "goal": "Получите все остальные медали без аккаунта на высшем уровне"
+    },
+    "earnedTitle": "Полученные медали",
+    "lockedTitle": "Медали, которые можно получить",
+    "perlandHint": "Медали с пометкой «Аккаунт и сервер Perland» получаются на серверах, созданных в Perland, когда ваш аккаунт Perland привязан к аккаунту Minecraft (в профиле, в разделе «Аккаунты», нажмите «Привязать аккаунт Minecraft», скопируйте полученный код и введите /perland link КОД в чате сервера Perland).",
+    "perlandTag": "Аккаунт и сервер Perland",
+    "signIn": "Войти",
+    "earnedOn": "Получена {{date}}",
+    "earnedOf": "{{earned}} из {{total}} медалей",
+    "savedAccount": "Ваши медали хранятся в аккаунте Perland: они останутся, даже если переустановить лаунчер или сменить компьютер.",
+    "savedLocal": "Ваши медали хранятся только на этом компьютере. Войдите в Perland, чтобы сохранить их в аккаунте и не потерять при переустановке лаунчера.",
+    "mcTitle": "Достижения Minecraft",
+    "mcHint": "Собственные достижения игры (меню «Достижения»), которые у вас есть на каждом сервере Perland. Нужен аккаунт Perland, привязанный к аккаунту Minecraft (в профиле, в разделе «Аккаунты», нажмите «Привязать аккаунт Minecraft», скопируйте полученный код и введите /perland link КОД в чате сервера Perland).",
+    "mcDialogHint": "Это достижения из игрового меню «Достижения». Закрытых у вас на этом сервере пока нет.",
+    "medalsTitle": "Медали",
+    "medalsHint": "Их выдаёт Perland Launcher. Одни получаются за использование лаунчера, а с пометкой «Аккаунт и сервер Perland» — за игру на серверах Perland.",
+    "linkAccounts": "Привязать аккаунты"
+  },
+  "achievements": {
+    "title": "Достижения на {{server}}",
+    "listLabel": "Список достижений",
+    "open": "Посмотреть ваши достижения на {{server}}",
+    "count": "{{earned}} из {{total}}",
+    "notYet": "Ещё нет",
+    "gotIt": "Получено",
+    "modNote": "У достижений из модов название составлено из их ID.",
+    "serverKeeps": "Сервер хранит ваши достижения. Они обновляются после игры.",
+    "tabs": {
+      "story": "Minecraft",
+      "nether": "Незер",
+      "end": "Энд",
+      "adventure": "Приключения",
+      "husbandry": "Сельское хозяйство",
+      "other": "Другое"
+    },
+    "how": {
+      "story": {
+        "root": "Зайдите на сервер и начните играть.",
+        "mine_stone": "Добудьте камень киркой.",
+        "upgrade_tools": "Скрафтите каменную кирку.",
+        "smelt_iron": "Переплавьте необработанное железо в слиток в печи.",
+        "obtain_armor": "Наденьте любую часть железной брони.",
+        "lava_bucket": "Наберите лаву в ведро.",
+        "iron_tools": "Скрафтите железную кирку.",
+        "deflect_arrow": "Отразите стрелу или другой снаряд щитом.",
+        "form_obsidian": "Получите блок обсидиана.",
+        "mine_diamond": "Добудьте алмаз.",
+        "enter_the_nether": "Постройте и зажгите портал в Незер, затем пройдите через него.",
+        "shiny_gear": "Наденьте любую часть алмазной брони.",
+        "enchant_item": "Зачаруйте предмет на столе зачаровывания.",
+        "cure_zombie_villager": "Бросьте во зомби-жителя взрывное зелье слабости, а затем дайте ему золотое яблоко.",
+        "follow_ender_eye": "Бросайте очи Энда, чтобы найти крепость, и войдите в неё.",
+        "enter_the_end": "Пройдите через портал в Энд в крепости."
+      },
+      "nether": {
+        "root": "Попадите в Незер.",
+        "return_to_sender": "Убейте гаста, отбив его огненный шар обратно.",
+        "find_bastion": "Войдите в остатки бастиона.",
+        "obtain_ancient_debris": "Добудьте древние обломки.",
+        "fast_travel": "Преодолейте 7 км в Верхнем мире, путешествуя через Незер.",
+        "find_fortress": "Войдите в крепость Незера.",
+        "obtain_crying_obsidian": "Получите блок плачущего обсидиана.",
+        "distract_piglin": "Дайте золото разозлённому пиглину, чтобы успокоить его.",
+        "ride_strider": "Прокатитесь на лавомерке с удочкой с искажённым грибом в руке.",
+        "uneasy_alliance": "Приведите гаста в Верхний мир и убейте его там.",
+        "loot_bastion": "Откройте сундук в остатках бастиона.",
+        "use_lodestone": "Используйте компас на магнетите.",
+        "netherite_armor": "Наденьте полный комплект незеритовой брони.",
+        "get_wither_skull": "Получите череп скелета-иссушителя.",
+        "obtain_blaze_rod": "Убейте ифрита и подберите его стержень.",
+        "charge_respawn_anchor": "Полностью зарядите якорь возрождения светокамнем.",
+        "ride_strider_in_overworld_lava": "Проплывите на лавомерке далеко по лаве в Верхнем мире.",
+        "explore_nether": "Посетите все биомы Незера.",
+        "summon_wither": "Постройте и призовите Иссушителя.",
+        "brew_potion": "Сварите зелье в варочной стойке.",
+        "create_beacon": "Постройте и поставьте работающий маяк.",
+        "all_potions": "Получите сразу все эффекты варимых зелий.",
+        "create_full_beacon": "Запитайте маяк полной четырёхуровневой пирамидой.",
+        "all_effects": "Получите сразу все эффекты состояния."
+      },
+      "end": {
+        "root": "Попадите в Энд.",
+        "kill_dragon": "Победите Эндер-дракона.",
+        "dragon_egg": "Подберите яйцо дракона.",
+        "enter_end_gateway": "Бросьте эндер-жемчуг в шлюз Энда, чтобы попасть на внешние острова.",
+        "respawn_dragon": "Верните Эндер-дракона с помощью четырёх кристаллов Энда.",
+        "dragon_breath": "Соберите драконье дыхание в стеклянную бутылку.",
+        "find_end_city": "Войдите в город Энда.",
+        "elytra": "Найдите элитры на корабле Энда.",
+        "levitate": "Взлетите на 50 блоков вверх после удара шалкера."
+      },
+      "adventure": {
+        "root": "Начните исследовать мир.",
+        "voluntary_exile": "Убейте капитана рейда.",
+        "spyglass_at_parrot": "Посмотрите на попугая через подзорную трубу.",
+        "kill_a_mob": "Убейте любого враждебного моба.",
+        "read_power_of_chiseled_bookshelf": "Считайте сигнал резной книжной полки компаратором.",
+        "trade": "Поторгуйте с жителем.",
+        "trim_with_any_armor_pattern": "Добавьте отделку на броню на кузнечном столе.",
+        "honey_block_slide": "Съедьте по стенке блока мёда, чтобы замедлить падение.",
+        "ol_betsy": "Выстрелите из арбалета.",
+        "lightning_rod_with_villager_no_fire": "Защитите жителя от удара молнии громоотводом, без пожара.",
+        "fall_from_world_height": "Упадите с верха мира до самого низа и выживите.",
+        "salvage_sherd": "Очистите кистью подозрительный песок или гравий и найдите черепок.",
+        "avoid_vibration": "Прокрадитесь рядом со скалк-сенсором или хранителем, не потревожив их.",
+        "sleep_in_bed": "Поспите в кровати.",
+        "hero_of_the_village": "Защитите деревню и отбейте рейд.",
+        "spyglass_at_ghast": "Посмотрите на гаста через подзорную трубу.",
+        "throw_trident": "Метните во что-нибудь трезубец.",
+        "kill_mob_near_sculk_catalyst": "Убейте моба рядом со скалк-катализатором.",
+        "shoot_arrow": "Попадите во что-нибудь стрелой.",
+        "kill_all_mobs": "Убейте по одному враждебному мобу каждого вида.",
+        "totem_of_undying": "Обманите смерть с помощью тотема бессмертия.",
+        "summon_iron_golem": "Постройте железного голема.",
+        "trade_at_world_height": "Поторгуйте с жителем на пределе высоты строительства.",
+        "trim_with_all_exclusive_armor_patterns": "Используйте каждую редкую отделку брони хотя бы раз.",
+        "two_birds_one_arrow": "Убейте двух фантомов одной пронзающей стрелой.",
+        "whos_the_pillager_now": "Убейте разбойника из арбалета.",
+        "arbalistic": "Убейте пять разных мобов одним выстрелом из арбалета.",
+        "craft_decorated_pot_using_only_sherds": "Сделайте расписную вазу из четырёх черепков.",
+        "adventuring_time": "Посетите все биомы Верхнего мира.",
+        "play_jukebox_in_meadows": "Включите пластинку в проигрывателе на лугу.",
+        "walk_on_powder_snow_with_leather_boots": "Пройдитесь по рыхлому снегу в кожаных ботинках.",
+        "spyglass_at_dragon": "Посмотрите на Эндер-дракона через подзорную трубу.",
+        "very_very_frightening": "Ударьте жителя молнией из трезубца с «Громовержцем».",
+        "sniper_duel": "Убейте скелета стрелой с расстояния не меньше 50 блоков.",
+        "bullseye": "Попадите в центр мишени с расстояния не меньше 30 блоков."
+      },
+      "husbandry": {
+        "root": "Начните заниматься фермерством и ухаживать за животными.",
+        "safely_harvest_honey": "Соберите мёд из улья, под которым горит костёр.",
+        "breed_an_animal": "Скрестите двух животных.",
+        "allay_deliver_item_to_player": "Пусть тихоня принесёт вам предмет.",
+        "ride_a_boat_with_a_goat": "Прокатитесь в лодке вместе с козой.",
+        "tame_an_animal": "Приручите животное.",
+        "make_a_sign_glow": "Используйте светящийся чернильный мешок на табличке.",
+        "fishy_business": "Поймайте рыбу удочкой.",
+        "silk_touch_nest": "Перенесите пчелиное гнездо с пчёлами с помощью «Шёлкового касания».",
+        "tadpole_in_a_bucket": "Поймайте головастика в ведро с водой.",
+        "obtain_sniffer_egg": "Получите яйцо нюхача.",
+        "plant_seed": "Посадите семя.",
+        "wax_on": "Покройте медный блок воском с помощью пчелиных сот.",
+        "bred_all_animals": "Скрестите по паре всех животных, которых можно разводить.",
+        "allay_deliver_cake_to_note_block": "Пусть тихоня бросит торт у нотного блока.",
+        "complete_catalogue": "Приручите по одной кошке каждой породы.",
+        "tactical_fishing": "Поймайте рыбу ведром с водой.",
+        "leash_all_frog_variants": "Возьмите на поводок лягушек всех трёх видов.",
+        "feed_snifflet": "Покормите детёныша нюхача.",
+        "balanced_diet": "Съешьте всё, что можно съесть.",
+        "obtain_netherite_hoe": "Улучшите алмазную мотыгу до незеритовой.",
+        "wax_off": "Соскоблите воск с медного блока топором.",
+        "axolotl_in_a_bucket": "Поймайте аксолотля в ведро с водой.",
+        "froglights": "Соберите в инвентаре все три вида жабосветов.",
+        "plant_any_sniffer_seed": "Посадите семя, которое откопал нюхач.",
+        "kill_axolotl_target": "Объединитесь с аксолотлем и победите в схватке."
+      }
+    }
+  },
+  "advancements": {
+    "story": {
+      "root": "Minecraft",
+      "mine_stone": "Каменный век",
+      "upgrade_tools": "Апгрейд",
+      "smelt_iron": "Куй железо",
+      "obtain_armor": "Принарядись",
+      "lava_bucket": "Горячая штучка",
+      "iron_tools": "Не железная ли это кирка?",
+      "deflect_arrow": "Не сегодня, спасибо",
+      "form_obsidian": "Испытание ледяным ведром",
+      "mine_diamond": "Алмазы!",
+      "enter_the_nether": "Нам нужно глубже",
+      "shiny_gear": "Укрой меня алмазами",
+      "enchant_item": "Зачарователь",
+      "cure_zombie_villager": "Зомби-доктор",
+      "follow_ender_eye": "Шпионские игры",
+      "enter_the_end": "Конец?"
+    },
+    "nether": {
+      "root": "Незер",
+      "return_to_sender": "Возврат отправителю",
+      "find_bastion": "Были времена",
+      "obtain_ancient_debris": "Скрытый в глубинах",
+      "fast_travel": "Подпространственный пузырь",
+      "find_fortress": "Ужасная крепость",
+      "obtain_crying_obsidian": "Кто режет лук?",
+      "distract_piglin": "О, блестяшка!",
+      "ride_strider": "У этой лодки есть ноги",
+      "uneasy_alliance": "Непрочный союз",
+      "loot_bastion": "Свиньи войны",
+      "use_lodestone": "Магнетит, верни меня домой",
+      "netherite_armor": "Укрой меня обломками",
+      "get_wither_skull": "Жуткий страшный скелет",
+      "obtain_blaze_rod": "В огонь",
+      "charge_respawn_anchor": "Не совсем «девять» жизней",
+      "ride_strider_in_overworld_lava": "Как дома",
+      "explore_nether": "Горячие туристические места",
+      "summon_wither": "Иссушающие высоты",
+      "brew_potion": "Местная зельеварня",
+      "create_beacon": "Маяк для дома",
+      "all_potions": "Яростный коктейль",
+      "create_full_beacon": "Маяковщик",
+      "all_effects": "Как мы здесь оказались?"
+    },
+    "end": {
+      "root": "Энд",
+      "kill_dragon": "Освободите Энд",
+      "dragon_egg": "Следующее поколение",
+      "enter_end_gateway": "Удалённый побег",
+      "respawn_dragon": "Конец... Снова...",
+      "dragon_breath": "Вам бы мятную конфетку",
+      "find_end_city": "Город в конце игры",
+      "elytra": "Небо — вот предел",
+      "levitate": "Отличный вид сверху"
+    },
+    "adventure": {
+      "root": "Приключения",
+      "voluntary_exile": "Добровольное изгнание",
+      "spyglass_at_parrot": "Это птица?",
+      "kill_a_mob": "Охотник на монстров",
+      "read_power_of_chiseled_bookshelf": "Сила книг",
+      "trade": "Выгодная сделка!",
+      "trim_with_any_armor_pattern": "Новый образ",
+      "honey_block_slide": "Липкая ситуация",
+      "ol_betsy": "Старушка Бетси",
+      "lightning_rod_with_villager_no_fire": "Защита от перенапряжения",
+      "fall_from_world_height": "Пещеры и скалы",
+      "salvage_sherd": "Уважение к прошлому",
+      "avoid_vibration": "Скрытность 100",
+      "sleep_in_bed": "Сладких снов",
+      "hero_of_the_village": "Герой деревни",
+      "spyglass_at_ghast": "Это воздушный шар?",
+      "throw_trident": "Шутка на вылет",
+      "kill_mob_near_sculk_catalyst": "Оно распространяется",
+      "shoot_arrow": "Цельтесь!",
+      "kill_all_mobs": "Монстры повержены",
+      "totem_of_undying": "Посмертие",
+      "summon_iron_golem": "Наёмная помощь",
+      "trade_at_world_height": "Звёздный торговец",
+      "trim_with_all_exclusive_armor_patterns": "Кузнец со вкусом",
+      "two_birds_one_arrow": "Двух зайцев одной стрелой",
+      "whos_the_pillager_now": "Кто теперь разбойник?",
+      "arbalistic": "Арбалетчик",
+      "craft_decorated_pot_using_only_sherds": "Бережная реставрация",
+      "adventuring_time": "Время приключений",
+      "play_jukebox_in_meadows": "Звуки музыки",
+      "walk_on_powder_snow_with_leather_boots": "Лёгкий, как кролик",
+      "spyglass_at_dragon": "Это самолёт?",
+      "very_very_frightening": "Очень-очень страшно",
+      "sniper_duel": "Снайперская дуэль",
+      "bullseye": "В яблочко"
+    },
+    "husbandry": {
+      "root": "Сельское хозяйство",
+      "safely_harvest_honey": "Пчелиное гостеприимство",
+      "breed_an_animal": "Попугаи и летучие мыши",
+      "allay_deliver_item_to_player": "Ты мой друг",
+      "ride_a_boat_with_a_goat": "Козу на борт!",
+      "tame_an_animal": "Лучшие друзья навсегда",
+      "make_a_sign_glow": "Да будет свет!",
+      "fishy_business": "Рыбное дело",
+      "silk_touch_nest": "Полное пчелоселение",
+      "tadpole_in_a_bucket": "Ведро-ведро",
+      "obtain_sniffer_egg": "Интересный запах",
+      "plant_seed": "Посевная",
+      "wax_on": "Натереть воском",
+      "bred_all_animals": "Каждой твари по паре",
+      "allay_deliver_cake_to_note_block": "С днём рождения",
+      "complete_catalogue": "Полный каталог",
+      "tactical_fishing": "Тактическая рыбалка",
+      "leash_all_frog_variants": "Вся банда в сборе",
+      "feed_snifflet": "Маленькие нюхачи",
+      "balanced_diet": "Сбалансированная диета",
+      "obtain_netherite_hoe": "Серьёзная преданность",
+      "wax_off": "Снять воск",
+      "axolotl_in_a_bucket": "Милейший хищник",
+      "froglights": "Объединим силы!",
+      "plant_any_sniffer_seed": "Сажая прошлое",
+      "kill_axolotl_target": "Целительная сила дружбы!"
+    }
+  },
+  "manage": {
+    "version": "Minecraft {{version}}",
+    "morePerland": "Больше в Perland",
+    "sections": "Разделы",
+    "tabs": {
+      "players": "Игроки",
+      "console": "Консоль",
+      "settings": "Настройки"
+    },
+    "state": {
+      "running": "Работает · играют: {{count}}",
+      "runningNoCount": "Работает",
+      "asleep": "Спит · проснётся, когда кто-то зайдёт",
+      "stopped": "Остановлен",
+      "starting": "Запускается…",
+      "stopping": "Останавливается…",
+      "crashed": "Упал",
+      "unknown": "Сейчас не понять"
+    },
+    "action": {
+      "start": "Запустить",
+      "startAgain": "Запустить снова",
+      "stop": "Остановить",
+      "restart": "Перезапустить",
+      "starting": "Запускается…",
+      "stopping": "Останавливается…",
+      "restarting": "Перезапускается…",
+      "stopTitle": "Остановить {{name}}?",
+      "stopBody": "Всех игроков выкинет с сервера.",
+      "restartTitle": "Перезапустить {{name}}?",
+      "restartBody": "Всех игроков выкинет с сервера. Он вернётся через минуту-другую."
+    },
+    "address": "Адрес",
+    "noAddress": "Адреса пока нет",
+    "pendingRestart": "Перезапустите, чтобы применить сохранённые настройки.",
+    "loadFailed": "Не удалось прочитать данные сервера.",
+    "cause": {
+      "aMod": "Мод",
+      "aPlugin": "Плагин",
+      "subjectPart": " ({{subject}})",
+      "unknown": "Сервер остановился из-за ошибки{{subjectPart}}.",
+      "out_of_memory": "Серверу не хватило памяти, и он остановился.",
+      "mod_missing_dependency": "{{subject}}: нужен другой мод, который не установлен.",
+      "mod_incompatible": "{{subject}} не работает с этой версией Minecraft или с другим модом.",
+      "client_only_mod": "{{subject}} работает только в игре, а не на сервере. Уберите его с сервера.",
+      "mixin_apply_failed": "{{subject}} конфликтует с игрой или другим модом.",
+      "plugin_load_failed": "{{subject}}: не удалось загрузить.",
+      "plugin_missing_dependency": "{{subject}}: нужен другой плагин, который не установлен.",
+      "java_version_mismatch": "Этой версии Minecraft нужна другая Java, не та, что на сервере.",
+      "version_not_available": "Эта версия Minecraft недоступна для этого сервера.",
+      "source_download_failed": "Сервер не смог скачать то, что нужно для запуска. Повторный запуск часто помогает.",
+      "config_load_failed": "Не удалось прочитать файл настроек{{subjectPart}}.",
+      "port_bind_failed": "Сервер не смог открыть соединение. Обычно помогает повторный запуск.",
+      "installer_failed": "Не удалось установить файлы игры на сервер. Повторный запуск может помочь."
+    },
+    "players": {
+      "online": "Сейчас в сети",
+      "onlineEmpty": "Сейчас никто не играет.",
+      "kick": "Выгнать",
+      "kickName": "Выгнать {{name}}",
+      "whitelist": "Белый список",
+      "whitelistAdd": "Добавить в белый список",
+      "whitelistEmpty": "В белом списке пока никого.",
+      "add": "Добавить",
+      "remove": "Убрать",
+      "removeName": "Убрать {{name}}",
+      "whitelistOff": "Белый список выключен — включите его в настройках",
+      "whitelistOn": "Белый список включён",
+      "admins": "Админы",
+      "adminsHint": "Админы могут использовать все команды в игре.",
+      "adminsEmpty": "Админов пока нет.",
+      "makeAdmin": "Сделать админом",
+      "removeAdmin": "Снять админа",
+      "removeAdminName": "Снять админа: {{name}}",
+      "bans": "Баны",
+      "banAdd": "Забанить игрока",
+      "ban": "Забанить",
+      "unban": "Разбанить",
+      "unbanName": "Разбанить {{name}}",
+      "bansEmpty": "Никто не забанен.",
+      "bansNeedRunning": "Запустите сервер, чтобы менять баны.",
+      "banTitle": "Забанить {{name}}?",
+      "banTitleMany": "Забанить игроков: {{count}}?",
+      "banBody": "Их выкинет с сервера, и они не смогут вернуться, пока вы их не разбаните.",
+      "namePlaceholder": "Ник в Minecraft",
+      "namesHint": "Ники в Minecraft. Несколько разделяйте пробелами или запятыми.",
+      "tooMany": "Не больше 50 ников за раз.",
+      "starting": "Списки появятся, когда сервер запустится.",
+      "unreadable": "Некоторые списки сейчас не прочитались, поэтому могут выглядеть пустыми.",
+      "loading": "Читаем списки…"
+    },
+    "result": {
+      "added": "Добавили {{name}}.",
+      "already_listed": "{{name}} уже в списке.",
+      "removed": "Убрали {{name}}.",
+      "not_listed": "{{name}} не было в списке.",
+      "opped": "{{name}} теперь админ.",
+      "already_op": "{{name}} уже админ.",
+      "deopped": "{{name}} больше не админ.",
+      "not_op": "{{name}} и так не админ.",
+      "banned": "Забанили {{name}}.",
+      "already_banned": "{{name}} уже в бане.",
+      "pardoned": "{{name}} снова может заходить.",
+      "not_banned": "{{name}} не в бане.",
+      "kicked": "Выгнали {{name}} с сервера.",
+      "not_found": "Игрока Minecraft с ником {{name}} нет.",
+      "failed": "{{name}}: не получилось.",
+      "failedWith": "{{name}}: не получилось ({{message}}).",
+      "skipped": "{{name}}: пропущено, потому что предыдущее действие не прошло.",
+      "wrong_uuid": "У {{name}} в списке другой аккаунт. Попробуйте чуть позже.",
+      "ok": "{{name}}: готово.",
+      "other": "{{name}}: отправлено на сервер."
+    },
+    "console": {
+      "log": "Консоль сервера",
+      "empty": "Здесь появятся новые строки с сервера.",
+      "jumpToLatest": "К последним",
+      "command": "Команда",
+      "commandHint": "Вводите как в игре, но без косой черты.",
+      "send": "Отправить",
+      "sending": "Отправка…",
+      "reply": "Ответ сервера",
+      "noReply": "Готово. Сервер ничего не ответил.",
+      "notRunning": "Запустите сервер, чтобы пользоваться консолью.",
+      "ended": "Живой журнал остановился.",
+      "reconnect": "Переподключиться",
+      "confirmTitle": "Эта команда остановит сервер. Выполнить?",
+      "confirmBody": "Всех игроков выкинет с сервера.",
+      "confirm": "Выполнить"
+    },
+    "settings": {
+      "motd": "Описание в списке серверов",
+      "motdHint": "Что игроки видят под названием в своём списке серверов.",
+      "motdReadOnly": "В этом описании есть цвета, поэтому меняйте его в Perland.",
+      "editInPerland": "Изменить в Perland",
+      "mode": "Режим игры",
+      "modes": {
+        "survival": "Выживание",
+        "creative": "Творчество",
+        "adventure": "Приключение",
+        "spectator": "Наблюдение"
+      },
+      "difficulty": "Сложность",
+      "difficulties": {
+        "peaceful": "Мирная",
+        "easy": "Лёгкая",
+        "normal": "Нормальная",
+        "hard": "Сложная"
+      },
+      "maxPlayers": "Макс. игроков",
+      "maxPlayersInvalid": "Выберите число от 1 до 1000.",
+      "pvp": "PvP",
+      "pvpHint": "Игроки могут наносить урон друг другу.",
+      "whitelist": "Белый список",
+      "whitelistHint": "Заходить могут только игроки из белого списка.",
+      "version": "Версия Minecraft",
+      "versionHint": "Например, 1.21.1. Игрокам нужна такая же версия.",
+      "applyLegend": "Когда применить",
+      "applyNow": "Перезапустить и применить",
+      "applyLater": "При следующем перезапуске",
+      "locked": "Ваш тариф не позволяет это менять.",
+      "panelOnly": "Настройки этого сервера сейчас можно менять только в Perland.",
+      "upgrade": "Улучшить тариф",
+      "changed": "Кто-то изменил эти настройки. Мы загрузили новые.",
+      "saved": "Сохранено.",
+      "savedRestarted": "Сохранено. Сервер перезапустился с изменениями.",
+      "savedPending": "Сохранено. Применится при следующем перезапуске.",
+      "versionTitle": "Сменить версию Minecraft?",
+      "versionBody": "Сервер запустится на новой версии. Чтобы зайти, игрокам нужна эта версия.",
+      "versionConfirm": "Сменить версию",
+      "dataLossTitle": "Это может стереть части вашего мира",
+      "dataLossBody": "Переход на эту версию может удалить блоки, предметы или целые области, которые сейчас есть в мире. Если не уверены, сначала сделайте резервную копию в Perland.",
+      "dataLossConfirm": "Всё равно сменить"
+    }
+  }
+}

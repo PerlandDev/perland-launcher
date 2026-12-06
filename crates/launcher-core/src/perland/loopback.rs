@@ -33,24 +33,56 @@ const ERROR_CAP: usize = 64;
 pub enum Language {
     En,
     Es,
+    Ca,
+    Fr,
+    De,
+    Ru,
+    Pt,
+    It,
 }
 
 impl Language {
-    /// `es`, `es-MX`, `ES_419` give Spanish; anything else English.
+    /// The launcher's languages by their primary subtag (`es`, `es-MX`, `ES_419` give Spanish,
+    /// `pt-BR` Portuguese); anything else English.
     pub fn parse(tag: &str) -> Self {
         let tag = tag.trim().to_ascii_lowercase();
         match tag.split(['-', '_']).next() {
             Some("es") => Self::Es,
+            Some("ca") => Self::Ca,
+            Some("fr") => Self::Fr,
+            Some("de") => Self::De,
+            Some("ru") => Self::Ru,
+            Some("pt") => Self::Pt,
+            Some("it") => Self::It,
             _ => Self::En,
         }
     }
 
-    fn tag(self) -> &'static str {
+    /// The BCP 47 tag of the language, as pages and the panel's `ui_locales` take it.
+    pub fn tag(self) -> &'static str {
         match self {
             Self::En => "en",
             Self::Es => "es",
+            Self::Ca => "ca",
+            Self::Fr => "fr",
+            Self::De => "de",
+            Self::Ru => "ru",
+            Self::Pt => "pt",
+            Self::It => "it",
         }
     }
+
+    /// Every language, for tests that walk them.
+    pub const ALL: [Self; 8] = [
+        Self::En,
+        Self::Es,
+        Self::Ca,
+        Self::Fr,
+        Self::De,
+        Self::Ru,
+        Self::Pt,
+        Self::It,
+    ];
 }
 
 /// How the browser's return ended the wait.
@@ -260,35 +292,98 @@ pub enum Page {
 }
 
 fn page_html(page: Page, language: Language) -> String {
+    use Language::*;
     let text = match (page, language) {
-        (Page::Success, Language::En) => {
+        (Page::Success, En) => {
             "You're signed in to Perland. You can close this tab and go back to the launcher."
         }
-        (Page::Success, Language::Es) => {
+        (Page::Success, Es) => {
             "Ya iniciaste sesión en Perland. Puedes cerrar esta pestaña y volver al launcher."
         }
-        (Page::MicrosoftContinue, Language::En) => {
+        (Page::Success, Ca) => {
+            "Ja has iniciat sessió a Perland. Pots tancar aquesta pestanya i tornar al launcher."
+        }
+        (Page::Success, Fr) => {
+            "Tu es connecté à Perland. Tu peux fermer cet onglet et revenir au launcher."
+        }
+        (Page::Success, De) => {
+            "Du bist bei Perland angemeldet. Du kannst diesen Tab schließen und zum Launcher zurückkehren."
+        }
+        (Page::Success, Ru) => {
+            "Вы вошли в Perland. Можно закрыть эту вкладку и вернуться в лаунчер."
+        }
+        (Page::Success, Pt) => {
+            "Você entrou no Perland. Pode fechar esta aba e voltar ao launcher."
+        }
+        (Page::Success, It) => {
+            "Hai effettuato l’accesso a Perland. Puoi chiudere questa scheda e tornare al launcher."
+        }
+        (Page::MicrosoftContinue, En) => {
             "Go back to Perland Launcher to finish signing in. You can close this tab."
         }
-        (Page::MicrosoftContinue, Language::Es) => {
+        (Page::MicrosoftContinue, Es) => {
             "Vuelve a Perland Launcher para terminar de iniciar sesión. Puedes cerrar esta pestaña."
         }
-        (Page::Denied, Language::En) => "Sign-in was canceled. You can close this tab.",
-        (Page::Denied, Language::Es) => {
-            "Cancelaste el inicio de sesión. Puedes cerrar esta pestaña."
+        (Page::MicrosoftContinue, Ca) => {
+            "Torna a Perland Launcher per acabar d’iniciar sessió. Pots tancar aquesta pestanya."
         }
-        (Page::Failed, Language::En) => {
-            "Something went wrong. Go back to the launcher and try again."
+        (Page::MicrosoftContinue, Fr) => {
+            "Reviens sur Perland Launcher pour terminer la connexion. Tu peux fermer cet onglet."
         }
-        (Page::Failed, Language::Es) => "Algo salió mal. Vuelve al launcher e inténtalo de nuevo.",
-        (Page::OldLink, Language::En) => {
-            "This sign-in link is old. Go back to the launcher and try again."
+        (Page::MicrosoftContinue, De) => {
+            "Kehre zu Perland Launcher zurück, um die Anmeldung abzuschließen. Du kannst diesen Tab schließen."
         }
-        (Page::OldLink, Language::Es) => {
+        (Page::MicrosoftContinue, Ru) => {
+            "Вернитесь в Perland Launcher, чтобы завершить вход. Эту вкладку можно закрыть."
+        }
+        (Page::MicrosoftContinue, Pt) => {
+            "Volte ao Perland Launcher para terminar de entrar. Pode fechar esta aba."
+        }
+        (Page::MicrosoftContinue, It) => {
+            "Torna a Perland Launcher per completare l’accesso. Puoi chiudere questa scheda."
+        }
+        (Page::Denied, En) => "Sign-in was canceled. You can close this tab.",
+        (Page::Denied, Es) => "Cancelaste el inicio de sesión. Puedes cerrar esta pestaña.",
+        (Page::Denied, Ca) => "Has cancel·lat l’inici de sessió. Pots tancar aquesta pestanya.",
+        (Page::Denied, Fr) => "Connexion annulée. Tu peux fermer cet onglet.",
+        (Page::Denied, De) => "Anmeldung abgebrochen. Du kannst diesen Tab schließen.",
+        (Page::Denied, Ru) => "Вход отменён. Эту вкладку можно закрыть.",
+        (Page::Denied, Pt) => "Você cancelou a entrada. Pode fechar esta aba.",
+        (Page::Denied, It) => "Accesso annullato. Puoi chiudere questa scheda.",
+        (Page::Failed, En) => "Something went wrong. Go back to the launcher and try again.",
+        (Page::Failed, Es) => "Algo salió mal. Vuelve al launcher e inténtalo de nuevo.",
+        (Page::Failed, Ca) => "Alguna cosa ha fallat. Torna al launcher i torna-ho a provar.",
+        (Page::Failed, Fr) => "Un problème est survenu. Reviens sur le launcher et réessaie.",
+        (Page::Failed, De) => {
+            "Etwas ist schiefgelaufen. Kehre zum Launcher zurück und versuche es noch einmal."
+        }
+        (Page::Failed, Ru) => "Что-то пошло не так. Вернитесь в лаунчер и попробуйте ещё раз.",
+        (Page::Failed, Pt) => "Algo deu errado. Volte ao launcher e tente de novo.",
+        (Page::Failed, It) => "Qualcosa è andato storto. Torna al launcher e riprova.",
+        (Page::OldLink, En) => "This sign-in link is old. Go back to the launcher and try again.",
+        (Page::OldLink, Es) => {
             "Este enlace para iniciar sesión ya no sirve. Vuelve al launcher e inténtalo de nuevo."
         }
+        (Page::OldLink, Ca) => {
+            "Aquest enllaç per iniciar sessió ja no serveix. Torna al launcher i torna-ho a provar."
+        }
+        (Page::OldLink, Fr) => {
+            "Ce lien de connexion n’est plus valable. Reviens sur le launcher et réessaie."
+        }
+        (Page::OldLink, De) => {
+            "Dieser Anmeldelink ist veraltet. Kehre zum Launcher zurück und versuche es noch einmal."
+        }
+        (Page::OldLink, Ru) => {
+            "Эта ссылка для входа устарела. Вернитесь в лаунчер и попробуйте ещё раз."
+        }
+        (Page::OldLink, Pt) => {
+            "Este link de entrada não vale mais. Volte ao launcher e tente de novo."
+        }
+        (Page::OldLink, It) => {
+            "Questo link di accesso è scaduto. Torna al launcher e riprova."
+        }
     };
-    // The text holds an apostrophe and no markup, so it needs no escaping.
+    // The text holds apostrophes and no markup, so it needs no escaping.
     format!(
         "<!doctype html><html lang=\"{lang}\"><head><meta charset=\"utf-8\">\
 <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Perland</title>\
@@ -534,8 +629,17 @@ mod tests {
         assert_eq!(Language::parse("es-MX"), Language::Es);
         assert_eq!(Language::parse("ES_419"), Language::Es);
         assert_eq!(Language::parse("en"), Language::En);
-        assert_eq!(Language::parse("fr"), Language::En);
+        assert_eq!(Language::parse("ca"), Language::Ca);
+        assert_eq!(Language::parse("fr-CA"), Language::Fr);
+        assert_eq!(Language::parse("de_AT"), Language::De);
+        assert_eq!(Language::parse("ru"), Language::Ru);
+        assert_eq!(Language::parse("pt-BR"), Language::Pt);
+        assert_eq!(Language::parse("it"), Language::It);
+        assert_eq!(Language::parse("nl"), Language::En);
         assert_eq!(Language::parse(""), Language::En);
+        for lang in Language::ALL {
+            assert_eq!(Language::parse(lang.tag()), lang);
+        }
     }
 
     #[test]
@@ -547,7 +651,7 @@ mod tests {
             Page::Failed,
             Page::OldLink,
         ] {
-            for lang in [Language::En, Language::Es] {
+            for lang in Language::ALL {
                 let html = page_html(page, lang);
                 assert!(html.contains(&format!("<html lang=\"{}\">", lang.tag())));
                 assert!(html.contains("charset=\"utf-8\""));

@@ -1,0 +1,3087 @@
+{
+  "app": {
+    "name": "Perland Launcher"
+  },
+  "common": {
+    "askOnDiscord": "Pregunta a Discord",
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "save": "Desa",
+    "saving": "S'està desant…",
+    "saved": "Desat",
+    "delete": "Elimina",
+    "rename": "Canvia el nom",
+    "openFolder": "Obre la carpeta",
+    "back": "Enrere",
+    "backTitle": "{{label}} (Alt+←)",
+    "comingSoon": "Aviat",
+    "details": "Detalls",
+    "hideDetails": "Amaga els detalls",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "retry": "Torna-ho a provar",
+    "loading": "S'està carregant…",
+    "continue": "Continua",
+    "dismiss": "Descarta"
+  },
+  "titlebar": {
+    "skins": "Skins",
+    "minimize": "Minimitza",
+    "maximize": "Maximitza",
+    "restore": "Restaura",
+    "close": "Tanca",
+    "profile": "{{name}}, el teu perfil",
+    "achievements": "Medalles i assoliments",
+    "settings": "Configuració",
+    "personalize": "Personalització",
+    "personalizeNew": "Nou",
+    "noAccount": "Afegeix un compte"
+  },
+  "personalize": {
+    "title": "Personalització",
+    "subtitle": "Tria com es veu el teu launcher. Tot canvia a l'instant.",
+    "previewHint": "Així es veu ara el teu launcher.",
+    "previewButton": "Botó normal",
+    "previewRunning": "En marxa",
+    "room": "Temes",
+    "roomHint": "El material de tot el launcher: fons, panells, botons i els paisatges de les teves instàncies.",
+    "rooms": {
+      "laminate": "Laminat",
+      "stone": "Pedra",
+      "night": "Nit",
+      "forest": "Bosc",
+      "nether": "Nether",
+      "end": "End",
+      "cherry": "Cirerer"
+    },
+    "customize": "Personalitza el tema",
+    "customizeHint": "Tria els teus propis colors per al fons i els botons.",
+    "customizeOn": "Fas servir els teus colors",
+    "new": "Nou",
+    "accent": "Color dels botons",
+    "accentHint": "El color de Juga i dels botons que fan accions. El verd, el vermell i el blau no hi són: el launcher els fa servir per dir-te si alguna cosa funciona, falla o està en camí.",
+    "accents": {
+      "room": "El del tema",
+      "amber": "Ambre",
+      "orange": "Taronja",
+      "pink": "Rosa",
+      "violet": "Violeta",
+      "cyan": "Cian",
+      "bone": "Os"
+    },
+    "yourColours": "Els teus colors",
+    "yourColoursHint": "Tria un fons i després els botons. Només surten els colors que es llegeixen bé junts.",
+    "background": "Fons",
+    "buttons": "Botons",
+    "hues": {
+      "slate": "Pissarra",
+      "red": "Vermell",
+      "orange": "Taronja",
+      "amber": "Ambre",
+      "yellow": "Groc",
+      "lime": "Llima",
+      "green": "Verd",
+      "teal": "Verd blavós",
+      "cyan": "Cian",
+      "sky": "Cel",
+      "blue": "Blau",
+      "violet": "Violeta",
+      "pink": "Rosa",
+      "magenta": "Magenta",
+      "grey": "Gris",
+      "bone": "Os"
+    },
+    "tones": {
+      "veryDark": "molt fosc",
+      "dark": "fosc",
+      "light": "clar",
+      "mid": "mitjà",
+      "bold": "intens"
+    },
+    "oldColours": "Els teus colors d'abans no es llegien bé junts, així que el launcher no els fa servir. Tria'n d'altres aquí.",
+    "languageHint": "Busques l'idioma?",
+    "languageLink": "Canvia'l a Configuració"
+  },
+  "rail": {
+    "more": "Més opcions per a {{name}}",
+    "label": "Instàncies",
+    "newInstance": "Nova instància",
+    "playing": "Jugant",
+    "preparing": "Preparant",
+    "damaged": "Cal revisar-la",
+    "expand": "Mostra els noms",
+    "collapse": "Amaga els noms",
+    "find": "Busca una instància",
+    "findNone": "Cap instància no es diu així.",
+    "moved": "{{name}} ha passat a la posició {{position}} de {{count}}"
+  },
+  "places": {
+    "label": "Llocs"
+  },
+  "quickJump": {
+    "open": "Cerca",
+    "openTitle": "{{label}} ({{keys}})",
+    "title": "Ves a",
+    "placeholder": "Ves a un lloc, una instància o un ajust",
+    "results": "Resultats",
+    "home": "Inici",
+    "none": "No hi ha res que es digui «{{query}}».",
+    "count_one": "{{count}} resultat",
+    "count_other": "{{count}} resultats",
+    "keyUp": "Fletxa amunt",
+    "keyDown": "Fletxa avall",
+    "keyEnter": "Retorn",
+    "keyEsc": "Esc",
+    "hintMove": "per moure't",
+    "hintOpen": "per obrir",
+    "hintClose": "per tancar"
+  },
+  "profile": {
+    "title": "El teu perfil",
+    "skin": "La teva skin",
+    "wardrobe_one": "{{count}} al teu armari.",
+    "wardrobe_other": "{{count}} al teu armari.",
+    "wardrobeEmpty": "El teu armari és buit.",
+    "looks_one": "{{count}} estil a punt al catàleg.",
+    "looks_other": "{{count}} estils a punt al catàleg.",
+    "more": "Més opcions per a {{name}}",
+    "morePerland": "Més opcions per al teu compte de Perland",
+    "medals": {
+      "latest": "Les més recents",
+      "next": "El següent",
+      "none": "Encara no tens medalles. La primera arriba amb la teva primera partida.",
+      "achievements_one": "{{count}} assoliment de Minecraft",
+      "achievements_other": "{{count}} assoliments de Minecraft",
+      "onServers_one": "en {{count}} servidor de Perland",
+      "onServers_other": "en {{count}} servidors de Perland"
+    },
+    "setup": {
+      "title": "Acaba de configurar",
+      "playingAs": "Jugues com a {{name}}",
+      "done": "fet",
+      "todo": "pendent",
+      "microsoftWhy": "Inicia la sessió per posar-te les teves skins a Minecraft. El compte ha de tenir Minecraft: Java Edition.",
+      "perlandWhy": "Inicia la sessió per crear servidors i desar les teves medalles al teu compte."
+    }
+  },
+  "home": {
+    "changeSkin": "Canvia la skin",
+    "emptyTitle": "Encara no tens instàncies",
+    "emptyBody": "Una instància és una configuració de Minecraft: una versió, un loader i els seus propis mons.",
+    "emptyAction": "Crea una instància",
+    "minecraftLine": "Minecraft {{version}}",
+    "loaderLine": "{{loader}} {{version}}",
+    "vanilla": "Vanilla",
+    "mods": "Mods i packs",
+    "more": "Més opcions",
+    "checkUpdates": "Busca actualitzacions",
+    "instanceSettings": "Configuració de la instància",
+    "renameTitle": "Canvia el nom de la instància",
+    "nameLabel": "Nom",
+    "deleteTitle": "Vols eliminar {{name}}?",
+    "deleteBody": "S'elimina la instància i tot el que conté, inclosos els mons i les captures. No es pot desfer.",
+    "deleteConfirm": "Elimina la instància",
+    "deleteForget": "Treu-la també dels Teus servidors",
+    "deleteForgetHint": "{{name}} deixa de sortir als Teus servidors. El seu enllaç d'invitació el torna a afegir.",
+    "continue": "Continua",
+    "continueTo": "Continua: {{name}}",
+    "played": "{{time}} de joc"
+  },
+  "image": {
+    "menu": "Canvia la imatge…",
+    "title": "Canvia la imatge",
+    "body": "La icona identifica aquesta instància; el fons omple la pantalla darrere del seu nom.",
+    "iconSection": "Icona",
+    "backgroundSection": "Fons",
+    "tabLandscapes": "Per defecte",
+    "tabShots": "Les teves captures",
+    "pack": "Fons del modpack",
+    "packHint": "La imatge que porta el modpack.",
+    "packLocked": "Només en instàncies de modpack.",
+    "packNoArt": "Aquest modpack no porta imatge.",
+    "landscape": "Paisatge {{n}}",
+    "generatedIcon": "Lletres",
+    "generatedIconHint": "Fetes amb el nom de la instància.",
+    "packIcon": "Icona del modpack",
+    "packIconNone": "Aquest modpack no porta icona.",
+    "upload": "Puja la teva…",
+    "uploadIcon": "Puja la teva…",
+    "uploadHintBackground": "PNG, JPEG o WebP. Ideal: 1920 × 1080 o més.",
+    "uploadHintIcon": "PNG, JPEG o WebP. Millor si és quadrada.",
+    "screenshot": "Captura {{name}}",
+    "noScreenshots": "Les captures que facis al joc (F2) surten aquí.",
+    "moreScreenshots": "Mostra-les totes ({{count}})",
+    "adjust": "Ajusta el fons",
+    "adjustTitle": "Ajusta el fons",
+    "adjustHint": "Arrossega la imatge per moure-la i fes servir el zoom per apropar-la o allunyar-la.",
+    "zoom": "Zoom",
+    "zoomIn": "Apropa",
+    "zoomOut": "Allunya",
+    "zoomValue": "{{value}} %",
+    "edges": "Vores",
+    "edgesDark": "Fosques",
+    "edgesPixel": "Pixelades",
+    "positionX": "D'esquerra a dreta",
+    "positionY": "De dalt a baix",
+    "reset": "Restableix",
+    "pickTitle": "Tria una imatge",
+    "fileFilter": "Imatges",
+    "done": "Fet"
+  },
+  "play": {
+    "play": "Juga",
+    "stop": "Atura",
+    "stopping": "S'està aturant…",
+    "cancel": "Cancel·la",
+    "cancelLabel": "Cancel·la: {{label}}",
+    "queued": "S'està esperant una altra baixada…",
+    "preparing": "S'està preparant…",
+    "files_one": "{{done}} de {{total}} fitxer",
+    "files_other": "{{done}} de {{total}} fitxers",
+    "filesShort": "{{done}}/{{total}}",
+    "noAccount": "Afegeix un compte per jugar",
+    "signIn": "Inicia la sessió per jugar",
+    "checking": "S'estan buscant actualitzacions…",
+    "asking": "Actualització a punt",
+    "syncing": "S'està actualitzant…",
+    "waking": "S'està engegant el servidor…"
+  },
+  "manual": {
+    "title": "Baixa'ls a mà",
+    "body": "Els seus autors només permeten baixar-los des de CurseForge. Obre cada pàgina i baixa el fitxer. El trobarem a la teva carpeta de Baixades.",
+    "found": "Trobats: {{found}} de {{total}}",
+    "openPage": "Obre la pàgina",
+    "got": "Trobat",
+    "openDownloads": "Obre Baixades"
+  },
+  "update": {
+    "held": "Aquesta actualització t'espera: afegeix o canvia fitxers que no venen de Modrinth ni de CurseForge.",
+    "lookHeading_one": "{{count}} fitxer que no ve de Modrinth ni de CurseForge",
+    "lookHeading_other": "{{count}} fitxers que no venen de Modrinth ni de CurseForge",
+    "catalogue_one": "{{count}} fitxer de Modrinth o CurseForge",
+    "catalogue_other": "{{count}} fitxers de Modrinth o CurseForge",
+    "lookNote": "Els mods són programes que s'executen al teu ordinador. Accepta aquesta actualització si confies en qui ha fet aquests fitxers.",
+    "changeAdded": "Nou",
+    "changeUpdated": "Actualitzat",
+    "originModrinth": "De Modrinth",
+    "originCurseForge": "De CurseForge",
+    "originUploaded": "Pujat per qui administra el servidor",
+    "originWeb": "De {{host}}",
+    "originWebUnknown": "D'un altre lloc web",
+    "originPack": "Dins del fitxer del modpack",
+    "originPackServer": "Dins del fitxer del modpack del servidor",
+    "title": "Actualització a punt: {{from}} → {{to}}",
+    "titleNew": "Actualització a punt: {{to}}",
+    "updateAndPlay": "Actualitza i juga",
+    "playOld": "Juga a la {{version}}",
+    "playInstalled": "Juga amb el que tens",
+    "update": "Actualitza",
+    "added_one": "+{{count}} nou",
+    "added_other": "+{{count}} nous",
+    "updated_one": "{{count}} actualitzat",
+    "updated_other": "{{count}} actualitzats",
+    "removed_one": "{{count}} tret",
+    "removed_other": "{{count}} trets",
+    "sameFiles": "Els mateixos mods, versió nova",
+    "showNames": "Mostra què ha canviat",
+    "hideNames": "Amaga què ha canviat",
+    "addedHeading": "Nous",
+    "updatedHeading": "Actualitzats",
+    "removedHeading": "Trets",
+    "kept_one": "Hem mantingut la teva versió de {{count}} fitxer",
+    "kept_other": "Hem mantingut la teva versió de {{count}} fitxers",
+    "setAside_one": "Hem mogut {{count}} mod antic a mods-before-link",
+    "setAside_other": "Hem mogut {{count}} mods antics a mods-before-link",
+    "updatedTo": "Actualitzat a la {{version}}",
+    "checkFailed": "No s'han pogut buscar actualitzacions"
+  },
+  "restore": {
+    "menu": "Torna a com estava…",
+    "undoMenu": "Desfés la tornada enrere…",
+    "updateAgain": "Torna a actualitzar",
+    "title": "Vols tornar {{name}} a com estava?",
+    "undoes": "Això desfà: {{list}}",
+    "safe": "Els teus mons, captures i ajustos del joc es queden com estan.",
+    "size": "El punt de restauració ocupa {{size}}.",
+    "serverWarning": "{{server}} fa servir els mods més nous. Fins que no tornis a actualitzar, potser no hi podràs entrar.",
+    "confirm": "Torna enrere",
+    "done": "{{name}} ha tornat a com estava.",
+    "heldServer": "Has tornat als mods anteriors. {{server}} en fa servir uns de més nous, així que potser no hi podràs entrar.",
+    "held": "Les actualitzacions estan en pausa perquè has tornat enrere.",
+    "change": {
+      "packUpdate": "actualitzat a {{to}}",
+      "installed": "instal·lat {{name}}",
+      "removed": "tret {{name}}"
+    },
+    "more": "i {{count}} més",
+    "plateAction": "Torna enrere"
+  },
+  "progress": {
+    "install_minecraft": "S'està instal·lant Minecraft {{version}}",
+    "download_java": "S'està baixant Java {{version}}",
+    "install_loader": "S'està preparant {{loader}} {{version}}",
+    "check_pack": "S'estan revisant els fitxers de {{name}}",
+    "sync_pack": "S'està actualitzant {{name}}",
+    "install_pack": "S'està instal·lant {{name}}",
+    "install_content": "S'està afegint {{name}}",
+    "server_pack_wait": "El servidor està preparant el modpack…"
+  },
+  "activity": {
+    "discord": "Uneix-te al nostre Discord",
+    "discordHint": "Uneix-te al Discord de Perland per demanar ajuda i parlar amb altres jugadors",
+    "title": "Activitat",
+    "updateReady": "Actualització a punt · s'instal·la en tancar",
+    "updateReadyBusy": "Actualització a punt · espera que acabin les partides i les instal·lacions",
+    "restart": "Reinicia ara",
+    "open": "Mostra l'activitat",
+    "close": "Amaga l'activitat",
+    "empty": "Ara mateix no passa res. Prem Juga i el que mostri el joc sortirà aquí.",
+    "log": "Registre del joc",
+    "instances": "Instàncies amb activitat",
+    "logEmpty": "El joc encara no ha mostrat res.",
+    "crashTitle": "{{name}} s'ha tancat de cop",
+    "crashCode": "Codi de sortida {{code}}",
+    "raiseMemory": "Puja a {{gb}} GB",
+    "fixMemorySettings": "Ajustos de memòria",
+    "fixRecommendedJava": "Fes servir el Java recomanat",
+    "fixJavaSettings": "Ajustos de Java",
+    "fixFindMod": "Busca {{name}}",
+    "fixDisableMod": "Desactiva {{name}}",
+    "fixRepair": "Repara i juga",
+    "fixUpdateDrivers": "Actualitza els controladors",
+    "modTurnedOff": "{{name}} està desactivat. Prem Juga per tornar-ho a provar.",
+    "javaReset": "Tornes a tenir el Java recomanat. Prem Juga per tornar-ho a provar.",
+    "memoryRaised": "Ara té {{gb}} GB de memòria. Prem Juga per tornar-ho a provar.",
+    "failedTitle": "{{name}} no s'ha pogut engegar",
+    "copyForSupport": "Copia per al suport",
+    "stopped": "Aturat",
+    "jumpToEnd": "Ves a l'última línia"
+  },
+  "newInstance": {
+    "title": "Nova instància",
+    "name": "Nom",
+    "namePlaceholder": "Minecraft {{version}}",
+    "version": "Versió de Minecraft",
+    "showSnapshots": "Mostra les snapshots",
+    "loader": "Loader de mods",
+    "loaderNone": "Cap",
+    "loaderFabric": "Fabric",
+    "loaderQuilt": "Quilt",
+    "loaderForge": "Forge",
+    "loaderNeoForge": "NeoForge",
+    "loaderVersion": "Versió del loader",
+    "stable": "{{version}} (estable)",
+    "beta": "{{version}} (beta)",
+    "noLoaderForVersion": "{{loader}} encara no està disponible per a aquesta versió de Minecraft. Tria una altra versió de Minecraft o selecciona Cap.",
+    "packLink": "Enganxa un enllaç de pack",
+    "mrpack": "Importa un fitxer .mrpack",
+    "create": "Crea la instància",
+    "creating": "S'està creant…",
+    "namePlaceholderFallback": "La meva instància",
+    "modeVersion": "Tria una versió",
+    "modeImport": "D'un altre launcher",
+    "linkLabel": "Enllaç del pack",
+    "linkPlaceholder": "https://…/pack.toml",
+    "linkHint": "Enganxa un enllaç a pack.toml, o modrinth: i el nom d'un projecte.",
+    "linkFrom": "De {{host}}",
+    "addPack": "Afegeix el pack",
+    "adding": "S'està afegint…",
+    "filePick": "Tria un fitxer .mrpack",
+    "fileNone": "Encara no has triat cap fitxer",
+    "fileFilter": "Modpacks",
+    "packNote": "Els mods del pack es baixen el primer cop que prems Juga."
+  },
+  "import": {
+    "choose": "Tria la carpeta…",
+    "hint": "Al teu altre launcher, obre la carpeta de la instància (normalment clic dret → Obre la carpeta) i tria-la aquí. Abans, tanca el joc a l'altre launcher.",
+    "size": "Copiarem {{size}}: els teus mods, mons, ajustos i dades de mapes. La carpeta original no es toca.",
+    "submit": "Importa",
+    "importing": "S'està important…",
+    "copying": "S'està copiant… {{done}} de {{total}}",
+    "pickTitle": "Tria la carpeta de la instància",
+    "reading": "S'està llegint la carpeta…",
+    "done": "{{name}} està a punt",
+    "keepsMemoryAndArgs": "Conserva la seva memòria ({{gb}} GB) i els seus arguments de Java.",
+    "keepsMemory": "Conserva la seva memòria ({{gb}} GB).",
+    "keepsArgs": "Conserva els seus arguments de Java.",
+    "memoryTooHigh": "Tenia {{wanted}} GB de memòria, més del que permet el launcher, així que en tindrà {{gb}} GB.",
+    "memoryTooLow": "Tenia {{wanted}} GB de memòria, menys del que necessita el launcher, així que en tindrà {{gb}} GB.",
+    "keepsPlaytime": "El seu temps de joc ({{time}}) se suma al teu temps jugat."
+  },
+  "instanceSettings": {
+    "title": "Configuració de la instància",
+    "game": "Joc",
+    "memory": "Memòria",
+    "memoryValue": "{{gb}} GB",
+    "memoryHint": "Aquest ordinador té {{total}} GB.",
+    "memoryHintUnknown": "No hem pogut llegir la memòria d'aquest ordinador. Tria una quantitat que sàpigues que li sobra.",
+    "memoryHigh": "És més de la meitat de la memòria d'aquest ordinador. Altres aplicacions podrien anar més lentes.",
+    "java": "Java",
+    "javaAuto": "Automàtic (recomanat)",
+    "javaCustom": "Una instal·lació de Java que triï jo",
+    "javaUsesAuto": "Java {{major}} · Automàtic (el Java oficial de Mojang, gestionat per Perland)",
+    "javaUsesAutoUnknown": "Automàtic (el Java oficial de Mojang, gestionat per Perland)",
+    "javaOnComputer": "Java en aquest ordinador",
+    "javaSearching": "S'està buscant Java en aquest ordinador…",
+    "javaNoneFound": "No hem trobat Java en aquest ordinador. Fes servir Examina… per triar-ne un.",
+    "javaBrowse": "Examina…",
+    "javaChecking": "S'està revisant aquest Java…",
+    "javaFits": "Ideal per a aquesta versió",
+    "javaRecommended": "Alternativa recomanada",
+    "javaSuggestTemurin": "Vols fer servir el teu propi Java? Et suggerim Eclipse Temurin {{required}} d'Adoptium.",
+    "javaGetTemurin": "Baixa Temurin {{required}}",
+    "javaTooOld": "Minecraft {{minecraft}} necessita Java {{required}}. Java {{major}} és massa antic, així que el joc no s'engegarà.",
+    "javaNewer": "Minecraft {{minecraft}} està fet per a Java {{required}}. Java {{major}} és més nou i pot fallar, sobretot amb mods.",
+    "javaAnyway": "Fes servir aquest Java igualment",
+    "javaFiles": "Programa de Java",
+    "javaArgs": "Arguments de Java",
+    "javaArgsHint": "Opcional, per a jugadors avançats. Separa'ls amb espais i posa cometes als valors que tinguin espais. La memòria es tria a dalt.",
+    "window": "Finestra del joc",
+    "windowDefault": "La del joc",
+    "windowSize": "Mida pròpia",
+    "windowFullscreen": "Pantalla completa",
+    "windowWidth": "Amplada",
+    "windowHeight": "Alçada",
+    "windowHint": "En píxels: com a mínim {{minWidth}} × {{minHeight}} i com a màxim {{max}} per costat.",
+    "windowInvalid": "Fes servir com a mínim {{minWidth}} × {{minHeight}} i com a màxim {{max}} per costat.",
+    "windowOldVersions": "Minecraft 1.5.2 i anteriors sempre s'obren amb la seva pròpia mida.",
+    "applyNote": "Els canvis s'apliquen el pròxim cop que premis Juga.",
+    "updates": "Actualitzacions",
+    "updatesAuto": "Automàtiques",
+    "updatesAsk": "Pregunta-m'ho",
+    "updatesPinned": "No actualitzis",
+    "gameFromPack": "El pack tria la versió de Minecraft i el loader.",
+    "jumpLabel": "En aquesta pàgina",
+    "contentMoreModded": "Obre una pestanya per trobar-ne més, o fes una ullada a Mods i més.",
+    "contentVanilla": "Els paquets de recursos funcionen en qualsevol instància. Els mods i els shaders necessiten un loader.",
+    "loaderHint": "Els mods i els shaders necessiten un loader. Fabric funciona amb la majoria."
+  },
+  "damaged": {
+    "title": "No es pot obrir «{{id}}»",
+    "deleteTitle": "Vols eliminar «{{id}}»?",
+    "deleteBody": "S'elimina la carpeta i tot el que conté. No es pot desfer."
+  },
+  "mods": {
+    "screenTitle": "Mods i packs",
+    "tabs": {
+      "mod": "Mods",
+      "resource_pack": "Paquets de recursos",
+      "shader": "Shaders"
+    },
+    "count_one": "{{count}} mod",
+    "count_other": "{{count}} mods",
+    "add": "Afegeix mods",
+    "empty": "Encara no hi ha mods. Afegeix fitxers .jar o deixa'ls anar a qualsevol lloc del launcher.",
+    "vanillaNote": "Els mods necessiten un loader: Fabric, Quilt, Forge o NeoForge. Tria'n un per a aquesta instància o comença amb un modpack.",
+    "chooseLoader": "Tria un loader",
+    "running": "Atura el joc per activar, desactivar o treure mods. Els mods nous que afegeixis s'apliquen el pròxim cop que premis Juga.",
+    "toggle": "Fes servir {{name}}",
+    "remove": "Treu {{name}}",
+    "removeTitle": "Vols treure {{name}}?",
+    "removeBody": "El fitxer s'elimina de la carpeta de mods d'aquesta instància.",
+    "removeConfirm": "Treu",
+    "busy": "Encara s'estan afegint els fitxers anteriors. Torna'ls a deixar anar d'aquí a un moment.",
+    "skipped": "Omesos (no són .jar): {{names}}",
+    "pickTitle": "Tria mods",
+    "jarFiles": "Fitxers de mods",
+    "fromPackTitle": "Del pack",
+    "additionsTitle": "El que has afegit tu",
+    "fromPack": "Pack",
+    "optionalNote": "Els mods opcionals canvien el pròxim cop que juguis.",
+    "noAdditions": "Els mods que afegeixis surten aquí. Les actualitzacions no els toquen mai.",
+    "packEmpty": "Els mods d'aquest pack surten després de jugar-hi per primer cop."
+  },
+  "drop": {
+    "toAdd": "Deixa anar per afegir {{what}}",
+    "toImport": "Deixa anar per importar un modpack",
+    "importNote": "S'obre Nova instància amb ell, a punt per afegir-lo.",
+    "reading": "Deixa anar per afegir aquests fitxers",
+    "nothing": "Aquí no hi ha res que es pugui afegir",
+    "nothingNote": "El launcher accepta mods (.jar), paquets de recursos i de shaders (.zip) i modpacks (.mrpack).",
+    "addsTo": "S'afegeix a",
+    "chooseAfter": "Triaràs la instància quan els deixis anar.",
+    "retarget": "Per afegir-los a una altra, mantén els fitxers sobre una instància de la barra.",
+    "noInstance": "Primer crea una instància",
+    "noInstanceNote": "Els mods i els packs van dins d'una instància. Deixa anar un modpack (.mrpack) per crear-ne una amb ell.",
+    "needsLoader": "{{name}} és vanilla, així que s'ometen els mods i els paquets de shaders: necessiten un loader.",
+    "other_one": "{{count}} fitxer no és un mod ni un pack i s'ometrà.",
+    "other_other": "{{count}} fitxers no són mods ni packs i s'ometran.",
+    "kinds": {
+      "mod_one": "{{count}} mod",
+      "mod_other": "{{count}} mods",
+      "resource_pack_one": "{{count}} paquet de recursos",
+      "resource_pack_other": "{{count}} paquets de recursos",
+      "shader_pack_one": "{{count}} paquet de shaders",
+      "shader_pack_other": "{{count}} paquets de shaders"
+    },
+    "added_one": "S'ha afegit {{what}} a {{name}}",
+    "added_other": "S'han afegit {{what}} a {{name}}",
+    "addedNothing": "No s'ha afegit res a {{name}}",
+    "nothingAdded": "No s'ha afegit res",
+    "skipped": "Omesos: {{list}}",
+    "skipItem": "{{name}} ({{reason}})",
+    "reasons": {
+      "not_content": "no és un mod ni un pack",
+      "not_a_pack": "no és un paquet de recursos ni de shaders",
+      "needs_loader_mod": "els mods necessiten un loader",
+      "needs_loader_shader": "els shaders necessiten un loader",
+      "exists": "ja hi és",
+      "managed": "ve amb el pack",
+      "modpack": "deixa anar el modpack sol per importar-lo"
+    },
+    "show": "Mostra",
+    "chooseTitle": "A quina instància ho afegeixes?",
+    "chooseBody": "Has deixat anar {{what}}.",
+    "instance": "Instància",
+    "add": "Afegeix"
+  },
+  "packs": {
+    "findResourcePacks": "Busca paquets de recursos",
+    "findShaders": "Busca shaders",
+    "yours": "Els teus packs",
+    "folder": "Carpeta",
+    "remove": "Treu {{name}}",
+    "removeTitle": "Vols treure {{name}}?",
+    "removeBody": "El fitxer s'elimina d'aquesta instància.",
+    "running": "Tanca el joc per treure packs.",
+    "empty": {
+      "resource_pack": "Encara no hi ha paquets de recursos. Busca'n alguns o deixa anar fitxers .zip a qualsevol lloc del launcher.",
+      "shader": "Encara no hi ha shaders. Busca'n alguns o deixa anar fitxers .zip a qualsevol lloc del launcher."
+    },
+    "shadersNeedLoader": "Els shaders necessiten un loader de mods: Fabric, Quilt, Forge o NeoForge."
+  },
+  "accounts": {
+    "title": "Comptes",
+    "inUse": "En ús",
+    "use": "Fes-lo servir",
+    "remove": "Treu",
+    "editSkin": "Edita la skin",
+    "removeTitle": "Vols treure {{name}}?",
+    "removeBody": "El pots tornar a afegir quan vulguis. Els teus mons es queden on són.",
+    "removeBodyMicrosoft": "Pots tornar a iniciar la sessió quan vulguis. Els teus mons es queden on són.",
+    "removeBodyPending": "Els teus mons es queden on són.",
+    "removeNext": "Es farà servir {{name}} en lloc seu.",
+    "removeNone": "No quedarà cap compte. Per jugar cal un compte.",
+    "nowUsing": "Ara s'està fent servir {{name}}.",
+    "addTitle": "Afegeix un compte",
+    "addOffline": "Afegeix un compte sense connexió",
+    "offlineName": "Nom de jugador",
+    "offlineHint": "De 3 a 16 lletres, números o guions baixos. Els altres jugadors veuen aquest nom.",
+    "microsoft": "Inicia la sessió amb Microsoft",
+    "microsoftAdd": "Afegeix un compte de Microsoft",
+    "microsoftWhy": "Necessites un compte de Microsoft que tingui Minecraft: Java Edition.",
+    "microsoftWaiting": "Acaba d'iniciar la sessió al navegador.",
+    "microsoftWindow": "Acaba d'iniciar la sessió a la finestra de Microsoft.",
+    "microsoftExchanging": "S'està iniciant la sessió…",
+    "microsoftSignedIn": "Has iniciat la sessió com a {{name}}.",
+    "steps": {
+      "label": "Passos de l'inici de sessió",
+      "microsoft": "Compte de Microsoft",
+      "xbox": "Xbox Live",
+      "xsts": "Accés d'Xbox per a Minecraft",
+      "minecraft": "Inici de sessió a Minecraft",
+      "profile": "Compra del joc i perfil",
+      "state": {
+        "done": "fet",
+        "running": "en curs",
+        "pending": "sense arribar-hi",
+        "fault": "s'ha aturat aquí",
+        "waiting": "s'espera l'aprovació"
+      }
+    },
+    "promptTitle": "Inicia la sessió per jugar",
+    "promptBody": "Perland Launcher necessita un compte de Microsoft que tingui Minecraft: Java Edition.",
+    "promptSignedIn": "Has iniciat la sessió. Torna a prémer Juga.",
+    "kindMicrosoft": "Compte de Microsoft",
+    "kindOffline": "Compte sense connexió",
+    "empty": "Encara no hi ha comptes.",
+    "totalPlayed": "Temps jugat en aquest ordinador: {{time}}"
+  },
+  "perland": {
+    "title": "Compte de Perland",
+    "withPerland": "Continua amb Perland",
+    "waiting": "Acaba d'iniciar la sessió al navegador",
+    "exchanging": "S'està iniciant la sessió…",
+    "reopen": "Torna a obrir la pàgina",
+    "pagePitch": "A la pàgina de Perland triaràs GitHub, Discord o un codi per correu.",
+    "waitingHint": "La pàgina de Perland és oberta al navegador. Torna aquí quan acabis.",
+    "canceledHint": "No ha canviat res. Ho pots tornar a provar quan vulguis.",
+    "tryAgain": "Torna-ho a provar",
+    "viaDiscord": "Discord",
+    "viaGithub": "GitHub",
+    "signOut": "Tanca la sessió",
+    "player": "Jugador de Perland",
+    "signedIn": "Has iniciat la sessió a Perland com a {{name}}.",
+    "signedOut": "Has tancat la sessió de Perland.",
+    "minecraft": {
+      "title": "Compte de Minecraft",
+      "pitch": "Vincula el teu compte de Minecraft per veure els teus assoliments a cada servidor.",
+      "link": "Vincula el compte de Minecraft",
+      "instructions": "Escriu {{command}} en un servidor de Perland.",
+      "copy": "Copia l'ordre",
+      "copied": "Ordre copiada",
+      "expiresIn": "Caduca d'aquí a {{time}}",
+      "expired": "El codi ha caducat.",
+      "newCode": "Obtén un codi nou",
+      "linked": "Vinculat a {{name}}",
+      "unlink": "Desvincula",
+      "linkedAnnounce": "El teu compte de Minecraft {{name}} ja està vinculat."
+    }
+  },
+  "settings": {
+    "title": "Configuració",
+    "language": "Idioma",
+    "languageSystem": "El mateix que aquest ordinador",
+    "memory": "Memòria per a instàncies noves",
+    "memoryEach": "Cada instància pot tenir la seva pròpia quantitat.",
+    "memoryFor": "Canvia-la per a {{name}}",
+    "personalizeHint": "Els temes, els colors, la lletra, les icones i les transicions són a Personalització.",
+    "personalizeLink": "Personalització",
+    "minimize": "Minimitza mentre jugues",
+    "minimizeHint": "El launcher torna quan es tanca el joc.",
+    "graphics": {
+      "label": "Targeta gràfica",
+      "automatic": "Automàtica",
+      "dedicated": "Dedicada (més rendiment)",
+      "integrated": "Integrada (estalvia bateria)",
+      "performance": "Més rendiment",
+      "saving": "Menys consum",
+      "hint": "La targeta gràfica amb què funciona Minecraft. S'aplica el pròxim cop que engeguis una partida.",
+      "found": "Detectades: {{cards}}.",
+      "single": "Aquest ordinador només té una targeta gràfica.",
+      "unsupported": "En aquest ordinador, el sistema tria la targeta gràfica."
+    },
+    "theme": "Tema",
+    "themes": {
+      "laminate": "Laminat",
+      "stone": "Pedra",
+      "night": "Nit",
+      "forest": "Bosc"
+    },
+    "font": "Lletra del text",
+    "fontHyperlegible": "Fàcil de llegir",
+    "fontSystem": "La d'aquest ordinador",
+    "transitions": "Transicions entre pantalles",
+    "transitionsOptions": {
+      "stepped": "Arcade",
+      "smooth": "Suaus",
+      "off": "Desactivades"
+    },
+    "iconShape": "Icones de les instàncies",
+    "iconSquare": "Quadrades",
+    "iconRound": "Rodones",
+    "dataFolder": "Carpeta de dades",
+    "about": "Quant a",
+    "version": "Versió {{version}}",
+    "devBuild": "Versió de desenvolupament",
+    "betaBuild": "Versió beta",
+    "license": "Programari lliure sota la Llicència Pública General de GNU v3.",
+    "licenseLink": "Llegeix la llicència",
+    "source": "Codi font",
+    "notOfficial": "No és un producte oficial de Minecraft. No està aprovat per Mojang ni per Microsoft, ni hi està associat.",
+    "updates": {
+      "title": "Actualitzacions del launcher",
+      "channel": "Canal d'actualitzacions",
+      "stable": "Estable",
+      "beta": "Beta",
+      "stableHint": "Versions provades.",
+      "betaHint": "El més nou primer, amb algun detall per polir.",
+      "stableFromBeta": "Passaràs a l'estable quan sigui més nova que la teva beta.",
+      "off": "Les actualitzacions estan desactivades a les versions de desenvolupament.",
+      "idle": "Busca actualitzacions quan s'obre el launcher.",
+      "checking": "S'estan buscant actualitzacions…",
+      "downloading": "S'està baixant l'actualització…",
+      "percent": "{{percent}} %",
+      "ready": "La versió {{version}} està a punt. S'instal·la quan tanquis el launcher.",
+      "upToDate": "Al dia · {{version}}",
+      "check": "Busca ara",
+      "restart": "Reinicia ara",
+      "busy": "Espera que acabin les partides i les instal·lacions.",
+      "whatsNew": "Novetats"
+    },
+    "help": {
+      "title": "Ajuda",
+      "body": "T'has encallat o has trobat un error? Pregunta al servidor de Discord de Perland; pots adjuntar el diagnòstic d'aquí sota.",
+      "discord": "Demana ajuda a Discord"
+    },
+    "diagnostics": {
+      "title": "Diagnòstic",
+      "body": "Desa els teus registres i la configuració de les instàncies en un .zip per a qui t'ajudi. Els teus comptes i els noms de les teves carpetes personals en queden fora.",
+      "export": "Exporta el diagnòstic",
+      "saved": "Diagnòstic desat",
+      "show": "Mostra a la carpeta"
+    },
+    "privacy": {
+      "title": "Privadesa",
+      "share": "Comparteix dades anònimes",
+      "shareHint": "Els informes d'errors i els recomptes d'ús ens ajuden a arreglar problemes abans. No diuen mai qui ets.",
+      "whatIsSent": "Què s'envia"
+    }
+  },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "Hi ha {{count}} canvi pendent per a {{server}}.",
+      "waiting_other": "Hi ha {{count}} canvis pendents per a {{server}}.",
+      "waitingBody": "El teu servidor, i tothom qui hi juga, els rebran quan els apliquis.",
+      "clean": "Els mods que afegeixis aquí van a {{server}} quan els apliquis. Els que només necessites tu, com Sodium, es queden en aquest ordinador.",
+      "behind": "El modpack de {{server}} ha canviat des que has començat. Posa al dia els teus canvis abans d'aplicar-los.",
+      "stale": "{{server}} ara fa servir una altra versió del modpack que la d'aquests canvis. Descarta'ls a Perland i torna'ls a afegir.",
+      "readOnly": "{{server}} fa servir el seu modpack tal com està publicat, així que els mods que afegeixis es queden en aquest ordinador.",
+      "others_one": "{{name}} també té {{count}} canvi pendent.",
+      "others_other": "{{name}} també té {{count}} canvis pendents.",
+      "undeployed": "Els teus últims canvis estan desats, però {{server}} encara no els ha agafat.",
+      "undeployedBody": "Torna a aplicar-los per enviar-los al servidor.",
+      "readFailed": "No s'ha pogut llegir el modpack de {{server}}. Els mods que afegeixis ara es queden en aquest ordinador.",
+      "loading": "S'està llegint el modpack del teu servidor…"
+    },
+    "apply": "Aplica al servidor…",
+    "openPanel": "Obre a Perland",
+    "catchUp": "Posa al dia",
+    "waitingTitle": "Pendent d'aplicar",
+    "onServerTitle": "Al servidor",
+    "localTitle": "Només al teu ordinador",
+    "localEmpty": "Encara res. Els mods que només necessites tu, com Sodium o un minimapa, van aquí.",
+    "serverEmpty": "El servidor encara no fa servir mods.",
+    "added": "Afegit per a tothom",
+    "neededBy": "El necessita {{names}}",
+    "removed": "Tret per a tothom",
+    "version": "Versió {{version}}",
+    "clientOnly": "Només als ordinadors dels jugadors",
+    "serverOnly": "Només al servidor",
+    "undo": "Desfés",
+    "undoLabel": "Desfés {{name}}",
+    "keepLocal": "Només per a mi",
+    "keepLocalLabel": "Deixa {{name}} només en aquest ordinador",
+    "remove": "Treu {{name}} del servidor",
+    "dialog": {
+      "title_one": "Vols aplicar {{count}} canvi a {{server}}?",
+      "title_other": "Vols aplicar {{count}} canvis a {{server}}?",
+      "resendTitle": "Vols enviar els teus canvis desats a {{server}}?",
+      "adds": "Afegeix",
+      "removes": "Treu",
+      "with": "amb {{names}}",
+      "when": "Quan",
+      "nextRestart": "En la pròxima engegada",
+      "nextRestartHint": "El servidor els agafa el pròxim cop que s'engegui. Un servidor adormit s'engega quan algú hi entra.",
+      "now": "Ara",
+      "nowHint": "Els jugadors del servidor reben un avís i després es reinicia.",
+      "everyone": "Tothom qui hi juga, tu inclòs, rep els mods nous el pròxim cop que prem Juga.",
+      "confirm": "Aplica",
+      "applying": "S'està aplicant…"
+    },
+    "done": {
+      "now": "{{server}} ja fa servir els mods nous.",
+      "later": "Desat. {{server}} els farà servir en la pròxima engegada.",
+      "body": "Prem Juga per rebre'ls."
+    },
+    "browse": {
+      "add": "Afegeix al servidor",
+      "adding": "S'està afegint…",
+      "hint": "S'espera a la pestanya Mods fins que l'apliquis a {{server}}.",
+      "localHint": "Aquest mod només funciona al teu ordinador, així que es queda aquí.",
+      "waiting": "Pendent d'aplicar a {{server}}",
+      "onServer": "Ja és a {{server}}",
+      "added": "{{name}} està pendent d'aplicar",
+      "addedBody": "Aplica'l a {{server}} des de la pestanya Mods.",
+      "open": "Obre Mods",
+      "row": "Afegeix…"
+    }
+  },
+  "friends": {
+    "menu": "Juga-hi amb amics…",
+    "title": "Juga a {{name}} amb amics",
+    "intro": "El teu servidor gratuït fa servir aquests mods i ajustos. Els teus amics reben els mateixos quan obren el teu enllaç d'invitació.",
+    "whatGoes": "El que rep el servidor",
+    "mods": "Mods",
+    "modsCount_one": "{{count}} mod",
+    "modsCount_other": "{{count}} mods",
+    "memory": "Necessita {{need}} GB de memòria. Un servidor gratuït en té {{have}} GB.",
+    "settings": "Ajustos",
+    "settingsCount_one": "{{count}} fitxer d'ajustos de mods",
+    "settingsCount_other": "{{count}} fitxers d'ajustos de mods",
+    "stays": "Els mons, els paquets de recursos i els shaders es queden al teu ordinador.",
+    "loading": "S'estan revisant els teus mods…",
+    "notOnModrinth_one": "Els servidors gratuïts només fan servir mods de Modrinth. {{count}} dels teus mods no hi és: {{names}}.",
+    "notOnModrinth_other": "Els servidors gratuïts només fan servir mods de Modrinth. {{count}} dels teus mods no hi són: {{names}}.",
+    "tooHeavy": "Els teus mods necessiten {{need}} GB de memòria. Els servidors gratuïts en tenen {{have}} GB.",
+    "tooBig": "Els teus ajustos són massa grans per a un servidor gratuït.",
+    "running": "Primer tanca el joc.",
+    "vanillaIntro": "El teu servidor gratuït fa servir Minecraft {{version}}, igual que aquesta instància. Els teus amics hi entren amb aquesta versió.",
+    "modrinthIntro": "Fa servir {{pack}} tal com està publicat a Modrinth. Els mods que hi has afegit tu es queden al teu ordinador.",
+    "version": "Minecraft {{version}}",
+    "oldVersion": "Els servidors gratuïts no poden fer servir Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "Novetat: juga amb amics",
+    "hintPlay": "Aconsegueix un servidor amb els teus mods o comparteix el modpack. Els teus amics tindran els mateixos mods.",
+    "hintInvite": "Envia un enllaç als teus amics: tindran els mateixos mods i entraran en aquest servidor.",
+    "hintLater": "Ara no",
+    "hintShow": "Ensenya-m’ho",
+    "play": "Juga amb amics",
+    "invite": "Convida amics",
+    "inviteTitle": "Convida amics a {{name}}",
+    "inviteMods": "Envia aquest enllaç als teus amics. Perland Launcher els instal·la el mateix joc i els mateixos mods, i els connecta a aquest servidor.",
+    "inviteVanilla": "Envia aquest enllaç als teus amics. Perland Launcher els instal·la la mateixa versió de Minecraft i els connecta a aquest servidor.",
+    "inviteLink": "Enllaç d'invitació",
+    "inviteCopied": "Enllaç d'invitació copiat",
+    "inviteOnly": "Només hi poden entrar els jugadors que afegeixis.",
+    "otherLauncher": "Els amics amb un altre launcher poden obrir l'enllaç al navegador: la pàgina mostra l'adreça.",
+    "title": "Juga a {{name}} amb amics",
+    "how": "Com vols jugar?",
+    "online": "Juga en línia amb ells",
+    "free": "Gratis",
+    "onlineHint": "Aconsegueix un servidor amb els teus mods. Envia un enllaç als teus amics: l'obren i entren amb tu, amb mods i tot. No han d'instal·lar res a mà.",
+    "file": "Només comparteix el modpack",
+    "fileHint": "Envia als teus amics un fitxer que prepara els mateixos mods al seu launcher. Va bé si ja tens un servidor o si volen jugar pel seu compte.",
+    "signedOut": "Primer inicia la sessió a Perland.",
+    "hasServer": "Ja tens un servidor gratuït.",
+    "unavailable": "Ara mateix, Perland no pot crear un servidor per a aquesta instància.",
+    "linked": "Aquesta instància ja juga en un servidor.",
+    "checking": "S'està revisant el teu compte de Perland…",
+    "running": "Primer tanca el joc."
+  },
+  "share": {
+    "menu": "Comparteix…",
+    "title": "Comparteix {{name}}",
+    "intro": "Desa un fitxer que els teus amics obren a Perland Launcher per tenir el mateix que tu.",
+    "loading": "S'estan buscant els teus mods…",
+    "whatGoesIn": "Què inclou",
+    "mods": "Mods",
+    "modsCount_one": "{{count}} mod",
+    "modsCount_other": "{{count}} mods",
+    "settings": "Ajustos",
+    "settingsDetail": "Ajustos del joc i dels mods",
+    "resourcePacks": "Paquets de recursos",
+    "resourcePacksCount_one": "{{count}} paquet de recursos",
+    "resourcePacksCount_other": "{{count}} paquets de recursos",
+    "shaderPacks": "Shaders",
+    "shaderPacksCount_one": "{{count}} shader",
+    "shaderPacksCount_other": "{{count}} shaders",
+    "worlds": "Mons",
+    "worldsCount_one": "{{count}} món, {{size}}",
+    "worldsCount_other": "{{count}} mons, {{size}}",
+    "modsAll": "Tots els mods es baixen de Modrinth, així que el fitxer ocupa poc.",
+    "modsLinked_one": "{{count}} mod es baixa de Modrinth.",
+    "modsLinked_other": "{{count}} mods es baixen de Modrinth.",
+    "modsEmbedded_one": "{{count}} no és a Modrinth, així que va dins del fitxer.",
+    "modsEmbedded_other": "{{count}} no són a Modrinth, així que van dins del fitxer.",
+    "modsNone_one": "Aquest mod no és a Modrinth, així que va dins del fitxer.",
+    "modsNone_other": "Aquests {{count}} mods no són a Modrinth, així que van dins del fitxer.",
+    "size": "Uns {{size}}.",
+    "versionOnly": "Només s'hi inclouen la versió de Minecraft i el loader.",
+    "pickSomething": "Activa almenys una cosa per compartir.",
+    "running": "Atura el joc per compartir-lo.",
+    "tooBig": "Això és massa gran per compartir-ho en un sol fitxer. Deixa'n fora els mons.",
+    "save": "Desa el fitxer…",
+    "saving": "S'està desant…",
+    "saved": "Fet. Els teus amics l'obren a Perland Launcher.",
+    "show": "Mostra a la carpeta"
+  },
+  "dataSharing": {
+    "title": "Ens ajudes a millorar Perland?",
+    "changed": "Hem canviat com funciona això: ara el launcher només comparteix dades anònimes si tu hi dius que sí. Fins que no triïs, no s'envia res.",
+    "why": "Quan alguna cosa falla al teu ordinador, gairebé mai no ens n'assabentem. Si comparteixes dades anònimes, el launcher ens envia informes d'errors i alguns recomptes d'ús, com quantes partides s'han començat. Així trobem i arreglem els problemes abans, i veiem quines funcions es fan servir de debò.",
+    "removed": "Abans que res surti del teu ordinador, el launcher treu noms, comptes, adreces i rutes de fitxers, i no hi ha cap identificador que pugui portar fins a tu. El nostre servidor només guarda totals.",
+    "choice": "Tu decideixes, i el launcher funciona igual de totes maneres. Pots canviar d'opinió quan vulguis a Configuració → Privadesa.",
+    "whatIsSent": "Mira tot el que s'envia",
+    "share": "Comparteix dades anònimes",
+    "dontShare": "No les comparteixis"
+  },
+  "firstRun": {
+    "welcomeTitle": "Et donem la benvinguda a Perland",
+    "welcomeBody": "Un launcher gratuït per a Minecraft, a punt en uns quants clics.",
+    "start": "Som-hi",
+    "languageTitle": "Tria el teu idioma",
+    "accountTitle": "Qui jugarà?",
+    "offlineTitle": "O juga sense connexió",
+    "skip": "Omet-ho de moment",
+    "skipLater": "Pots iniciar la sessió més tard. T'ho demanarem quan vagis a jugar.",
+    "instanceTitle": "La teva primera instància",
+    "instanceBody": "Comença amb el Minecraft més nou o tria una versió.",
+    "latestRelease": "El Minecraft més nou ({{version}})",
+    "chooseVersion": "Tria una versió",
+    "finish": "A jugar",
+    "browseInstead": "O comença amb un modpack de la comunitat",
+    "step": "Pas {{n}} de {{total}}"
+  },
+  "closeGuard": {
+    "title": "Encara hi ha una partida oberta",
+    "body": "Si tanques el launcher, el joc s'atura. Minimitza el launcher per continuar jugant.",
+    "minimize": "Millor minimitza'l",
+    "quit": "Surt i atura les partides"
+  },
+  "join": {
+    "title": "Uneix-te a un servidor",
+    "relinkTitle": "Fes servir un enllaç d'invitació nou",
+    "linkLabel": "Enllaç d'invitació",
+    "linkPlaceholder": "https://play.perland.online/…",
+    "check": "Revisa l'enllaç",
+    "from": "De {{host}}",
+    "add": "Afegeix el servidor",
+    "adding": "S'està afegint…",
+    "open": "Obre",
+    "useLink": "Fes servir aquest enllaç",
+    "mismatch": "Aquest enllaç és de {{new}}, no de {{old}}.",
+    "inviteOnly": "Només amb invitació: demana a qui l'administra que t'hi afegeixi ({{name}})",
+    "inviteOnlyNoAccount": "Només amb invitació: demana a qui l'administra que t'hi afegeixi",
+    "inviteOnlyOwner": "Només amb invitació: només hi entren els jugadors que afegeixis",
+    "versionLabel": "Versió",
+    "versionLine": "Minecraft {{version}}",
+    "vanilla": "Minecraft {{version}} sense mods",
+    "packLabel": "Modpack",
+    "packMods_one": "{{count}} mod",
+    "packMods_other": "{{count}} mods",
+    "note": "Els mods del servidor es baixen el primer cop que prems Juga.",
+    "copyAddress": "Copia l'adreça",
+    "linkTitle": "Vincula a un servidor",
+    "link": "Vincula",
+    "linking": "S'està vinculant…",
+    "linkNote": "Els teus mods, mons i ajustos es queden. Si tens una altra versió d'un mod que fa servir el servidor, la teva es mourà a la carpeta mods-before-link.",
+    "linkVersion": "Aquest servidor fa servir Minecraft {{version}} amb {{loader}}. En vincular-la, aquesta instància canviarà a aquesta versió, així que primer fes una còpia dels teus mons.",
+    "linkVersionVanilla": "Aquest servidor fa servir Minecraft {{version}} sense mods. En vincular-la, aquesta instància canviarà a aquesta versió, així que primer fes una còpia dels teus mons.",
+    "suggestions": "Dels teus servidors"
+  },
+  "trust": {
+    "title": "Abans d'unir-te a {{name}}",
+    "runBy": "L'administra {{team}}",
+    "installs_one": "En unir-t'hi, s'instal·la el modpack d'aquest servidor al teu ordinador: {{count}} fitxer.",
+    "installs_other": "En unir-t'hi, s'instal·la el modpack d'aquest servidor al teu ordinador: {{count}} fitxers.",
+    "installsNamed_one": "En unir-t'hi, s'instal·la {{pack}} al teu ordinador: {{count}} fitxer.",
+    "installsNamed_other": "En unir-t'hi, s'instal·la {{pack}} al teu ordinador: {{count}} fitxers.",
+    "modrinthPack": "En unir-t'hi, s'instal·la un modpack de Modrinth al teu ordinador.",
+    "sourcesHeading": "D'on venen",
+    "fromModrinth": "De Modrinth",
+    "fromCurseforge": "De CurseForge",
+    "fromWeb": "D'altres llocs web que ha triat qui administra el servidor",
+    "fromUploaded": "Pujats per qui administra el servidor",
+    "fromOther": "D'un origen que el launcher encara no coneix",
+    "sourcesUnknown": "El launcher no ha pogut llegir d'on venen aquests fitxers.",
+    "programs": "Els mods són programes: s'executen al teu ordinador amb els mateixos permisos que tu. Uneix-te només a servidors de confiança, i deixa que actualitzin el seu modpack només si t'hi fies.",
+    "autoUpdate": "Actualitza automàticament el modpack d'aquest servidor",
+    "autoUpdateHint": "Les actualitzacions s'instal·len quan prems Juga. Els fitxers que no venen de Modrinth ni de CurseForge sempre esperen que els revisis.",
+    "trustAndPlay": "Confia-hi i juga",
+    "trustAndAdd": "Confia-hi i afegeix-lo",
+    "trustAndLink": "Confia-hi i vincula",
+    "trustAndUse": "Confia-hi i fes servir l'enllaç",
+    "trustAndOpen": "Confia-hi i obre'l",
+    "notNow": "Ara no",
+    "checking": "S'està revisant el servidor…",
+    "settingsHeading": "Confiança",
+    "trusted": "Confies en aquest servidor, així que el seu modpack s'instal·la en aquest ordinador.",
+    "untrusted": "Encara no has dit que confies en aquest servidor. El launcher et pregunta abans d'instal·lar-ne res.",
+    "stop": "Deixa de confiar en aquest servidor",
+    "stopped": "El pròxim cop que juguis, el launcher et tornarà a preguntar abans d'instal·lar res d'aquest servidor. Els fitxers ja instal·lats es queden.",
+    "running": "Tanca el joc per canviar això."
+  },
+  "server": {
+    "online": "En línia",
+    "onlinePlayers": "En línia · {{online}}/{{max}}",
+    "onlineCount": "En línia · {{online}}",
+    "starting": "Engegant",
+    "sleeping": "Adormit · entra-hi per despertar-lo",
+    "offline": "Apagat",
+    "unknown": "Desconegut",
+    "statusLabel": "Estat del servidor: {{status}}",
+    "address": "Adreça",
+    "noAddress": "Encara no té adreça",
+    "copyAddress": "Copia l'adreça del servidor",
+    "addressCopied": "Adreça copiada",
+    "deadLink": "Aquest enllaç d'invitació ha deixat de funcionar",
+    "useNewLink": "Fes servir un enllaç nou",
+    "updated": "Servidor actualitzat · s'actualitza quan hi juguis",
+    "playAndJoin": "Juga i entra al servidor",
+    "copyLink": "Copia l'enllaç d'invitació",
+    "settingsTitle": "Servidor",
+    "settingsHost": "Invitació de {{host}}",
+    "settingsCopyLink": "Copia l'enllaç",
+    "relinkRunning": "Atura el joc per fer servir un enllaç nou.",
+    "linkToServer": "Vincula a un servidor",
+    "linkSettingsBody": "Vincula aquesta instància a un servidor de Perland i s'actualitzarà juntament amb el servidor.",
+    "linkRunning": "Tanca el joc per vincular aquesta instància.",
+    "manage": {
+      "menu": "Gestiona l'enllaç del servidor",
+      "title": "Enllaç del servidor",
+      "checking": "S'està revisant el servidor…",
+      "invite": "Enllaç d'invitació",
+      "inviteCopied": "Enllaç d'invitació copiat",
+      "change": "Canvia l'enllaç",
+      "unlink": "Desvincula",
+      "unlinking": "S'està desvinculant…",
+      "running": "Atura el joc per canviar o treure l'enllaç.",
+      "unlinkTitle": "Vols desvincular {{name}} del seu servidor?",
+      "unlinkBody": "{{name}} conserva els seus mons, mods i ajustos, però deixa de seguir {{server}}: Juga ja no l'actualitzarà des del servidor. La pots tornar a vincular a un servidor quan vulguis.",
+      "unlinked": "{{name}} ja no segueix cap servidor"
+    }
+  },
+  "servers": {
+    "open": "Servidors",
+    "title": "Servidors",
+    "subtitle": "Troba un servidor de Perland i prem Juga.",
+    "public": "Servidors públics",
+    "yours": {
+      "title": "Els teus servidors",
+      "owner": "Propietari",
+      "invited": "Convidat",
+      "unfollow": "Deixa de seguir",
+      "remove": "Treu {{name}} dels Teus servidors",
+      "removeTitle": "Vols treure {{name}} dels Teus servidors?",
+      "removeBody": "Deixa de sortir aquí. Les teves instàncies es queden com estan. Per recuperar-lo, torna a obrir el seu enllaç d'invitació.",
+      "removeConfirm": "Treu",
+      "removeFollowedBody": "Deixes de seguir-lo, així que deixa de sortir aquí. Prem Juga a la seva targeta de Servidors públics per tornar-lo a afegir.",
+      "manage": "Gestiona a Perland",
+      "manageHere": "Gestiona",
+      "more": "Més opcions per a {{name}}",
+      "nudge": "Inicia la sessió amb Perland per crear i conservar els teus servidors.",
+      "signIn": "Inicia la sessió"
+    },
+    "stats": {
+      "achievements_one": "{{count}} assoliment",
+      "achievements_other": "{{count}} assoliments",
+      "played": "{{time}} de joc",
+      "label": "Les teves estadístiques en aquest servidor:"
+    },
+    "sleeping": "Adormit, Juga el desperta",
+    "starting": "Engegant",
+    "playing": "{{online}} / {{max}} jugant",
+    "playingCount": "{{online}} jugant",
+    "joining": "S'està entrant…",
+    "joinFromMinecraft": "Entra des de Minecraft",
+    "noMatch": "Cap servidor no coincideix. Prova amb menys filtres.",
+    "clearFilters": "Treu els filtres",
+    "empty": "Encara no hi ha servidors públics.",
+    "loadMore": "Carrega'n més",
+    "vanilla": "Vanilla",
+    "latestVersion": "(l'última)",
+    "sort": "Ordena per",
+    "sorts": {
+      "players": "Més jugadors",
+      "newest": "Més nous",
+      "name": "Nom A–Z"
+    },
+    "any": "Qualsevol",
+    "modded": "Mods",
+    "withMods": "Amb mods",
+    "withoutMods": "Sense mods",
+    "minecraft": "Versió de Minecraft",
+    "hasRoom": "Hi ha lloc",
+    "categoryLabel": "Categoria",
+    "languageLabel": "Idioma",
+    "regionLabel": "Regió",
+    "category": {
+      "survival": "Supervivència",
+      "smp": "SMP",
+      "creative": "Creatiu",
+      "modded-tech": "Mods i tecnologia",
+      "magic": "Màgia",
+      "adventure-rpg": "Aventura/RPG",
+      "skyblock": "Skyblock",
+      "minigames": "Minijocs",
+      "pvp": "PvP",
+      "roleplay": "Rol"
+    },
+    "language": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "freeServer": {
+    "email": {
+      "title": "Afegeix un correu",
+      "lead": "Els servidors gratuïts necessiten un correu verificat. T'enviarem un codi.",
+      "emailLabel": "Correu electrònic",
+      "sendCode": "Envia el codi",
+      "codeSent": "T'hem enviat un codi de 6 xifres a {{email}}.",
+      "codeLabel": "Codi",
+      "verify": "Verifica",
+      "resend": "Envia un codi nou",
+      "resendIn": "Envia un codi nou d'aquí a {{seconds}} s",
+      "otherEmail": "Fes servir un altre correu",
+      "triesLeft_one": "{{message}} Et queda {{count}} intent.",
+      "triesLeft_other": "{{message}} Et queden {{count}} intents.",
+      "codeUsedUp": "Aquest codi ja no serveix. Demana'n un de nou.",
+      "verified": "El teu correu ja està verificat. Prem Crea per fer el teu servidor."
+    },
+    "entry": {
+      "lead_one": "El teu propi servidor gratuït, per a fins a {{count}} jugador.",
+      "lead_other": "El teu propi servidor gratuït, per a fins a {{count}} jugadors.",
+      "create": "Crea un servidor per als teus amics",
+      "addEmail": "Afegeix un correu"
+    },
+    "reason": {
+      "emailRequired": "Els servidors gratuïts necessiten un correu verificat al teu compte de Perland. Afegeix-ne un i torna-ho a provar.",
+      "exists": "Un altre compte amb el teu correu ja té un servidor gratuït.",
+      "running": "Ja s'està creant un servidor.",
+      "retry": "Podràs crear un altre servidor d'aquí a {{time}}.",
+      "full": "Ara mateix els servidors gratuïts estan plens. Torna-ho a provar més tard.",
+      "hostFull": "Ara mateix Perland està ple. Torna-ho a provar d'aquí a uns minuts.",
+      "paused": "Els servidors gratuïts nous estan en pausa. Torna-ho a provar més tard.",
+      "blocked": "No pots crear un servidor gratuït.",
+      "other": "Ara mateix no pots crear un servidor."
+    },
+    "time": {
+      "minutes_one": "{{count}} minut",
+      "minutes_other": "{{count}} minuts",
+      "hours_one": "{{count}} hora",
+      "hours_other": "{{count}} hores",
+      "days_one": "{{count}} dia",
+      "days_other": "{{count}} dies"
+    },
+    "limits": {
+      "players_one": "Fins a {{count}} jugador.",
+      "players_other": "Fins a {{count}} jugadors.",
+      "memory": "{{vanilla}} GB de memòria per a vanilla, {{modded}} GB amb mods.",
+      "sleep": "S'adorm quan ningú no hi juga i es desperta quan algú hi entra.",
+      "unused_one": "S'elimina després de {{count}} dia sense jugadors.",
+      "unused_other": "S'elimina després de {{count}} dies sense jugadors."
+    },
+    "pick": {
+      "title": "Crea un servidor per als teus amics",
+      "what": "A què jugareu",
+      "vanilla": "Vanilla",
+      "vanillaHint": "El Minecraft més nou.",
+      "modpack": "Un modpack",
+      "pack": "Modpack",
+      "packHint": "Un dels teus modpacks d'Explora. Els teus amics el reben quan hi entren.",
+      "noPacks": "Primer instal·la un modpack des d'Explora.",
+      "browse": "Ves a Explora",
+      "name": "Nom del servidor",
+      "nameHint": "Els teus amics el veuen a la pàgina d'invitació.",
+      "nameInvalid": "Fes servir només lletres, números, - i _, fins a 32.",
+      "refused": "No s'ha pogut crear el servidor amb aquestes opcions. Prova amb un altre nom o un altre modpack.",
+      "versionRefused": "Els servidors gratuïts no poden fer servir aquesta versió. Tria'n una altra.",
+      "packRefused": "Aquest modpack no pot ser un servidor gratuït. Torna'l a instal·lar des d'Explora.",
+      "create": "Crea"
+    },
+    "options": {
+      "title": "Opcions",
+      "summary_one": "{{mode}}, {{difficulty}}, fins a {{count}} jugador",
+      "summary_other": "{{mode}}, {{difficulty}}, fins a {{count}} jugadors",
+      "hardcore": "Extrem",
+      "hardcoreHint": "El mode Extrem sempre és Difícil.",
+      "maxPlayersHint": "De l'1 al {{max}}.",
+      "maxPlayersInvalid": "Tria un número de l'1 al {{max}}.",
+      "whitelistHint": "Només hi poden entrar els jugadors que afegeixis a Gestiona → Jugadors.",
+      "onlineMode": "Mode en línia",
+      "onlineModeHint": "Només hi poden entrar jugadors amb un compte de Microsoft.",
+      "onlineModeOff": "Qualsevol hi pot entrar amb qualsevol nom, fins i tot el teu, i la llista blanca només mira el nom.",
+      "seed": "Llavor del món",
+      "seedHint": "Deixa-la buida per a un món a l'atzar.",
+      "seedInvalid": "Fes servir una llavor més curta.",
+      "motd": "Missatge a la llista de servidors",
+      "motdHint": "El que veuen els teus amics sota el nom a la seva llista de servidors.",
+      "motdInvalid": "Fes servir un missatge més curt, sense §.",
+      "refused": "Els servidors gratuïts no poden fer servir aquesta opció. Tria'n una altra."
+    },
+    "creating": {
+      "title": "S'està creant el teu servidor…",
+      "hint": "Pot trigar un o dos minuts. Pots tancar això; el servidor sortirà als Teus servidors quan estigui a punt.",
+      "lost": "Encara estem creant el teu servidor…",
+      "lostHint": "La resposta ha trigat massa, així que el launcher ho està revisant.",
+      "gaveUp": "El teu servidor encara s'està preparant.",
+      "gaveUpBody": "Sortirà als Teus servidors."
+    },
+    "ready": {
+      "title": "El teu servidor està a punt",
+      "share": "Envia aquest enllaç als teus amics perquè hi entrin.",
+      "link": "Enllaç d'invitació",
+      "copyLink": "Copia l'enllaç",
+      "linkCopied": "Enllaç copiat",
+      "addressHint": "Els teus amics hi entren des de Minecraft amb aquesta adreça.",
+      "address": "Adreça",
+      "copyAddress": "Copia l'adreça",
+      "addressCopied": "Adreça copiada",
+      "playNow": "Juga ara",
+      "starting": "S'està engegant…"
+    },
+    "unsupported": {
+      "not_found": "Aquest modpack ja no és a Modrinth.",
+      "not_modpack": "Això no és un modpack.",
+      "loader": "Els servidors gratuïts no poden fer servir el loader d'aquest modpack.",
+      "too_large": "Aquest modpack és massa gran per a un servidor gratuït."
+    },
+    "card": {
+      "creating": "S'està creant…",
+      "deleting": "S'està eliminant…",
+      "deletes": "S'eliminarà el {{date}} si ningú no hi juga.",
+      "outOfSpace": "S'ha quedat sense espai i es quedarà apagat."
+    },
+    "delete": {
+      "action": "Elimina el servidor",
+      "key": "Elimina {{name}}",
+      "title": "Vols eliminar {{name}}?",
+      "body": "El món també s'elimina. Després pots crear un servidor nou.",
+      "confirm": "Elimina el servidor",
+      "deleting": "S'està eliminant…",
+      "notDeleted": "El teu servidor encara s'està preparant, així que encara no es pot eliminar. Torna-ho a provar d'aquí a un minut."
+    }
+  },
+  "teamServer": {
+    "entry": {
+      "lead": "Crea un servidor per a tu i els teus amics, al teu propi servidor gratuït o en un dels teus equips.",
+      "leadTeams": "Crea un servidor en un dels teus equips.",
+      "create": "Crea un servidor"
+    },
+    "title": "Crea un servidor",
+    "where": "On",
+    "free": "El teu servidor gratuït",
+    "type": "Tipus de servidor",
+    "types": {
+      "vanilla": "Vanilla",
+      "paper": "Paper",
+      "fabric": "Fabric",
+      "forge": "Forge",
+      "neoforge": "NeoForge",
+      "quilt": "Quilt"
+    },
+    "loaderVersion": "Versió del loader",
+    "stable": "{{version}}",
+    "recommended": "{{version}} (recomanada)",
+    "beta": "{{version}} (beta)",
+    "noVersions": "Ara mateix aquest tipus de servidor no té versions per triar.",
+    "noLoader": "Encara no hi ha loader per a Minecraft {{version}}. Tria una altra versió.",
+    "memory": "Memòria",
+    "memoryGb": "{{count}} GB",
+    "memoryHint": "Amb més memòria aguanta més mods i més jugadors.",
+    "nameHint": "Només lletres, números, - i _, fins a 32. El teu equip el veu a Gestiona.",
+    "vanillaIntro": "Fa servir Minecraft {{version}}, igual que aquesta instància. Els teus amics hi entren amb aquesta versió.",
+    "loaderIntro": "Fa servir Minecraft {{version}} amb {{loader}} {{loaderVersion}}, igual que aquesta instància.",
+    "modrinthIntro": "Fa servir {{pack}} tal com està publicat a Modrinth. Els mods que hi has afegit tu es queden al teu ordinador.",
+    "packIntro": "El servidor fa servir aquests mods i ajustos.",
+    "memoryLine": "Necessita {{need}} GB de memòria.",
+    "needsMemory": "Els teus mods necessiten {{need}} GB de memòria. Tria'n com a mínim aquests.",
+    "notOnModrinth_one": "Els servidors només fan servir mods de Modrinth. {{count}} dels teus mods no hi és: {{names}}.",
+    "notOnModrinth_other": "Els servidors només fan servir mods de Modrinth. {{count}} dels teus mods no hi són: {{names}}.",
+    "oldVersion": "Els servidors no poden fer servir Minecraft {{version}}.",
+    "locked": "El pla del teu equip no ho inclou.",
+    "refused": "No s'ha pogut crear el servidor amb aquestes opcions. Prova amb un altre nom o una altra versió.",
+    "versionRefused": "Aquesta versió no es pot fer servir. Tria'n una altra.",
+    "packRefused": "Aquest modpack no pot ser un servidor. Torna'l a instal·lar des d'Explora.",
+    "noServers": "El pla del teu equip no té lloc per a un altre servidor.",
+    "tooBig": "El pla del teu equip no té lloc per a un servidor d'aquesta mida.",
+    "tooHeavy": "Aquest modpack necessita {{need}} GB de memòria. Tria'n com a mínim aquests.",
+    "nameTaken": "El teu equip ja té un servidor amb aquest nom.",
+    "packTooBig": "Els teus ajustos són massa grans per a un servidor.",
+    "optionRefused": "El servidor no pot fer servir aquesta opció. Tria'n una altra.",
+    "unsupported": {
+      "not_found": "Aquest modpack ja no és a Modrinth.",
+      "not_modpack": "Això no és un modpack.",
+      "loader": "Els servidors no poden fer servir el loader d'aquest modpack.",
+      "too_large": "Aquest modpack és massa gran per pujar-lo.",
+      "unsafe": "Aquest modpack té fitxers que un servidor no accepta.",
+      "not_on_modrinth": "Els servidors només fan servir mods de Modrinth."
+    },
+    "ready": {
+      "title": "El teu servidor està a punt",
+      "hint": "El teu servidor està en marxa. Obre Gestiona per canviar-ne els ajustos i afegir jugadors.",
+      "noRoom": "El teu servidor està a punt, però ara mateix el teu equip no té lloc per engegar-lo. Atura un altre servidor per engegar-lo.",
+      "hostFull": "El teu servidor està a punt, però ara mateix Perland està ple. Engega'l d'aquí a uns minuts.",
+      "manage": "Gestiona"
+    }
+  },
+  "shaderMod": {
+    "missing": "Els shaders funcionen amb {{mod}}, i aquesta instància encara no el té.",
+    "noVersion": "Els shaders funcionen amb {{mod}}, però {{mod}} encara no té cap versió per a aquesta instància.",
+    "add": "Afegeix {{mod}}",
+    "adding": "S'està afegint {{mod}}…",
+    "open": "Obre la pàgina de {{mod}}"
+  },
+  "whatsNew": {
+    "title": "Novetats",
+    "version": "{{version}} · {{date}}",
+    "next": "Pròxima actualització",
+    "kind": {
+      "new": "Nou",
+      "improved": "Millores",
+      "fixed": "Correccions"
+    },
+    "all": "Totes les actualitzacions",
+    "close": "Entesos",
+    "empty": "Encara no hi ha novetats."
+  },
+  "news": {
+    "label": "Notícies",
+    "title": "Notícies de {{name}}",
+    "lineLabel": "Notícies: {{line}}",
+    "lineLabelNew": "Notícies: {{line}}, nou",
+    "new": "Nou",
+    "now": "Ara",
+    "today": "Avui {{time}}",
+    "tomorrow": "Demà {{time}}",
+    "posted": "Publicat el {{date}}",
+    "showMore": "Mostra'n més",
+    "close": "Tanca",
+    "loadFailed": "No s'han pogut carregar més notícies.",
+    "retry": "Torna-ho a provar",
+    "modpack": {
+      "title": "Modpack actualitzat",
+      "added_one": "{{count}} mod afegit",
+      "added_other": "{{count}} mods afegits",
+      "removed_one": "{{count}} tret",
+      "removed_other": "{{count}} trets",
+      "updated_one": "{{count}} actualitzat",
+      "updated_other": "{{count}} actualitzats",
+      "changed": "El modpack ha canviat.",
+      "andMore": "i {{count}} més",
+      "line": "Modpack actualitzat: {{summary}}",
+      "addedList": "Afegits",
+      "removedList": "Trets",
+      "updatedList": "Actualitzats"
+    }
+  },
+  "loading": {
+    "skin": "S'està carregant la teva skin…",
+    "skins": "S'està preparant l'estudi de skins…",
+    "instances": "S'estan carregant les teves instàncies…",
+    "settings": "S'està carregant la configuració…",
+    "instance": "S'està carregant la configuració d'aquesta instància…",
+    "slow": "Això està trigant més del normal.",
+    "goHome": "Ves a l'inici"
+  },
+  "skins": {
+    "tab": {
+      "create": "Crea",
+      "paint": "Pinta",
+      "catalog": "Catàleg"
+    },
+    "create": {
+      "categories": "Categories",
+      "category": {
+        "looks": "Estils",
+        "body": "Cos",
+        "face": "Cara",
+        "hair": "Cabells",
+        "tops": "Tors",
+        "bottoms": "Cames",
+        "shoes": "Calçat",
+        "hats": "Barrets",
+        "accessories": "Accessoris"
+      },
+      "slot": {
+        "eyes": "Ulls",
+        "brows": "Celles",
+        "mouth": "Boca",
+        "face_detail": "Detalls de la cara",
+        "beard": "Barba",
+        "glasses": "Ulleres",
+        "neck": "Coll",
+        "back": "Esquena",
+        "hands": "Mans",
+        "belt": "Cinturó"
+      },
+      "count_one": "{{count}} estil",
+      "count_other": "{{count}} estils",
+      "expression": "Expressió",
+      "surprise": "Sorprèn-me",
+      "surpriseNote": "Un conjunt a l'atzar. El teu to de pell es queda, i Desfés et torna el que tenies.",
+      "on": "Posada",
+      "empty": "Aquí encara no hi ha res. Les peces noves arriben amb les actualitzacions del catàleg.",
+      "colours": "Colors de {{name}}",
+      "noColours": "{{name}} té els seus propis colors.",
+      "pick": "Posa't una peça o tria'n una que portis per canviar-ne els colors.",
+      "quickColour": "{{area}}: {{value}}",
+      "toColours": "Colors",
+      "takeOff": "Treu-te-la",
+      "takeOffNamed": "Treu-te {{name}}",
+      "bake": "Fes-les part de la skin",
+      "bakeTitle": "Vols fer totes les peces part de la skin?",
+      "bakeBody": "Les teves peces passen a ser el teu dibuix, tal com es veuen ara. Hi pots pintar a sobre a Pinta, però ja no en podràs canviar els colors aquí. Desfés les torna.",
+      "lookTitle": "Vols posar-te {{name}}?",
+      "lookBody": "Substitueix les peces que portes. El teu dibuix es queda.",
+      "lookConfirm": "Posa-te'l",
+      "wearing": "Portes",
+      "wearingNone": "No portes cap peça",
+      "unavailable": "Peça que ja no està disponible",
+      "unavailableNote": "El catàleg de Perland ja no té aquesta peça. Es queda en aquesta llista, però desapareix de la teva skin acabada en el pròxim canvi.",
+      "paintingCovers": "El teu dibuix tapa aquesta peça. Crea una skin nova amb peces per començar de zero.",
+      "paintingCoversAction": "Crea amb peces",
+      "trying": "Previsualització",
+      "tryHint": "Encara no la portes. Fes-hi clic per posar-te-la.",
+      "loading": "S'estan carregant les peces…",
+      "pieceLoading": "S'està carregant…",
+      "pieceOffline": "Peça",
+      "pieceOfflineNote": "No es pot connectar amb el catàleg de Perland, així que no se sap el nom d'aquesta peça. Es queda posada.",
+      "armsNeedCatalog": "Per canviar els braços cal el catàleg de Perland, que dibuixa les teves peces per als altres braços. Torna-ho a provar quan tinguis connexió."
+    },
+    "catalog": {
+      "search": "Busca estils",
+      "searchPlaceholder": "Busca estils…",
+      "tags": "Etiquetes",
+      "all": "Tots",
+      "looks": "Estils",
+      "none": "Cap estil no coincideix amb aquesta cerca.",
+      "by": "De Perland",
+      "byTag": "De Perland · {{tag}}",
+      "pieces": "Peces",
+      "figure": "{{name}} en una figura. Arrossega al voltant per girar-la.",
+      "add": "Afegeix al meu armari",
+      "adding": "S'està afegint…",
+      "addNote": "Cada peça i cada color es poden continuar editant",
+      "loading": "S'està carregant el catàleg…",
+      "unavailable": "Ara mateix no es pot connectar amb el catàleg de skins de Perland. Torna-ho a provar quan tinguis connexió.",
+      "cached": "Es mostra el catàleg desat",
+      "tooNew": "Actualitza el launcher per veure les peces més noves.",
+      "count_one": "{{count}} estil",
+      "count_other": "{{count}} estils",
+      "sort": "Ordre",
+      "sortFeatured": "Destacats",
+      "sortName": "De la A a la Z",
+      "arms": "Braços",
+      "armsClassic": "Clàssics",
+      "armsSlim": "Prims",
+      "random": "Estil a l'atzar",
+      "shelves": "Estils per etiqueta",
+      "seeAll": "Mostra'ls tots",
+      "seeAllTag": "Mostra tots els estils de {{tag}}",
+      "shelfBack": "Estils anteriors de {{tag}}",
+      "shelfForward": "Més estils de {{tag}}",
+      "allLooks": "Tots els estils",
+      "showMore": "Mostra més estils",
+      "clear": "Treu la cerca i els filtres",
+      "empty": "Aquí encara no hi ha estils. N'arriben de nous amb les actualitzacions del catàleg.",
+      "back": "Torna als estils",
+      "previous": "Estil anterior",
+      "next": "Estil següent",
+      "position": "{{n}} de {{count}}",
+      "wears": "El que porta",
+      "base": "Cos i cara",
+      "colours": "Colors: {{names}}",
+      "slot": {
+        "body": "Cos",
+        "eyes": "Ulls",
+        "brows": "Celles",
+        "mouth": "Boca",
+        "face_detail": "Detall",
+        "beard": "Barba",
+        "bottom": "Cames",
+        "shoes": "Calçat",
+        "top": "Tors",
+        "belt": "Cinturó",
+        "hands": "Mans",
+        "neck": "Coll",
+        "back": "Esquena",
+        "hair": "Cabells",
+        "glasses": "Ulleres",
+        "hat": "Barret"
+      },
+      "customize": "Personalitza",
+      "have": "Al teu armari"
+    },
+    "title": "Skins",
+    "hotbar": "Eines",
+    "tools": "Eina",
+    "tool": {
+      "pencil": "Llapis",
+      "eraser": "Goma",
+      "fill": "Emplena",
+      "picker": "Comptagotes",
+      "shade": "Ombreja",
+      "noise": "Soroll"
+    },
+    "mirror": "Mirall",
+    "undo": "Desfés",
+    "redo": "Refés",
+    "wardrobe": "Armari",
+    "wardrobeOf": "Armari de {{name}}",
+    "switchAccount": "Mostra l'armari de",
+    "new": "Nova",
+    "import": "Importa",
+    "newStarter": "El Perlander",
+    "newBlank": "Figura en blanc",
+    "newFromAccount": "La meva skin actual",
+    "newPieces": "Crea amb peces",
+    "piecesName": "El meu personatge",
+    "hexOf": "Color hex de {{name}}",
+    "moreColoursOf": "Més colors per a {{name}}",
+    "starterName": "El Perlander",
+    "blankName": "Skin nova",
+    "currentName": "Skin de {{name}}",
+    "copyName": "{{name}} còpia",
+    "empty": "El teu armari és buit. Comença una skin nova o importa un PNG.",
+    "emptyDefault": "El teu compte porta la skin per defecte de Minecraft. Comença una skin nova o importa un PNG.",
+    "wearing": "Posada",
+    "model": {
+      "classic": "Braços clàssics",
+      "slim": "Braços prims"
+    },
+    "moreFor": "Més per a {{name}}",
+    "rename": "Canvia el nom…",
+    "duplicate": "Duplica",
+    "moveUp": "Puja",
+    "moveDown": "Baixa",
+    "moved": "{{name}} ha passat a la posició {{position}} de {{count}}",
+    "reorderHint": "Arrossega una skin, o prem Alt i les fletxes, per canviar-la de lloc.",
+    "export": "Exporta el PNG…",
+    "delete": "Elimina…",
+    "renameTitle": "Canvia el nom de la skin",
+    "renameSave": "Desa",
+    "name": "Nom",
+    "deleteTitle": "Vols eliminar {{name}}?",
+    "deleteBody": "S'elimina d'aquest ordinador. Si la portes posada a Minecraft, es queda al teu compte.",
+    "deleteConfirm": "Elimina",
+    "parts": "Parts",
+    "opacity": "Opacitat",
+    "opacityValue": "{{value}} %",
+    "layerEverywhere": "{{layer}} a totes les parts",
+    "layer": {
+      "base": "Skin",
+      "outer": "Exterior"
+    },
+    "part": {
+      "head": "Cap",
+      "body": "Cos",
+      "rightArm": "Braç dret",
+      "leftArm": "Braç esquerre",
+      "rightLeg": "Cama dreta",
+      "leftLeg": "Cama esquerra"
+    },
+    "poseLabel": "Posa",
+    "toSlim": "Canvia a braços prims",
+    "toClassic": "Canvia a braços clàssics",
+    "animation": "Animació",
+    "animationHint": "Desactiva-la per deixar la figura dreta i quieta, sense res que se solapi, a punt per pintar.",
+    "pose": {
+      "still": "Dret",
+      "walk": "Caminant",
+      "run": "Corrent",
+      "crouch": "Ajupit",
+      "sit": "Assegut",
+      "wave": "Saludant",
+      "boat": "En una barca",
+      "horse": "A cavall"
+    },
+    "paintOn": "Pinta a",
+    "zoomIn": "Apropa",
+    "zoomOut": "Allunya",
+    "resetView": "Restableix la vista",
+    "stageLabel": "La teva figura en 3D. Arrossega-hi a sobre per pintar, al voltant per girar-la, fes servir la roda per apropar-te i arrossega amb Maj per moure-la.",
+    "stageHint": "Arrossega sobre la figura per pintar i al voltant (o amb clic dret) per girar-la. Roda per apropar, Maj + arrossegar per moure.",
+    "stageHintTurn": "Arrossega la figura, o arrossega-la amb clic dret, per girar-la. Roda per apropar, Maj + arrossegar per moure.",
+    "piecesOnTop": "Les peces són a sobre. Treu-te-les o fes-les part de la skin per pintar-hi a sobre.",
+    "stageLabelTurn": "La teva figura en 3D. Arrossega-la per girar-la, fes servir la roda per apropar-te i arrossega amb Maj per moure-la.",
+    "wear": "Posa't aquesta skin",
+    "wearingNow": "S'està posant…",
+    "worn": "Ara portes {{name}}",
+    "wornBody": "Minecraft la mostra el pròxim cop que entris en un món.",
+    "offlineNote": "Els comptes sense connexió no poden canviar la seva skin a Minecraft. Igualment la pots editar i exportar el PNG.",
+    "noAccountNote": "Inicia la sessió amb Microsoft per posar-te una skin a Minecraft. Igualment la pots editar i exportar el PNG.",
+    "noCurrent": "Aquest compte encara no porta cap skin pròpia.",
+    "texture": "Textura",
+    "textureLabel": "La textura plana de la skin. Arrossega-hi a sobre per pintar.",
+    "colours": "Colors",
+    "hex": "Color hex",
+    "moreColours": "Més colors…",
+    "recent": "Recents",
+    "recentColour": "Color recent {{value}}",
+    "presetColour": "Color {{value}}",
+    "saved": "Desada",
+    "saving": "S'està desant…",
+    "pngFilter": "PNG de skin",
+    "exported": "{{name}} exportada",
+    "history": {
+      "title": "Historial",
+      "close": "Tanca l'historial",
+      "list": "Versions anteriors",
+      "about": "Es guarda una versió quan comences a editar, quan deixes una skin que has canviat, quan te la poses o quan l'exportes.",
+      "empty": "Encara no hi ha versions anteriors. Se'n guarda una tan bon punt canviïs aquesta skin.",
+      "now": "Ara",
+      "today": "Avui, {{time}}",
+      "yesterday": "Ahir, {{time}}",
+      "onDay": "{{date}}, {{time}}",
+      "reason": {
+        "edited": "Editada",
+        "worn": "Posada",
+        "exported": "Exportada",
+        "restored": "Restaurada"
+      },
+      "previewing": "Versió de {{when}}",
+      "previewNote": "Fes-hi una ullada. No pots pintar fins que tornis.",
+      "back": "Torna a ara",
+      "copy": "Fes-ne una còpia",
+      "restore": "Restaura aquesta versió",
+      "restoreShort": "Restaura",
+      "restored": "Versió restaurada",
+      "restoredBody": "La teva skin ha tornat a {{when}}. Desfés ho reverteix.",
+      "copyName": "{{name}} ({{when}})",
+      "clear": "Esborra l'historial",
+      "clearTitle": "Vols esborrar l'historial de {{name}}?",
+      "clearBody": "S'eliminen totes les versions anteriors d'aquesta skin. La skin es queda com està ara. No es pot desfer.",
+      "clearConfirm": "Esborra l'historial",
+      "plainTitle": "Vols restaurar-la com a skin pintada?",
+      "plainBody": "Aquesta skin porta peces del catàleg. La versió passa a ser una skin pintada: el que portava queda pintat i les seves peces ja no es poden canviar a Crea. Desfés ho reverteix.",
+      "plainConfirm": "Restaura",
+      "plainNote": "Restaurar una versió la converteix en una skin pintada, sense les seves peces."
+    }
+  },
+  "errors": {
+    "team_server_too_big": {
+      "message": "El pla del teu equip no té lloc per a un servidor d'aquesta mida."
+    },
+    "server_name_taken": {
+      "message": "El teu equip ja té un servidor amb aquest nom."
+    },
+    "invalid_team_server": {
+      "message": "No s'ha pogut crear el servidor amb aquestes opcions."
+    },
+    "offline_name_invalid": {
+      "message": "Els noms de jugador han de tenir de 3 a 16 lletres, números o guions baixos."
+    },
+    "accounts_damaged": {
+      "message": "El teu fitxer de comptes està malmès.",
+      "fix": "Elimina accounts.json de la carpeta de dades i torna a afegir els teus comptes."
+    },
+    "offline_locked": {
+      "message": "Els comptes sense connexió només estan disponibles a les versions de desenvolupament.",
+      "fix": "Inicia la sessió amb Microsoft per jugar."
+    },
+    "microsoft_awaiting_approval": {
+      "message": "Minecraft encara no ha aprovat Perland Launcher, així que ha rebutjat l'inici de sessió. El teu compte de Microsoft està bé: podràs jugar tan bon punt l'aprovin."
+    },
+    "microsoft_not_configured": {
+      "message": "L'inici de sessió amb Microsoft no està configurat en aquesta versió."
+    },
+    "microsoft_sign_in_again": {
+      "message": "Torna a iniciar la sessió amb Microsoft per continuar jugant.",
+      "fix": "Inicia la sessió"
+    },
+    "minecraft_not_owned": {
+      "message": "Aquest compte de Microsoft no té Minecraft: Java Edition.",
+      "fix": "Inicia la sessió amb el compte que el va comprar, o aconsegueix-lo a minecraft.net."
+    },
+    "minecraft_no_profile": {
+      "message": "Aquest compte té Minecraft, però encara no ha triat cap nom de jugador.",
+      "fix": "Tria'n un a minecraft.net i després torna a iniciar la sessió."
+    },
+    "xbox_no_profile": {
+      "message": "Aquest compte de Microsoft encara no té cap perfil d'Xbox.",
+      "fix": "Inicia la sessió un cop a xbox.com per crear-ne un i torna-ho a provar."
+    },
+    "xbox_region_blocked": {
+      "message": "Xbox Live no està disponible al teu país, així que aquest compte no pot iniciar la sessió."
+    },
+    "xbox_age_verification": {
+      "message": "Aquest compte necessita la verificació d'adult a xbox.com abans de poder iniciar la sessió."
+    },
+    "xbox_child_account": {
+      "message": "Aquest és un compte infantil. Primer, un adult l'ha d'afegir a una família de Microsoft."
+    },
+    "microsoft_rate_limited": {
+      "message": "Ara mateix Microsoft rep massa inicis de sessió. Torna-ho a provar d'aquí a un minut."
+    },
+    "no_account": {
+      "message": "Afegeix un compte abans de jugar.",
+      "fix": "Obre Comptes i afegeix-ne un."
+    },
+    "disk_io": {
+      "message": "No s'ha pogut llegir o escriure un fitxer del launcher.",
+      "fix": "Comprova que hi hagi espai lliure al disc i que la carpeta del launcher no sigui només de lectura."
+    },
+    "disk_write_failed": {
+      "message": "No s'ha pogut desar un fitxer del launcher.",
+      "fix": "Comprova que hi hagi espai lliure al disc i que la carpeta del launcher no sigui només de lectura."
+    },
+    "download_no_url": {
+      "message": "Aquest fitxer no té adreça de baixada.",
+      "fix": "Torna-ho a provar més tard."
+    },
+    "download_corrupt": {
+      "message": "{{file}} s'ha malmès durant la baixada.",
+      "fix": "Torna-ho a provar. Si continua passant, potser el fitxer del servidor està trencat."
+    },
+    "host_unreachable": {
+      "message": "No s'ha pogut connectar amb {{host}}.",
+      "fix": "Comprova la teva connexió a internet."
+    },
+    "download_restarted": {
+      "message": "La baixada ha hagut de tornar a començar.",
+      "fix": "Torna-ho a provar."
+    },
+    "host_trouble": {
+      "message": "Ara mateix {{host}} té problemes.",
+      "fix": "Torna-ho a provar d'aquí a uns minuts."
+    },
+    "download_rejected": {
+      "message": "{{host}} ha rebutjat la baixada.",
+      "fix": "Torna-ho a provar més tard."
+    },
+    "connection_dropped": {
+      "message": "La connexió s'ha tallat durant una baixada.",
+      "fix": "Comprova la teva connexió a internet i torna-ho a provar."
+    },
+    "http_client_failed": {
+      "message": "El launcher no ha pogut iniciar la seva connexió de xarxa.",
+      "fix": "Reinicia el launcher."
+    },
+    "offline": {
+      "message": "Sembla que no tens connexió, i això no s'havia baixat abans.",
+      "fix": "Connecta't a internet i torna-ho a provar."
+    },
+    "unsafe_game_data": {
+      "message": "La llista de fitxers de Minecraft conté alguna cosa insegura, així que s'ha omès.",
+      "fix": "Torna-ho a provar més tard."
+    },
+    "library_unverifiable": {
+      "message": "No s'ha pogut comprovar que un fitxer baixat sigui autèntic.",
+      "fix": "Torna-ho a provar més tard."
+    },
+    "no_client_download": {
+      "message": "Minecraft {{version}} no té baixada del joc.",
+      "fix": "Tria una altra versió."
+    },
+    "minecraft_version_not_found": {
+      "message": "Minecraft {{version}} no existeix.",
+      "fix": "Tria una versió de la llista."
+    },
+    "mojang_mismatch": {
+      "message": "Mojang ha enviat una versió diferent de la que s'ha demanat.",
+      "fix": "Torna-ho a provar més tard."
+    },
+    "no_asset_index": {
+      "message": "A {{version}} li falta la llista de recursos del joc.",
+      "fix": "Tria una altra versió."
+    },
+    "natives_extract_failed": {
+      "message": "No s'han pogut descomprimir les biblioteques natives de Minecraft.",
+      "fix": "Tanca qualsevol Minecraft obert i torna-ho a provar."
+    },
+    "version_in_use": {
+      "message": "Hi ha una altra còpia d'aquesta versió de Minecraft oberta.",
+      "fix": "Tanca-la i torna-ho a provar."
+    },
+    "archive_invalid": {
+      "message": "{{file}} no és un fitxer comprimit vàlid.",
+      "fix": "Torna a prémer Juga per baixar-lo de nou."
+    },
+    "instance_not_found": {
+      "message": "Aquesta instància ja no existeix."
+    },
+    "instance_damaged": {
+      "message": "El fitxer de configuració de «{{id}}» està malmès.",
+      "fix": "Elimina la instància i torna-la a crear."
+    },
+    "instance_id_invalid": {
+      "message": "No es troba aquesta instància."
+    },
+    "instance_busy": {
+      "message": "Atura el joc abans de canviar aquesta instància."
+    },
+    "already_running": {
+      "message": "Aquesta instància ja està oberta."
+    },
+    "name_invalid": {
+      "message": "Els noms han de tenir d'1 a 64 caràcters."
+    },
+    "memory_out_of_range": {
+      "message": "La memòria ha d'estar entre {{min}} i {{max}} MB."
+    },
+    "java_unavailable": {
+      "message": "No hi ha Java oficial ({{component}}) per a aquest ordinador.",
+      "fix": "Tria una instal·lació de Java a la configuració de la instància."
+    },
+    "java_start_failed": {
+      "message": "No s'ha pogut engegar Java.",
+      "fix": "Torna a posar Java en automàtic a la configuració de la instància."
+    },
+    "java_path_missing": {
+      "message": "No s'ha trobat el Java triat.",
+      "fix": "Torna a triar Java a la configuració de la instància, o torna'l a posar en automàtic."
+    },
+    "java_test_failed": {
+      "message": "Això no sembla un Java que funcioni.",
+      "fix": "Tria el programa java dins de la carpeta bin d'una instal·lació de Java."
+    },
+    "jvm_args_unclosed_quote": {
+      "message": "Una cometa dels arguments de Java no està tancada.",
+      "fix": "Afegeix la cometa que tanca, o treu la que obre."
+    },
+    "jvm_arg_not_option": {
+      "message": "«{{arg}}» no és una opció de Java. Cada argument comença amb un guió.",
+      "fix": "Treu-lo, o afegeix-hi el guió que li falta."
+    },
+    "jvm_arg_not_allowed": {
+      "message": "«{{arg}}» no es pot fer servir aquí. El launcher defineix el class path, la classe principal i com s'engega Java.",
+      "fix": "Treu-lo dels arguments de Java."
+    },
+    "jvm_args_memory": {
+      "message": "La memòria es tria amb el control lliscant, no als arguments de Java.",
+      "fix": "Treu-lo i mou el control de memòria."
+    },
+    "jvm_args_too_long": {
+      "message": "Els arguments de Java són massa llargs (més de {{max}} caràcters).",
+      "fix": "Treu els arguments que no necessitis."
+    },
+    "no_game_arguments": {
+      "message": "{{version}} no indica com s'engega el joc.",
+      "fix": "Tria una altra versió."
+    },
+    "game_files_missing": {
+      "message": "Falten {{count}} fitxers del joc.",
+      "fix": "Torna a prémer Juga per reparar la instància."
+    },
+    "crash_out_of_memory": {
+      "message": "Minecraft s'ha quedat sense memòria.",
+      "fix": "Dona-li més memòria i torna a prémer Juga."
+    },
+    "crash_graphics_driver": {
+      "message": "El controlador de la targeta gràfica ha tancat el joc.",
+      "fix": "Actualitza el controlador de la targeta gràfica, reinicia l'ordinador i torna a prémer Juga."
+    },
+    "crash_java_too_old": {
+      "message": "Aquest joc necessita Java {{required}} o més nou.",
+      "fix": "Canvia a un Java més nou i torna a prémer Juga."
+    },
+    "crash_java_too_new": {
+      "message": "Aquesta versió de Minecraft necessita un Java més antic.",
+      "fix": "Fes servir el Java recomanat i torna a prémer Juga."
+    },
+    "crash_mod_missing_dependency": {
+      "message": "{{mod}} necessita {{missing}}, que no està instal·lat.",
+      "fix": "Afegeix-lo i torna a prémer Juga."
+    },
+    "crash_mods_clash": {
+      "message": "{{mod}} i {{other}} no funcionen junts.",
+      "fix": "Desactiva'n un dels dos i torna a prémer Juga."
+    },
+    "crash_mod_wrong_version": {
+      "message": "{{mod}} està fet per a una altra versió de Minecraft.",
+      "fix": "Desactiva'l, o aconsegueix la versió feta per a aquest joc."
+    },
+    "crash_mod_failed": {
+      "message": "{{mod}} ha fallat mentre es carregava el joc.",
+      "fix": "Desactiva'l i torna a prémer Juga."
+    },
+    "crash_mod_file_damaged": {
+      "message": "El fitxer de {{mod}} està malmès.",
+      "fix": "Desactiva'l i torna'l a baixar."
+    },
+    "crash_game_files_damaged": {
+      "message": "Alguns fitxers del joc estan malmesos.",
+      "fix": "Repara'ls i torna a jugar."
+    },
+    "version_invalid": {
+      "message": "«{{value}}» no és una versió vàlida.",
+      "fix": "Tria una versió de la llista."
+    },
+    "loader_unsupported": {
+      "message": "{{loader}} no és compatible.",
+      "fix": "Tria un altre loader."
+    },
+    "loader_version_not_found": {
+      "message": "{{loader}} {{loader_version}} no està disponible per a Minecraft {{version}}.",
+      "fix": "Tria una versió del loader de la llista."
+    },
+    "loader_installer_invalid": {
+      "message": "No s'ha pogut llegir l'instal·lador del loader.",
+      "fix": "Torna-ho a provar. Si continua passant, tria una altra versió del loader."
+    },
+    "loader_too_old": {
+      "message": "Aquesta versió del loader és massa antiga per al launcher.",
+      "fix": "Tria una versió més nova de Minecraft o un altre loader."
+    },
+    "loader_processor_failed": {
+      "message": "No s'ha pogut preparar el loader.",
+      "fix": "Torna-ho a provar. Si continua passant, copia els detalls i demana ajuda."
+    },
+    "loader_output_corrupt": {
+      "message": "Un fitxer que ha generat el loader ha sortit malmès.",
+      "fix": "Torna-ho a provar."
+    },
+    "meta_cache_missing": {
+      "message": "Falta una llista de baixades desada.",
+      "fix": "Connecta't a internet i torna-ho a provar."
+    },
+    "meta_not_found": {
+      "message": "No s'ha trobat una llista de versions al servidor.",
+      "fix": "Comprova que aquesta versió existeixi."
+    },
+    "meta_checksum": {
+      "message": "Una llista de versions baixada estava malmesa.",
+      "fix": "Torna-ho a provar d'aquí a un minut."
+    },
+    "meta_unexpected": {
+      "message": "Un servidor ha enviat dades que el launcher no entén.",
+      "fix": "Torna-ho a provar més tard."
+    },
+    "settings_damaged": {
+      "message": "No s'ha pogut llegir la configuració del launcher, així que es fan servir els valors per defecte.",
+      "fix": "Torna a ajustar les teves preferències a Configuració."
+    },
+    "log_write_stopped": {
+      "message": "El registre del joc ha deixat de desar-se al disc.",
+      "fix": "Comprova l'espai lliure al disc. El joc continua obert."
+    },
+    "diagnostics_path_invalid": {
+      "message": "El diagnòstic es desa com a fitxer .zip.",
+      "fix": "Tria un nom de fitxer que acabi en .zip."
+    },
+    "share_path_invalid": {
+      "message": "Les instàncies compartides es desen com a fitxer .mrpack.",
+      "fix": "Tria un nom de fitxer que acabi en .mrpack."
+    },
+    "free_server_mods_not_on_modrinth": {
+      "message": "Els servidors gratuïts només fan servir mods de Modrinth."
+    },
+    "share_too_large": {
+      "message": "Això és massa gran per compartir-ho en un sol fitxer.",
+      "fix": "Deixa'n fora els mons o els fitxers grans."
+    },
+    "skin_invalid": {
+      "message": "Aquest fitxer no és una skin de Minecraft.",
+      "fix": "Tria un PNG de skin de 64 × 64 o 64 × 32 píxels."
+    },
+    "skin_not_found": {
+      "message": "Aquesta skin ja no és al teu armari."
+    },
+    "skin_rejected": {
+      "message": "Minecraft no ha acceptat aquesta skin.",
+      "fix": "Torna-ho a provar d'aquí a un minut. Si continua passant, exporta el PNG i comprova que sigui de 64 × 64."
+    },
+    "skin_offline_account": {
+      "message": "Els comptes sense connexió no poden canviar la seva skin a Minecraft.",
+      "fix": "Exporta el PNG, o canvia a un compte de Microsoft per posar-te-la."
+    },
+    "skin_version_not_found": {
+      "message": "Aquesta versió de la skin ja no es conserva."
+    },
+    "skin_catalog_unavailable": {
+      "message": "No hem pogut connectar amb el catàleg de skins de Perland. Comprova la connexió i torna-ho a provar."
+    },
+    "mod_not_jar": {
+      "message": "Només es poden afegir fitxers .jar com a mods."
+    },
+    "mod_exists": {
+      "message": "{{file}} ja és en aquesta instància."
+    },
+    "mod_not_found": {
+      "message": "{{file}} ja no és en aquesta instància."
+    },
+    "mod_name_invalid": {
+      "message": "Aquest no és un nom de fitxer de mod."
+    },
+    "mod_managed": {
+      "message": "{{file}} ve amb el pack, així que el pack decideix si està activat.",
+      "fix": "El que afegeixes tu es pot desactivar o treure."
+    },
+    "pack_invalid": {
+      "message": "El fitxer {{file}} del pack està malmès o no és un pack.",
+      "fix": "Comprova l'enllaç o pregunta a l'autor del pack."
+    },
+    "mrpack_corrupt": {
+      "message": "Aquest fitxer .mrpack està malmès ({{file}}).",
+      "message_archive": "Aquest fitxer .mrpack està malmès.",
+      "fix": "Torna a baixar el pack."
+    },
+    "pack_unsupported": {
+      "message": "Aquest pack fa servir una cosa que el launcher encara no sap gestionar: {{what}}.",
+      "fix": "Pregunta a l'autor del pack o prova un altre pack."
+    },
+    "pack_unsafe_path": {
+      "message": "El pack ha intentat escriure fora de la seva carpeta ({{path}}).",
+      "fix": "No facis servir aquest pack i avisa'n l'autor."
+    },
+    "pack_not_found": {
+      "message": "No s'ha trobat aquest pack.",
+      "fix": "Comprova l'enllaç i torna-ho a provar."
+    },
+    "pack_link_invalid": {
+      "message": "Això no sembla un enllaç de pack.",
+      "fix": "Els enllaços de pack comencen amb https:// i solen acabar en pack.toml."
+    },
+    "no_pack": {
+      "message": "Aquesta instància no ve d'un pack."
+    },
+    "not_enough_space": {
+      "message": "No hi ha prou espai lliure: calen {{needed_mb}} MB i n'hi ha {{free_mb}} MB.",
+      "fix": "Allibera espai i torna-ho a provar."
+    },
+    "instance_locked": {
+      "message": "Una altra finestra de Perland Launcher està fent servir aquesta instància.",
+      "fix": "Tanca l'altra finestra o espera que acabi."
+    },
+    "instance_folder_in_use": {
+      "message": "Un altre programa està fent servir la carpeta d'aquesta instància.",
+      "fix": "Tanca qualsevol finestra o programa que faci servir la carpeta i torna-ho a provar."
+    },
+    "restore_point_gone": {
+      "message": "No hi ha res a què tornar."
+    },
+    "restore_failed": {
+      "message": "No s'ha pogut tornar a com estava.",
+      "fix": "Tanca qualsevol finestra que mostri la carpeta de la instància i torna-ho a provar."
+    },
+    "art_file_invalid": {
+      "message": "Aquest fitxer no es pot fer servir com a imatge de la instància.",
+      "fix": "Tria una imatge PNG, JPEG o WebP."
+    },
+    "banner_focus_invalid": {
+      "message": "Aquesta posició és fora de la imatge."
+    },
+    "banner_zoom_invalid": {
+      "message": "Aquest zoom és fora de l'interval."
+    },
+    "banner_aspect_invalid": {
+      "message": "La forma d'aquest fons és fora de l'interval."
+    },
+    "window_size_invalid": {
+      "message": "La finestra ha de fer com a mínim {{minWidth}} × {{minHeight}} i com a màxim {{max}} per costat."
+    },
+    "import_not_instance": {
+      "message": "Aquesta carpeta no sembla una instància de Minecraft.",
+      "fix": "Tria la carpeta de la instància: la que té mods, saves o config a dins."
+    },
+    "import_inside_launcher": {
+      "message": "Aquesta carpeta és del mateix Perland Launcher.",
+      "fix": "Tria una carpeta del teu altre launcher."
+    },
+    "import_busy": {
+      "message": "Encara hi ha una altra importació en curs.",
+      "fix": "Espera que acabi o cancel·la-la."
+    },
+    "import_cancelled": {
+      "message": "S'ha cancel·lat la importació."
+    },
+    "manual_downloads_needed": {
+      "message": "Hi ha {{count}} fitxers que has de baixar a mà.",
+      "fix": "Baixa'ls de CurseForge i torna-ho a provar."
+    },
+    "update_check_failed": {
+      "message": "No s'han pogut buscar actualitzacions.",
+      "fix": "Igualment pots jugar a la versió que tens."
+    },
+    "pack_path_is_folder": {
+      "message": "El pack vol posar un fitxer on tens una carpeta ({{path}}).",
+      "fix": "Mou aquesta carpeta o canvia-li el nom, i torna-ho a provar."
+    },
+    "sync_cancelled": {
+      "message": "S'ha cancel·lat l'actualització."
+    },
+    "update_download_failed": {
+      "message": "No s'ha pogut baixar l'actualització. Continues tenint la {{version}}.",
+      "fix": "Torna a provar d'actualitzar més tard."
+    },
+    "invite_link_invalid": {
+      "message": "Això no és un enllaç d'invitació de Perland.",
+      "fix": "Els enllaços d'invitació són com https://play.perland.online/ seguit d'un codi llarg."
+    },
+    "invite_pack_link": {
+      "message": "Aquest és l'enllaç del modpack d'un servidor, no el seu enllaç d'invitació.",
+      "fix": "A la pàgina d'invitació del servidor, tria Obre a Perland Launcher o copia l'adreça de la pàgina."
+    },
+    "invite_server_address": {
+      "message": "Aquesta és l'adreça del servidor, no el seu enllaç d'invitació.",
+      "fix": "Enganxa l'enllaç d'invitació: l'adreça de la pàgina d'on l'has tret."
+    },
+    "invite_gone": {
+      "message": "Aquest enllaç d'invitació ja no funciona. Demana'n un de nou a qui administra el servidor.",
+      "fix": "Fes servir un enllaç d'invitació nou."
+    },
+    "invite_unsupported": {
+      "message": "Encara no et pots unir a aquest servidor des del launcher. Uneix-t'hi amb l'adreça {{address}}."
+    },
+    "invite_site_unreachable": {
+      "message": "No s'ha pogut connectar amb el lloc de Perland del servidor a {{host}}.",
+      "fix": "Comprova l'enllaç o torna-ho a provar més tard."
+    },
+    "invite_rate_limited": {
+      "message": "Massa sol·licituds. Torna-ho a provar d'aquí a un minut."
+    },
+    "link_has_pack": {
+      "message": "Aquesta instància ja rep els mods d'un modpack.",
+      "fix": "Vincula una instància vanilla o importada, o uneix-te al servidor com a instància nova."
+    },
+    "server_trust_needed": {
+      "message": "Confirma que confies en aquest servidor abans que s'instal·li el seu modpack."
+    },
+    "server_pack_unavailable": {
+      "message": "Ara mateix el modpack del servidor no està disponible.",
+      "fix": "Torna-ho a provar més tard o avisa qui administra el servidor."
+    },
+    "server_pack_pending": {
+      "message": "El servidor encara està preparant el modpack. Torna-ho a provar d'aquí a un minut."
+    },
+    "server_address_unknown": {
+      "message": "No s'ha pogut obtenir l'adreça del servidor, així que no és a la llista de servidors del joc."
+    },
+    "server_list_failed": {
+      "message": "No s'ha pogut afegir el servidor a la llista de servidors del joc.",
+      "fix": "Afegeix {{address}} a mà a Multijugador."
+    },
+    "server_list_closed": {
+      "message": "La llista de servidors encara no està oberta. Torna aviat."
+    },
+    "server_wake_failed": {
+      "message": "No s'ha pogut despertar el servidor. El joc intentarà entrar-hi igualment."
+    },
+    "world_continue_unsupported": {
+      "message": "Aquesta versió de Minecraft no pot obrir un món directament.",
+      "fix": "Prem Juga i tria el món a Un jugador."
+    },
+    "player_accounts_closed": {
+      "message": "Els comptes de Perland encara no estan oberts."
+    },
+    "sign_in_unavailable": {
+      "message": "Aquesta manera d'iniciar la sessió no està disponible."
+    },
+    "sign_in_failed": {
+      "message": "No hem pogut iniciar la teva sessió. Torna-ho a provar."
+    },
+    "sign_in_timed_out": {
+      "message": "L'inici de sessió ha trigat massa. Torna-ho a provar."
+    },
+    "sign_in_expired": {
+      "message": "Aquest inici de sessió ha caducat abans d'acabar. Torna-ho a provar."
+    },
+    "sign_in_client_refused": {
+      "message": "Aquest Perland no accepta inicis de sessió des d'aquest launcher."
+    },
+    "sign_in_incompatible": {
+      "message": "Aquest Perland inicia la sessió d'una manera que aquest launcher encara no admet.",
+      "fix": "Actualitza el launcher"
+    },
+    "sign_in_canceled": {
+      "message": "S'ha cancel·lat l'inici de sessió."
+    },
+    "launcher_update_required": {
+      "message": "Actualitza Perland Launcher per registrar-te.",
+      "fix": "Actualitza Perland Launcher des de Configuració."
+    },
+    "email_in_use": {
+      "message": "Aquest correu ja és en un altre compte de Perland.",
+      "fix": "Fes servir un altre correu o inicia la sessió amb aquest compte."
+    },
+    "invalid_email": {
+      "message": "Revisa l'adreça de correu."
+    },
+    "invalid_code": {
+      "message": "Aquest codi no és correcte."
+    },
+    "too_many_codes": {
+      "message": "Espera {{retryAfter}} segons abans de demanar un altre codi."
+    },
+    "email_unavailable": {
+      "message": "No s'ha pogut enviar el correu. Torna-ho a provar d'aquí a un moment."
+    },
+    "perland_signed_out": {
+      "message": "S'ha tancat la teva sessió de Perland."
+    },
+    "account_disabled": {
+      "message": "Aquest compte de Perland està desactivat.",
+      "fix": "Contacta amb el suport de Perland."
+    },
+    "player_servers_closed": {
+      "message": "Ara mateix els teus servidors no estan disponibles."
+    },
+    "too_many_player_servers": {
+      "message": "Tens massa servidors desats. Primer deixa de seguir-ne alguns."
+    },
+    "forget_unsupported": {
+      "message": "Aquest Perland encara no pot treure servidors de la teva llista. Torna-ho a provar quan s'actualitzi."
+    },
+    "email_required": {
+      "message": "Els servidors gratuïts necessiten un correu verificat al teu compte."
+    },
+    "free_server_exists": {
+      "message": "Ja tens un servidor gratuït."
+    },
+    "too_many_free_servers": {
+      "message": "Encara no pots crear un altre servidor."
+    },
+    "free_servers_full": {
+      "message": "Ara mateix els servidors gratuïts estan plens. Torna-ho a provar més tard."
+    },
+    "invalid_free_server": {
+      "message": "Revisa el nom del servidor: només lletres, números, - i _, fins a 32."
+    },
+    "modpack_unsupported": {
+      "message": "Aquest modpack no pot funcionar en un servidor gratuït."
+    },
+    "modpack_too_heavy": {
+      "message": "Aquest modpack necessita {{required}} GB; els servidors gratuïts en tenen {{limit}} GB."
+    },
+    "free_server_over_disk": {
+      "message": "El teu servidor s'ha quedat sense espai, així que es queda apagat."
+    },
+    "host_full": {
+      "message": "Ara mateix Perland està ple. Torna-ho a provar d'aquí a uns minuts."
+    },
+    "free_servers_paused": {
+      "message": "Els servidors gratuïts nous estan en pausa. Torna-ho a provar més tard."
+    },
+    "free_server_blocked": {
+      "message": "No pots crear un servidor gratuït."
+    },
+    "versions_unavailable": {
+      "message": "Ara mateix Perland no ha pogut revisar les versions de Minecraft. Torna-ho a provar d'aquí a un moment."
+    },
+    "server_not_running": {
+      "message": "El servidor no està en marxa. Primer engega'l."
+    },
+    "server_console_unavailable": {
+      "message": "Ara mateix el servidor no pot rebre ordres. Torna-ho a provar d'aquí a un minut."
+    },
+    "too_many_commands": {
+      "message": "Massa ordres alhora. Espera uns segons i torna-ho a provar."
+    },
+    "server_console_timeout": {
+      "message": "El servidor ha trigat massa a respondre. Torna-ho a provar."
+    },
+    "command_needs_confirmation": {
+      "message": "Aquesta ordre atura el servidor."
+    },
+    "team_quota_full": {
+      "message": "Ara mateix el teu pla no té lloc per engegar un altre servidor."
+    },
+    "plan_feature_locked": {
+      "message": "El teu pla no ho inclou."
+    },
+    "settings_changed": {
+      "message": "Algú altre ha canviat els ajustos. Torna'ls a carregar i torna-ho a provar."
+    },
+    "version_change_needs_confirmation": {
+      "message": "Per canviar la versió o el programari cal la teva confirmació."
+    },
+    "data_loss_needs_confirmation": {
+      "message": "Aquest canvi pot esborrar parts del teu món. Confirma que vols continuar."
+    },
+    "mojang_unavailable": {
+      "message": "El servei de comptes de Minecraft no respon. Torna-ho a provar d'aquí a un minut."
+    },
+    "too_many_streams": {
+      "message": "Hi ha massa vistes del registre obertes. Tanca'n una i torna-ho a provar."
+    },
+    "too_many_diagnoses": {
+      "message": "Ja hi ha dues revisions en curs. Espera que n'acabi una."
+    },
+    "managed_by_source": {
+      "message": "Això ho defineix el modpack, així que no es pot canviar aquí."
+    },
+    "server_not_found": {
+      "message": "No s'ha trobat aquest servidor."
+    },
+    "manage_forbidden": {
+      "message": "El teu rol o el teu pla no ho permet."
+    },
+    "safety_backup_failed": {
+      "message": "Perland no ha pogut desar una còpia de seguretat abans d'aquest canvi, així que no s'ha canviat res. Torna-ho a provar o canvia-ho a Perland."
+    },
+    "apply_failed": {
+      "message": "El canvi s'ha desat, però el servidor no s'ha engegat amb ell. Torna a provar d'engegar-lo."
+    },
+    "compose_not_editable": {
+      "message": "La configuració d'aquest servidor només es pot canviar a Perland."
+    },
+    "pack_draft_changed": {
+      "message": "Mentrestant, el modpack del servidor o els canvis pendents han canviat.",
+      "fix": "Revisa el que està pendent i torna-ho a provar."
+    },
+    "pack_draft_empty": {
+      "message": "No hi ha canvis pendents per al servidor."
+    },
+    "pack_draft_review": {
+      "message": "El teu equip demana una revisió abans que els canvis arribin al servidor. Demana a algú de l'equip que els aprovi a Perland."
+    },
+    "pack_held": {
+      "message": "Cal revisar el modpack del teu servidor a Perland abans que aquest canvi pugui tirar endavant."
+    },
+    "pack_busy": {
+      "message": "El teu servidor ja està aplicant un canvi.",
+      "fix": "Torna-ho a provar d'aquí a un minut."
+    },
+    "pack_not_deployed": {
+      "message": "Els teus canvis estan desats al modpack del servidor, però el servidor encara no els ha agafat.",
+      "fix": "Tria Aplica al servidor una altra vegada per enviar-los."
+    },
+    "pack_mod_refused": {
+      "message": "Aquest mod no es pot afegir al modpack del servidor. Potser no funciona amb la seva versió de Minecraft o el seu loader."
+    },
+    "minecraft_link_closed": {
+      "message": "Ara mateix la vinculació no està disponible."
+    },
+    "launcher_update_failed": {
+      "message": "No s'han pogut buscar actualitzacions del launcher.",
+      "fix": "Pots continuar jugant. Ho tornarà a provar el pròxim cop que obris el launcher."
+    },
+    "launcher_update_invalid": {
+      "message": "L'actualització del launcher no ha passat la comprovació de seguretat, així que no s'ha instal·lat.",
+      "fix": "Torna-ho a provar més tard. Si continua passant, avisa'ns."
+    },
+    "launcher_update_busy": {
+      "message": "Espera que acabin les partides i les instal·lacions abans de reiniciar per actualitzar.",
+      "fix": "L'actualització també s'instal·la quan tanques el launcher."
+    },
+    "internal": {
+      "message": "Ha passat alguna cosa inesperada.",
+      "fix": "Reinicia el launcher. Si continua passant, copia els detalls per al suport."
+    },
+    "skins_open_failed": {
+      "message": "L'estudi de skins no s'ha obert.",
+      "fix": "Torna-ho a provar. Si continua passant, reinicia el launcher."
+    },
+    "screen_failed": {
+      "message": "Aquesta pantalla ha tingut un problema.",
+      "fix": "Ves a l'inici i torna-ho a provar. Si continua passant, reinicia el launcher."
+    },
+    "browse_rate_limited": {
+      "message": "Massa cerques. Torna-ho a provar d'aquí a {{seconds}} s."
+    },
+    "content_not_found": {
+      "message": "No hem trobat aquest projecte.",
+      "fix": "Potser l'han eliminat."
+    },
+    "content_incompatible": {
+      "message": "{{name}} no té cap versió per a aquesta instància.",
+      "fix": "Prova amb una altra instància o amb una de nova."
+    },
+    "content_dependency_missing": {
+      "message": "Necessita {{name}}, que no té cap versió per a aquesta instància."
+    },
+    "content_conflict": {
+      "message": "No funciona juntament amb {{name}}.",
+      "fix": "Si vols aquest, primer treu {{name}}."
+    },
+    "content_needs_loader": {
+      "message": "Això necessita un loader de mods.",
+      "fix": "Tria una instància amb Fabric, Quilt, Forge o NeoForge."
+    },
+    "content_already_installed": {
+      "message": "{{name}} ja és en aquesta instància."
+    },
+    "content_busy": {
+      "message": "Espera que {{name}} acabi d'actualitzar-se."
+    },
+    "content_installing": {
+      "message": "Espera que acabi la baixada."
+    },
+    "content_plan_expired": {
+      "message": "Ha passat massa temps. Torna a provar d'instal·lar-ho."
+    },
+    "image_refused": {
+      "message": "Aquesta imatge no es pot mostrar."
+    },
+    "link_refused": {
+      "message": "Aquest enllaç no es pot obrir."
+    }
+  },
+  "browse": {
+    "title": "Mods i més",
+    "open": "Mods i més",
+    "findMods": "Busca mods",
+    "browseModpacks": "Explora modpacks",
+    "kinds": {
+      "modpack": "Modpacks",
+      "mod": "Mods",
+      "resource_pack": "Paquets de recursos",
+      "shader": "Shaders"
+    },
+    "placeholders": {
+      "modpack": "Busca modpacks",
+      "mod": "Busca mods",
+      "resource_pack": "Busca paquets de recursos",
+      "shader": "Busca shaders"
+    },
+    "search": "Cerca",
+    "sort": "Ordena per",
+    "sorts": {
+      "relevance": "Més rellevants",
+      "downloads": "Baixades",
+      "follows": "Seguidors",
+      "newest": "Més nous",
+      "updated": "Actualitzats fa poc"
+    },
+    "minecraft": "Minecraft",
+    "anyVersion": "Qualsevol versió",
+    "loader": "Loader",
+    "anyLoader": "Qualsevol loader",
+    "categories": "Categories",
+    "moreCategories": "Més",
+    "fewerCategories": "Menys",
+    "scope": "S'afegeix a {{name}} · {{game}}",
+    "dropScope": "Explora-ho tot",
+    "needsLoader": {
+      "mod": "{{name}} encara no pot fer servir mods. Necessita un loader.",
+      "shader": "{{name}} encara no pot fer servir shaders. Necessita un loader."
+    },
+    "by": "de {{author}}",
+    "downloads_one": "{{shown}} baixada",
+    "downloads_other": "{{shown}} baixades",
+    "downloads_many": "{{shown}} baixades",
+    "follows_one": "{{shown}} seguidor",
+    "follows_other": "{{shown}} seguidors",
+    "follows_many": "{{shown}} seguidors",
+    "installed": "Instal·lat",
+    "install": "Instal·la",
+    "loadMore": "Carrega'n més",
+    "end": "Això és tot",
+    "nothing": "No s'ha trobat res per a «{{query}}»",
+    "empty": "Aquí encara no hi ha res",
+    "clearFilters": "Treu els filtres",
+    "offline": "No tens connexió. Explora necessita internet.",
+    "rateLimited": "Massa cerques. Es tornarà a provar d'aquí a {{seconds}} s",
+    "results_one": "{{shown}} resultat",
+    "results_other": "{{shown}} resultats",
+    "results_many": "{{shown}} resultats"
+  },
+  "project": {
+    "back": "Torna als resultats",
+    "serverToo": "El servidor també el necessita",
+    "gallery": "Galeria",
+    "galleryImage": "Imatge {{n}} de {{total}}",
+    "links": "Enllaços",
+    "source": "Codi font",
+    "issues": "Informa d'un problema",
+    "wiki": "Wiki",
+    "license": "Llicència: {{license}}",
+    "version": "Versió",
+    "noVersions": "Cap versió no serveix per a aquesta instància.",
+    "installTo": "Instal·la a",
+    "newInstance": "Instància nova",
+    "needsLoader": "Necessita un loader de mods",
+    "noVersion": "No té versió per a aquesta instància",
+    "install": "Instal·la",
+    "installing": "S'està afegint…",
+    "createInstance": "Crea la instància",
+    "creating": "S'està creant…",
+    "alreadyThere": "Ja és a {{name}}"
+  },
+  "install": {
+    "titleExisting": "Afegeix {{name}} a {{instance}}",
+    "titleNew": "Instància nova: {{name}} · {{game}}",
+    "neededBy": "el necessita {{name}}",
+    "forShaders": "necessari per als shaders",
+    "alreadyHave": "Ja tens: {{names}}",
+    "inPack": "{{name}} (ve amb el pack)",
+    "total": "{{size}} en total",
+    "confirm": "Instal·la",
+    "added": "S'ha afegit {{name}} a {{instance}}",
+    "addedMore_one": "S'ha afegit {{name}} i {{count}} més a {{instance}}",
+    "addedMore_other": "S'han afegit {{name}} i {{count}} més a {{instance}}",
+    "addedMore_many": "S'han afegit {{name}} i {{count}} més a {{instance}}",
+    "restart": "Reinicia el joc per fer-lo servir.",
+    "turnOnResourcePack": "Activa'l a Opcions › Paquets de recursos.",
+    "turnOnShader": "Activa'l a Opcions › Configuració de vídeo › Shaders.",
+    "open": "Obre"
+  },
+  "categories": {
+    "adventure": "Aventura",
+    "cursed": "Estranys",
+    "decoration": "Decoració",
+    "economy": "Economia",
+    "equipment": "Equipament",
+    "food": "Menjar",
+    "game-mechanics": "Mecàniques",
+    "library": "Biblioteques",
+    "magic": "Màgia",
+    "management": "Gestió",
+    "minigame": "Minijocs",
+    "mobs": "Criatures",
+    "optimization": "Optimització",
+    "social": "Social",
+    "storage": "Emmagatzematge",
+    "technology": "Tecnologia",
+    "transportation": "Transport",
+    "utility": "Utilitats",
+    "worldgen": "Generació de mons",
+    "audio": "Àudio",
+    "blocks": "Blocs",
+    "combat": "Combat",
+    "entities": "Entitats",
+    "environment": "Entorn",
+    "fonts": "Lletres",
+    "gui": "Menús",
+    "items": "Objectes",
+    "realistic": "Realista",
+    "simplistic": "Senzill",
+    "themed": "Temàtics",
+    "tweaks": "Retocs",
+    "vanilla-like": "Estil vanilla",
+    "atmosphere": "Atmosfera",
+    "bloom": "Bloom",
+    "cartoon": "Dibuixos animats",
+    "colored-lighting": "Llums de colors",
+    "fantasy": "Fantasia",
+    "foliage": "Vegetació",
+    "path-tracing": "Path tracing",
+    "reflections": "Reflexos",
+    "shadows": "Ombres",
+    "challenging": "Desafiants",
+    "kitchen-sink": "De tot",
+    "lightweight": "Lleugers",
+    "multiplayer": "Multijugador",
+    "quests": "Missions"
+  },
+  "time": {
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dies",
+    "years_one": "{{count}} any",
+    "years_other": "{{count}} anys"
+  },
+  "medals": {
+    "screenTitle": "Medalles i assoliments",
+    "steps": "Nivells",
+    "tier1": "Coure",
+    "tier2": "Ferro",
+    "tier3": "Or",
+    "tier4": "Diamant",
+    "locked": "Bloquejada",
+    "earned": "Aconseguida",
+    "progress": "{{value}} de {{goal}}",
+    "next": "Següent: {{tier}} en arribar a {{goal}}",
+    "top": "Nivell màxim",
+    "time": {
+      "name": "Temps de joc",
+      "goal": "Juga {{goal}} en aquest ordinador"
+    },
+    "regular": {
+      "name": "Fidel al servidor",
+      "goal": "Juga {{goal}} en un servidor de Perland"
+    },
+    "achiever": {
+      "name": "Caçador d'assoliments",
+      "goal_one": "Aconsegueix {{count}} assoliment",
+      "goal_other": "Aconsegueix {{count}} assoliments diferents"
+    },
+    "traveler": {
+      "name": "Viatger",
+      "goal_one": "Aconsegueix un assoliment en un servidor de Perland",
+      "goal_other": "Aconsegueix assoliments en {{count}} servidors"
+    },
+    "diamonds": {
+      "name": "Diamants!",
+      "goal": "Pica un diamant"
+    },
+    "nether": {
+      "name": "Cap al Nether",
+      "goal": "Entra al Nether"
+    },
+    "end": {
+      "name": "L'End",
+      "goal": "Entra a l'End"
+    },
+    "elytra": {
+      "name": "Ales",
+      "goal": "Troba uns èlitres"
+    },
+    "hero": {
+      "name": "Heroi del poble",
+      "goal": "Salva un poble d'una incursió"
+    },
+    "dragon": {
+      "name": "Matadracs",
+      "goal": "Derrota el drac de l'End"
+    },
+    "wither": {
+      "name": "Invocador del Wither",
+      "goal": "Invoca el Wither"
+    },
+    "firstGame": {
+      "name": "Primera partida",
+      "goal": "Juga per primer cop des del launcher"
+    },
+    "theme": {
+      "name": "Al meu estil",
+      "goal": "Canvia el tema del launcher"
+    },
+    "decorator": {
+      "name": "Decorador",
+      "goal": "Posa una imatge pròpia a una instància"
+    },
+    "tailor": {
+      "name": "Sastre",
+      "goal": "Crea una skin a l'editor de skins"
+    },
+    "instanceTime": {
+      "name": "Fidel a una instància",
+      "goal": "Juga {{goal}} en una mateixa instància"
+    },
+    "collector": {
+      "name": "Col·leccionista",
+      "goal_one": "Tingues 1 instància",
+      "goal_other": "Tingues {{count}} instàncies"
+    },
+    "modpacks": {
+      "name": "Modpacker",
+      "goal_one": "Instal·la 1 modpack",
+      "goal_other": "Instal·la {{count}} modpacks"
+    },
+    "modder": {
+      "name": "Modder",
+      "goal_one": "Instal·la 1 mod des d'Explora",
+      "goal_other": "Instal·la {{count}} mods des d'Explora"
+    },
+    "versions": {
+      "name": "Viatger del temps",
+      "goal_one": "Juga a 1 versió de Minecraft",
+      "goal_other": "Juga a {{count}} versions de Minecraft"
+    },
+    "days": {
+      "name": "Constant",
+      "goal_one": "Juga 1 dia",
+      "goal_other": "Juga {{count}} dies diferents"
+    },
+    "marathon": {
+      "name": "Marató",
+      "goal": "Juga {{goal}} seguides"
+    },
+    "doctor": {
+      "name": "Metge",
+      "goal": "Arregla un tancament del joc amb el diagnòstic"
+    },
+    "completionist": {
+      "name": "Completista",
+      "goal": "Aconsegueix en Diamant totes les altres medalles que no necessiten compte"
+    },
+    "earnedTitle": "Medalles aconseguides",
+    "lockedTitle": "Medalles per aconseguir",
+    "perlandHint": "Les que porten l'etiqueta «Compte i servidor de Perland» es guanyen jugant en servidors creats a Perland, amb el teu compte de Perland i el teu compte de Minecraft vinculat (al teu perfil, a Comptes, prem «Vincula el compte de Minecraft», copia el codi que et dona i escriu /perland link CODI al xat d'un servidor de Perland).",
+    "perlandTag": "Compte i servidor de Perland",
+    "signIn": "Inicia la sessió",
+    "earnedOn": "Aconseguida el {{date}}",
+    "earnedOf": "{{earned}} de {{total}} medalles",
+    "savedAccount": "Les teves medalles es desen al teu compte de Perland: no les perds encara que reinstal·lis el launcher o canviïs d'ordinador.",
+    "savedLocal": "Les teves medalles només es desen en aquest ordinador. Inicia la sessió a Perland per desar-les al teu compte i no perdre-les si reinstal·les el launcher.",
+    "mcTitle": "Assoliments de Minecraft",
+    "mcHint": "Els assoliments del mateix joc (menú Avenços) que tens a cada servidor de Perland. Necessites el teu compte de Perland amb el teu compte de Minecraft vinculat (al teu perfil, a Comptes, prem «Vincula el compte de Minecraft», copia el codi que et dona i escriu /perland link CODI al xat d'un servidor de Perland).",
+    "mcDialogHint": "Són els assoliments del menú Avenços del joc. Els que tenen cadenat encara no els tens en aquest servidor.",
+    "medalsTitle": "Medalles",
+    "medalsHint": "Les dona Perland Launcher. Algunes es guanyen fent servir el launcher; les que porten l'etiqueta «Compte i servidor de Perland», jugant en servidors de Perland.",
+    "linkAccounts": "Vincula els comptes"
+  },
+  "achievements": {
+    "title": "Assoliments a {{server}}",
+    "listLabel": "Llista d'assoliments",
+    "open": "Mira els teus assoliments a {{server}}",
+    "count": "{{earned}} de {{total}}",
+    "notYet": "Encara no",
+    "gotIt": "Aconseguit",
+    "modNote": "Els assoliments dels mods mostren un nom fet a partir del seu identificador.",
+    "serverKeeps": "El servidor guarda els teus assoliments. S'actualitzen després de jugar.",
+    "tabs": {
+      "story": "Minecraft",
+      "nether": "Nether",
+      "end": "L'End",
+      "adventure": "Aventura",
+      "husbandry": "Agricultura",
+      "other": "Altres"
+    },
+    "how": {
+      "story": {
+        "root": "Entra al servidor i comença a jugar.",
+        "mine_stone": "Pica pedra amb un pic.",
+        "upgrade_tools": "Fabrica un pic de pedra.",
+        "smelt_iron": "Fon ferro en brut en un forn per fer-ne un lingot.",
+        "obtain_armor": "Posa't qualsevol peça d'armadura de ferro.",
+        "lava_bucket": "Omple una galleda de lava.",
+        "iron_tools": "Fabrica un pic de ferro.",
+        "deflect_arrow": "Bloqueja una fletxa o un altre projectil amb un escut.",
+        "form_obsidian": "Aconsegueix un bloc d'obsidiana.",
+        "mine_diamond": "Aconsegueix un diamant.",
+        "enter_the_nether": "Construeix i encén un portal al Nether, i travessa'l.",
+        "shiny_gear": "Posa't qualsevol peça d'armadura de diamant.",
+        "enchant_item": "Encanta un objecte en una taula d'encanteris.",
+        "cure_zombie_villager": "Llança una poció llançadissa de debilitat a un vilatà zombi i dona-li una poma d'or.",
+        "follow_ender_eye": "Llança ulls d'ender fins que trobis una fortalesa i entra-hi.",
+        "enter_the_end": "Travessa el portal de l'End d'una fortalesa."
+      },
+      "nether": {
+        "root": "Arriba al Nether.",
+        "return_to_sender": "Mata un ghast tornant-li la seva bola de foc.",
+        "find_bastion": "Entra a les restes d'un bastió.",
+        "obtain_ancient_debris": "Pica restes antigues.",
+        "fast_travel": "Recorre 7 km del món normal movent-te pel Nether.",
+        "find_fortress": "Entra en una fortalesa del Nether.",
+        "obtain_crying_obsidian": "Aconsegueix un bloc d'obsidiana plorosa.",
+        "distract_piglin": "Dona or a un piglin enfadat per calmar-lo.",
+        "ride_strider": "Munta un caminant amb una canya amb fong guerxo a la mà.",
+        "uneasy_alliance": "Porta un ghast al món normal i mata'l allà.",
+        "loot_bastion": "Obre un cofre a les restes d'un bastió.",
+        "use_lodestone": "Fes servir una brúixola en una magnetita.",
+        "netherite_armor": "Posa't una armadura completa de netherita.",
+        "get_wither_skull": "Aconsegueix un crani d'esquelet wither.",
+        "obtain_blaze_rod": "Mata un blaze i recull la seva vara.",
+        "charge_respawn_anchor": "Carrega del tot una àncora de reaparició amb pedra lluminosa.",
+        "ride_strider_in_overworld_lava": "Recorre un bon tros de lava del món normal muntat en un caminant.",
+        "explore_nether": "Visita tots els biomes del Nether.",
+        "summon_wither": "Construeix i invoca el Wither.",
+        "brew_potion": "Prepara una poció en un altar de pocions.",
+        "create_beacon": "Construeix i col·loca un far que funcioni.",
+        "all_potions": "Tingues alhora tots els efectes de les pocions que es poden preparar.",
+        "create_full_beacon": "Alimenta un far amb una piràmide completa de quatre nivells.",
+        "all_effects": "Tingues alhora tots els efectes d'estat del joc."
+      },
+      "end": {
+        "root": "Arriba a l'End.",
+        "kill_dragon": "Derrota el drac de l'End.",
+        "dragon_egg": "Recull l'ou del drac.",
+        "enter_end_gateway": "Llança una perla d'ender a un portal d'accés de l'End per arribar a les illes exteriors.",
+        "respawn_dragon": "Fes reaparèixer el drac de l'End amb quatre cristalls de l'End.",
+        "dragon_breath": "Recull alè de drac en una ampolla de vidre.",
+        "find_end_city": "Entra en una ciutat de l'End.",
+        "elytra": "Troba uns èlitres en un vaixell de l'End.",
+        "levitate": "Puja 50 blocs flotant després del cop d'un shulker."
+      },
+      "adventure": {
+        "root": "Comença a explorar el món.",
+        "voluntary_exile": "Mata el capità d'una incursió.",
+        "spyglass_at_parrot": "Mira un lloro amb una ullera de llarga vista.",
+        "kill_a_mob": "Mata qualsevol criatura hostil.",
+        "read_power_of_chiseled_bookshelf": "Llegeix el senyal d'una prestatgeria cisellada amb un comparador.",
+        "trade": "Comercia amb un vilatà.",
+        "trim_with_any_armor_pattern": "Posa un ornament a una armadura en una taula de ferreria.",
+        "honey_block_slide": "Llisca pel costat d'un bloc de mel per frenar una caiguda.",
+        "ol_betsy": "Dispara una ballesta.",
+        "lightning_rod_with_villager_no_fire": "Protegeix un vilatà d'un llamp amb un parallamps, sense que hi hagi foc.",
+        "fall_from_world_height": "Cau des de dalt de tot del món fins a baix de tot i sobreviu.",
+        "salvage_sherd": "Raspalla sorra o grava sospitosa fins que trobis un fragment de ceràmica.",
+        "avoid_vibration": "Ajupeix-te a prop d'un sensor de sculk o d'un warden sense que et detecti.",
+        "sleep_in_bed": "Dorm en un llit.",
+        "hero_of_the_village": "Defensa un poble i guanya una incursió.",
+        "spyglass_at_ghast": "Mira un ghast amb una ullera de llarga vista.",
+        "throw_trident": "Llança un trident contra alguna cosa.",
+        "kill_mob_near_sculk_catalyst": "Mata una criatura al costat d'un catalitzador de sculk.",
+        "shoot_arrow": "Encerta alguna cosa amb una fletxa.",
+        "kill_all_mobs": "Mata una criatura hostil de cada tipus.",
+        "totem_of_undying": "Enganya la mort amb un tòtem de la immortalitat.",
+        "summon_iron_golem": "Construeix un gòlem de ferro.",
+        "trade_at_world_height": "Comercia amb un vilatà al límit d'altura.",
+        "trim_with_all_exclusive_armor_patterns": "Fes servir almenys un cop cadascun dels ornaments d'armadura rars.",
+        "two_birds_one_arrow": "Mata dos fantasmes amb una sola fletxa perforant.",
+        "whos_the_pillager_now": "Mata un saquejador amb una ballesta.",
+        "arbalistic": "Mata cinc criatures diferents d'un sol tret de ballesta.",
+        "craft_decorated_pot_using_only_sherds": "Fes un gerro decorat amb quatre fragments de ceràmica.",
+        "adventuring_time": "Visita tots els biomes del món normal.",
+        "play_jukebox_in_meadows": "Posa un disc en un tocadiscos en una prada.",
+        "walk_on_powder_snow_with_leather_boots": "Camina sobre neu pols amb botes de cuir.",
+        "spyglass_at_dragon": "Mira el drac de l'End amb una ullera de llarga vista.",
+        "very_very_frightening": "Toca un vilatà amb un llamp d'un trident amb Canalització.",
+        "sniper_duel": "Mata un esquelet amb una fletxa des de 50 blocs o més.",
+        "bullseye": "Encerta el centre d'una diana des de 30 blocs o més."
+      },
+      "husbandry": {
+        "root": "Comença a cultivar i a cuidar animals.",
+        "safely_harvest_honey": "Treu mel d'un rusc amb una foguera a sota.",
+        "breed_an_animal": "Fes criar dos animals.",
+        "allay_deliver_item_to_player": "Fes que un allay et porti un objecte.",
+        "ride_a_boat_with_a_goat": "Navega en una barca amb una cabra a dins.",
+        "tame_an_animal": "Domestica un animal.",
+        "make_a_sign_glow": "Fes servir una bossa de tinta brillant en un rètol.",
+        "fishy_business": "Pesca un peix amb una canya.",
+        "silk_touch_nest": "Mou un niu d'abelles amb abelles a dins fent servir Toc de seda.",
+        "tadpole_in_a_bucket": "Atrapa un capgròs amb una galleda d'aigua.",
+        "obtain_sniffer_egg": "Aconsegueix un ou de sniffer.",
+        "plant_seed": "Planta una llavor.",
+        "wax_on": "Encera un bloc de coure amb una bresca.",
+        "bred_all_animals": "Fes criar un animal de cada espècie que es pugui criar.",
+        "allay_deliver_cake_to_note_block": "Fes que un allay deixi un pastís al costat d'un bloc musical.",
+        "complete_catalogue": "Domestica un gat de cada tipus.",
+        "tactical_fishing": "Atrapa un peix amb una galleda d'aigua.",
+        "leash_all_frog_variants": "Lliga amb una corretja cadascun dels tres tipus de granota.",
+        "feed_snifflet": "Dona de menjar a una cria de sniffer.",
+        "balanced_diet": "Menja tot el que es pot menjar.",
+        "obtain_netherite_hoe": "Millora una aixada de diamant a netherita.",
+        "wax_off": "Treu la cera d'un bloc de coure amb una destral.",
+        "axolotl_in_a_bucket": "Atrapa un axolot amb una galleda d'aigua.",
+        "froglights": "Tingues a l'inventari els tres tipus de llum de granota.",
+        "plant_any_sniffer_seed": "Planta una llavor que hagi desenterrat un sniffer.",
+        "kill_axolotl_target": "Guanya una baralla fent equip amb un axolot."
+      }
+    }
+  },
+  "advancements": {
+    "story": {
+      "root": "Minecraft",
+      "mine_stone": "Edat de pedra",
+      "upgrade_tools": "Millorant",
+      "smelt_iron": "Adquireix maquinari",
+      "obtain_armor": "Vesteix-te",
+      "lava_bucket": "Que calent!",
+      "iron_tools": "Pic de ferro, oi?",
+      "deflect_arrow": "Avui no, gràcies",
+      "form_obsidian": "Repte de la galleda de gel",
+      "mine_diamond": "Diamants!",
+      "enter_the_nether": "Hem d'anar més endins",
+      "shiny_gear": "Cobreix-me de diamants",
+      "enchant_item": "Encantador",
+      "cure_zombie_villager": "Metge de zombis",
+      "follow_ender_eye": "Ull espia",
+      "enter_the_end": "La fi?"
+    },
+    "nether": {
+      "root": "Nether",
+      "return_to_sender": "Retorn al remitent",
+      "find_bastion": "Aquells temps",
+      "obtain_ancient_debris": "Amagat a les profunditats",
+      "fast_travel": "Bombolla subespacial",
+      "find_fortress": "Una fortalesa terrible",
+      "obtain_crying_obsidian": "Qui talla cebes?",
+      "distract_piglin": "Oh, que brillant",
+      "ride_strider": "Aquesta barca té cames",
+      "uneasy_alliance": "Aliança incòmoda",
+      "loot_bastion": "Porcs de guerra",
+      "use_lodestone": "Magnetita, porta'm a casa",
+      "netherite_armor": "Cobreix-me de restes",
+      "get_wither_skull": "Esquelet esgarrifós",
+      "obtain_blaze_rod": "Cap al foc",
+      "charge_respawn_anchor": "No pas «set» vides",
+      "ride_strider_in_overworld_lava": "Com a casa",
+      "explore_nether": "Destinacions turístiques ardents",
+      "summon_wither": "Altures marcides",
+      "brew_potion": "Destil·leria local",
+      "create_beacon": "Porta el far a casa",
+      "all_potions": "Un còctel furiós",
+      "create_full_beacon": "Faronador",
+      "all_effects": "Com hem arribat fins aquí?"
+    },
+    "end": {
+      "root": "L'End",
+      "kill_dragon": "Allibera l'End",
+      "dragon_egg": "La propera generació",
+      "enter_end_gateway": "Escapada remota",
+      "respawn_dragon": "La fi… un altre cop…",
+      "dragon_breath": "Et cal un caramel de menta",
+      "find_end_city": "La ciutat al final del joc",
+      "elytra": "El cel és el límit",
+      "levitate": "Quina vista des d'aquí dalt"
+    },
+    "adventure": {
+      "root": "Aventura",
+      "voluntary_exile": "Exili voluntari",
+      "spyglass_at_parrot": "És un ocell?",
+      "kill_a_mob": "Caçador de monstres",
+      "read_power_of_chiseled_bookshelf": "El poder dels llibres",
+      "trade": "Quina ganga!",
+      "trim_with_any_armor_pattern": "Un nou estil",
+      "honey_block_slide": "Situació enganxosa",
+      "ol_betsy": "La vella Betsy",
+      "lightning_rod_with_villager_no_fire": "Protector de sobretensions",
+      "fall_from_world_height": "Coves i penya-segats",
+      "salvage_sherd": "Respectant les restes",
+      "avoid_vibration": "Sigil 100",
+      "sleep_in_bed": "Dolços somnis",
+      "hero_of_the_village": "Heroi del poble",
+      "spyglass_at_ghast": "És un globus?",
+      "throw_trident": "Una broma llençadissa",
+      "kill_mob_near_sculk_catalyst": "S'escampa",
+      "shoot_arrow": "Apunta",
+      "kill_all_mobs": "Monstres caçats",
+      "totem_of_undying": "Postmortal",
+      "summon_iron_golem": "Ajuda contractada",
+      "trade_at_world_height": "Comerciant estel·lar",
+      "trim_with_all_exclusive_armor_patterns": "Ferreria amb estil",
+      "two_birds_one_arrow": "Dos ocells d'una fletxa",
+      "whos_the_pillager_now": "Qui és el saquejador ara?",
+      "arbalistic": "Ballester expert",
+      "craft_decorated_pot_using_only_sherds": "Restauració acurada",
+      "adventuring_time": "Hora d'aventures",
+      "play_jukebox_in_meadows": "Somriures i llàgrimes",
+      "walk_on_powder_snow_with_leather_boots": "Lleuger com un conill",
+      "spyglass_at_dragon": "És un avió?",
+      "very_very_frightening": "Molt, molt esgarrifós",
+      "sniper_duel": "Duel de franctiradors",
+      "bullseye": "Al centre de la diana"
+    },
+    "husbandry": {
+      "root": "Agricultura",
+      "safely_harvest_honey": "Mel sense picades",
+      "breed_an_animal": "Els lloros i els ratpenats",
+      "allay_deliver_item_to_player": "Tens un amic en mi",
+      "ride_a_boat_with_a_goat": "El que faci surar la teva cabra!",
+      "tame_an_animal": "Amics per sempre",
+      "make_a_sign_glow": "Mira com brilla!",
+      "fishy_business": "Negoci tèrbol",
+      "silk_touch_nest": "Mudança d'abelles",
+      "tadpole_in_a_bucket": "Galleda, galleda",
+      "obtain_sniffer_egg": "Fa una olor interessant",
+      "plant_seed": "Un lloc per sembrar",
+      "wax_on": "Posa cera",
+      "bred_all_animals": "De dos en dos",
+      "allay_deliver_cake_to_note_block": "Cançó d'aniversari",
+      "complete_catalogue": "Un catàleg complet",
+      "tactical_fishing": "Pesca tàctica",
+      "leash_all_frog_variants": "Quan la colla arriba saltant",
+      "feed_snifflet": "Petits ensumes",
+      "balanced_diet": "Una dieta equilibrada",
+      "obtain_netherite_hoe": "Dedicació seriosa",
+      "wax_off": "Treu cera",
+      "axolotl_in_a_bucket": "El depredador més bufó",
+      "froglights": "Amb els nostres poders combinats!",
+      "plant_any_sniffer_seed": "Plantant el passat",
+      "kill_axolotl_target": "El poder curatiu de l'amistat!"
+    }
+  },
+  "manage": {
+    "version": "Minecraft {{version}}",
+    "morePerland": "Més a Perland",
+    "sections": "Seccions",
+    "tabs": {
+      "players": "Jugadors",
+      "console": "Consola",
+      "settings": "Ajustos"
+    },
+    "state": {
+      "running": "En marxa · {{count}} jugant",
+      "runningNoCount": "En marxa",
+      "asleep": "Adormit · es desperta quan algú hi entra",
+      "stopped": "Aturat",
+      "starting": "S'està engegant…",
+      "stopping": "S'està aturant…",
+      "crashed": "Ha caigut",
+      "unknown": "Ara mateix no ho sabem"
+    },
+    "action": {
+      "start": "Engega",
+      "startAgain": "Torna a engegar",
+      "stop": "Atura",
+      "restart": "Reinicia",
+      "starting": "S'està engegant…",
+      "stopping": "S'està aturant…",
+      "restarting": "S'està reiniciant…",
+      "stopTitle": "Vols aturar {{name}}?",
+      "stopBody": "Tothom qui hi juga en surt.",
+      "restartTitle": "Vols reiniciar {{name}}?",
+      "restartBody": "Tothom qui hi juga en surt. El servidor torna d'aquí a un o dos minuts."
+    },
+    "address": "Adreça",
+    "noAddress": "Encara no té adreça",
+    "pendingRestart": "Reinicia'l per aplicar els ajustos que has desat.",
+    "loadFailed": "No hem pogut llegir aquest servidor.",
+    "cause": {
+      "aMod": "Un mod",
+      "aPlugin": "Un plugin",
+      "subjectPart": " a {{subject}}",
+      "unknown": "El servidor s'ha aturat per un error{{subjectPart}}.",
+      "out_of_memory": "El servidor s'ha quedat sense memòria i s'ha aturat.",
+      "mod_missing_dependency": "{{subject}} necessita un altre mod que no està instal·lat.",
+      "mod_incompatible": "{{subject}} no funciona amb aquesta versió de Minecraft o amb un altre mod.",
+      "client_only_mod": "{{subject}} només funciona al joc, no en un servidor. Treu-lo del servidor.",
+      "mixin_apply_failed": "{{subject}} xoca amb el joc o amb un altre mod.",
+      "plugin_load_failed": "{{subject}} no s'ha pogut carregar.",
+      "plugin_missing_dependency": "{{subject}} necessita un altre plugin que no està instal·lat.",
+      "java_version_mismatch": "Aquesta versió de Minecraft necessita un Java diferent del que té el servidor.",
+      "version_not_available": "Aquesta versió de Minecraft no està disponible per a aquest servidor.",
+      "source_download_failed": "El servidor no ha pogut baixar el que necessita per engegar-se. Sovint funciona si el tornes a engegar.",
+      "config_load_failed": "No s'ha pogut llegir un fitxer d'ajustos{{subjectPart}}.",
+      "port_bind_failed": "El servidor no ha pogut obrir la seva connexió. Normalment s'arregla si el tornes a engegar.",
+      "installer_failed": "No s'han pogut instal·lar els fitxers del joc del servidor. Potser funciona si el tornes a engegar."
+    },
+    "players": {
+      "online": "Jugant ara",
+      "onlineEmpty": "Ara mateix no hi juga ningú.",
+      "kick": "Expulsa",
+      "kickName": "Expulsa {{name}}",
+      "whitelist": "Llista blanca",
+      "whitelistAdd": "Afegeix a la llista blanca",
+      "whitelistEmpty": "Encara no hi ha ningú a la llista blanca.",
+      "add": "Afegeix",
+      "remove": "Treu",
+      "removeName": "Treu {{name}}",
+      "whitelistOff": "La llista blanca està desactivada — activa-la a Ajustos",
+      "whitelistOn": "La llista blanca està activada",
+      "admins": "Admins",
+      "adminsHint": "Els admins poden fer servir totes les ordres del joc.",
+      "adminsEmpty": "Encara no hi ha admins.",
+      "makeAdmin": "Fes-lo admin",
+      "removeAdmin": "Treu-li l'admin",
+      "removeAdminName": "Treu l'admin: {{name}}",
+      "bans": "Bandejats",
+      "banAdd": "Bandeja un jugador",
+      "ban": "Bandeja",
+      "unban": "Readmet",
+      "unbanName": "Readmet {{name}}",
+      "bansEmpty": "No hi ha ningú bandejat.",
+      "bansNeedRunning": "Engega el servidor per canviar els bandejats.",
+      "banTitle": "Vols bandejar {{name}}?",
+      "banTitleMany": "Vols bandejar {{count}} jugadors?",
+      "banBody": "En surten i no hi poden tornar fins que els readmetis.",
+      "namePlaceholder": "Nom de Minecraft",
+      "namesHint": "Noms de Minecraft. Separa'n uns quants amb espais o comes.",
+      "tooMany": "Fins a 50 noms alhora.",
+      "starting": "Les llistes surten quan el servidor s'acaba d'engegar.",
+      "unreadable": "Ara mateix no hem pogut llegir algunes llistes, així que potser semblen buides.",
+      "loading": "S'estan llegint les llistes…"
+    },
+    "result": {
+      "added": "S'ha afegit {{name}}.",
+      "already_listed": "{{name}} ja és a la llista.",
+      "removed": "S'ha tret {{name}}.",
+      "not_listed": "{{name}} no era a la llista.",
+      "opped": "{{name}} ara és admin.",
+      "already_op": "{{name}} ja és admin.",
+      "deopped": "{{name}} ja no és admin.",
+      "not_op": "{{name}} no era admin.",
+      "banned": "{{name}} està bandejat.",
+      "already_banned": "{{name}} ja estava bandejat.",
+      "pardoned": "{{name}} hi pot tornar a entrar.",
+      "not_banned": "{{name}} no estava bandejat.",
+      "kicked": "{{name}} ha sortit del servidor.",
+      "not_found": "No hi ha cap jugador de Minecraft que es digui {{name}}.",
+      "failed": "{{name}}: no ha funcionat.",
+      "failedWith": "{{name}}: no ha funcionat ({{message}}).",
+      "skipped": "{{name}} s'ha omès perquè l'anterior ha fallat.",
+      "wrong_uuid": "{{name}} surt amb un altre compte. Torna-ho a provar d'aquí a un moment.",
+      "ok": "{{name}}: fet.",
+      "other": "{{name}}: s'ha enviat al servidor."
+    },
+    "console": {
+      "log": "Consola del servidor",
+      "empty": "Aquí surten les línies noves del servidor.",
+      "jumpToLatest": "Ves al final",
+      "command": "Ordre",
+      "commandHint": "Escriu-la com al joc, sense la barra.",
+      "send": "Envia",
+      "sending": "S'està enviant…",
+      "reply": "El servidor ha respost",
+      "noReply": "Fet. El servidor no ha respost res.",
+      "notRunning": "Engega el servidor per fer servir la consola.",
+      "ended": "El registre en directe s'ha aturat.",
+      "reconnect": "Torna a connectar",
+      "confirmTitle": "Això atura el servidor. Vols executar-ho?",
+      "confirmBody": "Tothom qui hi juga en surt.",
+      "confirm": "Executa-ho"
+    },
+    "settings": {
+      "motd": "Nom a la llista de servidors",
+      "motdHint": "El que veuen els jugadors sota el nom a la seva llista de servidors.",
+      "motdReadOnly": "Aquest nom té colors, així que canvia'l a Perland.",
+      "editInPerland": "Edita a Perland",
+      "mode": "Mode de joc",
+      "modes": {
+        "survival": "Supervivència",
+        "creative": "Creatiu",
+        "adventure": "Aventura",
+        "spectator": "Espectador"
+      },
+      "difficulty": "Dificultat",
+      "difficulties": {
+        "peaceful": "Pacífic",
+        "easy": "Fàcil",
+        "normal": "Normal",
+        "hard": "Difícil"
+      },
+      "maxPlayers": "Màxim de jugadors",
+      "maxPlayersInvalid": "Tria un número de l'1 al 1000.",
+      "pvp": "PvP",
+      "pvpHint": "Els jugadors es poden fer mal entre ells.",
+      "whitelist": "Llista blanca",
+      "whitelistHint": "Només hi poden entrar els jugadors de la llista blanca.",
+      "version": "Versió de Minecraft",
+      "versionHint": "Per exemple, 1.21.1. Els jugadors necessiten la mateixa versió.",
+      "applyLegend": "Quan s'aplica",
+      "applyNow": "Reinicia ara per aplicar-ho",
+      "applyLater": "Aplica-ho en el pròxim reinici",
+      "locked": "El teu pla no inclou canviar això.",
+      "panelOnly": "De moment, la configuració d'aquest servidor només es pot canviar a Perland.",
+      "upgrade": "Millora el pla",
+      "changed": "Algú ha canviat aquests ajustos. Hem carregat els nous.",
+      "saved": "Desat.",
+      "savedRestarted": "Desat. El servidor s'ha reiniciat amb els canvis.",
+      "savedPending": "Desat. S'aplica en el pròxim reinici.",
+      "versionTitle": "Vols canviar la versió de Minecraft?",
+      "versionBody": "El servidor s'engega amb la versió nova. Els jugadors necessiten aquesta versió per entrar-hi.",
+      "versionConfirm": "Canvia la versió",
+      "dataLossTitle": "Això pot esborrar parts del teu món",
+      "dataLossBody": "Passar a aquesta versió pot treure blocs, objectes o zones senceres que ara té el teu món. Si no n'estàs segur, primer fes una còpia de seguretat a Perland.",
+      "dataLossConfirm": "Canvia-la igualment"
+    }
+  }
+}
