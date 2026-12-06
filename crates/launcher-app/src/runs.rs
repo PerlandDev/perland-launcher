@@ -1970,6 +1970,13 @@ mod tests {
     #[tokio::test]
     async fn a_running_instances_mods_can_be_added_but_not_toggled_or_removed() {
         let (core, runner, host, tmp) = ready(true).await;
+        // Only an instance with a loader takes mods.
+        let mut alpha = core.instances.load("alpha").await.unwrap();
+        alpha.game.loader = Some(launcher_core::instances::LoaderSpec {
+            kind: launcher_core::meta::loaders::LoaderKind::Fabric,
+            version: "0.16.14".into(),
+        });
+        core.instances.save(&alpha).await.unwrap();
         let jar = |name: &str| {
             let path = tmp.path().join(name);
             std::fs::write(&path, b"jar").unwrap();

@@ -420,12 +420,13 @@ function mockDropKind(path: string): DroppedKind {
 }
 
 /** `drop_add`, as the core does it: mods to `mods/`, packs to their folders, the rest skipped with why. */
-/** Add mods: like the core, a jar already there or from the pack is skipped and the rest still go in. */
+/** Add mods: like the core, a jar already there or from the pack is skipped and the rest still go in. A vanilla
+ *  instance takes none. */
 function mockModsAdd(state: MockState, instance: Instance, paths: string[]): ModsAdded {
   const skipped: DropSkipped[] = [];
   for (const path of paths) {
     const name = baseName(path);
-    const reason = mockModTaken(state, instance.id, name);
+    const reason = instance.game.loader === null ? 'needs_loader' : mockModTaken(state, instance.id, name);
     if (reason) skipped.push({ name, kind: 'mod', reason });
     else editMods(state, instance.id, (list) => [...list, { fileName: name, enabled: true, size: 1_200_000 }].sort((a, b) => a.fileName.localeCompare(b.fileName)));
   }

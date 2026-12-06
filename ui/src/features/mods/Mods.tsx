@@ -137,6 +137,8 @@ function ModList({ id }: { id: string }) {
   const confirmRemove = (mod: LocalMod) =>
     removeOnce((done) => remove.mutate(mod.fileName, { onSuccess: closeRemove, onSettled: done }));
 
+  // Mods need a loader: a vanilla instance shows how to get one instead of an empty list to fill.
+  const vanilla = instance !== undefined && !pack && !instance.game.loader;
   const list = (listing.isPending ? undefined : pack ? contents.data?.additions : mods.data) ?? [];
   // A name normally keys its row, so a toggle (which renames the file) keeps focus. A .jar and its
   // .jar.disabled twin share a name, so those fall back to the file name.
@@ -157,15 +159,18 @@ function ModList({ id }: { id: string }) {
           <Button icon={<Folder />} disabled={opening} onClick={openFolder}>
             {t('common.openFolder')}
           </Button>
-          <Button variant="primary" icon={<Plus />} disabled={picking || add.isPending} onClick={() => void pick()}>
-            {t('mods.add')}
-          </Button>
+          {/* A vanilla instance can't load mods: the core skips them, as a drop does, so there is nothing to add. */}
+          {instance?.game.loader && (
+            <Button variant="primary" icon={<Plus />} disabled={picking || add.isPending} onClick={() => void pick()}>
+              {t('mods.add')}
+            </Button>
+          )}
         </>
       }
     >
       <div className="grid max-w-3xl gap-4">
         <ContentTabs id={id} active="mod" />
-        {instance && !pack && !instance.game.loader && (
+        {vanilla && (
           <div className="note-plate">
             <p className="min-w-0 flex-1">{t('mods.vanillaNote')}</p>
             {/* Two ways forward for a vanilla instance: give it a loader, or start from a modpack, which brings its own. */}
@@ -247,7 +252,7 @@ function ModList({ id }: { id: string }) {
               {ownPack ? t('serverPack.localTitle') : t('mods.additionsTitle')}
             </h2>
           )}
-          {!loading && source.isSuccess && list.length === 0 && <p className="empty-slot">{ownPack ? t('serverPack.localEmpty') : pack ? t('mods.noAdditions') : t('mods.empty')}</p>}
+          {!loading && source.isSuccess && list.length === 0 && !vanilla && <p className="empty-slot">{ownPack ? t('serverPack.localEmpty') : pack ? t('mods.noAdditions') : t('mods.empty')}</p>}
           <ul>
             {list.map((mod) => {
               const name = displayName(mod.fileName);

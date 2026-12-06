@@ -95,15 +95,21 @@ impl<R: Runner, H: Host> AppCore<R, H> {
     }
 
     /// Add mods: each jar in order, skipping one that is already there or comes with the pack,
-    /// as a drop does, so one repeat never stops the rest. A failure that isn't about one file
-    /// stops it; jars added before it stay.
+    /// and every one on a vanilla instance, which can't load them, as a drop does. One skip never
+    /// stops the rest. A failure that isn't about one file stops it; jars added before it stay.
     pub async fn mods_add(&self, id: &str, paths: Vec<PathBuf>) -> Result<ModsAdded> {
-        self.instances.load(id).await?;
+        let instance = self.instances.load(id).await?;
+        let modded = instance.game.loader.is_some();
         let dir = self.instances.game_dir(id);
         let mut skipped = Vec::new();
         for path in &paths {
             let name = name_of(path);
-            if let Err(reason) = self.add_mod(id, &dir, path, &name).await? {
+            let outcome = if modded {
+                self.add_mod(id, &dir, path, &name).await?
+            } else {
+                Err(DropSkipReason::NeedsLoader)
+            };
+            if let Err(reason) = outcome {
                 skipped.push(DropSkipped {
                     name,
                     kind: DroppedKind::Mod,
@@ -416,5 +422,23 @@ mod tests {
                 DropSkipReason::Managed
             )]
         );
+    }
+
+    #[tokio::test]
+    async fn add_mods_on_a_vanilla_instance_skips_every_jar_like_a_drop() {
+        let (core, _, _, tmp) = core(BuildKind::Dev);
+        let id = instance(&core, "Vanilla", false).await;
+        let jar = file(&tmp.path().join("sodium.jar"));
+        let result = core.mods_add(&id, vec![jar]).await.unwrap();
+        assert!(result.mods.is_empty());
+        assert_eq!(
+            result.skipped,
+            vec![skipped(
+                "sodium.jar",
+                DroppedKind::Mod,
+                DropSkipReason::NeedsLoader
+            )]
+        );
+        assert!(!core.instances.game_dir(&id).join("mods").exists());
     }
 }

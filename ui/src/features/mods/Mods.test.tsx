@@ -47,6 +47,16 @@ it('tells vanilla players they need a loader', async () => {
   expect(await screen.findByText(/Mods need a mod loader/)).toBeInTheDocument();
 });
 
+it('offers no Add mods on a vanilla instance, which skips mods as a drop does', async () => {
+  renderApp(<Mods id="creative-flat" />);
+  await screen.findByText(/Mods need a mod loader/);
+  expect(screen.queryByRole('button', { name: 'Add mods' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Find mods' })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Open folder' })).toBeInTheDocument();
+  // The empty list's "Add .jar files" would say the opposite of the note.
+  expect(screen.queryByText(/No mods yet/)).not.toBeInTheDocument();
+});
+
 it("opens the instance's loader choice from the vanilla note", async () => {
   const { user } = renderApp(<Mods id="creative-flat" />);
   expect(await screen.findByText(/Pick one for this instance, or start from a modpack\./)).toBeInTheDocument();
@@ -55,7 +65,8 @@ it("opens the instance's loader choice from the vanilla note", async () => {
 });
 
 it('says so when there are no mods yet', async () => {
-  renderApp(<Mods id="creative-flat" />);
+  const backend = createMockBackend();
+  renderWithProviders(<Mods id="asalith-fields" />, { ipc: (cmd, args) => (cmd === 'mods_list' ? [] : backend.handle(cmd, args)) });
   expect(await screen.findByText(/No mods yet/)).toBeInTheDocument();
 });
 
