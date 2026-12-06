@@ -75,3 +75,13 @@ action (label, kind, `onSelect`) and the two dialogs. Home renders the key from 
 
 Exact class names, test names, the release note's wording within the rules of the `release-notes` skill, and the
 DESIGN.md entry.
+
+## Addendum: the first-time hint (2026-12-06, after release 2026.12.1)
+
+The team compared seven placements (canvas "Play with friends — placement options") and kept the key where it
+shipped, adding option 6's one-time hint. The first time Home shows the friends key, a panel stands over it, centred,
+with a notch pointing at it: "New: play with friends", one line (play: "Get a server with your mods, or share the
+modpack. Friends get the same mods."; invite: "Send friends one link: they get the same mods and join this server."),
+Not now (ghost) and Show me (raised, opens the key's dialog). Either answer, or using the key, puts it away for good:
+`perland.friendsHintSeen` in localStorage, the pattern of Personalize's lamp (storage that can't be read means seen).
+Not shown while the game runs. It takes no focus; it is a labelled group read before the key.
