@@ -855,6 +855,14 @@
     flex: none;
     margin-top: 0.4375rem;
   }
+  /* A row that can't be picked right now (Play with friends): the flat face of a disabled key, its reason on the row. */
+  .seg-row[aria-disabled='true'] {
+    cursor: not-allowed;
+    translate: 0 4px;
+    background: var(--color-panel);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    color: var(--color-ink-dim);
+  }
   .seg:has(input:focus-visible) {
     outline: 2px solid var(--color-amber);
     outline-offset: 3px;
@@ -1152,6 +1160,38 @@
      ::backdrop doesn't inherit custom properties yet gets Laminate's. */
   .dialog::backdrop {
     background: color-mix(in srgb, color-mix(in srgb, var(--color-ground, #181410), black 50%) 78%, transparent);
+  }
+
+  /* Home's one-time friends hint: a panel standing on its step over the friends key, centred on it, with a square notch
+     pointing down at the key. Never lit; its Show me is a raised key, since Play stays Home's one amber key. */
+  .friends-hint {
+    position: absolute;
+    bottom: calc(100% + 1.25rem);
+    left: 50%;
+    z-index: 10;
+    display: grid;
+    gap: 0.5rem;
+    width: 20rem;
+    padding: 1rem;
+    translate: -50% 0;
+    color: var(--color-ink);
+    text-align: left;
+    background: var(--color-panel);
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow:
+      inset 0 0 0 1px var(--color-line),
+      0 6px 0 var(--color-dirt-deep);
+  }
+  .friends-hint::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 0.5rem);
+    width: 1rem;
+    height: 0.5rem;
+    background: var(--color-panel);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 
   /* Change image: the six landscapes are small marquees standing on their steps, three to a row. The one
@@ -1770,6 +1810,17 @@
       padding: 0 0.5rem;
     }
   }
+  /* The Activity bar measures itself, so the Discord link can give way to a ready update in a narrow bar. */
+  .activity-bar {
+    container: activity-bar / inline-size;
+  }
+  /* While an update is ready and the bar is short of room (the wide rail in the smallest window), the Discord link keeps
+     only its logo (its name stays in aria-label and the hover title): the update and the way back to Activity matter more. */
+  @container activity-bar (width < 52rem) {
+    .update-note ~ .discord-link .discord-label {
+      display: none;
+    }
+  }
   /* A ready launcher update, at the right of the Activity bar: the lime lamp, dim words and a flat Restart now, never
      lit. One line; the words truncate first, so Restart now keeps its room. */
   .update-note {
@@ -1961,10 +2012,6 @@
   }
   .rail-key:hover:not(:disabled) {
     --face-ink: var(--color-ink);
-  }
-  /* The help key keeps the rail's bottom corner, under the list and New however few instances there are. */
-  .rail-help {
-    margin-top: auto;
   }
   /* Past the cap (railPlan): the last played sit under a seam, and wide under a small "Recent" head. They are never
      carried, so the head can use the <li>'s ::before. */

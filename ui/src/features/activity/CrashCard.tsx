@@ -5,6 +5,7 @@ import type { ExitInfo, Instance } from '../../ipc/schema';
 import { runStore } from '../../state/runStore';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
+import { AskOnDiscord } from '../../ui/AskOnDiscord';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Close, Copy, Undo, WarningDiamond } from '../../ui/Icon';
 import { GoBackDialog } from '../home/GoBackDialog';
@@ -86,6 +87,7 @@ export function CrashCard({ instance, exit, lines }: { instance: Instance; exit:
             {showDetails ? t('common.hideDetails') : t('common.details')}
           </Button>
         )}
+        <AskOnDiscord />
       </CrashFixes>
       {showDetails && cause?.detail && (
         <pre className="selectable max-h-48 overflow-auto rounded bg-ground p-3 font-mono text-sm whitespace-pre-wrap text-ink-dim">

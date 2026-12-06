@@ -8,10 +8,11 @@ import type { Instance } from '../../ipc/schema';
 import { useAccounts, useAppInfo, useInstances, useInstanceArt, usePlaytime, useSettings } from '../../state/queries';
 import { navigate } from '../../state/route';
 import { useRun } from '../../state/runStore';
+import { markFriendsHintSeen, useFriendsHintSeen } from '../../state/friendsHintSeen';
 import { openSignInPrompt } from '../../state/signInPrompt';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
-import { Login, Package, UserPlus } from '../../ui/Icon';
+import { Login, Package, UserPlus, Users } from '../../ui/Icon';
 import { Menu, type MenuHandle } from '../../ui/Menu';
 import { PlayButton } from '../../ui/PlayButton';
 import { ScreenLoading } from '../../ui/ScreenLoading';
@@ -24,6 +25,7 @@ import { useNameFit } from './fitName';
 import { useInstanceActions } from './InstanceMenu';
 import { useModCount } from '../mods/counts';
 import { ServerPanel } from '../servers/ServerPanel';
+import { FriendsHint } from '../together/FriendsHint';
 import { isPack, isServer, versionLine } from './labels';
 import { ManualDownloads } from './ManualDownloads';
 import { HeroPreview } from './heroPreview';
@@ -63,6 +65,7 @@ function IconPlate({ src, shape }: { src: string; shape: 'square' | 'round' }) {
 function InstanceView({ instance, preview = false }: { instance: Instance; preview?: boolean }) {
   const { t } = useTranslation();
   const run = useRun(instance.id);
+  const hintSeen = useFriendsHintSeen();
   const accounts = useAccounts();
   const hasAccount = Boolean(accounts.data?.active);
   // Offline accounts exist only in dev builds, where Accounts can add one; anywhere else the way to play is signing in
@@ -167,6 +170,27 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
               </>
             ) : null}
           </Button>
+          {/* Friends, out of the ⋯ menu (spec 2026-12-06): a raised key, never lit. Just above the side-by-side floor its
+              label gives way like the mod count, so the name keeps its size; the name and title stay. */}
+          {actions.friends && (
+            <div className="relative">
+              {/* The first time Home shows the key, a hint stands over it until it's answered or the key is used. */}
+              {!preview && !hintSeen && run.state === 'idle' && <FriendsHint kind={actions.friends.kind} onShow={actions.friends.onSelect} />}
+              <Button
+                size="lg"
+                className="px-4"
+                icon={<Users aria-hidden />}
+                title={actions.friends.label}
+                aria-label={actions.friends.label}
+                onClick={() => {
+                  markFriendsHintSeen();
+                  actions.friends?.onSelect();
+                }}
+              >
+                <span className={icon ? '@min-[64rem]:@max-[80rem]:sr-only' : '@min-[55rem]:@max-[72rem]:sr-only'}>{actions.friends.label}</span>
+              </Button>
+            </div>
+          )}
           <Menu ref={menu} label={t('home.more')} items={actions.items} />
           <div className="grid justify-items-end gap-3">
             {/* Why Play is off heads the column (#116): it reads before the keys it explains, and Play's foot lines up

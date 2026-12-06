@@ -1,6 +1,7 @@
 {
   "app": { "name": "Perland Launcher" },
   "common": {
+    "askOnDiscord": "Preguntar en Discord",
     "cancel": "Cancelar",
     "close": "Cerrar",
     "save": "Guardar",
@@ -100,8 +101,6 @@
     "languageLink": "Cámbialo en Configuración"
   },
   "rail": {
-    "help": "Pedir ayuda en Discord",
-    "helpShort": "Ayuda en Discord",
     "more": "Más opciones para {{name}}",
     "label": "Instancias",
     "newInstance": "Nueva instancia",
@@ -372,6 +371,8 @@
     "server_pack_wait": "El servidor está preparando el modpack…"
   },
   "activity": {
+    "discord": "Únete a nuestro Discord",
+    "discordHint": "Únete al Discord de Perland para pedir ayuda y hablar con otros jugadores",
     "title": "Actividad",
     "updateReady": "Actualización lista · se instala al cerrar",
     "updateReadyBusy": "Actualización lista · espera a que terminen los juegos y las instalaciones",
@@ -836,6 +837,35 @@
     "modrinthIntro": "Usa {{pack}} tal como está publicado en Modrinth. Los mods que agregaste tú se quedan en tu computadora.",
     "version": "Minecraft {{version}}",
     "oldVersion": "Los servidores gratis no pueden usar Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "Nuevo: juega con amigos",
+    "hintPlay": "Consigue un servidor con tus mods o comparte el modpack. Tus amigos reciben los mismos mods.",
+    "hintInvite": "Mándales a tus amigos un enlace: reciben los mismos mods y entran a este servidor.",
+    "hintLater": "Ahora no",
+    "hintShow": "Muéstrame",
+    "play": "Jugar con amigos",
+    "invite": "Invitar amigos",
+    "inviteTitle": "Invitar amigos a {{name}}",
+    "inviteMods": "Mándales este enlace a tus amigos. Perland Launcher les instala el mismo juego y los mismos mods, y los conecta a este servidor.",
+    "inviteVanilla": "Mándales este enlace a tus amigos. Perland Launcher les instala la misma versión de Minecraft y los conecta a este servidor.",
+    "inviteLink": "Enlace de invitación",
+    "inviteCopied": "Enlace de invitación copiado",
+    "inviteOnly": "Solo pueden entrar los jugadores que agregues.",
+    "otherLauncher": "Los amigos con otro launcher pueden abrir el enlace en el navegador: la página muestra la dirección.",
+    "title": "Jugar a {{name}} con amigos",
+    "how": "¿Cómo quieres jugar?",
+    "online": "Jugar juntos en línea",
+    "free": "Gratis",
+    "onlineHint": "Consigue un servidor con tus mods. Mándales a tus amigos un enlace: lo abren y entran contigo, con mods y todo. No tienen que instalar nada a mano.",
+    "file": "Solo compartir el modpack",
+    "fileHint": "Mándales a tus amigos un archivo que prepara los mismos mods en su launcher. Sirve si ya tienes un servidor o si quieren jugar por su cuenta.",
+    "signedOut": "Primero inicia sesión en Perland.",
+    "hasServer": "Ya tienes un servidor gratis.",
+    "unavailable": "Perland no puede crear un servidor para esta ahora mismo.",
+    "linked": "Esta instancia ya juega en un servidor.",
+    "checking": "Revisando tu cuenta de Perland…",
+    "running": "Primero cierra el juego."
   },
   "share": {
     "menu": "Compartir…",

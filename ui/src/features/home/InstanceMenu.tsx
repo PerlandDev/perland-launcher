@@ -34,6 +34,9 @@ import { ManageServerLink } from "../servers/ManageServerLink";
 import { FriendsServerDialog } from "../free-server/FriendsServerDialog";
 import { friendsPath } from "../free-server/freeServer";
 import { ShareDialog } from "../share/ShareDialog";
+import { InviteFriendsDialog } from "../together/InviteFriendsDialog";
+import { onlineOffer } from "../together/onlineOffer";
+import { PlayWithFriendsDialog } from "../together/PlayWithFriendsDialog";
 import { ImageDialog } from "./ImageDialog";
 import { GoBackDialog } from "./GoBackDialog";
 import { DeleteDialog, RenameDialog } from "./InstanceDialogs";
@@ -46,6 +49,9 @@ export interface InstanceActions {
   /** The two Home also shows as keys of their own, so a newcomer finds them without opening the menu. */
   settings: MenuItem;
   image: MenuItem;
+  /** Home's friends key (spec 2026-12-06): Invite friends on a server instance whose link works, Play with friends on any
+   *  other; null when there is none. Not a menu item: the menu keeps its own way to each. */
+  friends: { kind: "invite" | "play"; label: string; onSelect: () => void } | null;
   /** The dialogs the items open; render them once beside whatever shows the items. */
   dialogs: ReactNode;
 }
@@ -61,6 +67,8 @@ export function useInstanceActions(instance: Instance): InstanceActions {
     | "goBack"
     | "share"
     | "friends"
+    | "invite"
+    | "together"
     | null
   >(null);
   const qc = useQueryClient();
@@ -72,9 +80,11 @@ export function useInstanceActions(instance: Instance): InstanceActions {
   // Play this with friends: a signed-in player without a free server, on an instance not linked to a server, and an Engine
   // that can make it: a vanilla one needs the version checked (`limits.settings`), any other modded one pack uploads
   // (`limits.pack`); a Modrinth modpack needs nothing more.
-  const signedIn = Boolean(usePerlandStatus().data?.account);
+  const perland = usePerlandStatus();
+  const signedIn = Boolean(perland.data?.account);
   const linked = isServer(instance) || instance.server !== null;
-  const free = useFreeServer(signedIn && !linked).data;
+  const freeQuery = useFreeServer(signedIn && !linked);
+  const free = freeQuery.data;
   const path = friendsPath(instance);
   // The page may be cached from elsewhere, so `linked` is asked again here, not only through the query.
   const friendsLimits =
@@ -88,8 +98,25 @@ export function useInstanceActions(instance: Instance): InstanceActions {
       ? free.limits
       : null;
   // Or a server on any team the player owns or is a member of (spec 2026-10-21 §6.3): the same item, the dialog asks Where.
-  const teams = useCreatableTeams(signedIn && !linked).data ?? [];
+  const teamsQuery = useCreatableTeams(signedIn && !linked);
+  const teams = teamsQuery.data ?? [];
   const friendsTeams = signedIn && !linked ? teams : [];
+  // Play with friends' first choice: what the menu's Play this with friends… would open, or why it can't.
+  const online = onlineOffer({
+    canFree: friendsLimits !== null,
+    teams: friendsTeams.length,
+    linked,
+    statusPending: perland.isPending,
+    signedIn,
+    accountPending: !linked && (freeQuery.isPending || teamsQuery.isPending),
+    hasFreeServer: Boolean(free?.server),
+  });
+  // A dead link has its own plate on Home, so it gets no Invite friends.
+  const friendsKey: InstanceActions["friends"] = isServer(instance)
+    ? invite && !instance.server?.gone
+      ? { kind: "invite", label: t("together.invite"), onSelect: () => setDialog("invite") }
+      : null
+    : { kind: "play", label: t("together.play"), onSelect: () => setDialog("together") };
   // Kept from when the dialog opened: once the server exists the item goes, but the dialog stays for its ready step.
   const [openFriends, setOpenFriends] = useState<{
     limits: FreeLimits | null;
@@ -292,6 +319,7 @@ export function useInstanceActions(instance: Instance): InstanceActions {
     ],
     settings,
     image,
+    friends: friendsKey,
     dialogs: (
       <>
         {dialog === "rename" && (
@@ -311,6 +339,21 @@ export function useInstanceActions(instance: Instance): InstanceActions {
         )}
         {dialog === "share" && (
           <ShareDialog instance={instance} onClose={close} />
+        )}
+        {dialog === "invite" && (
+          <InviteFriendsDialog instance={instance} onClose={close} />
+        )}
+        {dialog === "together" && (
+          <PlayWithFriendsDialog
+            instance={instance}
+            online={online}
+            onClose={close}
+            onPick={(choice) => {
+              if (choice === "file") return setDialog("share");
+              setOpenFriends({ limits: friendsLimits, teams: friendsTeams });
+              setDialog("friends");
+            }}
+          />
         )}
         {dialog === "friends" && openFriends && (
           <FriendsServerDialog

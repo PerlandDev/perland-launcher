@@ -1,6 +1,7 @@
 {
   "app": { "name": "Perland Launcher" },
   "common": {
+    "askOnDiscord": "Ask on Discord",
     "cancel": "Cancel",
     "close": "Close",
     "save": "Save",
@@ -100,8 +101,6 @@
     "languageLink": "Change it in Settings"
   },
   "rail": {
-    "help": "Get help on Discord",
-    "helpShort": "Help on Discord",
     "more": "More for {{name}}",
     "label": "Instances",
     "newInstance": "New instance",
@@ -372,6 +371,8 @@
     "server_pack_wait": "Server is preparing the modpack…"
   },
   "activity": {
+    "discord": "Join our Discord",
+    "discordHint": "Join Perland's Discord to ask for help and talk with other players",
     "title": "Activity",
     "updateReady": "Update ready · installs when you close",
     "updateReadyBusy": "Update ready · wait for games and installs to finish",
@@ -836,6 +837,35 @@
     "modrinthIntro": "Runs {{pack}} as published on Modrinth. Mods you added yourself stay on your computer.",
     "version": "Minecraft {{version}}",
     "oldVersion": "Free servers can't run Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "New: play with friends",
+    "hintPlay": "Get a server with your mods, or share the modpack. Friends get the same mods.",
+    "hintInvite": "Send friends one link: they get the same mods and join this server.",
+    "hintLater": "Not now",
+    "hintShow": "Show me",
+    "play": "Play with friends",
+    "invite": "Invite friends",
+    "inviteTitle": "Invite friends to {{name}}",
+    "inviteMods": "Send friends this link. Perland Launcher gets them the same game and mods, then joins them to this server.",
+    "inviteVanilla": "Send friends this link. Perland Launcher gets them the same Minecraft version, then joins them to this server.",
+    "inviteLink": "Invite link",
+    "inviteCopied": "Invite link copied",
+    "inviteOnly": "Only players you add can join.",
+    "otherLauncher": "Friends on another launcher can open the link in a browser: the page shows the address.",
+    "title": "Play {{name}} with friends",
+    "how": "How do you want to play?",
+    "online": "Play together online",
+    "free": "Free",
+    "onlineHint": "Get a server with your mods. Send friends one link: they click it and join you, mods and all. Nothing to install by hand.",
+    "file": "Just share the modpack",
+    "fileHint": "Send friends a file that sets up the same mods in their launcher. Good if you already have a server, or they want to play on their own.",
+    "signedOut": "Sign in to Perland first.",
+    "hasServer": "You already have a free server.",
+    "unavailable": "Perland can't make a server for this one right now.",
+    "linked": "This instance already plays on a server.",
+    "checking": "Checking your Perland account…",
+    "running": "Stop the game first."
   },
   "share": {
     "menu": "Share…",
