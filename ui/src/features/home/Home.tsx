@@ -11,7 +11,7 @@ import { useRun } from '../../state/runStore';
 import { openSignInPrompt } from '../../state/signInPrompt';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
-import { Login, Package, UserPlus } from '../../ui/Icon';
+import { Login, Package, UserPlus, Users } from '../../ui/Icon';
 import { Menu, type MenuHandle } from '../../ui/Menu';
 import { PlayButton } from '../../ui/PlayButton';
 import { ScreenLoading } from '../../ui/ScreenLoading';
@@ -167,6 +167,20 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
               </>
             ) : null}
           </Button>
+          {/* Friends, out of the ⋯ menu (spec 2026-12-06): a raised key, never lit. Just above the side-by-side floor its
+              label gives way like the mod count, so the name keeps its size; the name and title stay. */}
+          {actions.friends && (
+            <Button
+              size="lg"
+              className="px-4"
+              icon={<Users aria-hidden />}
+              title={actions.friends.label}
+              aria-label={actions.friends.label}
+              onClick={actions.friends.onSelect}
+            >
+              <span className={icon ? '@min-[64rem]:@max-[80rem]:sr-only' : '@min-[55rem]:@max-[72rem]:sr-only'}>{actions.friends.label}</span>
+            </Button>
+          )}
           <Menu ref={menu} label={t('home.more')} items={actions.items} />
           <div className="grid justify-items-end gap-3">
             {/* Why Play is off heads the column (#116): it reads before the keys it explains, and Play's foot lines up
