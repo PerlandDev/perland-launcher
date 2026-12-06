@@ -19,12 +19,13 @@ import { fitFor, fitsVersion, pickDefault } from '../features/browse/compat';
 import { APP_EVENT } from './events';
 import { inviteCanonical } from './inviteLink';
 import { handleFree, modrinthInstances, NOT_FREE, repeatsFreeServer, seedFree, type FreeScenario } from './mockFree';
-import { closeConsole, freeManageRef, handleManage, managedForYourServers, NOT_MANAGE, seedManage, type ManageScenario } from './mockManage';
+import { closeConsole, freeManageRef, handleManage, managedForYourServers, MOCK_TEAM_TENANT, NOT_MANAGE, seedManage, type ManageScenario } from './mockManage';
 import { handlePerland, mockPerlandStats, NOT_PERLAND, seedPerland, type PerlandScenario, type PerlandSignInOutcome } from './mockPerland';
 import { mockCrash, type CrashScenario } from './mockCrash';
 import { handleTeams, NOT_TEAMS, type TeamsScenario } from './mockTeams';
 import { handleSkins, NOT_SKINS, seedSkins, type SkinsScenario } from './mockSkins';
 import { handleServer, instanceTrustPrompt, MOCK_SERVER_ID, NOT_MINE, seedServers, wakesOnPlay, type ServerScenario } from './mockServers';
+import { handleServerPack, linkServerPack, NOT_SERVER_PACK, seedServerPack, type ServerPackScenario, type ServerPackState } from './mockServerPack';
 import { MSA_STEPS, type MsaStep } from './schema';
 import { mockMedalsView } from './mockMedals';
 import type {
@@ -80,6 +81,8 @@ import type {
   SyncSummary,
   UpdateState,
   VersionInfo,
+  FreeServerCard,
+  TeamServerCreated,
 } from './schema';
 
 /** The computer's graphics cards: `two` (default, an integrated and a dedicated one), `one`, `dedicated` (two, neither integrated),
@@ -174,6 +177,8 @@ export interface MockOptions {
   panel?: boolean;
   /** The `survival` server instance went back to its earlier mods, so its updates are on hold. */
   held?: boolean;
+  /** Whether the player runs the `survival` server (only with `server`), and what its modpack holds: see `ServerPackScenario`. */
+  serverPack?: ServerPackScenario;
 }
 
 interface MockRun {
@@ -598,9 +603,17 @@ function seed(options: MockOptions) {
       });
     }
   }
+  // The player runs the `survival` server: its link names the team, and its modpack can be edited from the Mods tab.
+  const serverPack: ServerPackState = new Map();
+  const ownedServer = servers ? listing.instances.find((i) => i.id === MOCK_SERVER_ID) : undefined;
+  if (ownedServer?.server && options.serverPack && options.serverPack !== 'none') {
+    ownedServer.server = { ...ownedServer.server, manage: { tenantId: MOCK_TEAM_TENANT, stack: 'survival' } };
+    seedServerPack(serverPack, MOCK_SERVER_ID, MOCK_TEAM_TENANT, 'survival', options.serverPack);
+  }
   return {
     listing,
     perland,
+    serverPack,
     free: seedFree(options.free, options.freeEngine),
     // `empty` is a player with no servers at all, so none to manage either.
     manage: seedManage(options.manage ?? (options.perland === 'empty' ? 'none' : undefined), event),
@@ -1021,6 +1034,32 @@ function applyOrder(state: MockState): InstanceListing {
   });
   state.order = state.listing.instances.map((i) => i.id);
   return state.listing;
+}
+
+/** The instance a server was just made from becomes that server's instance, as `link_made_server` does: its files stay, and
+ *  its mods follow the server's pack from now on, editable from its Mods tab. */
+function linkMade(state: MockState, id: string, invite: string, tenantId: string, stack: string, name: string) {
+  state.listing.instances = state.listing.instances.map((i) =>
+    i.id === id
+      ? {
+          ...i,
+          source: { kind: 'perland', invite, engine: 'https://api.example.com/' },
+          updatePolicy: 'auto',
+          server: {
+            address: { host: 'play.example.com', port: 25570 },
+            name,
+            accent: null,
+            whitelisted: false,
+            lastStatus: 'online',
+            lastSeen: null,
+            gone: false,
+            join: null,
+            manage: { tenantId, stack },
+          },
+        }
+      : i,
+  );
+  linkServerPack(state.serverPack, id, tenantId, stack);
 }
 
 async function handle(state: MockState, cmd: string, args: Record<string, unknown> = {}): Promise<unknown> {
@@ -1643,7 +1682,7 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
       }
       // The player's own server: trusted, as the core joins it.
       const join = (invite: string) => handleServer(state.servers, state.listing, 'join_add', { link: invite, autoUpdate: true }, []) as Instance;
-      return handleFree(
+      const card = (await handleFree(
         state.free,
         state.perland.account,
         state.listing,
@@ -1657,7 +1696,13 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
           language: args.language,
         },
         join,
-      );
+      )) as FreeServerCard;
+      // As the app: the instance the server was made from becomes the server's instance, so Play now plays it.
+      if (card.invite) {
+        linkMade(state, instance.id, card.invite, card.manage?.tenantId ?? 'player-free', card.manage?.stack ?? card.name, card.name);
+        return { ...card, instance: instance.id, joinable: true } satisfies FreeServerCard;
+      }
+      return card;
     }
     case 'share_preview': {
       if (state.options.share === 'error') fail('network', 'host_unreachable', "Couldn't reach api.modrinth.com", { host: 'api.modrinth.com' });
@@ -1729,6 +1774,8 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
     case 'plugin:window|is_maximized':
       return false;
     default: {
+      const packServed = await handleServerPack(state.serverPack, (id) => findProject(id)?.detail.title ?? null, cmd, args);
+      if (packServed !== NOT_SERVER_PACK) return packServed;
       const skinsServed = handleSkins(state.skins, state.accounts, cmd, args);
       if (skinsServed !== NOT_SKINS) return skinsServed;
       const extra = [...state.perland.servers, ...(state.free.server ? [state.free.server] : [])];
@@ -1752,7 +1799,17 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
         return perlandServed;
       }
       const teamsServed = await handleTeams(state.teams, state.manage, state.perland.account, find, cmd, args);
-      if (teamsServed !== NOT_TEAMS) return teamsServed;
+      if (teamsServed !== NOT_TEAMS) {
+        if (cmd === 'team_create_from_instance') {
+          // As the app: the team server's invite is turned on and the instance it was made from becomes its instance.
+          const made = teamsServed as TeamServerCreated;
+          const id = (args.request as { id: string }).id;
+          const invite = `https://play.example.com/${made.stack.replace(/[^A-Za-z0-9]/g, '').padEnd(43, 'T').slice(0, 43)}`;
+          linkMade(state, id, invite, made.tenantId, made.stack, made.stack);
+          return { ...made, invite, instanceId: id } satisfies TeamServerCreated;
+        }
+        return teamsServed;
+      }
       const manageServed = handleManage(state.manage, state.perland.account, state.free.server, cmd, args);
       if (manageServed !== NOT_MANAGE) return manageServed;
       const served = handleServer(state.servers, state.listing, cmd, args, extra);
