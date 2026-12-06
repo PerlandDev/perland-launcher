@@ -12,6 +12,7 @@ import { DISCORD_INVITE } from '../../state/support';
 import { lastInstance, navigate } from '../../state/route';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
+import { DiscordLogo } from '../../ui/DiscordLogo';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Brush, ExternalLink, Folder } from '../../ui/Icon';
 import { MemorySlider } from '../../ui/MemorySlider';
@@ -162,7 +163,7 @@ export function Settings() {
           </h2>
           <p className="text-sm text-ink-dim">{t('settings.help.body')}</p>
           <div>
-            <Button icon={<ExternalLink />} onClick={() => open(() => openUrl(DISCORD_INVITE))}>
+            <Button icon={<DiscordLogo />} onClick={() => open(() => openUrl(DISCORD_INVITE))}>
               {t('settings.help.discord')}
             </Button>
           </div>
