@@ -6,7 +6,7 @@ import { pushNotice } from '../../state/toasts';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { ErrorCard } from '../../ui/ErrorCard';
-import { applyChoices } from './serverPack';
+import { applyChoices } from './serverPackRules';
 
 type When = 'next_restart' | 'now';
 

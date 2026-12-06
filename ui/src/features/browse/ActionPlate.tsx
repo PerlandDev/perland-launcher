@@ -11,7 +11,7 @@ import { ErrorCard } from '../../ui/ErrorCard';
 import { Meter } from '../../ui/Meter';
 import { Select } from '../../ui/Select';
 import { isServer } from '../home/labels';
-import { goesToServer } from '../mods/serverPack';
+import { goesToServer } from '../mods/serverPackRules';
 import type { BrowseRoute } from './Browse';
 import { fitFor, fitsNewInstance, fitsVersion, pickDefault } from './compat';
 import { InstallDialog } from './InstallDialog';

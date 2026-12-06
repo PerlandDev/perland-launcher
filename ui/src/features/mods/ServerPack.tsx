@@ -10,7 +10,7 @@ import { InstallDialog } from '../browse/InstallDialog';
 import { useInstallFlow } from '../browse/useInstallFlow';
 import { ApplyDialog } from './ApplyDialog';
 import { ModIcon } from './ModIcon';
-import { onServerRows, packState, removable, undoable } from './serverPack';
+import { onServerRows, packState, removable, undoable } from './serverPackRules';
 
 /** The line under a waiting change: what it does for everyone. */
 function changeLine(t: ReturnType<typeof useTranslation>['t'], change: ServerPackChange) {

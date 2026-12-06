@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ServerPackChange, ServerPackMod, ServerPackView } from '../../ipc/schema';
-import { applyChoices, goesToServer, onServerRows, packState, removable, undoable } from './serverPack';
+import { applyChoices, goesToServer, onServerRows, packState, removable, undoable } from './serverPackRules';
 
 const change = (op: string, name: string, dependency = false): ServerPackChange => ({
   op,
