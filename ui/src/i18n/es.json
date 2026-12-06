@@ -793,6 +793,11 @@
     "oldVersion": "Los servidores gratis no pueden usar Minecraft {{version}}."
   },
   "together": {
+    "hintTitle": "Nuevo: juega con amigos",
+    "hintPlay": "Consigue un servidor con tus mods o comparte el modpack. Tus amigos reciben los mismos mods.",
+    "hintInvite": "Mándales a tus amigos un enlace: reciben los mismos mods y entran a este servidor.",
+    "hintLater": "Ahora no",
+    "hintShow": "Muéstrame",
     "play": "Jugar con amigos",
     "invite": "Invitar amigos",
     "inviteTitle": "Invitar amigos a {{name}}",

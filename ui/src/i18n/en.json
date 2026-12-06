@@ -793,6 +793,11 @@
     "oldVersion": "Free servers can't run Minecraft {{version}}."
   },
   "together": {
+    "hintTitle": "New: play with friends",
+    "hintPlay": "Get a server with your mods, or share the modpack. Friends get the same mods.",
+    "hintInvite": "Send friends one link: they get the same mods and join this server.",
+    "hintLater": "Not now",
+    "hintShow": "Show me",
     "play": "Play with friends",
     "invite": "Invite friends",
     "inviteTitle": "Invite friends to {{name}}",
