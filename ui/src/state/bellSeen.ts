@@ -42,7 +42,7 @@ function store(value: BellSeen) {
 /** The marker. With nothing stored it starts now (and is stored), so what came before the bell isn't "new". */
 export function readBellSeen(): BellSeen {
   if (current) return current;
-  let stored: BellSeen | null = null;
+  let stored: BellSeen | null;
   try {
     stored = parse(localStorage.getItem(KEY));
   } catch {

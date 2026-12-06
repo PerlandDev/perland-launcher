@@ -35,6 +35,17 @@
     "personalizeNew": "New",
     "noAccount": "Add account"
   },
+  "notifications": {
+    "open": "Notifications",
+    "title": "Notifications",
+    "empty": "Nothing new",
+    "update": "Perland Launcher {{version}} is ready",
+    "updateHint": "Installs when you close",
+    "updateBusy": "Wait for games and installs to finish",
+    "newsMore_one": "and {{count}} more",
+    "newsMore_other": "and {{count}} more",
+    "medal": "You earned {{medal}} · {{tier}}"
+  },
   "personalize": {
     "title": "Personalize",
     "subtitle": "Choose how your launcher looks. Everything changes at once.",

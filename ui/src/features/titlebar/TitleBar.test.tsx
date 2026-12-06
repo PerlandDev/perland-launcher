@@ -47,8 +47,9 @@ it("names the launcher's places as tabs after the mark, before the account", asy
   for (const place of places) expect(place.compareDocumentPosition(account) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   // The account is followed by Personalize and then Settings: Skins is a tab now, not an icon beside it.
   const buttons = screen.getAllByRole('button');
-  expect(buttons.indexOf(screen.getByRole('button', { name: 'Personalize' }))).toBe(buttons.indexOf(account) + 1);
-  expect(buttons.indexOf(screen.getByRole('button', { name: 'Settings' }))).toBe(buttons.indexOf(account) + 2);
+  expect(buttons.indexOf(screen.getByRole('button', { name: 'Notifications' }))).toBe(buttons.indexOf(account) + 1);
+  expect(buttons.indexOf(screen.getByRole('button', { name: 'Personalize' }))).toBe(buttons.indexOf(account) + 2);
+  expect(buttons.indexOf(screen.getByRole('button', { name: 'Settings' }))).toBe(buttons.indexOf(account) + 3);
 });
 
 it('opens each place and marks the one that is open', async () => {
@@ -111,6 +112,7 @@ it('keeps only the window controls when minimal', async () => {
   expect(screen.getByRole('button', { name: 'Minimize' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Add account' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Notifications' })).not.toBeInTheDocument();
 });
 
 it('asks for an account when there is none', async () => {
@@ -118,11 +120,12 @@ it('asks for an account when there is none', async () => {
   expect(await screen.findByRole('button', { name: 'Add account' })).toBeInTheDocument();
 });
 
-it('keeps the title bar clear when an update is ready: it is told in the Activity bar', async () => {
+it('tells a ready update through the bell, not a key of its own', async () => {
   renderApp(<TitleBar />, { beta: true, offlineLocked: true, update: { state: 'ready', version: '0.2.0-beta.2' } });
   await screen.findByRole('button', { name: 'Close' });
   expect(screen.queryByRole('button', { name: 'Update ready' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Restart now' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
 });
 
 it('marks the brush as new until Personalize has been opened, and remembers that', async () => {

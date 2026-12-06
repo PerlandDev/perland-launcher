@@ -1708,6 +1708,121 @@
   .tb-btn:hover > .tb-new {
     box-shadow: 0 0 0 2px var(--color-raised);
   }
+  /* The bell: a title-bar key whose panel hangs under it, right-aligned, in the overflow menu's material (a raised face on
+     the large dirt-deep step, a line ring, notched corners). Rows are flat: they sink to panel on hover. Nothing in it is
+     lit: the lime lamp marks the ready update, the blue lamp news not opened yet. */
+  .bell {
+    position: relative;
+    display: flex;
+  }
+  .bell-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 40;
+    width: 24rem;
+    max-height: min(30rem, calc(100vh - 5rem));
+    overflow-y: auto;
+    padding: 0.375rem;
+    background: var(--color-raised);
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow:
+      0 6px 0 var(--color-dirt-deep),
+      0 0 0 1px var(--color-line);
+  }
+  .bell-panel:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  .bell-title {
+    padding: 0.375rem 0.625rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-dim);
+  }
+  .bell-empty {
+    padding: 0.25rem 0.625rem 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .bell-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .bell-row {
+    display: flex;
+    width: 100%;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.625rem;
+    font: inherit;
+    text-align: left;
+    color: var(--color-ink);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+  }
+  button.bell-row {
+    cursor: pointer;
+  }
+  button.bell-row:hover,
+  button.bell-row:focus-visible {
+    background: var(--color-panel);
+  }
+  button.bell-row:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: -2px;
+  }
+  /* The ready update is not one key but a line with its own: a seam rule keeps it apart from the rows below. */
+  .bell-update {
+    box-shadow: 0 1px 0 var(--color-line);
+    border-radius: 0;
+    margin-bottom: 0.25rem;
+  }
+  .bell-text {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+  .bell-head {
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bell-sub {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  /* The update's words are what it is: never cut, they wrap beside Restart now. */
+  .bell-update .bell-head {
+    white-space: normal;
+  }
+  .bell-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    margin-inline: 0.3125rem;
+    color: var(--color-ink-dim);
+  }
+  .bell-lamp {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+  }
+  .bell-update .bell-lamp {
+    margin-inline: 0.625rem;
+  }
   /* The launcher's places, as tabs after the mark: flat title-bar text with a pixel glyph, never lit. The open one is
      pressed into its slot with the lime lamp in the glyph's place, like a chosen segment. */
   .tb-places {
