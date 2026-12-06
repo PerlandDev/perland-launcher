@@ -677,6 +677,11 @@
       "busy": "Espera a que terminen los juegos y las instalaciones.",
       "whatsNew": "Novedades del launcher"
     },
+    "help": {
+      "title": "Ayuda",
+      "body": "¿Te trabaste o encontraste un error? Pregunta en el servidor de Discord de Perland; puedes adjuntar el diagnóstico de abajo.",
+      "discord": "Pedir ayuda en Discord"
+    },
     "diagnostics": {
       "title": "Diagnóstico",
       "body": "Guarda tus registros y la configuración de tus instancias en un .zip para quien te ayude. Tus cuentas y los nombres de tus carpetas personales quedan fuera.",

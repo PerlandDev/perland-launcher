@@ -187,6 +187,15 @@ it('shows the version, the data folder and the license, with links that open out
   expect(sent(calls, 'plugin:opener|open_url')[1]).toMatchObject({ url: 'https://github.com/PerlandDev/perland-launcher' });
 });
 
+it('links to the Discord server for help', async () => {
+  const { user, calls } = renderApp(<Settings />);
+  const help = await screen.findByRole('region', { name: 'Help' });
+  await user.click(within(help).getByRole('button', { name: 'Get help on Discord' }));
+  await waitFor(() =>
+    expect(sent(calls, 'plugin:opener|open_url')).toEqual([expect.objectContaining({ url: 'https://discord.gg/H8tSuSTxV7' })]),
+  );
+});
+
 it('shows it when a link cannot be opened', async () => {
   const { user, backend } = renderApp(<Settings />);
   intercept(backend, 'plugin:opener|open_url').mode = 'fail';

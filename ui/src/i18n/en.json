@@ -677,6 +677,11 @@
       "busy": "Wait for games and installs to finish first.",
       "whatsNew": "What's new"
     },
+    "help": {
+      "title": "Help",
+      "body": "Stuck or found a bug? Ask on Perland's Discord server; you can attach the diagnostics below.",
+      "discord": "Get help on Discord"
+    },
     "diagnostics": {
       "title": "Diagnostics",
       "body": "Saves your logs and instance settings in a .zip for whoever helps you. Your accounts and the names of your personal folders stay out.",

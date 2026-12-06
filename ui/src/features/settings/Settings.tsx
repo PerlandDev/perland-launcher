@@ -25,6 +25,8 @@ import { useSettingsDraft } from './useSettingsDraft';
 
 const SOURCE = 'https://github.com/PerlandDev/perland-launcher';
 const LICENSE = 'https://www.gnu.org/licenses/gpl-3.0.html';
+/** Perland's Discord server, where players get support. */
+const DISCORD = 'https://discord.gg/H8tSuSTxV7';
 
 export function Settings() {
   const { t } = useTranslation();
@@ -155,6 +157,17 @@ export function Settings() {
           </div>
         </div>
         <LauncherUpdates appInfo={appInfo.data} choice={data.updateChannel} onChannel={(updateChannel) => edit({ updateChannel })} />
+        <section className="grid gap-4" aria-labelledby="help-heading">
+          <h2 id="help-heading" className="text-lg font-bold">
+            {t('settings.help.title')}
+          </h2>
+          <p className="text-sm text-ink-dim">{t('settings.help.body')}</p>
+          <div>
+            <Button icon={<ExternalLink />} onClick={() => open(() => openUrl(DISCORD))}>
+              {t('settings.help.discord')}
+            </Button>
+          </div>
+        </section>
         <Diagnostics />
         <section className="grid gap-4" aria-labelledby="privacy-heading">
           <h2 id="privacy-heading" className="text-lg font-bold">
