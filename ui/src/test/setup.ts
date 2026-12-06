@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { clearMocks } from '@tauri-apps/api/mocks';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 import i18n from '../i18n';
 import { stopMockRuns } from '../ipc/mock';
 import { resetBrowseSession } from '../features/browse/session';
@@ -14,6 +14,7 @@ import { manageLog } from '../state/manageLog';
 import { resetRoute } from '../state/route';
 import { runStore } from '../state/runStore';
 import { closeSignInPrompt } from '../state/signInPrompt';
+import { resetFriendsHint } from '../state/friendsHintSeen';
 import { clearToasts } from '../state/toasts';
 
 // Dates (event times) read in the computer's zone; pin it so the tests don't depend on where they run, even with
@@ -43,6 +44,9 @@ if (typeof globalThis.ResizeObserver === 'undefined') {
 if (!Element.prototype.scrollTo) {
   Element.prototype.scrollTo = function scrollTo() {};
 }
+
+// Home's one-time friends hint stays out of every test but its own (features/together/friendsHint.test.tsx).
+beforeEach(() => resetFriendsHint());
 
 afterEach(async () => {
   cleanup();
