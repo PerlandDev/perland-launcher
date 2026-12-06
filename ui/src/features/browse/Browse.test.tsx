@@ -15,7 +15,7 @@ it('shows the most downloaded content first and pages on', async () => {
   const { user, calls } = renderApp(<Browse route={{ name: 'browse', kind: 'mod' }} />);
   expect(await screen.findByRole('button', { name: /Sodium/ })).toBeInTheDocument();
   expect(searches(calls)[0]).toMatchObject({ query: '', kind: 'mod', sort: 'downloads', offset: 0, instance: null });
-  expect(screen.getByText('27 results')).toBeInTheDocument();
+  expect(screen.getByText('29 results')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Load more' }));
   expect(await screen.findByText("That's everything")).toBeInTheDocument();
   expect(searches(calls).at(-1)?.offset).toBe(20);

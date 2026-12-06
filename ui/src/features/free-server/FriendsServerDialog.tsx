@@ -19,6 +19,7 @@ import { TeamServerForm } from './TeamServerForm';
 import { FREE_WHERE, WhereField } from './WhereField';
 import { engineLanguage, friendsPath, gbText, isOldVersion, isServerName, limitsText, maybeCreated, prefillName } from './freeServer';
 import { usePlayFreeServer } from './usePlayFreeServer';
+import { usePlayInstance } from './usePlayInstance';
 
 const FORM_ID = 'friends-server';
 const TEAM_FORM_ID = 'friends-team-server';
@@ -121,6 +122,7 @@ export function FriendsServerDialog({
   };
 
   const play = usePlayFreeServer(onClose);
+  const playInstance = usePlayInstance(onClose);
   useLostPoll(step.kind === 'creating' && step.lost, (server) => setStep({ kind: 'ready', server }), onClose);
   // A new step replaces the control that had focus (Create): focus goes to the step's own content.
   const body = useRef<HTMLDivElement>(null);
@@ -156,6 +158,7 @@ export function FriendsServerDialog({
         navigate({ name: 'manage', tenantId: step.server.tenantId, stack: step.server.stack });
       },
       onClose,
+      { run: (id) => void playInstance.run(id), busy: playInstance.busy },
     ));
   } else if (step.kind !== 'pick') {
     ({ title, actions, content } = serverStep(t, step, play, onClose));

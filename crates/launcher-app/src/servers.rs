@@ -4,7 +4,7 @@
 use base64::{engine::general_purpose::STANDARD, Engine};
 use launcher_core::telemetry::Counter;
 use launcher_core::{
-    instances::{unix_now, Instance, ServerLink, SourceRef, UpdatePolicy},
+    instances::{unix_now, Instance, ServerLink, ServerManage, SourceRef, UpdatePolicy},
     invite::{is_server_address, server_address_pasted, EngineView, InviteLink},
     sources::{perland, PackInput},
     ErrorCode, LauncherError, Result,
@@ -25,6 +25,13 @@ pub(crate) fn server_source(instance: &Instance) -> Option<(InviteLink, String)>
             .map(|link| (link, engine.clone())),
         _ => None,
     }
+}
+
+fn already_joined() -> LauncherError {
+    LauncherError::pack(
+        ErrorCode::LinkRefused,
+        "This instance or another one already joins this server",
+    )
 }
 
 fn has_pack() -> LauncherError {
@@ -235,6 +242,49 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             crate::trust::trust(&mut instance, &ev, auto);
         }
         // A point of before this would put back files of another source.
+        launcher_core::restore::discard(&self.instances, id).await;
+        self.instances.save(&instance).await?;
+        Ok(instance)
+    }
+
+    /// The instance a server was just made from becomes that server's instance (server-managed
+    /// modpacks spec §6.1): `server_link`'s rules, except that an instance installed from a
+    /// modpack is taken too (the server runs what it holds), the owner trusts their own pack,
+    /// and the link records `manage`. Refused while the instance has a run, when it already
+    /// belongs to a server, or when another instance already joins the invite.
+    pub(crate) async fn link_made_server(
+        &self,
+        id: &str,
+        invite: &str,
+        manage: Option<ServerManage>,
+    ) -> Result<Instance> {
+        if self.is_busy(id) {
+            return Err(busy(id));
+        }
+        let link = InviteLink::parse(invite)?;
+        if let Some(other) = self.instance_for_invite(&link).await? {
+            if other.id != id {
+                return Err(already_joined());
+            }
+        }
+        let ev = self.runner.invite_view(link.clone(), None).await?;
+        perland::supported(&link, &ev)?;
+        if self.is_busy(id) {
+            return Err(busy(id));
+        }
+        let mut instance = self.instances.load(id).await?;
+        if server_source(&instance).is_some() || instance.server.is_some() {
+            return Err(already_joined());
+        }
+        instance.source = SourceRef::Perland {
+            invite: link.canonical(),
+            engine: ev.engine.to_string(),
+        };
+        let mut server = ServerLink::from_view(&ev.view, &ev.engine, unix_now());
+        server.manage = manage;
+        instance.server = Some(server);
+        instance.update_policy = UpdatePolicy::Auto;
+        crate::trust::trust(&mut instance, &ev, true);
         launcher_core::restore::discard(&self.instances, id).await;
         self.instances.save(&instance).await?;
         Ok(instance)

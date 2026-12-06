@@ -1,4 +1,4 @@
-//! Writes every setup screen in both languages to PNG, for review and the PR's screenshots:
+//! Writes every setup screen in every language to PNG, for review and the PR's screenshots:
 //! `cargo run -p perland-setup --example render` → `target/setup-renders/`.
 
 use perland_setup::draw::{render, Paths, Ui};
@@ -118,7 +118,7 @@ fn main() {
             None,
         ),
     ];
-    for lang in [Lang::En, Lang::Es] {
+    for lang in Lang::ALL {
         for (name, screen, hover) in &screens {
             let localized;
             let screen = match screen {
@@ -143,7 +143,7 @@ fn main() {
                 },
             };
             for scale in [1.0, 2.0] {
-                let lang_name = if lang == Lang::En { "en" } else { "es" };
+                let lang_name = lang.tag();
                 let path = out.join(format!("{name}-{lang_name}@{scale}x.png"));
                 render(screen, &ui, scale)
                     .save_png(&path)

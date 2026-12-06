@@ -1,6 +1,7 @@
 {
   "app": { "name": "Perland Launcher" },
   "common": {
+    "askOnDiscord": "Preguntar en Discord",
     "cancel": "Cancelar",
     "close": "Cerrar",
     "save": "Guardar",
@@ -33,6 +34,17 @@
     "personalize": "Personalización",
     "personalizeNew": "Nuevo",
     "noAccount": "Agregar cuenta"
+  },
+  "notifications": {
+    "open": "Notificaciones",
+    "title": "Notificaciones",
+    "empty": "Nada nuevo",
+    "update": "Perland Launcher {{version}} está listo",
+    "updateHint": "Se instala al cerrar",
+    "updateBusy": "Espera a que terminen los juegos y las instalaciones",
+    "newsMore_one": "y {{count}} más",
+    "newsMore_other": "y {{count}} más",
+    "medal": "Ganaste {{medal}} · {{tier}}"
   },
   "personalize": {
     "title": "Personalización",
@@ -110,7 +122,53 @@
     "collapse": "Ocultar nombres",
     "find": "Buscar una instancia",
     "findNone": "Ninguna instancia se llama así.",
-    "moved": "{{name}} pasó al puesto {{position}} de {{count}}"
+    "moved": "{{name}} pasó al puesto {{position}} de {{count}}",
+    "recent": "Recientes",
+    "all": "Todas las instancias",
+    "allLabel": "Todas las instancias ({{count}})"
+  },
+  "instances": {
+    "title": "Todas las instancias",
+    "subtitle_one": "{{count}} instancia · {{pinned}} fijas en la barra",
+    "subtitle_other": "{{count}} instancias · {{pinned}} fijas en la barra",
+    "search": "Busca por nombre o versión",
+    "sort": "Ordenar por",
+    "sorts": {
+      "recent": "Jugada hace poco",
+      "name": "Nombre",
+      "time": "Tiempo de juego"
+    },
+    "view": "Vista",
+    "views": {
+      "grid": "Cuadrícula",
+      "list": "Lista"
+    },
+    "kind": "Mostrar",
+    "kinds": {
+      "all": "Todas",
+      "modded": "Con mods",
+      "vanilla": "Vanilla",
+      "server": "Servidores"
+    },
+    "none": "Ninguna instancia coincide. Prueba otro nombre o muéstralas todas.",
+    "pinnedTitle": "Fijas en la barra",
+    "pinnedHint": "La barra siempre muestra estas, en este orden, y debajo tus 3 más recientes. Arrástralas en la barra para cambiar el orden.",
+    "restTitle": "Todas las demás",
+    "allTitle": "Tus instancias",
+    "noPinsHint": "La barra solo muestra tus 3 más recientes. Fija una con su botón de marcador para que se quede ahí.",
+    "columns": {
+      "name": "Nombre",
+      "game": "Juego",
+      "last": "Última vez",
+      "played": "Tiempo de juego",
+      "actions": "Acciones"
+    },
+    "lastPlayed": "Jugaste {{when}}",
+    "neverPlayed": "Todavía no la juegas",
+    "never": "Todavía no",
+    "open": "Abrir",
+    "pin": "Fijar {{name}} en la barra",
+    "unpin": "Quitar {{name}} de la barra"
   },
   "places": {
     "label": "Lugares"
@@ -324,9 +382,9 @@
     "server_pack_wait": "El servidor está preparando el modpack…"
   },
   "activity": {
+    "discord": "Únete a nuestro Discord",
+    "discordHint": "Únete al Discord de Perland para pedir ayuda y hablar con otros jugadores",
     "title": "Actividad",
-    "updateReady": "Actualización lista · se instala al cerrar",
-    "updateReadyBusy": "Actualización lista · espera a que terminen los juegos y las instalaciones",
     "restart": "Reiniciar ahora",
     "open": "Mostrar actividad",
     "close": "Ocultar actividad",
@@ -350,7 +408,10 @@
     "failedTitle": "{{name}} no pudo iniciar",
     "copyForSupport": "Copiar para soporte",
     "stopped": "Detenido",
-    "jumpToEnd": "Ir a la última línea"
+    "jumpToEnd": "Ir a la última línea",
+    "fullScreen": "Pantalla completa",
+    "leaveFullScreen": "Salir de pantalla completa",
+    "resize": "Arrastra para hacer Actividad más alta o más baja"
   },
   "newInstance": {
     "title": "Nueva instancia",
@@ -617,8 +678,6 @@
     "title": "Configuración",
     "language": "Idioma",
     "languageSystem": "El mismo que esta computadora",
-    "english": "English",
-    "spanish": "Español",
     "memory": "Memoria para instancias nuevas",
     "memoryEach": "Cada instancia puede tener su propia cantidad.",
     "memoryFor": "Cámbiala para {{name}}",
@@ -677,6 +736,11 @@
       "busy": "Espera a que terminen los juegos y las instalaciones.",
       "whatsNew": "Novedades del launcher"
     },
+    "help": {
+      "title": "Ayuda",
+      "body": "¿Te trabaste o encontraste un error? Pregunta en el servidor de Discord de Perland; puedes adjuntar el diagnóstico de abajo.",
+      "discord": "Pedir ayuda en Discord"
+    },
     "diagnostics": {
       "title": "Diagnóstico",
       "body": "Guarda tus registros y la configuración de tus instancias en un .zip para quien te ayude. Tus cuentas y los nombres de tus carpetas personales quedan fuera.",
@@ -689,6 +753,75 @@
       "share": "Compartir datos anónimos",
       "shareHint": "Los informes de errores y los conteos de uso nos ayudan a arreglar problemas antes. Nunca dicen quién eres.",
       "whatIsSent": "Qué se envía"
+    }
+  },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "{{count}} cambio espera para {{server}}.",
+      "waiting_other": "{{count}} cambios esperan para {{server}}.",
+      "waitingBody": "Tu servidor, y todos los que juegan en él, los reciben cuando los apliques.",
+      "clean": "Los mods que agregues aquí van a {{server}} cuando los apliques. Los que solo necesitas tú, como Sodium, se quedan en esta computadora.",
+      "behind": "El modpack de {{server}} cambió desde que empezaste. Pon tus cambios al día antes de aplicarlos.",
+      "stale": "{{server}} ahora usa otra versión de su modpack que la de estos cambios. Descártalos en Perland y vuelve a agregarlos.",
+      "readOnly": "{{server}} usa su modpack tal como está publicado, así que los mods que agregues se quedan en esta computadora.",
+      "others_one": "{{name}} también tiene {{count}} cambio esperando.",
+      "others_other": "{{name}} también tiene {{count}} cambios esperando.",
+      "undeployed": "Tus últimos cambios están guardados, pero {{server}} todavía no los tomó.",
+      "undeployedBody": "Vuelve a aplicar para enviarlos al servidor.",
+      "readFailed": "No se pudo leer el modpack de {{server}}. Los mods que agregues ahora se quedan en esta computadora.",
+      "loading": "Leyendo el modpack de tu servidor…"
+    },
+    "apply": "Aplicar al servidor…",
+    "openPanel": "Abrir en Perland",
+    "catchUp": "Poner al día",
+    "waitingTitle": "Esperando para aplicar",
+    "onServerTitle": "En el servidor",
+    "localTitle": "Solo en tu computadora",
+    "localEmpty": "Nada todavía. Los mods que solo necesitas tú, como Sodium o un minimapa, van aquí.",
+    "serverEmpty": "El servidor todavía no usa mods.",
+    "added": "Agregado para todos",
+    "neededBy": "Lo necesita {{names}}",
+    "removed": "Quitado para todos",
+    "version": "Versión {{version}}",
+    "clientOnly": "Solo en las computadoras de los jugadores",
+    "serverOnly": "Solo en el servidor",
+    "undo": "Deshacer",
+    "undoLabel": "Deshacer {{name}}",
+    "keepLocal": "Solo para mí",
+    "keepLocalLabel": "Dejar {{name}} solo en esta computadora",
+    "remove": "Quitar {{name}} del servidor",
+    "dialog": {
+      "title_one": "¿Aplicar {{count}} cambio a {{server}}?",
+      "title_other": "¿Aplicar {{count}} cambios a {{server}}?",
+      "resendTitle": "¿Enviar tus cambios guardados a {{server}}?",
+      "adds": "Agrega",
+      "removes": "Quita",
+      "with": "con {{names}}",
+      "when": "Cuándo",
+      "nextRestart": "Al próximo inicio",
+      "nextRestartHint": "El servidor los toma la próxima vez que inicie. Un servidor dormido inicia cuando alguien entra.",
+      "now": "Ahora",
+      "nowHint": "Los jugadores del servidor reciben un aviso y luego se reinicia.",
+      "everyone": "Todos los que juegan, tú incluido, reciben los mods nuevos la próxima vez que presionen Jugar.",
+      "confirm": "Aplicar",
+      "applying": "Aplicando…"
+    },
+    "done": {
+      "now": "{{server}} ya usa los mods nuevos.",
+      "later": "Guardado. {{server}} los usa en su próximo inicio.",
+      "body": "Presiona Jugar para recibirlos."
+    },
+    "browse": {
+      "add": "Agregar al servidor",
+      "adding": "Agregando…",
+      "hint": "Espera en la pestaña Mods hasta que lo apliques a {{server}}.",
+      "localHint": "Este mod solo funciona en tu computadora, así que se queda aquí.",
+      "waiting": "Esperando para aplicar en {{server}}",
+      "onServer": "Ya está en {{server}}",
+      "added": "{{name}} espera para aplicarse",
+      "addedBody": "Aplícalo a {{server}} desde la pestaña Mods.",
+      "open": "Abrir Mods",
+      "row": "Agregar…"
     }
   },
   "friends": {
@@ -714,6 +847,35 @@
     "modrinthIntro": "Usa {{pack}} tal como está publicado en Modrinth. Los mods que agregaste tú se quedan en tu computadora.",
     "version": "Minecraft {{version}}",
     "oldVersion": "Los servidores gratis no pueden usar Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "Nuevo: juega con amigos",
+    "hintPlay": "Consigue un servidor con tus mods o comparte el modpack. Tus amigos reciben los mismos mods.",
+    "hintInvite": "Mándales a tus amigos un enlace: reciben los mismos mods y entran a este servidor.",
+    "hintLater": "Ahora no",
+    "hintShow": "Muéstrame",
+    "play": "Jugar con amigos",
+    "invite": "Invitar amigos",
+    "inviteTitle": "Invitar amigos a {{name}}",
+    "inviteMods": "Mándales este enlace a tus amigos. Perland Launcher les instala el mismo juego y los mismos mods, y los conecta a este servidor.",
+    "inviteVanilla": "Mándales este enlace a tus amigos. Perland Launcher les instala la misma versión de Minecraft y los conecta a este servidor.",
+    "inviteLink": "Enlace de invitación",
+    "inviteCopied": "Enlace de invitación copiado",
+    "inviteOnly": "Solo pueden entrar los jugadores que agregues.",
+    "otherLauncher": "Los amigos con otro launcher pueden abrir el enlace en el navegador: la página muestra la dirección.",
+    "title": "Jugar a {{name}} con amigos",
+    "how": "¿Cómo quieres jugar?",
+    "online": "Jugar juntos en línea",
+    "free": "Gratis",
+    "onlineHint": "Consigue un servidor con tus mods. Mándales a tus amigos un enlace: lo abren y entran contigo, con mods y todo. No tienen que instalar nada a mano.",
+    "file": "Solo compartir el modpack",
+    "fileHint": "Mándales a tus amigos un archivo que prepara los mismos mods en su launcher. Sirve si ya tienes un servidor o si quieren jugar por su cuenta.",
+    "signedOut": "Primero inicia sesión en Perland.",
+    "hasServer": "Ya tienes un servidor gratis.",
+    "unavailable": "Perland no puede crear un servidor para esta ahora mismo.",
+    "linked": "Esta instancia ya juega en un servidor.",
+    "checking": "Revisando tu cuenta de Perland…",
+    "running": "Primero cierra el juego."
   },
   "share": {
     "menu": "Compartir…",
@@ -1636,6 +1798,13 @@
     "safety_backup_failed": { "message": "Perland no pudo guardar una copia de seguridad antes de este cambio, así que no se cambió nada. Inténtalo de nuevo o cámbialo en Perland." },
     "apply_failed": { "message": "El cambio se guardó, pero el servidor no arrancó con él. Intenta encenderlo de nuevo." },
     "compose_not_editable": { "message": "La configuración de este servidor solo se puede cambiar en Perland." },
+    "pack_draft_changed": { "message": "El modpack del servidor o los cambios que esperan cambiaron mientras tanto.", "fix": "Revisa lo que espera y vuelve a intentarlo." },
+    "pack_draft_empty": { "message": "No hay cambios esperando para el servidor." },
+    "pack_draft_review": { "message": "Tu equipo pide una revisión antes de que los cambios lleguen al servidor. Pídele a alguien del equipo que los apruebe en Perland." },
+    "pack_held": { "message": "El modpack de tu servidor necesita una revisión en Perland antes de que este cambio pueda pasar." },
+    "pack_busy": { "message": "Tu servidor ya está tomando un cambio.", "fix": "Vuelve a intentarlo en un minuto." },
+    "pack_not_deployed": { "message": "Tus cambios están guardados en el modpack del servidor, pero el servidor todavía no los tomó.", "fix": "Elige Aplicar al servidor otra vez para enviarlos." },
+    "pack_mod_refused": { "message": "Este mod no se puede agregar al modpack del servidor. Puede que no funcione con su versión de Minecraft o su loader." },
     "minecraft_link_closed": { "message": "La vinculación no está disponible en este momento." },
     "launcher_update_failed": { "message": "No se pudo buscar actualizaciones del launcher.", "fix": "Puedes seguir jugando. Lo intenta de nuevo la próxima vez que abras el launcher." },
     "launcher_update_invalid": { "message": "La actualización del launcher no pasó la verificación de seguridad, así que no se instaló.", "fix": "Vuelve a intentarlo más tarde. Si sigue pasando, avísanos." },

@@ -1,17 +1,20 @@
 import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Marquee } from '../../art/Marquee';
 import { artSeed } from '../../art/seed';
 import { pixelUpscale } from '../../art/upscale';
 import { commands } from '../../ipc/commands';
 import type { Instance } from '../../ipc/schema';
+import { useActivity } from '../../state/activity';
 import { useAccounts, useAppInfo, useInstances, useInstanceArt, usePlaytime, useSettings } from '../../state/queries';
 import { navigate } from '../../state/route';
 import { useRun } from '../../state/runStore';
+import { markFriendsHintSeen, useFriendsHintSeen } from '../../state/friendsHintSeen';
 import { openSignInPrompt } from '../../state/signInPrompt';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
-import { Login, Package, UserPlus } from '../../ui/Icon';
+import { Login, Package, UserPlus, Users } from '../../ui/Icon';
 import { Menu, type MenuHandle } from '../../ui/Menu';
 import { PlayButton } from '../../ui/PlayButton';
 import { ScreenLoading } from '../../ui/ScreenLoading';
@@ -24,6 +27,7 @@ import { useNameFit } from './fitName';
 import { useInstanceActions } from './InstanceMenu';
 import { useModCount } from '../mods/counts';
 import { ServerPanel } from '../servers/ServerPanel';
+import { FriendsHint } from '../together/FriendsHint';
 import { isPack, isServer, versionLine } from './labels';
 import { ManualDownloads } from './ManualDownloads';
 import { HeroPreview } from './heroPreview';
@@ -63,6 +67,7 @@ function IconPlate({ src, shape }: { src: string; shape: 'square' | 'round' }) {
 function InstanceView({ instance, preview = false }: { instance: Instance; preview?: boolean }) {
   const { t } = useTranslation();
   const run = useRun(instance.id);
+  const hintSeen = useFriendsHintSeen();
   const accounts = useAccounts();
   const hasAccount = Boolean(accounts.data?.active);
   // Offline accounts exist only in dev builds, where Accounts can add one; anywhere else the way to play is signing in
@@ -84,6 +89,19 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
   const actions = useInstanceActions(instance);
   const modCount = useModCount(instance.id, instance);
   const menu = useRef<MenuHandle>(null);
+  // While Activity covers Home, Play docks in Activity's bar, so the one lit button is never hidden under it.
+  const activity = useActivity();
+  const dock = !preview && activity.open ? activity.playSlot : null;
+  const play = (
+    <PlayButton
+      state={run.state}
+      progress={run.progress}
+      disabled={!hasAccount}
+      disabledReason={noAccount}
+      onPlay={() => playOnce((done) => void commands.play(instance.id).catch(pushError).finally(done))}
+      onStop={() => void commands.stop(instance.id).catch(pushError)}
+    />
+  );
   return (
     // Home measures its own width (`@container`), not the window's, so the wide rail narrows it honestly.
     <section
@@ -155,18 +173,43 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
               an 8-letter name (CREATIVE, SURVIVAL, MODPACKS) at full size down to the side-by-side floor (55rem,
               or 64rem when the icon plate shows); a longer word shrinks the type to fit. */}
           {/* The mod count rides the key as a flat tag once known; nothing for none or while it loads. Just above the
-              side-by-side floor its 2rem would shrink an 8-letter name, so there the count gives way to the name. */}
+              side-by-side floor its 2rem would shrink an 8-letter name, so there the count gives way to the name.
+              Stacked, the keys' row is as wide as Home gets: with every key labelled it needs 51.5rem, so under 52rem
+              the friends key keeps only its icon, and under 44rem (below the wide rail at the 960 px minimum) the
+              count goes too. Play and its column never shrink. */}
           <Button size="lg" className="px-4" icon={<Package />} onClick={() => navigate({ name: 'mods', id: instance.id })}>
             {t('home.mods')}
             {modCount ? (
               <>
                 {' '}
-                <span className={`tag tabular ${icon ? '@min-[64rem]:@max-[66rem]:hidden' : '@min-[55rem]:@max-[57rem]:hidden'}`}>
+                <span className={`tag tabular @max-[44rem]:hidden ${icon ? '@min-[64rem]:@max-[66rem]:hidden' : '@min-[55rem]:@max-[57rem]:hidden'}`}>
                   {modCount}
                 </span>
               </>
             ) : null}
           </Button>
+          {/* Friends, out of the ⋯ menu (spec 2026-12-06): a raised key, never lit. Just above the side-by-side floor its
+              label gives way like the mod count, so the name keeps its size, and stacked under 52rem it gives way so the
+              row fits; the name and title stay. */}
+          {actions.friends && (
+            <div className="relative">
+              {/* The first time Home shows the key, a hint stands over it until it's answered or the key is used. */}
+              {!preview && !hintSeen && run.state === 'idle' && <FriendsHint kind={actions.friends.kind} onShow={actions.friends.onSelect} />}
+              <Button
+                size="lg"
+                className="px-4"
+                icon={<Users aria-hidden />}
+                title={actions.friends.label}
+                aria-label={actions.friends.label}
+                onClick={() => {
+                  markFriendsHintSeen();
+                  actions.friends?.onSelect();
+                }}
+              >
+                <span className={`@max-[52rem]:sr-only ${icon ? '@min-[64rem]:@max-[80rem]:sr-only' : '@min-[55rem]:@max-[72rem]:sr-only'}`}>{actions.friends.label}</span>
+              </Button>
+            </div>
+          )}
           <Menu ref={menu} label={t('home.more')} items={actions.items} />
           <div className="grid justify-items-end gap-3">
             {/* Why Play is off heads the column (#116): it reads before the keys it explains, and Play's foot lines up
@@ -182,14 +225,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
             )}
             {/* Secondary, above Play and right-aligned to it: one quiet way back to where the player was. */}
             {run.state === 'idle' && <ContinueKey id={instance.id} disabled={!hasAccount} disabledReason={noAccount} once={playOnce} />}
-            <PlayButton
-              state={run.state}
-              progress={run.progress}
-              disabled={!hasAccount}
-              disabledReason={noAccount}
-              onPlay={() => playOnce((done) => void commands.play(instance.id).catch(pushError).finally(done))}
-              onStop={() => void commands.stop(instance.id).catch(pushError)}
-            />
+            {dock ? createPortal(play, dock) : play}
           </div>
         </div>
       </div>

@@ -61,6 +61,7 @@ export const qk = {
   shaderSupport: (id: string) => ['shaderSupport', id] as const,
   packStatus: (id: string) => ['pack', 'status', id] as const,
   packContents: (id: string) => ['pack', 'contents', id] as const,
+  serverPack: (id: string) => ['serverPack', id] as const,
   restorePoint: (id: string) => ['restore', id] as const,
   instanceArt: (id: string) => ['instance', 'art', id] as const,
   instanceScreenshots: (id: string) => ['instance', 'screenshots', id] as const,
@@ -170,6 +171,51 @@ export function usePackStatus(id: string, enabled: boolean) {
 }
 export const usePackContents = (id: string, enabled: boolean) =>
   useQuery({ queryKey: qk.packContents(id), queryFn: () => commands.packContents(id), enabled });
+/** The server's modpack and the player's draft, on the instance of a server the player runs (null for any other instance).
+ *  Asked only for server instances; `fresh` reads it each time (the Mods tab), since the panel or a teammate may have moved it. */
+export const useServerPack = (id: string, enabled: boolean, { fresh = false }: { fresh?: boolean } = {}) =>
+  useQuery({
+    queryKey: qk.serverPack(id),
+    queryFn: () => commands.serverPack(id),
+    enabled,
+    // The Mods tab reads it each time it opens; Browse's rows and plate share one read for a while (each costs the
+    // Engine a pack read and a draft plan).
+    staleTime: fresh ? 0 : 30_000,
+    retry: false,
+  });
+
+/** Staging, undoing and applying the server's modpack changes: each answers the fresh view, which replaces the cached one. */
+export function useServerPackMutations(id: string, opts: Opts = {}) {
+  const qc = useQueryClient();
+  const onSuccess = (view: Awaited<ReturnType<typeof commands.serverPackAdd>>) => qc.setQueryData(qk.serverPack(id), view);
+  // A refused write may still have moved the draft (another tab, the panel): read it again.
+  const failed = (error: unknown) => {
+    void qc.invalidateQueries({ queryKey: qk.serverPack(id) });
+    onError(opts)(error);
+  };
+  return {
+    add: useMutation({
+      mutationFn: ({ projectId, versionId }: { projectId: string; versionId: string | null }) =>
+        commands.serverPackAdd(id, projectId, versionId),
+      onSuccess,
+      onError: failed,
+    }),
+    remove: useMutation({ mutationFn: (file: string) => commands.serverPackRemove(id, file), onSuccess, onError: failed }),
+    undo: useMutation({ mutationFn: (paths: string[]) => commands.serverPackUndo(id, paths), onSuccess, onError: failed }),
+    catchUp: useMutation({ mutationFn: () => commands.serverPackCatchUp(id), onSuccess, onError: failed }),
+    apply: useMutation({
+      mutationFn: ({ when, head }: { when: 'now' | 'next_restart'; head: string | null }) =>
+        commands.serverPackApply(id, when, head),
+      // The server's pack changed: the view, and the instance's update offer, are read again.
+      onSettled: () => {
+        void qc.invalidateQueries({ queryKey: qk.serverPack(id) });
+        void qc.invalidateQueries({ queryKey: qk.packStatus(id) });
+      },
+      onError: onError(opts),
+    }),
+  };
+}
+
 export const useInstanceArt = (id: string) =>
   useQuery({ queryKey: qk.instanceArt(id), queryFn: () => commands.instanceArt(id), staleTime: Infinity });
 /** The instance's newest screenshots by name, read each time "Change image…" opens (the game adds more while it runs). */
@@ -282,14 +328,15 @@ export const NEWS_PAGE = 20;
 /** The newest page of a server's news, or null when it has none. Errors render nothing: news is a bonus, never a blocker.
  *  `enabled` is true while the card is on screen or Home is open. Read for 5 minutes. */
 export const useServerNews = (invite: string | null, enabled: boolean) =>
-  useQuery({
-    queryKey: qk.news(invite ?? ''),
-    queryFn: () => commands.serverNews(invite as string, null, NEWS_PAGE),
-    enabled: invite !== null && enabled,
-    staleTime: FIVE_MINUTES,
-    refetchInterval: FIVE_MINUTES,
-    retry: false,
-  });
+  useQuery({ ...serverNewsQuery(invite ?? ''), enabled: invite !== null && enabled });
+/** A server's newest news page, as `useServerNews` and the bell read it: one cache for both. */
+export const serverNewsQuery = (invite: string) => ({
+  queryKey: qk.news(invite),
+  queryFn: () => commands.serverNews(invite, null, NEWS_PAGE),
+  staleTime: FIVE_MINUTES,
+  refetchInterval: FIVE_MINUTES,
+  retry: false,
+});
 /** The news dialog's pages, 20 a page, each continuing from the last page's `nextBefore`. Reads only while `open`. */
 export const useServerNewsPages = (invite: string | null, open: boolean) =>
   useInfiniteQuery({

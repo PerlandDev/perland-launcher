@@ -410,13 +410,22 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         &self,
         request: CreateFreeServer,
     ) -> Result<FreeServerCard> {
+        let created = self.free_server_create_raw(request).await?;
+        Ok(self.free_card_of(&created).await)
+    }
+
+    /// Send a create already checked against the Engine's rules; the Engine's answer as is.
+    pub(crate) async fn free_server_create_raw(
+        &self,
+        request: CreateFreeServer,
+    ) -> Result<FreeServer> {
         let session = self.free_session().await?;
         let player = self.runner.player();
         let created = self
             .free_call(&session, |e, t| player.create_free_server(e, t, request))
             .await?;
         self.config.telemetry.count(Counter::FreeServersCreated);
-        Ok(self.free_card_of(&created).await)
+        Ok(created)
     }
 
     /// Start or wake the player's free server.

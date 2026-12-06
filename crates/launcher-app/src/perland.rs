@@ -365,10 +365,11 @@ impl Drop for AttemptGuard<'_> {
     }
 }
 
+/// The language the engine writes its emails in: it knows English and Spanish only.
 pub(crate) fn language_tag(language: &str) -> &'static str {
     match Language::parse(language) {
         Language::Es => "es",
-        Language::En => "en",
+        _ => "en",
     }
 }
 

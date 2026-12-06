@@ -9,7 +9,8 @@ use launcher_app::dto::{
     ManageSettings, ManagedServer, PlanItemView, PlanTargetRequest, PlanTargetView, SearchRequest,
 };
 use launcher_app::dto::{
-    CreatableTeam, TeamCreateRequest, TeamInstanceRequest, TeamRoom, TeamServerCreated,
+    CreatableTeam, ServerPackApplied, ServerPackChange, ServerPackMod, ServerPackOther,
+    ServerPackView, TeamCreateRequest, TeamInstanceRequest, TeamRoom, TeamServerCreated,
 };
 use launcher_app::{
     deep_link::DeepLink,
@@ -42,8 +43,8 @@ use launcher_core::{
     events::TaskId,
     instances::{
         ArtMode, BannerEdges, DamagedInstance, Focus, GameSpec, GameWindow, IconMode, Instance,
-        InstanceListing, JavaSettings, LoaderSpec, ServerAddress, ServerLink, ServerStatus,
-        ServerTrust, SourceRef, UpdateHold, UpdatePolicy,
+        InstanceListing, JavaSettings, LoaderSpec, ServerAddress, ServerLink, ServerManage,
+        ServerStatus, ServerTrust, SourceRef, UpdateHold, UpdatePolicy,
     },
     invite::invite_link_cases,
     java::JavaFit,
@@ -660,6 +661,10 @@ fn server_instance() -> Instance {
             last_seen: Some(1_791_720_000),
             gone: false,
             join: None,
+            manage: Some(ServerManage {
+                tenant_id: "4f9f3b8e-6a0e-4c5d-9a4f-1d2b3c4e5f60".into(),
+                stack: "survival".into(),
+            }),
         }),
         art_seed: None,
         art: ArtMode::Auto,
@@ -1062,6 +1067,7 @@ fn contract_fixtures_are_current() {
             font: UiFont::System,
             transitions: Transitions::Stepped,
             anonymous_data: DataSharing::DontShare,
+            pinned_instances: Some(vec!["survival".into(), "asalith-fields".into()]),
             ..Settings::default()
         },
     );
@@ -2130,6 +2136,7 @@ with friends"
     check("invite_links", invite_link_cases());
     check_manage();
     check_team_create();
+    check_server_pack();
     check(
         "update_states",
         vec![
@@ -2395,6 +2402,8 @@ fn check_team_create() {
                 started: true,
                 not_started_reason: None,
                 address: Some("play.example.com:25571".into()),
+                invite: Some(format!("https://play.example.com/{}", "T".repeat(43))),
+                instance_id: Some("amigos".into()),
             },
             TeamServerCreated {
                 tenant_id: "t-2".into(),
@@ -2402,6 +2411,75 @@ fn check_team_create() {
                 started: false,
                 not_started_reason: Some("quota_exceeded".into()),
                 address: None,
+                invite: None,
+                instance_id: None,
+            },
+        ],
+    );
+}
+
+fn check_server_pack() {
+    let change = |op: &str, name: &str, dependency: bool| ServerPackChange {
+        op: op.into(),
+        name: name.into(),
+        file: format!("mods/{}.pw.toml", name.to_lowercase()),
+        project_id: (op == "add").then(|| "LNytGWDc".into()),
+        version_id: (op == "add").then(|| "Zf1hXp3a".into()),
+        version_number: (op == "add").then(|| "6.0.4".into()),
+        dependency,
+        required_by: if dependency {
+            vec!["Create".into()]
+        } else {
+            vec![]
+        },
+        paths: vec![format!("mods/{}.pw.toml", name.to_lowercase())],
+    };
+    let view = ServerPackView {
+        editable: true,
+        tenant_id: "4f9f3b8e-6a0e-4c5d-9a4f-1d2b3c4e5f60".into(),
+        stack: "survival".into(),
+        waiting: vec![
+            change("add", "Create", false),
+            change("add", "Flywheel", true),
+            change("remove", "Waystones", false),
+        ],
+        on_server: vec![ServerPackMod {
+            file: "mods/farmers-delight.pw.toml".into(),
+            name: "Farmer's Delight".into(),
+            filename: "FarmersDelight-1.20.1-1.2.4.jar".into(),
+            side: "both".into(),
+            project_id: Some("R2OftAxM".into()),
+            version_number: Some("1.2.4".into()),
+            icon_url: Some("https://cdn.modrinth.com/data/R2OftAxM/icon.png".into()),
+            removable: true,
+        }],
+        others: vec![ServerPackOther {
+            author: "ana".into(),
+            item_count: 2,
+        }],
+        warnings: vec!["needed_by".into()],
+        behind: false,
+        stale: false,
+        undeployed: false,
+        head: Some("9f1c2e7a".into()),
+    };
+    let not_editable = ServerPackView {
+        editable: false,
+        waiting: vec![],
+        on_server: vec![],
+        others: vec![],
+        warnings: vec![],
+        ..view.clone()
+    };
+    check("server_pack_view", vec![view, not_editable]);
+    check(
+        "server_pack_applied",
+        vec![
+            ServerPackApplied {
+                result: "applied".into(),
+            },
+            ServerPackApplied {
+                result: "pending".into(),
             },
         ],
     );

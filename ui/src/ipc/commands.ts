@@ -39,6 +39,8 @@ import type {
   ManageChangeResult,
   ManageConsoleReply,
   ManageDetail,
+  ServerPackApplied,
+  ServerPackView,
   ManageDiagnosis,
   ManagedServer,
   ManageListChange,
@@ -311,6 +313,21 @@ export const commands = {
   freeServerDelete: () => invoke<boolean>('free_server_delete'),
   /** Starts the server if it's off and joins it; answers the instance id. The caller starts the run (`play(id, true)`). */
   freeServerPlay: () => invoke<string>('free_server_play'),
+  /** A server's modpack and the player's draft of it, for the instance of a server the player runs; null for any other instance. */
+  serverPack: (id: string) => invoke<ServerPackView | null>('server_pack', { id }),
+  /** Stages a Modrinth project for the server (version null: the newest that runs). Answers the fresh view. */
+  serverPackAdd: (id: string, projectId: string, versionId: string | null) =>
+    invoke<ServerPackView>('server_pack_add', { id, projectId, versionId }),
+  /** Stages removing one of the server's mods by its `file`. */
+  serverPackRemove: (id: string, file: string) => invoke<ServerPackView>('server_pack_remove', { id, file }),
+  /** Takes a staged change back. */
+  serverPackUndo: (id: string, paths: string[]) => invoke<ServerPackView>('server_pack_undo', { id, paths }),
+  /** Brings the draft up to date with the server's newer changes. */
+  serverPackCatchUp: (id: string) => invoke<ServerPackView>('server_pack_catch_up', { id }),
+  /** Applies the draft: the server runs it now (restarting it) or at its next start. Takes up to 150 s. */
+  /** `head` is the draft's head the player saw: the app refuses a draft that changed since. */
+  serverPackApply: (id: string, when: 'now' | 'next_restart', head: string | null) =>
+    invoke<ServerPackApplied>('server_pack_apply', { id, when, head }),
   /** Every server the player owns or helps run, free server first. Empty while signed out. */
   managedServers: () => invoke<ManagedServer[]>('managed_servers'),
   manageDetail: (tenantId: string, stack: string) => invoke<ManageDetail>('manage_detail', { tenantId, stack }),

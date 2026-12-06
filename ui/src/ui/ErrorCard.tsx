@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { describeError } from '../ipc/errors';
+import { AskOnDiscord } from './AskOnDiscord';
 import { Button } from './Button';
 import { WarningDiamond } from './Icon';
 
@@ -25,6 +26,7 @@ export function ErrorCard({ error, actions }: { error: unknown; actions?: ReactN
             {showDetails ? t('common.hideDetails') : t('common.details')}
           </Button>
         )}
+        <AskOnDiscord error={error} />
       </div>
       {showDetails && text.detail && (
         <pre className="selectable max-h-48 overflow-auto rounded bg-ground p-3 font-mono text-sm whitespace-pre-wrap text-ink-dim">

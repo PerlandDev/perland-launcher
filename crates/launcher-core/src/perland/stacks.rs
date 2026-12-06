@@ -324,7 +324,7 @@ impl StackClient {
 
     /// `/api/v1/stacks/<segments...>` with each segment escaped, so a stack name is always
     /// one segment and can never reach another route.
-    fn route(&self, segments: &[&str]) -> Result<String> {
+    pub(super) fn route(&self, segments: &[&str]) -> Result<String> {
         if segments.iter().any(|s| matches!(*s, "" | "." | "..")) {
             return Err(not_found(&self.host()));
         }
@@ -715,6 +715,43 @@ impl StackClient {
                     ErrorCode::ComposeNotEditable,
                     "This server's settings can only be changed in Perland.",
                 )
+            }
+            // A server's modpack edited from the launcher: the draft moved under the request
+            // (another tab, the panel), or it closed. Read again and try once more.
+            Some("pack_changed" | "change_moved" | "change_closed" | "base_branch_changed") => {
+                return net(
+                    ErrorCode::PackDraftChanged,
+                    "The server's modpack changed meanwhile. Try again.",
+                )
+            }
+            Some("review_required") => {
+                return net(
+                    ErrorCode::PackDraftReview,
+                    "Your team asks for a review before changes reach the server. Ask a teammate to approve them in Perland.",
+                )
+            }
+            // The Engine kept the change from going through for a reason only Perland can sort
+            // out: GitHub refused the merge, the pack needs a hand-made merge, or GitHub is down.
+            Some(
+                "publish_blocked" | "pack_conflict" | "change_conflict" | "github_unavailable"
+                | "github_reauth_required" | "github_rules_refused",
+            ) => {
+                return net(
+                    ErrorCode::PackHeld,
+                    "Your server's modpack needs a look in Perland before this change can go through.",
+                )
+            }
+            Some("deploy_in_progress") => {
+                return net(
+                    ErrorCode::PackBusy,
+                    "Your server is already taking a change. Try again in a minute.",
+                )
+            }
+            Some("mod_not_found" | "mod_incompatible" | "distribution_disabled") => {
+                return net(
+                    ErrorCode::PackModRefused,
+                    "This mod can't be added to the server's modpack. It may not run on its Minecraft version or loader.",
+                );
             }
             Some("host_full") => return host_full(&host),
             Some("free_server_over_disk") => {

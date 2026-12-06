@@ -34,7 +34,11 @@
     "lastStatus": "online",
     "lastSeen": 1791720000,
     "gone": false,
-    "join": null
+    "join": null,
+    "manage": {
+      "tenantId": "4f9f3b8e-6a0e-4c5d-9a4f-1d2b3c4e5f60",
+      "stack": "survival"
+    }
   },
   "artSeed": null,
   "art": "auto",

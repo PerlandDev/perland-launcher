@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { SignInPrompt } from './features/accounts/SignInPrompt';
 import { TrustDialog } from './features/trust/TrustDialog';
 import { ActivityDrawer } from './features/activity/ActivityDrawer';
+import { useActivity } from './state/activity';
 import { Browse } from './features/browse/Browse';
 import { CloseGuard } from './features/close-guard/CloseGuard';
 import { DropZone } from './features/drop/DropZone';
 import { FirstRun } from './features/first-run/FirstRun';
 import { HeroCopy, Home } from './features/home/Home';
 import { HeroPreview } from './features/home/heroPreview';
+import { AllInstances } from './features/instances/AllInstances';
 import { InstanceSettings } from './features/instance-settings/InstanceSettings';
 import { JoinServer } from './features/join/JoinServer';
 import { ManageScreen } from './features/manage/ManageScreen';
@@ -26,7 +28,6 @@ import { SkinsScreen } from './features/skins/SkinsScreen';
 import { TitleBar } from './features/titlebar/TitleBar';
 import { WhatsNewOnLaunch } from './features/whats-new/WhatsNewOnLaunch';
 import { applyLanguage } from './i18n';
-import { useActivity } from './state/activity';
 import { applyAppearance, lookOf, type Appearance } from './state/appearance';
 import { takeDeepLink } from './state/deepLink';
 import { useSettings } from './state/queries';
@@ -66,6 +67,8 @@ function Screen({ route }: { route: Route }) {
       );
     case 'servers':
       return <ServersScreen />;
+    case 'instances':
+      return <AllInstances />;
     case 'manage':
       return <ManageScreen key={`${route.tenantId}/${route.stack}`} tenantId={route.tenantId} stack={route.stack} />;
     case 'skins':
@@ -129,20 +132,26 @@ function Shell() {
         <TitleBar />
         <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_1fr]' : 'grid-cols-[4.5rem_1fr]'}`}>
           <Rail />
-          {/* The open drawer is 18rem tall (ActivityDrawer); padding by the same keeps the screen above it.
+          {/* Activity rises over the screen, so nothing is padded for it. Home's art runs to the window's foot under the
+              corner keys; every other screen keeps a 2.5rem lane for them, so they never sit on a sticky action row.
               `overflow-clip`, not `hidden`: a hidden box still scrolls to show a focused element, which would slide
               the screen and the drawer up and leave the window half empty (#121). Screens scroll inside themselves. */}
-          <main className={`relative min-h-0 overflow-clip ${activity.open ? 'pb-[18rem]' : 'pb-9'}`}>
+          <main className={`relative min-h-0 overflow-clip ${route.name === 'home' ? '' : 'pb-10'}`}>
             {/* Each place arrives (app.css, "Arrivals") in the style Settings give: eased (the default), the arcade
                 cabinet's own snapped frames, or not at all. The beat flips at every move, which replays the entrance without building the
                 screen again. */}
-            <div className="arrive" data-style={settings?.transitions ?? 'smooth'} data-arrive={route.name === 'home' ? 'home' : 'screen'} data-beat={beat}>
+            {/* Full-screen Activity covers the screen: it can't be reached, and only Home's art shows through the laminate. */}
+            <div
+              className="arrive"
+              inert={activity.full}
+              data-covered={activity.full ? '' : undefined}
+              data-style={settings?.transitions ?? 'smooth'} data-arrive={route.name === 'home' ? 'home' : 'screen'} data-beat={beat}>
               {/* A screen that breaks shows an error card in its place, never a blank window; moving on lets it go. */}
               <ScreenBoundary resetKey={placeKey(route)} fallback={(error, reset) => <ScreenFailed error={error} reset={reset} />}>
                 <Screen route={route} />
               </ScreenBoundary>
             </div>
-            <ActivityDrawer />
+            <ActivityDrawer home={route.name === 'home'} />
             {/* The whole window takes dropped mods, packs and modpacks; its overlay covers `main`, not the title bar. */}
             <DropZone />
           </main>

@@ -8,10 +8,12 @@ import { usePersonalizeSeen } from '../../state/personalizeSeen';
 import { useAccounts, useSettings } from '../../state/queries';
 import { navigate, useRoute } from '../../state/route';
 import { Brush, Close, Minus, SettingsCog, Square, WindowFrame } from '../../ui/Icon';
+import { NotificationBell } from '../notifications/NotificationBell';
 import { Places } from './Places';
 
 /** The custom title bar: drag anywhere that isn't a button. After the mark come the launcher's places as tabs; the account
- *  at the right opens the player's Profile, and sits pressed while it is open. `minimal` keeps only the window controls, for
+ *  at the right opens the player's Profile, and sits pressed while it is open. The bell beside it gathers a ready update,
+ *  server news and new medals. `minimal` keeps only the window controls, for
  *  screens (first run, settings failed) where nothing else can be reached. */
 export function TitleBar({ minimal = false }: { minimal?: boolean }) {
   const { t } = useTranslation();
@@ -73,6 +75,7 @@ export function TitleBar({ minimal = false }: { minimal?: boolean }) {
                 t('titlebar.noAccount')
               )}
             </button>
+            <NotificationBell />
             <BrushKey current={onPersonalize} />
             <button type="button" className="tb-btn" aria-label={t('titlebar.settings')} onClick={() => navigate({ name: 'settings' })}>
               <SettingsCog data-icon="settings-cog" aria-hidden />

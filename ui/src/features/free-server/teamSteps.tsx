@@ -70,7 +70,10 @@ export function teamReadyStep(
   server: TeamServerCreated,
   onManage: () => void,
   onClose: () => void,
+  /** Play the instance the server was made from, once it is linked: the primary, with Manage beside it. */
+  play?: { run: (id: string) => void; busy: boolean },
 ): { title: string; actions: ReactNode; content: ReactNode } {
+  const instanceId = server.instanceId;
   const line = server.started
     ? t('teamServer.ready.hint')
     : server.notStartedReason === 'host_full'
@@ -80,10 +83,24 @@ export function teamReadyStep(
     title: t('teamServer.ready.title'),
     actions: (
       <>
-        <Button onClick={onClose}>{t('common.close')}</Button>
-        <Button variant="primary" onClick={onManage}>
-          {t('teamServer.ready.manage')}
-        </Button>
+        {play && instanceId && server.started ? (
+          <>
+            <Button variant="ghost" onClick={onClose}>
+              {t('common.close')}
+            </Button>
+            <Button onClick={onManage}>{t('teamServer.ready.manage')}</Button>
+            <Button variant="primary" aria-disabled={play.busy || undefined} onClick={() => !play.busy && play.run(instanceId)}>
+              {play.busy ? t('freeServer.ready.starting') : t('freeServer.ready.playNow')}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button onClick={onClose}>{t('common.close')}</Button>
+            <Button variant="primary" onClick={onManage}>
+              {t('teamServer.ready.manage')}
+            </Button>
+          </>
+        )}
       </>
     ),
     content: (

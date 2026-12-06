@@ -1,6 +1,7 @@
 {
   "app": { "name": "Perland Launcher" },
   "common": {
+    "askOnDiscord": "Ask on Discord",
     "cancel": "Cancel",
     "close": "Close",
     "save": "Save",
@@ -33,6 +34,17 @@
     "personalize": "Personalize",
     "personalizeNew": "New",
     "noAccount": "Add account"
+  },
+  "notifications": {
+    "open": "Notifications",
+    "title": "Notifications",
+    "empty": "Nothing new",
+    "update": "Perland Launcher {{version}} is ready",
+    "updateHint": "Installs when you close",
+    "updateBusy": "Wait for games and installs to finish",
+    "newsMore_one": "and {{count}} more",
+    "newsMore_other": "and {{count}} more",
+    "medal": "You earned {{medal}} · {{tier}}"
   },
   "personalize": {
     "title": "Personalize",
@@ -110,7 +122,53 @@
     "collapse": "Hide names",
     "find": "Find an instance",
     "findNone": "No instance has that name.",
-    "moved": "{{name}} moved to position {{position}} of {{count}}"
+    "moved": "{{name}} moved to position {{position}} of {{count}}",
+    "recent": "Recent",
+    "all": "All instances",
+    "allLabel": "All instances ({{count}})"
+  },
+  "instances": {
+    "title": "All instances",
+    "subtitle_one": "{{count}} instance · {{pinned}} kept in the rail",
+    "subtitle_other": "{{count}} instances · {{pinned}} kept in the rail",
+    "search": "Search by name or version",
+    "sort": "Sort",
+    "sorts": {
+      "recent": "Last played",
+      "name": "Name",
+      "time": "Time played"
+    },
+    "view": "View",
+    "views": {
+      "grid": "Grid",
+      "list": "List"
+    },
+    "kind": "Show",
+    "kinds": {
+      "all": "All",
+      "modded": "Modded",
+      "vanilla": "Vanilla",
+      "server": "Servers"
+    },
+    "none": "No instance matches. Try another name, or show all of them.",
+    "pinnedTitle": "Kept in the rail",
+    "pinnedHint": "The rail always shows these, in this order, with your 3 most recent below them. Drag them in the rail to change the order.",
+    "restTitle": "Everything else",
+    "allTitle": "Your instances",
+    "noPinsHint": "The rail shows only your 3 most recent. Pin one with its bookmark key to keep it there.",
+    "columns": {
+      "name": "Name",
+      "game": "Game",
+      "last": "Last played",
+      "played": "Time played",
+      "actions": "Actions"
+    },
+    "lastPlayed": "Played {{when}}",
+    "neverPlayed": "Not played yet",
+    "never": "Not yet",
+    "open": "Open",
+    "pin": "Keep {{name}} in the rail",
+    "unpin": "Stop keeping {{name}} in the rail"
   },
   "places": {
     "label": "Places"
@@ -324,9 +382,9 @@
     "server_pack_wait": "Server is preparing the modpack…"
   },
   "activity": {
+    "discord": "Join our Discord",
+    "discordHint": "Join Perland's Discord to ask for help and talk with other players",
     "title": "Activity",
-    "updateReady": "Update ready · installs when you close",
-    "updateReadyBusy": "Update ready · wait for games and installs to finish",
     "restart": "Restart now",
     "open": "Show activity",
     "close": "Hide activity",
@@ -350,7 +408,10 @@
     "failedTitle": "{{name}} couldn't start",
     "copyForSupport": "Copy for support",
     "stopped": "Stopped",
-    "jumpToEnd": "Jump to the latest line"
+    "jumpToEnd": "Jump to the latest line",
+    "fullScreen": "Full screen",
+    "leaveFullScreen": "Leave full screen",
+    "resize": "Drag to make Activity taller or shorter"
   },
   "newInstance": {
     "title": "New instance",
@@ -617,8 +678,6 @@
     "title": "Settings",
     "language": "Language",
     "languageSystem": "Same as this computer",
-    "english": "English",
-    "spanish": "Español",
     "memory": "Memory for new instances",
     "memoryEach": "Each instance can have its own amount.",
     "memoryFor": "Change it for {{name}}",
@@ -677,6 +736,11 @@
       "busy": "Wait for games and installs to finish first.",
       "whatsNew": "What's new"
     },
+    "help": {
+      "title": "Help",
+      "body": "Stuck or found a bug? Ask on Perland's Discord server; you can attach the diagnostics below.",
+      "discord": "Get help on Discord"
+    },
     "diagnostics": {
       "title": "Diagnostics",
       "body": "Saves your logs and instance settings in a .zip for whoever helps you. Your accounts and the names of your personal folders stay out.",
@@ -689,6 +753,75 @@
       "share": "Share anonymous data",
       "shareHint": "Error reports and usage counts help us fix problems sooner. They never say who you are.",
       "whatIsSent": "What is sent"
+    }
+  },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "{{count}} change is waiting for {{server}}.",
+      "waiting_other": "{{count}} changes are waiting for {{server}}.",
+      "waitingBody": "Your server, and everyone who plays on it, gets them when you apply.",
+      "clean": "Mods you add here go to {{server}} when you apply them. Mods only you need, like Sodium, stay on this computer.",
+      "behind": "{{server}}'s modpack changed since you started. Bring your changes up to date before you apply them.",
+      "stale": "{{server}} now uses a different version of its modpack than these changes were made for. Discard them in Perland, then add them again.",
+      "readOnly": "{{server}} runs its modpack as published, so mods you add stay on this computer.",
+      "others_one": "{{name}} also has {{count}} change waiting.",
+      "others_other": "{{name}} also has {{count}} changes waiting.",
+      "undeployed": "Your last changes are saved, but {{server}} hasn't taken them yet.",
+      "undeployedBody": "Apply again to send them to the server.",
+      "readFailed": "Couldn't read {{server}}'s modpack. Mods you add now stay on this computer.",
+      "loading": "Reading your server's modpack…"
+    },
+    "apply": "Apply to server…",
+    "openPanel": "Open in Perland",
+    "catchUp": "Bring up to date",
+    "waitingTitle": "Waiting to apply",
+    "onServerTitle": "On the server",
+    "localTitle": "Only on your computer",
+    "localEmpty": "Nothing yet. Mods only you need, like Sodium or a minimap, go here.",
+    "serverEmpty": "The server runs no mods yet.",
+    "added": "Added for everyone",
+    "neededBy": "Needed by {{names}}",
+    "removed": "Removed for everyone",
+    "version": "Version {{version}}",
+    "clientOnly": "Only on players' computers",
+    "serverOnly": "Only on the server",
+    "undo": "Undo",
+    "undoLabel": "Undo {{name}}",
+    "keepLocal": "Just for me",
+    "keepLocalLabel": "Keep {{name}} on this computer only",
+    "remove": "Remove {{name}} from the server",
+    "dialog": {
+      "title_one": "Apply {{count}} change to {{server}}?",
+      "title_other": "Apply {{count}} changes to {{server}}?",
+      "resendTitle": "Send your saved changes to {{server}}?",
+      "adds": "Adds",
+      "removes": "Removes",
+      "with": "with {{names}}",
+      "when": "When",
+      "nextRestart": "At its next start",
+      "nextRestartHint": "The server picks them up the next time it starts. A sleeping server starts when someone joins.",
+      "now": "Now",
+      "nowHint": "Players on the server get a warning, then it restarts.",
+      "everyone": "Everyone who plays, you included, gets the new mods the next time they press Play.",
+      "confirm": "Apply",
+      "applying": "Applying…"
+    },
+    "done": {
+      "now": "{{server}} runs the new mods.",
+      "later": "Saved. {{server}} uses them at its next start.",
+      "body": "Press Play to get them."
+    },
+    "browse": {
+      "add": "Add to server",
+      "adding": "Adding…",
+      "hint": "It waits on the Mods tab until you apply it to {{server}}.",
+      "localHint": "This mod only runs on your computer, so it stays here.",
+      "waiting": "Waiting to apply on {{server}}",
+      "onServer": "Already on {{server}}",
+      "added": "{{name}} waits to be applied",
+      "addedBody": "Apply it to {{server}} from the Mods tab.",
+      "open": "Open Mods",
+      "row": "Add…"
     }
   },
   "friends": {
@@ -714,6 +847,35 @@
     "modrinthIntro": "Runs {{pack}} as published on Modrinth. Mods you added yourself stay on your computer.",
     "version": "Minecraft {{version}}",
     "oldVersion": "Free servers can't run Minecraft {{version}}."
+  },
+  "together": {
+    "hintTitle": "New: play with friends",
+    "hintPlay": "Get a server with your mods, or share the modpack. Friends get the same mods.",
+    "hintInvite": "Send friends one link: they get the same mods and join this server.",
+    "hintLater": "Not now",
+    "hintShow": "Show me",
+    "play": "Play with friends",
+    "invite": "Invite friends",
+    "inviteTitle": "Invite friends to {{name}}",
+    "inviteMods": "Send friends this link. Perland Launcher gets them the same game and mods, then joins them to this server.",
+    "inviteVanilla": "Send friends this link. Perland Launcher gets them the same Minecraft version, then joins them to this server.",
+    "inviteLink": "Invite link",
+    "inviteCopied": "Invite link copied",
+    "inviteOnly": "Only players you add can join.",
+    "otherLauncher": "Friends on another launcher can open the link in a browser: the page shows the address.",
+    "title": "Play {{name}} with friends",
+    "how": "How do you want to play?",
+    "online": "Play together online",
+    "free": "Free",
+    "onlineHint": "Get a server with your mods. Send friends one link: they click it and join you, mods and all. Nothing to install by hand.",
+    "file": "Just share the modpack",
+    "fileHint": "Send friends a file that sets up the same mods in their launcher. Good if you already have a server, or they want to play on their own.",
+    "signedOut": "Sign in to Perland first.",
+    "hasServer": "You already have a free server.",
+    "unavailable": "Perland can't make a server for this one right now.",
+    "linked": "This instance already plays on a server.",
+    "checking": "Checking your Perland account…",
+    "running": "Stop the game first."
   },
   "share": {
     "menu": "Share…",
@@ -1636,6 +1798,13 @@
     "safety_backup_failed": { "message": "Perland couldn't save a backup before this change, so nothing changed. Try again, or change it in Perland." },
     "apply_failed": { "message": "The change was saved but the server didn't start with it. Try Start again." },
     "compose_not_editable": { "message": "This server's settings can only be changed in Perland." },
+    "pack_draft_changed": { "message": "The server's modpack or the changes waiting for it changed meanwhile.", "fix": "Check what's waiting, then try again." },
+    "pack_draft_empty": { "message": "There are no changes waiting for the server." },
+    "pack_draft_review": { "message": "Your team asks for a review before changes reach the server. Ask a teammate to approve them in Perland." },
+    "pack_held": { "message": "Your server's modpack needs a look in Perland before this change can go through." },
+    "pack_busy": { "message": "Your server is already taking a change.", "fix": "Try again in a minute." },
+    "pack_not_deployed": { "message": "Your changes are saved in the server's modpack, but the server hasn't taken them yet.", "fix": "Choose Apply to server again to send them." },
+    "pack_mod_refused": { "message": "This mod can't be added to the server's modpack. It may not run on its Minecraft version or loader." },
     "minecraft_link_closed": { "message": "Linking isn't available right now." },
     "launcher_update_failed": { "message": "Couldn't check for launcher updates.", "fix": "You can keep playing. It tries again next time you open the launcher." },
     "launcher_update_invalid": { "message": "The launcher update didn't pass its safety check, so it wasn't installed.", "fix": "Try again later. If it keeps happening, let us know." },

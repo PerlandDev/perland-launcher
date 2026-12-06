@@ -140,3 +140,62 @@ describe('LogView', () => {
     expect(log).toHaveAttribute('tabindex', '0');
   });
 });
+
+describe('Activity over the screen', () => {
+  it('goes full screen from its top-left key and back', async () => {
+    const { user } = renderApp(<ActivityDrawer home />);
+    await user.click(await screen.findByRole('button', { name: /^Activity/ }));
+    const drawer = screen.getByRole('region', { name: 'Activity' });
+    expect(drawer).not.toHaveAttribute('data-full');
+    await user.click(screen.getByRole('button', { name: 'Full screen' }));
+    expect(drawer).toHaveAttribute('data-full');
+    await user.click(screen.getByRole('button', { name: 'Leave full screen' }));
+    expect(drawer).not.toHaveAttribute('data-full');
+  });
+
+  it('closes with Escape, and comes back as a drawer', async () => {
+    const { user } = renderApp(<ActivityDrawer home />);
+    await user.click(await screen.findByRole('button', { name: /^Activity/ }));
+    await user.click(screen.getByRole('button', { name: 'Full screen' }));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: 'Activity' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: /^Activity/ }));
+    expect(screen.getByRole('region', { name: 'Activity' })).not.toHaveAttribute('data-full');
+  });
+
+  it('grows with the arrow keys on its handle and remembers the height', async () => {
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(700);
+    const { user } = renderApp(<ActivityDrawer home />);
+    await user.click(await screen.findByRole('button', { name: /^Activity/ }));
+    const handle = screen.getByRole('separator', { name: 'Drag to make Activity taller or shorter' });
+    handle.focus();
+    await user.keyboard('{End}');
+    expect(screen.getByRole('region', { name: 'Activity' })).toHaveStyle({ height: '652px' });
+    expect(localStorage.getItem('perland.activityHeight')).toBe('652');
+  });
+
+  it('shows the Activity key away from Home only while something runs', async () => {
+    renderApp(<ActivityDrawer />);
+    await screen.findByRole('button', { name: 'Join our Discord' });
+    expect(screen.queryByRole('button', { name: /^Activity/ })).toBeNull();
+    act(() => runStore.apply({ type: 'run_state', instance: 'asalith-fields', state: 'running', exit: null, update: null }));
+    expect(screen.getByRole('button', { name: /^Activity/ })).toHaveTextContent('1');
+  });
+});
+
+it("keeps a corner key that opens Perland's Discord outside the app", async () => {
+  const { user, calls } = renderApp(<ActivityDrawer />);
+  await user.click(await screen.findByRole('button', { name: 'Join our Discord' }));
+  await vi.waitFor(() =>
+    expect(sent(calls, 'plugin:opener|open_url')).toEqual([expect.objectContaining({ url: 'https://discord.gg/H8tSuSTxV7' })]),
+  );
+});
+
+it('leaves a ready update to the bell', async () => {
+  renderApp(<ActivityDrawer home />, { beta: true, offlineLocked: true, update: { state: 'ready', version: '0.2.0-beta.2' } });
+  await screen.findByRole('button', { name: 'Activity' });
+  // Long enough for the update state to arrive from the mock, so "no note" is not just "not loaded yet".
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(screen.queryByText(/Update ready/)).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Restart now' })).toBeNull();
+});

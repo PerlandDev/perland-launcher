@@ -2,15 +2,17 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 import { useTranslation } from 'react-i18next';
 import mark from '../../assets/mark.svg';
 import { InstanceThumb } from '../../art/InstanceThumb';
-import { applyLanguage } from '../../i18n';
+import { applyLanguage, LANGUAGES } from '../../i18n';
 import { commands } from '../../ipc/commands';
 import { type GraphicsCard, type Lang } from '../../ipc/schema';
 
 import { useAppInfo, useInstances, useSettings } from '../../state/queries';
 import { WHAT_IS_SENT } from '../../state/privacy';
+import { DISCORD_INVITE } from '../../state/support';
 import { lastInstance, navigate } from '../../state/route';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
+import { DiscordLogo } from '../../ui/DiscordLogo';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Brush, ExternalLink, Folder } from '../../ui/Icon';
 import { MemorySlider } from '../../ui/MemorySlider';
@@ -95,8 +97,7 @@ export function Settings() {
           value={data.language ?? 'system'}
           options={[
             { value: 'system', label: t('settings.languageSystem') },
-            { value: 'en', label: t('settings.english') },
-            { value: 'es', label: t('settings.spanish') },
+            ...LANGUAGES.map((l) => ({ value: l.lang, label: l.name })),
           ]}
           onChange={(value) => {
             const language = value === 'system' ? null : (value as Lang);
@@ -155,6 +156,17 @@ export function Settings() {
           </div>
         </div>
         <LauncherUpdates appInfo={appInfo.data} choice={data.updateChannel} onChannel={(updateChannel) => edit({ updateChannel })} />
+        <section className="grid gap-4" aria-labelledby="help-heading">
+          <h2 id="help-heading" className="text-lg font-bold">
+            {t('settings.help.title')}
+          </h2>
+          <p className="text-sm text-ink-dim">{t('settings.help.body')}</p>
+          <div>
+            <Button icon={<DiscordLogo />} onClick={() => open(() => openUrl(DISCORD_INVITE))}>
+              {t('settings.help.discord')}
+            </Button>
+          </div>
+        </section>
         <Diagnostics />
         <section className="grid gap-4" aria-labelledby="privacy-heading">
           <h2 id="privacy-heading" className="text-lg font-bold">

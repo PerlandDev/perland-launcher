@@ -103,12 +103,10 @@ pub fn oauth_authorize_url(
     url
 }
 
-/// The page's language: `es` for any Spanish tag, else `en`.
+/// The page's language: the launcher's language as a bare tag (the panel shows English for
+/// one it has no words for), else `en`.
 fn ui_locale(language: &str) -> &'static str {
-    match super::loopback::Language::parse(language) {
-        super::loopback::Language::Es => "es",
-        super::loopback::Language::En => "en",
-    }
+    super::loopback::Language::parse(language).tag()
 }
 
 /// RFC 6749 §5.1, plus the Engine's player.
@@ -390,7 +388,14 @@ mod tests {
     fn authorize_url_language_falls_back_to_english() {
         let pkce = Pkce::from_verifier("v", "s");
         let d = discovery("https://panel.example.com/oauth/authorize");
-        for (tag, want) in [("en", "en"), ("es", "es"), ("ca", "en"), ("", "en")] {
+        for (tag, want) in [
+            ("en", "en"),
+            ("es", "es"),
+            ("ca", "ca"),
+            ("pt-BR", "pt"),
+            ("nl", "en"),
+            ("", "en"),
+        ] {
             let url = oauth_authorize_url(&d, "r", &pkce, tag);
             let got = url
                 .query_pairs()

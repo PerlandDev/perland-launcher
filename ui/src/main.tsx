@@ -61,6 +61,8 @@ async function bootstrap() {
       server: (params.get("server") as ServerScenario | null) ?? undefined,
       graphics: GRAPHICS_SCENARIOS.find((v) => v === params.get("graphics")),
       railExpanded: params.has("railExpanded"),
+      // A static demo build sets VITE_MOCK_MANY, so the link opens on a player with many instances.
+      many: params.has("many") || import.meta.env.VITE_MOCK_MANY === "1",
       iconShape: params.get("iconShape") === "round" ? "round" : undefined,
       theme: themeParam.success ? themeParam.data : undefined,
       font: fontParam.success ? fontParam.data : undefined,
@@ -74,6 +76,9 @@ async function bootstrap() {
         (v) => v === params.get("friends"),
       ),
       freeEngine: params.get("freeEngine") === "older" ? "older" : undefined,
+      serverPack: (["owned", "clean", "behind", "notEditable", "undeployed", "stale", "none"] as const).find(
+        (v) => v === params.get("serverPack"),
+      ),
     });
   }
   // The window's own uncaught errors go to Rust, which keeps them only if the player shares anonymous data.

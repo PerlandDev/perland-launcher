@@ -330,6 +330,18 @@ pub struct ServerLink {
     /// name on [`JOIN_PORT`]). Kept with `address` when the link stops working.
     #[serde(default)]
     pub join: Option<String>,
+    /// The team and server behind the invite, once the launcher learned the player runs it
+    /// (server-managed modpacks spec §6.2). The invite view doesn't say, so a read keeps it.
+    #[serde(default)]
+    pub manage: Option<ServerManage>,
+}
+
+/// Which of the player's teams runs a server, and its stack name there.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerManage {
+    pub tenant_id: String,
+    pub stack: String,
 }
 
 impl ServerLink {
@@ -343,6 +355,7 @@ impl ServerLink {
             last_seen: Some(now),
             gone: false,
             join: view.address.join_name(),
+            manage: None,
         }
     }
 
@@ -351,7 +364,9 @@ impl ServerLink {
     pub fn refresh(&mut self, view: &InviteView, engine: &Url, now: i64) {
         let last = self.address.take();
         let last_join = self.join.take();
+        let manage = self.manage.take();
         *self = ServerLink::from_view(view, engine, now);
+        self.manage = manage;
         if self.address.is_none() {
             self.address = last;
             self.join = last_join;
@@ -1732,6 +1747,28 @@ mod tests {
         let old = r#"{"address":{"host":"play.example.com","port":25573},"name":"s"}"#;
         let old: ServerLink = serde_json::from_str(old).unwrap();
         assert_eq!(old.join, None);
+    }
+
+    #[test]
+    fn server_link_keeps_whose_server_it_is() {
+        // An instance file from before `manage` still loads, as no one's.
+        let old = r#"{"address":{"host":"play.example.com","port":25573},"name":"s"}"#;
+        let old: ServerLink = serde_json::from_str(old).unwrap();
+        assert_eq!(old.manage, None);
+
+        let mut link = ServerLink::from_view(&view(25573, "online"), &engine(), 1);
+        assert_eq!(link.manage, None);
+        link.manage = Some(ServerManage {
+            tenant_id: "t1".into(),
+            stack: "survival".into(),
+        });
+        let json = serde_json::to_value(&link).unwrap();
+        assert_eq!(json["manage"]["tenantId"], "t1");
+        assert_eq!(serde_json::from_value::<ServerLink>(json).unwrap(), link);
+
+        // A later read keeps it: the view doesn't say whose server it is.
+        link.refresh(&view(25574, "sleeping"), &engine(), 2);
+        assert_eq!(link.manage.as_ref().unwrap().stack, "survival");
     }
 
     #[test]
