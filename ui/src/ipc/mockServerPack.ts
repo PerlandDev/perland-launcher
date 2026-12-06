@@ -6,8 +6,9 @@ export const NOT_SERVER_PACK = Symbol('not a server-pack command');
 
 /** What `?serverPack=` seeds on the `survival` server instance: `owned` (the player runs it: two changes waiting and a
  *  teammate's draft), `clean` (owned, nothing waiting), `behind` (owned, the server's pack moved since the draft started),
- *  `notEditable` (owned, the Engine can't edit its modpack) or `none` (not the player's server; the default). */
-export type ServerPackScenario = 'owned' | 'clean' | 'behind' | 'notEditable' | 'none';
+ *  `notEditable` (owned, the Engine can't edit its modpack), `undeployed` (owned, the last Apply merged but its deploy
+ *  failed) or `none` (not the player's server; the default). */
+export type ServerPackScenario = 'owned' | 'clean' | 'behind' | 'notEditable' | 'undeployed' | 'none';
 
 interface MockServerPack {
   view: ServerPackView;
@@ -72,6 +73,7 @@ function seeded(tenantId: string, stack: string, scenario: ServerPackScenario): 
       warnings: [],
       behind: scenario === 'behind',
       stale: false,
+      undeployed: scenario === 'undeployed',
     },
   };
 }
@@ -135,7 +137,7 @@ export async function handleServerPack(
       view.behind = false;
       return view;
     case 'server_pack_apply': {
-      if (view.waiting.length === 0) fail('network', 'pack_draft_empty', 'There are no changes waiting for the server.');
+      if (view.waiting.length === 0 && !view.undeployed) fail('network', 'pack_draft_empty', 'There are no changes waiting for the server.');
       if (view.behind) fail('network', 'pack_draft_changed', "The server's modpack changed meanwhile. Try again.");
       await wait(MOCK_PACK_APPLY_MS);
       const removed = new Set(view.waiting.filter((w) => w.op === 'remove').map((w) => w.file));
@@ -146,6 +148,7 @@ export async function handleServerPack(
         a.name.toLowerCase().localeCompare(b.name.toLowerCase()),
       );
       view.waiting = [];
+      view.undeployed = false;
       return { result: args.when === 'now' ? 'applied' : 'pending' };
     }
     default:

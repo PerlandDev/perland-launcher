@@ -1,5 +1,5 @@
-import { screen, within } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { screen, waitFor, within } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
 import { clearToasts, toastsSnapshot } from '../../state/toasts';
 import { renderWithProviders } from '../../test/render';
 import { ApplyDialog } from './ApplyDialog';
@@ -54,7 +54,7 @@ it('undoes, removes and applies at the next restart', async () => {
 });
 
 it('offers Now only while the server runs', () => {
-  const view = { editable: true, tenantId: 't', stack: 's', waiting: [], onServer: [], others: [], warnings: [], behind: false, stale: false };
+  const view = { editable: true, tenantId: 't', stack: 's', waiting: [], onServer: [], others: [], warnings: [], behind: false, stale: false, undeployed: false };
   const { unmount } = renderWithProviders(<ApplyDialog id="x" view={view} server="s" status="sleeping" onClose={() => {}} />);
   expect(screen.queryByRole('radio', { name: /^Now/ })).not.toBeInTheDocument();
   unmount();
@@ -109,4 +109,82 @@ it('a result row on an owned server opens the project instead of installing', as
   await user.click(row);
   expect(sent(calls, 'browse_plan')).toEqual([]);
   expect(routeSnapshot()).toMatchObject({ name: 'browse', instance: MOCK_SERVER_ID, project: expect.any(String) });
+});
+
+const failure = (code: string) => ({ category: 'network', code, message: code, fix: null, detail: null, params: {} });
+
+it('sends saved changes again when the last deploy failed', async () => {
+  const { user, calls } = renderApp(<Mods id={MOCK_SERVER_ID} />, { ...owned, serverPack: 'undeployed' });
+  expect(await screen.findByText("Your last changes are saved, but survival hasn't taken them yet.")).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Apply to server…' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Send your saved changes to survival?' });
+  await user.click(within(dialog).getByRole('button', { name: 'Apply' }));
+  await waitFor(() => expect(sent(calls, 'server_pack_apply')).toHaveLength(1), { timeout: 3000 });
+  expect(await screen.findByText(/Mods you add here go to survival/, {}, { timeout: 3000 })).toBeInTheDocument();
+});
+
+it('says when the server modpack could not be read, and tries again', async () => {
+  const { user, backend } = renderApp(<Mods id={MOCK_SERVER_ID} />, owned);
+  const handle = backend.handle;
+  let fail = true;
+  vi.spyOn(backend, 'handle').mockImplementation((cmd, args) =>
+    cmd === 'server_pack' && fail ? Promise.reject(failure('host_unreachable')) : handle(cmd, args),
+  );
+  expect(await screen.findByText("Couldn't read survival's modpack. Mods you add now stay on this computer.")).toBeInTheDocument();
+  fail = false;
+  await user.click(screen.getByRole('button', { name: 'Try again' }));
+  expect(await screen.findByText('3 changes are waiting for survival.')).toBeInTheDocument();
+});
+
+it('offers Perland when the change needs a look there', async () => {
+  const { user, backend, calls } = renderApp(<Mods id={MOCK_SERVER_ID} />, owned);
+  const handle = backend.handle;
+  vi.spyOn(backend, 'handle').mockImplementation((cmd, args) =>
+    cmd === 'server_pack_apply' ? Promise.reject(failure('pack_held')) : handle(cmd, args),
+  );
+  await user.click(await screen.findByRole('button', { name: 'Apply to server…' }));
+  const dialog = await screen.findByRole('dialog');
+  await user.click(within(dialog).getByRole('button', { name: 'Apply' }));
+  await user.click(await within(dialog).findByRole('button', { name: 'Open in Perland' }));
+  expect(sent(calls, 'manage_open_panel')).toEqual([{ tenantId: 't-builders', stack: 'survival' }]);
+});
+
+it('applies once however fast Apply is pressed', async () => {
+  const { user, calls } = renderApp(<Mods id={MOCK_SERVER_ID} />, owned);
+  await user.click(await screen.findByRole('button', { name: 'Apply to server…' }));
+  const apply = within(await screen.findByRole('dialog')).getByRole('button', { name: 'Apply' });
+  await user.dblClick(apply);
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull(), { timeout: 3000 });
+  expect(sent(calls, 'server_pack_apply')).toHaveLength(1);
+});
+
+it("holds Browse's install until it knows whether the mod goes to the server", async () => {
+  const { backend } = renderApp(
+    <Browse route={{ name: 'browse', kind: 'mod', instance: MOCK_SERVER_ID, project: 'supplementaries' }} />,
+    { ...owned, serverPack: 'clean' },
+  );
+  const handle = backend.handle;
+  const held: (() => void)[] = [];
+  let holding = true;
+  vi.spyOn(backend, 'handle').mockImplementation((cmd, args) =>
+    cmd === 'server_pack' && holding ? new Promise((resolve) => held.push(() => resolve(handle(cmd, args)))) : handle(cmd, args),
+  );
+  expect(await screen.findByRole('button', { name: 'Install' })).toBeDisabled();
+  holding = false;
+  held.forEach((release) => release());
+  expect(await screen.findByRole('button', { name: 'Add to server' })).toBeInTheDocument();
+});
+
+it("doesn't read the server's modpack again for each page of Browse results", async () => {
+  const { user, calls } = renderApp(<Browse route={{ name: 'browse', kind: 'mod', instance: MOCK_SERVER_ID }} />, {
+    ...owned,
+    serverPack: 'clean',
+  });
+  const first = (await screen.findAllByRole('button', { name: 'Add…' })).length;
+  await waitFor(() => expect(sent(calls, 'server_pack').length).toBeGreaterThan(0));
+  const reads = sent(calls, 'server_pack').length;
+  // The next page mounts more rows: they share what was read.
+  await user.click(screen.getByRole('button', { name: 'Load more' }));
+  await waitFor(() => expect(screen.getAllByRole('button', { name: 'Add…' }).length).toBeGreaterThan(first));
+  expect(sent(calls, 'server_pack')).toHaveLength(reads);
 });

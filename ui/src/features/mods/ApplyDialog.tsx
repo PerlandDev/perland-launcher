@@ -5,7 +5,7 @@ import { useServerPackMutations } from '../../state/queries';
 import { pushNotice } from '../../state/toasts';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
-import { ErrorCard } from '../../ui/ErrorCard';
+import { PackErrorCard } from './ServerPack';
 import { applyChoices } from './serverPackRules';
 
 type When = 'next_restart' | 'now';
@@ -49,7 +49,11 @@ export function ApplyDialog({
     <Dialog
       open
       onClose={close}
-      title={t('serverPack.dialog.title', { count: view.waiting.length, server })}
+      title={
+        view.waiting.length > 0
+          ? t('serverPack.dialog.title', { count: view.waiting.length, server })
+          : t('serverPack.dialog.resendTitle', { server })
+      }
       actions={
         <>
           <Button onClick={close} disabled={apply.isPending}>
@@ -103,7 +107,7 @@ export function ApplyDialog({
           ))}
         </fieldset>
         <p className="text-ink-dim">{t('serverPack.dialog.everyone')}</p>
-        {apply.isError && <ErrorCard error={apply.error} />}
+        {apply.isError && <PackErrorCard error={apply.error} view={view} />}
       </div>
     </Dialog>
   );

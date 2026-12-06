@@ -43,7 +43,7 @@ pub use stacks::{
 };
 pub use studio::{
     DraftItem, DraftRef, DraftWarning, InviteState, OtherDraft, PackDraft, PackMod, PackMods,
-    PackOp, Saved,
+    PackOp, PackStep, Saved,
 };
 pub use team_create::{
     CreateServer, CreatedServer, EngineVersion, ServerCustomization, TeamUsage, UsageAvailable,

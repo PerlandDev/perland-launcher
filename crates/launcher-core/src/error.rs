@@ -105,7 +105,8 @@ error_codes! {
     TooManyDiagnoses, ManagedBySource, ServerNotFound, ManageForbidden, SafetyBackupFailed,
     ApplyFailed, ComposeNotEditable,
     // a server's modpack edited from the launcher
-    PackDraftChanged, PackDraftEmpty, PackDraftReview, PackModRefused,
+    PackDraftChanged, PackDraftEmpty, PackDraftReview, PackModRefused, PackHeld, PackBusy,
+    PackNotDeployed,
     // creating a server on a team
     TeamServerTooBig, ServerNameTaken, InvalidTeamServer,
     // sharing an instance
@@ -469,6 +470,9 @@ mod tests {
             (ErrorCode::PackDraftEmpty, "pack_draft_empty"),
             (ErrorCode::PackDraftReview, "pack_draft_review"),
             (ErrorCode::PackModRefused, "pack_mod_refused"),
+            (ErrorCode::PackHeld, "pack_held"),
+            (ErrorCode::PackBusy, "pack_busy"),
+            (ErrorCode::PackNotDeployed, "pack_not_deployed"),
         ] {
             assert_eq!(serde_json::to_value(code).unwrap(), wire);
             assert!(ErrorCode::ALL.contains(&code));

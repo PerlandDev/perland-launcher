@@ -297,6 +297,9 @@ describe('Play this with friends on a team', () => {
     await within(box).findByRole('combobox', { name: 'Memory' });
     await user.click(within(box).getByRole('button', { name: 'Create' }));
     expect(await screen.findByText(/your team has no room to run it now/, undefined, { timeout: 4000 })).toBeInTheDocument();
+    // A server that didn't start can't be joined: Manage leads, not Play now.
+    expect(screen.queryByRole('button', { name: 'Play now' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Manage' })).toBeInTheDocument();
     expect(sent(calls, 'team_create_from_instance')).toMatchObject([{ request: { tenantId: MOCK_FULL_TENANT, id: 'creative-flat' } }]);
   });
 });

@@ -744,6 +744,7 @@ export const serverPackView = z.strictObject({
   /** The server's modpack changed since the draft started. */
   behind: z.boolean(),
   stale: z.boolean(),
+  undeployed: z.boolean(),
 });
 
 /** `server_pack_apply`: `applied` (the server runs it now) or `pending` (at its next start). */

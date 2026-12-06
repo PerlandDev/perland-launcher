@@ -19,7 +19,7 @@ import { useSingleFlight } from '../../ui/useSingleFlight';
 import { ContentTabs } from './ContentTabs';
 import { ModIcon } from './ModIcon';
 import { PackList } from './PackList';
-import { ServerPackSections } from './ServerPack';
+import { ServerPackReadFailed, ServerPackSections } from './ServerPack';
 
 const displayName = (fileName: string) => fileName.replace(/\.disabled$/, '').replace(/\.jar$/i, '');
 const isJar = (path: string) => /\.jar$/i.test(path);
@@ -43,7 +43,7 @@ function ModList({ id }: { id: string }) {
   const contents = usePackContents(id, pack);
   const optional = usePackOptional(id, { inline: true });
   // An instance of a server the player runs edits that server's modpack here; any other server instance answers null.
-  const serverPack = useServerPack(id, instance ? isServer(instance) : false);
+  const serverPack = useServerPack(id, instance ? isServer(instance) : false, { fresh: true });
   const ownPack = serverPack.data?.editable ? serverPack.data : null;
   // A pack instance lists its own mods apart; the jars below are only the player's. Until the
   // listing says which kind this is, nothing is listed: a pack's jars must never show as removable.
@@ -192,6 +192,7 @@ function ModList({ id }: { id: string }) {
             }
           />
         )}
+        {instance?.server && <ServerPackReadFailed id={id} server={instance.server.name} />}
         {serverPack.data && instance?.server && (
           <ServerPackSections id={id} view={serverPack.data} server={instance.server.name} status={instance.server.lastStatus} />
         )}

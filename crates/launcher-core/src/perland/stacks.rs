@@ -730,6 +730,23 @@ impl StackClient {
                     "Your team asks for a review before changes reach the server. Ask a teammate to approve them in Perland.",
                 )
             }
+            // The Engine kept the change from going through for a reason only Perland can sort
+            // out: GitHub refused the merge, the pack needs a hand-made merge, or GitHub is down.
+            Some(
+                "publish_blocked" | "pack_conflict" | "change_conflict" | "github_unavailable"
+                | "github_reauth_required" | "github_rules_refused",
+            ) => {
+                return net(
+                    ErrorCode::PackHeld,
+                    "Your server's modpack needs a look in Perland before this change can go through.",
+                )
+            }
+            Some("deploy_in_progress") => {
+                return net(
+                    ErrorCode::PackBusy,
+                    "Your server is already taking a change. Try again in a minute.",
+                )
+            }
             Some("mod_not_found" | "mod_incompatible" | "distribution_disabled") => {
                 return net(
                     ErrorCode::PackModRefused,

@@ -35,6 +35,7 @@ const view = (over: Partial<ServerPackView> = {}): ServerPackView => ({
   warnings: [],
   behind: false,
   stale: false,
+  undeployed: false,
   ...over,
 });
 
@@ -78,4 +79,10 @@ describe('server pack rules', () => {
     expect(applyChoices('sleeping')).toEqual(['next_restart']);
     expect(applyChoices(null)).toEqual(['next_restart']);
   });
+});
+
+it('asks to apply again when the last deploy failed', () => {
+  expect(packState(view({ undeployed: true }))).toBe('undeployed');
+  // Changes still waiting go first: one Apply sends them all.
+  expect(packState(view({ undeployed: true, waiting: [change('add', 'A')] }))).toBe('waiting');
 });

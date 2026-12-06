@@ -19,13 +19,14 @@ export const undoable = (change: ServerPackChange) => !change.dependency;
 export const removable = (change: ServerPackChange) => change.op === 'add' && !change.dependency;
 
 /** What the plate on top of the Mods tab says. */
-export type PackState = 'readOnly' | 'stale' | 'behind' | 'waiting' | 'clean';
+export type PackState = 'readOnly' | 'stale' | 'behind' | 'waiting' | 'undeployed' | 'clean';
 
 export function packState(view: ServerPackView): PackState {
   if (!view.editable) return 'readOnly';
   if (view.waiting.length > 0 && view.stale) return 'stale';
   if (view.waiting.length > 0 && view.behind) return 'behind';
-  return view.waiting.length > 0 ? 'waiting' : 'clean';
+  if (view.waiting.length > 0) return 'waiting';
+  return view.undeployed ? 'undeployed' : 'clean';
 }
 
 /** When Apply may reach the server: at its next start always, now only while it runs (a sleeping server starts with it anyway). */

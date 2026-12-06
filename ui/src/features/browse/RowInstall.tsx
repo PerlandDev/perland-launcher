@@ -15,10 +15,11 @@ export function RowInstall({ hit, instanceId, onOpen }: { hit: SearchHit; instan
   const instance = useInstances().data?.instances.find((i) => i.id === instanceId);
   const serverPack = useServerPack(instanceId, instance ? isServer(instance) : false);
   if (hit.kind === 'mod' && serverPack.data?.editable) return <Button onClick={onOpen}>{t('serverPack.browse.row')}</Button>;
+  const asking = instance !== undefined && isServer(instance) && serverPack.isPending;
   return (
     <>
       <Button
-        disabled={flow.busy}
+        disabled={flow.busy || asking}
         onClick={() => void flow.start({ project: hit.projectId, version: null, target: { kind: 'instance', id: instanceId } })}
       >
         {flow.busy ? t('project.installing') : t('browse.install')}

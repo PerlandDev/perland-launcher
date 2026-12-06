@@ -2459,6 +2459,7 @@ fn check_server_pack() {
         warnings: vec!["needed_by".into()],
         behind: false,
         stale: false,
+        undeployed: false,
     };
     let not_editable = ServerPackView {
         editable: false,

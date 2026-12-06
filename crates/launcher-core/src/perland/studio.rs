@@ -153,6 +153,22 @@ pub struct Saved {
     pub result: String,
     pub head: Option<String>,
     pub code: Option<String>,
+    /// What the write did, the dependencies the Engine added included. The draft view marks
+    /// every line as asked for; only these steps say which mods needed a dependency.
+    pub steps: Vec<PackStep>,
+}
+
+/// One thing a write onto the draft did.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct PackStep {
+    pub op: String,
+    pub file: String,
+    pub name: String,
+    /// False for a dependency the Engine added.
+    pub requested: bool,
+    /// The mods that need this dependency.
+    pub required_by: Vec<String>,
 }
 
 /// A stack's invite: whether it is on and, with the Engine's play site, its link.

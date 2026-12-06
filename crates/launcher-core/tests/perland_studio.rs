@@ -139,7 +139,12 @@ async fn pack_stage_sends_operations_onto_the_draft() {
             "publish": false
         })))
         .respond_with(ResponseTemplate::new(200).set_body_json(envelope(json!({
-            "result": "saved", "change": { "id": "c1" }, "head": "h2", "steps": []
+            "result": "saved", "change": { "id": "c1" }, "head": "h2",
+            "steps": [
+                { "op": "add", "file": "mods/create.pw.toml", "name": "Create", "requested": true },
+                { "op": "add", "file": "mods/flywheel.pw.toml", "name": "Flywheel", "requested": false,
+                  "requiredBy": ["Create"] }
+            ]
         }))))
         .expect(1)
         .mount(&server)
@@ -163,6 +168,12 @@ async fn pack_stage_sends_operations_onto_the_draft() {
         .unwrap();
     assert_eq!(saved.result, "saved");
     assert_eq!(saved.head.as_deref(), Some("h2"));
+    // The draft view says no more than "added"; only this answer says what needed a dependency.
+    assert_eq!(saved.steps.len(), 2);
+    assert!(saved.steps[0].requested);
+    assert_eq!(saved.steps[1].file, "mods/flywheel.pw.toml");
+    assert!(!saved.steps[1].requested);
+    assert_eq!(saved.steps[1].required_by, vec!["Create".to_string()]);
 }
 
 #[tokio::test]
@@ -201,6 +212,13 @@ async fn refused_mods_and_reviews_have_their_codes() {
         (400, "mod_incompatible", ErrorCode::PackModRefused),
         (400, "distribution_disabled", ErrorCode::PackModRefused),
         (409, "review_required", ErrorCode::PackDraftReview),
+        (409, "publish_blocked", ErrorCode::PackHeld),
+        (409, "pack_conflict", ErrorCode::PackHeld),
+        (409, "change_conflict", ErrorCode::PackHeld),
+        (409, "github_rules_refused", ErrorCode::PackHeld),
+        (409, "github_reauth_required", ErrorCode::PackHeld),
+        (502, "github_unavailable", ErrorCode::PackHeld),
+        (409, "deploy_in_progress", ErrorCode::PackBusy),
     ] {
         let server = MockServer::start().await;
         Mock::given(method("POST"))

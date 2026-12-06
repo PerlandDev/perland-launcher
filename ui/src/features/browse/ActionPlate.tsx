@@ -83,6 +83,8 @@ function ContentPlate({ project, route }: { project: ProjectDetail; route: Brows
   const serverPack = useServerPack(instance?.id ?? '', instance ? isServer(instance) : false);
   const own = instance && serverPack.data?.editable ? serverPack.data : null;
   const toServer = own !== null && goesToServer(project);
+  // Until the launcher knows whether this server's modpack is the player's, an install could put a server mod here only.
+  const asking = instance !== null && isServer(instance) && serverPack.isPending;
   const serverName = instance?.server?.name ?? '';
   const waiting = own?.waiting.some((w) => w.op === 'add' && w.projectId === project.projectId) ?? false;
   const onServer = own?.onServer.some((m) => m.projectId === project.projectId) ?? false;
@@ -169,7 +171,7 @@ function ContentPlate({ project, route }: { project: ProjectDetail; route: Brows
         <Button
           variant="primary"
           size="lg"
-          disabled={flow.busy || version === null || !instances.isSuccess || !versions.isSuccess}
+          disabled={flow.busy || asking || version === null || !instances.isSuccess || !versions.isSuccess}
           onClick={() =>
             void flow.start({
               project: project.projectId,

@@ -172,9 +172,17 @@ export function usePackStatus(id: string, enabled: boolean) {
 export const usePackContents = (id: string, enabled: boolean) =>
   useQuery({ queryKey: qk.packContents(id), queryFn: () => commands.packContents(id), enabled });
 /** The server's modpack and the player's draft, on the instance of a server the player runs (null for any other instance).
- *  Asked only for server instances; read fresh each time the Mods tab opens, since the panel or a teammate may have moved it. */
-export const useServerPack = (id: string, enabled: boolean) =>
-  useQuery({ queryKey: qk.serverPack(id), queryFn: () => commands.serverPack(id), enabled, staleTime: 0, retry: false });
+ *  Asked only for server instances; `fresh` reads it each time (the Mods tab), since the panel or a teammate may have moved it. */
+export const useServerPack = (id: string, enabled: boolean, { fresh = false }: { fresh?: boolean } = {}) =>
+  useQuery({
+    queryKey: qk.serverPack(id),
+    queryFn: () => commands.serverPack(id),
+    enabled,
+    // The Mods tab reads it each time it opens; Browse's rows and plate share one read for a while (each costs the
+    // Engine a pack read and a draft plan).
+    staleTime: fresh ? 0 : 30_000,
+    retry: false,
+  });
 
 /** Staging, undoing and applying the server's modpack changes: each answers the fresh view, which replaces the cached one. */
 export function useServerPackMutations(id: string, opts: Opts = {}) {

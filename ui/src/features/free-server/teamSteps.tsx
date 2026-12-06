@@ -83,7 +83,7 @@ export function teamReadyStep(
     title: t('teamServer.ready.title'),
     actions: (
       <>
-        {play && instanceId ? (
+        {play && instanceId && server.started ? (
           <>
             <Button variant="ghost" onClick={onClose}>
               {t('common.close')}

@@ -68,7 +68,8 @@
       "needed_by"
     ],
     "behind": false,
-    "stale": false
+    "stale": false,
+    "undeployed": false
   },
   {
     "editable": false,
@@ -79,6 +80,7 @@
     "others": [],
     "warnings": [],
     "behind": false,
-    "stale": false
+    "stale": false,
+    "undeployed": false
   }
 ]

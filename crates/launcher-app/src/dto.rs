@@ -1682,6 +1682,9 @@ pub struct ServerPackView {
     pub behind: bool,
     /// The draft follows a branch the server no longer uses.
     pub stale: bool,
+    /// Changes already merged into the server's modpack that the server hasn't taken yet (the
+    /// deploy after the last Apply failed): Apply sends them again.
+    pub undeployed: bool,
 }
 
 /// One line of the player's draft.

@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ServerPackChange, ServerPackView, ServerStatus } from '../../ipc/schema';
-import { useServerPackMutations } from '../../state/queries';
+import { isLauncherError } from '../../ipc/errors';
+import { commands } from '../../ipc/commands';
+import { useServerPack, useServerPackMutations } from '../../state/queries';
 import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Trash, Undo } from '../../ui/Icon';
@@ -11,6 +13,39 @@ import { useInstallFlow } from '../browse/useInstallFlow';
 import { ApplyDialog } from './ApplyDialog';
 import { ModIcon } from './ModIcon';
 import { onServerRows, packState, removable, undoable } from './serverPackRules';
+
+/** A refusal only Perland can sort out (GitHub refused the merge, the pack needs a hand): Open in Perland beside it. */
+export function PackErrorCard({ error, view }: { error: unknown; view: ServerPackView }) {
+  const { t } = useTranslation();
+  const held = isLauncherError(error) && error.code === 'pack_held';
+  return (
+    <ErrorCard
+      error={error}
+      actions={
+        held ? (
+          <Button onClick={() => void commands.manageOpenPanel(view.tenantId, view.stack).catch(() => {})}>
+            {t('serverPack.openPanel')}
+          </Button>
+        ) : undefined
+      }
+    />
+  );
+}
+
+/** The server's modpack couldn't be read (offline, Perland down): say so, since mods added now stay on this computer. */
+export function ServerPackReadFailed({ id, server }: { id: string; server: string }) {
+  const { t } = useTranslation();
+  const pack = useServerPack(id, true, { fresh: true });
+  if (!pack.isError) return null;
+  return (
+    <div className="note-plate" role="status">
+      <p className="min-w-0 flex-1">{t('serverPack.plate.readFailed', { server })}</p>
+      <Button className="shrink-0 self-center" disabled={pack.isFetching} onClick={() => void pack.refetch()}>
+        {t('common.retry')}
+      </Button>
+    </div>
+  );
+}
 
 /** The line under a waiting change: what it does for everyone. */
 function changeLine(t: ReturnType<typeof useTranslation>['t'], change: ServerPackChange) {
@@ -77,6 +112,11 @@ export function ServerPackSections({
         <div className="grid min-w-0 flex-1 gap-1">
           {state === 'clean' ? (
             <p>{t('serverPack.plate.clean', { server })}</p>
+          ) : state === 'undeployed' ? (
+            <>
+              <p className="font-semibold">{t('serverPack.plate.undeployed', { server })}</p>
+              <p className="text-ink-dim">{t('serverPack.plate.undeployedBody')}</p>
+            </>
           ) : (
             <>
               <p className="font-semibold">{t('serverPack.plate.waiting', { count: view.waiting.length, server })}</p>
@@ -91,7 +131,7 @@ export function ServerPackSections({
           )}
           {others && <p className="text-sm text-ink-dim">{t('serverPack.plate.others', { name: others.author, count: others.itemCount })}</p>}
         </div>
-        {state === 'waiting' && (
+        {(state === 'waiting' || state === 'undeployed') && (
           <Button className="shrink-0 self-center" onClick={() => setApplying(true)}>
             {t('serverPack.apply')}
           </Button>
@@ -106,7 +146,7 @@ export function ServerPackSections({
           </Button>
         )}
       </div>
-      {failure && <ErrorCard error={failure.error} />}
+      {failure && <PackErrorCard error={failure.error} view={view} />}
       {view.waiting.length > 0 && (
         <section className="content-section" aria-labelledby="server-waiting">
           <h2 id="server-waiting" className="text-lg font-bold">
