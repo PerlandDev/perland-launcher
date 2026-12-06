@@ -124,7 +124,53 @@
     "collapse": "Namen ausblenden",
     "find": "Instanz suchen",
     "findNone": "Keine Instanz heißt so.",
-    "moved": "{{name}} ist jetzt auf Platz {{position}} von {{count}}"
+    "moved": "{{name}} ist jetzt auf Platz {{position}} von {{count}}",
+    "recent": "Zuletzt",
+    "all": "Alle Instanzen",
+    "allLabel": "Alle Instanzen ({{count}})"
+  },
+  "instances": {
+    "title": "Alle Instanzen",
+    "subtitle_one": "{{count}} Instanz · {{pinned}} in der Leiste angeheftet",
+    "subtitle_other": "{{count}} Instanzen · {{pinned}} in der Leiste angeheftet",
+    "search": "Nach Name oder Version suchen",
+    "sort": "Sortieren nach",
+    "sorts": {
+      "recent": "Zuletzt gespielt",
+      "name": "Name",
+      "time": "Spielzeit"
+    },
+    "view": "Ansicht",
+    "views": {
+      "grid": "Raster",
+      "list": "Liste"
+    },
+    "kind": "Zeigen",
+    "kinds": {
+      "all": "Alle",
+      "modded": "Mit Mods",
+      "vanilla": "Vanilla",
+      "server": "Server"
+    },
+    "none": "Keine Instanz passt. Versuch einen anderen Namen oder zeig alle.",
+    "pinnedTitle": "In der Leiste angeheftet",
+    "pinnedHint": "Die Leiste zeigt diese immer in dieser Reihenfolge, darunter deine 3 zuletzt gespielten. Zieh sie in der Leiste, um die Reihenfolge zu ändern.",
+    "restTitle": "Alle anderen",
+    "allTitle": "Deine Instanzen",
+    "noPinsHint": "Die Leiste zeigt nur deine 3 zuletzt gespielten. Hefte eine mit ihrem Lesezeichen an, damit sie dort bleibt.",
+    "columns": {
+      "name": "Name",
+      "game": "Spiel",
+      "last": "Zuletzt gespielt",
+      "played": "Spielzeit",
+      "actions": "Aktionen"
+    },
+    "lastPlayed": "Gespielt {{when}}",
+    "neverPlayed": "Noch nicht gespielt",
+    "never": "Noch nicht",
+    "open": "Öffnen",
+    "pin": "{{name}} in der Leiste anheften",
+    "unpin": "{{name}} aus der Leiste lösen"
   },
   "places": {
     "label": "Orte"

@@ -124,7 +124,53 @@
     "collapse": "Nascondi i nomi",
     "find": "Cerca un’istanza",
     "findNone": "Nessuna istanza ha questo nome.",
-    "moved": "{{name}} spostata in posizione {{position}} di {{count}}"
+    "moved": "{{name}} spostata in posizione {{position}} di {{count}}",
+    "recent": "Recenti",
+    "all": "Tutte le istanze",
+    "allLabel": "Tutte le istanze ({{count}})"
+  },
+  "instances": {
+    "title": "Tutte le istanze",
+    "subtitle_one": "{{count}} istanza · {{pinned}} fissate nella barra",
+    "subtitle_other": "{{count}} istanze · {{pinned}} fissate nella barra",
+    "search": "Cerca per nome o versione",
+    "sort": "Ordina per",
+    "sorts": {
+      "recent": "Giocate di recente",
+      "name": "Nome",
+      "time": "Tempo di gioco"
+    },
+    "view": "Vista",
+    "views": {
+      "grid": "Griglia",
+      "list": "Elenco"
+    },
+    "kind": "Mostra",
+    "kinds": {
+      "all": "Tutte",
+      "modded": "Con mod",
+      "vanilla": "Vanilla",
+      "server": "Server"
+    },
+    "none": "Nessuna istanza corrisponde. Prova un altro nome o mostrale tutte.",
+    "pinnedTitle": "Fissate nella barra",
+    "pinnedHint": "La barra mostra sempre queste, in quest’ordine, con le tue 3 più recenti sotto. Trascinale nella barra per cambiare l’ordine.",
+    "restTitle": "Tutte le altre",
+    "allTitle": "Le tue istanze",
+    "noPinsHint": "La barra mostra solo le tue 3 più recenti. Fissane una con il suo segnalibro perché resti lì.",
+    "columns": {
+      "name": "Nome",
+      "game": "Gioco",
+      "last": "Ultima partita",
+      "played": "Tempo di gioco",
+      "actions": "Azioni"
+    },
+    "lastPlayed": "Giocato {{when}}",
+    "neverPlayed": "Non ancora giocata",
+    "never": "Non ancora",
+    "open": "Apri",
+    "pin": "Fissa {{name}} nella barra",
+    "unpin": "Togli {{name}} dalla barra"
   },
   "places": {
     "label": "Luoghi"

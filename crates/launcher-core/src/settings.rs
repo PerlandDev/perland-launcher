@@ -240,7 +240,13 @@ pub struct Settings {
     pub graphics_card: GraphicsCard,
     /// How screens come in.
     pub transitions: Transitions,
+    /// The instances the rail keeps once it holds too many to show them all, in the rail's order.
+    /// `None` until the player pins or unpins one; the UI then keeps the first few of the order.
+    pub pinned_instances: Option<Vec<String>>,
 }
+
+/// The most instances the rail can keep pinned; more never fit the smallest window anyway.
+pub const MAX_PINNED: usize = 64;
 
 impl Default for Settings {
     fn default() -> Self {
@@ -260,14 +266,28 @@ impl Default for Settings {
             anonymous_data: DataSharing::Ask,
             graphics_card: GraphicsCard::Automatic,
             transitions: Transitions::Smooth,
+            pinned_instances: None,
         }
     }
 }
 
 impl Settings {
     fn sanitized(self) -> Self {
+        let pinned_instances = self.pinned_instances.map(|ids| {
+            let mut kept: Vec<String> = Vec::new();
+            for id in ids {
+                if kept.len() == MAX_PINNED {
+                    break;
+                }
+                if !id.is_empty() && id.len() <= 128 && !kept.contains(&id) {
+                    kept.push(id);
+                }
+            }
+            kept
+        });
         Self {
             custom_room: self.custom_room.sanitized(),
+            pinned_instances,
             ..self
         }
     }
@@ -621,6 +641,43 @@ mod tests {
         let (settings, warning) = SettingsStore::new(&path).load().await;
         assert_eq!(settings.language, Some(Lang::En));
         assert!(warning.is_none());
+    }
+
+    #[tokio::test]
+    async fn pinned_instances_start_unset_and_save_deduplicated_and_capped() {
+        let tmp = tempfile::tempdir().unwrap();
+        let store = SettingsStore::new(tmp.path().join("settings.json"));
+        assert_eq!(store.load().await.0.pinned_instances, None);
+        let mut ids: Vec<String> = vec![
+            "survival".into(),
+            "creative".into(),
+            "survival".into(),
+            String::new(),
+        ];
+        ids.extend((0..100).map(|n| format!("pack-{n}")));
+        let settings = Settings {
+            pinned_instances: Some(ids),
+            ..Settings::default()
+        };
+        store.save(&settings).await.unwrap();
+        let pinned = store.load().await.0.pinned_instances.unwrap();
+        assert_eq!(pinned.len(), MAX_PINNED);
+        assert_eq!(
+            &pinned[..3],
+            &["survival".to_string(), "creative".into(), "pack-0".into()]
+        );
+    }
+
+    #[tokio::test]
+    async fn an_empty_pin_list_stays_a_choice() {
+        let tmp = tempfile::tempdir().unwrap();
+        let store = SettingsStore::new(tmp.path().join("settings.json"));
+        let settings = Settings {
+            pinned_instances: Some(vec![]),
+            ..Settings::default()
+        };
+        store.save(&settings).await.unwrap();
+        assert_eq!(store.load().await.0.pinned_instances, Some(vec![]));
     }
 
     #[tokio::test]

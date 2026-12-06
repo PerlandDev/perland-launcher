@@ -124,7 +124,53 @@
     "collapse": "Masquer les noms",
     "find": "Trouver une instance",
     "findNone": "Aucune instance ne porte ce nom.",
-    "moved": "{{name}} déplacée en position {{position}} sur {{count}}"
+    "moved": "{{name}} déplacée en position {{position}} sur {{count}}",
+    "recent": "Récentes",
+    "all": "Toutes les instances",
+    "allLabel": "Toutes les instances ({{count}})"
+  },
+  "instances": {
+    "title": "Toutes les instances",
+    "subtitle_one": "{{count}} instance · {{pinned}} épinglées dans la barre",
+    "subtitle_other": "{{count}} instances · {{pinned}} épinglées dans la barre",
+    "search": "Cherche par nom ou version",
+    "sort": "Trier par",
+    "sorts": {
+      "recent": "Jouées récemment",
+      "name": "Nom",
+      "time": "Temps de jeu"
+    },
+    "view": "Affichage",
+    "views": {
+      "grid": "Grille",
+      "list": "Liste"
+    },
+    "kind": "Afficher",
+    "kinds": {
+      "all": "Toutes",
+      "modded": "Avec mods",
+      "vanilla": "Vanilla",
+      "server": "Serveurs"
+    },
+    "none": "Aucune instance ne correspond. Essaie un autre nom ou affiche-les toutes.",
+    "pinnedTitle": "Épinglées dans la barre",
+    "pinnedHint": "La barre affiche toujours celles-ci, dans cet ordre, avec tes 3 plus récentes en dessous. Fais-les glisser dans la barre pour changer l'ordre.",
+    "restTitle": "Toutes les autres",
+    "allTitle": "Tes instances",
+    "noPinsHint": "La barre n'affiche que tes 3 plus récentes. Épingle-en une avec son bouton marque-page pour qu'elle y reste.",
+    "columns": {
+      "name": "Nom",
+      "game": "Jeu",
+      "last": "Dernière partie",
+      "played": "Temps de jeu",
+      "actions": "Actions"
+    },
+    "lastPlayed": "Joué {{when}}",
+    "neverPlayed": "Pas encore jouée",
+    "never": "Pas encore",
+    "open": "Ouvrir",
+    "pin": "Épingler {{name}} dans la barre",
+    "unpin": "Retirer {{name}} de la barre"
   },
   "places": {
     "label": "Lieux"

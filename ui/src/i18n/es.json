@@ -122,7 +122,53 @@
     "collapse": "Ocultar nombres",
     "find": "Buscar una instancia",
     "findNone": "Ninguna instancia se llama así.",
-    "moved": "{{name}} pasó al puesto {{position}} de {{count}}"
+    "moved": "{{name}} pasó al puesto {{position}} de {{count}}",
+    "recent": "Recientes",
+    "all": "Todas las instancias",
+    "allLabel": "Todas las instancias ({{count}})"
+  },
+  "instances": {
+    "title": "Todas las instancias",
+    "subtitle_one": "{{count}} instancia · {{pinned}} fijas en la barra",
+    "subtitle_other": "{{count}} instancias · {{pinned}} fijas en la barra",
+    "search": "Busca por nombre o versión",
+    "sort": "Ordenar por",
+    "sorts": {
+      "recent": "Jugada hace poco",
+      "name": "Nombre",
+      "time": "Tiempo de juego"
+    },
+    "view": "Vista",
+    "views": {
+      "grid": "Cuadrícula",
+      "list": "Lista"
+    },
+    "kind": "Mostrar",
+    "kinds": {
+      "all": "Todas",
+      "modded": "Con mods",
+      "vanilla": "Vanilla",
+      "server": "Servidores"
+    },
+    "none": "Ninguna instancia coincide. Prueba otro nombre o muéstralas todas.",
+    "pinnedTitle": "Fijas en la barra",
+    "pinnedHint": "La barra siempre muestra estas, en este orden, y debajo tus 3 más recientes. Arrástralas en la barra para cambiar el orden.",
+    "restTitle": "Todas las demás",
+    "allTitle": "Tus instancias",
+    "noPinsHint": "La barra solo muestra tus 3 más recientes. Fija una con su botón de marcador para que se quede ahí.",
+    "columns": {
+      "name": "Nombre",
+      "game": "Juego",
+      "last": "Última vez",
+      "played": "Tiempo de juego",
+      "actions": "Acciones"
+    },
+    "lastPlayed": "Jugaste {{when}}",
+    "neverPlayed": "Todavía no la juegas",
+    "never": "Todavía no",
+    "open": "Abrir",
+    "pin": "Fijar {{name}} en la barra",
+    "unpin": "Quitar {{name}} de la barra"
   },
   "places": {
     "label": "Lugares"

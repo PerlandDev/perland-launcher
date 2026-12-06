@@ -124,7 +124,53 @@
     "collapse": "Amaga els noms",
     "find": "Busca una instància",
     "findNone": "Cap instància no es diu així.",
-    "moved": "{{name}} ha passat a la posició {{position}} de {{count}}"
+    "moved": "{{name}} ha passat a la posició {{position}} de {{count}}",
+    "recent": "Recents",
+    "all": "Totes les instàncies",
+    "allLabel": "Totes les instàncies ({{count}})"
+  },
+  "instances": {
+    "title": "Totes les instàncies",
+    "subtitle_one": "{{count}} instància · {{pinned}} fixades a la barra",
+    "subtitle_other": "{{count}} instàncies · {{pinned}} fixades a la barra",
+    "search": "Busca per nom o versió",
+    "sort": "Ordena per",
+    "sorts": {
+      "recent": "Jugades fa poc",
+      "name": "Nom",
+      "time": "Temps de joc"
+    },
+    "view": "Vista",
+    "views": {
+      "grid": "Quadrícula",
+      "list": "Llista"
+    },
+    "kind": "Mostra",
+    "kinds": {
+      "all": "Totes",
+      "modded": "Amb mods",
+      "vanilla": "Vanilla",
+      "server": "Servidors"
+    },
+    "none": "Cap instància no hi coincideix. Prova un altre nom o mostra-les totes.",
+    "pinnedTitle": "Fixades a la barra",
+    "pinnedHint": "La barra sempre mostra aquestes, en aquest ordre, i a sota les 3 més recents. Arrossega-les a la barra per canviar l'ordre.",
+    "restTitle": "Totes les altres",
+    "allTitle": "Les teves instàncies",
+    "noPinsHint": "La barra només mostra les 3 més recents. Fixa'n una amb el seu botó de marcador perquè s'hi quedi.",
+    "columns": {
+      "name": "Nom",
+      "game": "Joc",
+      "last": "Última vegada",
+      "played": "Temps de joc",
+      "actions": "Accions"
+    },
+    "lastPlayed": "Hi has jugat {{when}}",
+    "neverPlayed": "Encara no hi has jugat",
+    "never": "Encara no",
+    "open": "Obre",
+    "pin": "Fixa {{name}} a la barra",
+    "unpin": "Treu {{name}} de la barra"
   },
   "places": {
     "label": "Llocs"

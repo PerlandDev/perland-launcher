@@ -124,7 +124,53 @@
     "collapse": "Ocultar nomes",
     "find": "Procurar uma instância",
     "findNone": "Nenhuma instância tem esse nome.",
-    "moved": "{{name}} foi para a posição {{position}} de {{count}}"
+    "moved": "{{name}} foi para a posição {{position}} de {{count}}",
+    "recent": "Recentes",
+    "all": "Todas as instâncias",
+    "allLabel": "Todas as instâncias ({{count}})"
+  },
+  "instances": {
+    "title": "Todas as instâncias",
+    "subtitle_one": "{{count}} instância · {{pinned}} fixadas na barra lateral",
+    "subtitle_other": "{{count}} instâncias · {{pinned}} fixadas na barra lateral",
+    "search": "Procure por nome ou versão",
+    "sort": "Ordenar por",
+    "sorts": {
+      "recent": "Jogadas recentemente",
+      "name": "Nome",
+      "time": "Tempo de jogo"
+    },
+    "view": "Visualização",
+    "views": {
+      "grid": "Grade",
+      "list": "Lista"
+    },
+    "kind": "Mostrar",
+    "kinds": {
+      "all": "Todas",
+      "modded": "Com mods",
+      "vanilla": "Vanilla",
+      "server": "Servidores"
+    },
+    "none": "Nenhuma instância corresponde. Tente outro nome ou mostre todas.",
+    "pinnedTitle": "Fixadas na barra lateral",
+    "pinnedHint": "A barra lateral sempre mostra estas, nesta ordem, com suas 3 mais recentes embaixo. Arraste-as na barra para mudar a ordem.",
+    "restTitle": "Todas as outras",
+    "allTitle": "Suas instâncias",
+    "noPinsHint": "A barra lateral só mostra suas 3 mais recentes. Fixe uma com o botão de marcador para ela ficar lá.",
+    "columns": {
+      "name": "Nome",
+      "game": "Jogo",
+      "last": "Última vez",
+      "played": "Tempo de jogo",
+      "actions": "Ações"
+    },
+    "lastPlayed": "Jogado {{when}}",
+    "neverPlayed": "Ainda não jogada",
+    "never": "Ainda não",
+    "open": "Abrir",
+    "pin": "Fixar {{name}} na barra lateral",
+    "unpin": "Tirar {{name}} da barra lateral"
   },
   "places": {
     "label": "Lugares"

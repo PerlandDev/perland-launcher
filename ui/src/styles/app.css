@@ -2291,6 +2291,116 @@
   .rail-key:hover:not(:disabled) {
     --face-ink: var(--color-ink);
   }
+  /* Capped (railPlan, once the cabinets would overflow): the last played sit under a seam, and wide under a small "Recent" head. They are never
+     carried, so the head can use the <li>'s ::before. */
+  .rail-list > li[data-recent-head] {
+    margin-top: 0.875rem;
+  }
+  .rail-list > li[data-recent-head]::before {
+    content: '';
+    position: absolute;
+    top: -0.9375rem;
+    left: 50%;
+    translate: -50% 0;
+    width: 2rem;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--color-line) 0 4px, transparent 4px 8px);
+  }
+  .rail[data-wide] .rail-list > li[data-recent-head] {
+    margin-top: 1.5rem;
+  }
+  .rail[data-wide] .rail-list > li[data-recent-head]::before {
+    content: attr(data-label);
+    top: -1.4375rem;
+    left: 0.25rem;
+    translate: none;
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-dim);
+  }
+  /* All instances: the rail's way to everything it doesn't show. An open slot in the rail's seam colour, never lit, with
+     the count under the glyph (compact) or beside the name (wide). Open, it sinks into its slot with the lime lamp in the
+     glyph's place, like an open place in the title bar. */
+  .rail-all {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.3125rem;
+    width: 3.5rem;
+    min-height: 3.5rem;
+    /* The list above lends half a gap of its margin to its scroller; take it back so the key never meets a cabinet's step. */
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    font: inherit;
+    color: var(--color-ink-dim);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    cursor: pointer;
+  }
+  .rail-all > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .rail-all:hover {
+    color: var(--color-ink);
+    background: var(--color-raised);
+  }
+  .rail-all-count {
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+  .rail-all[aria-current='page'] {
+    color: var(--color-ink);
+    background: var(--color-panel);
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+  .rail-all[aria-current='page'] > svg {
+    display: none;
+  }
+  .rail-all[aria-current='page']::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-block: 0.375rem;
+    background: var(--color-lime);
+  }
+  .rail[data-wide] .rail-all {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1.125rem;
+    width: auto;
+    min-height: 3rem;
+    margin-inline: 0.75rem;
+    padding: 0 0.75rem 0 1.125rem;
+  }
+  .rail[data-wide] .rail-all[aria-current='page']::before {
+    margin-inline: 0.375rem;
+  }
+  .rail-all-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    color: var(--color-ink);
+  }
   /* Wide, the keys stretch to the plates' width with their icon centred over the cabinet icons
      (0.75rem gutter + 1.125rem = the 3.5rem slot's centre) and their words starting where the names do. */
   .rail[data-wide] {
@@ -5012,5 +5122,284 @@
     .skins-head {
       padding: 0.875rem 0 0.75rem;
     }
+  }
+}
+
+/* All instances (the rail's All instances key, once it holds too many). Controls are the Servers screen's small keys; the
+   tiles are flat panels under their own marquee, like a row of cabinets seen from the front. Nothing is lit at rest: a
+   tile's Play lights only under the pointer or keyboard, so the screen never shows two lit buttons. */
+@layer components {
+  .inst-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .inst-search {
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 24rem;
+    height: 2.5rem;
+    padding-inline: 0.75rem;
+    color: var(--color-ink-dim);
+    background: var(--color-ground);
+    border-radius: 4px;
+    corner-shape: notch;
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+  .inst-search:focus-within {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  .inst-search > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .inst-search input {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-ink);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: inherit;
+  }
+  .inst-search input::placeholder {
+    color: var(--color-ink-dim);
+  }
+  .inst-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .inst-views {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+  .inst-views .chip > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .inst-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 0.5rem;
+    margin-top: 1rem;
+  }
+  .inst-count {
+    color: var(--color-ink-dim);
+    font-weight: 600;
+  }
+  .inst-none {
+    margin-top: 2rem;
+    padding: 2rem;
+    color: var(--color-ink-dim);
+    text-align: center;
+    background: var(--color-ground);
+    border-radius: 6px;
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .inst-section {
+    margin-top: 2.5rem;
+  }
+  .inst-section > h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .inst-hint {
+    max-width: 44rem;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+  }
+  .inst-grid {
+    display: grid;
+    /* Three tiles a row at the 960 px window with the compact rail, four once the column has room. */
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .inst-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-panel);
+    border-radius: 6px;
+    corner-shape: notch;
+  }
+  .inst-tile-art {
+    position: relative;
+    height: 6.5rem;
+    overflow: hidden;
+    /* The marquee's T-molding where the art meets the tile. */
+    box-shadow: inset 0 -2px 0 var(--color-dirt-deep);
+  }
+  /* A laminate plate over the art, like Home's version line: the word leads with its square lamp, lime while the game
+     is getting ready or running, hollow for a server's last-known status. */
+  .inst-plate {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: calc(100% - 1rem);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-ink);
+    background: color-mix(in oklab, var(--color-ground) 82%, transparent);
+    border-radius: 3px;
+    corner-shape: notch;
+  }
+  .inst-plate::before,
+  .inst-row-status::before {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    box-shadow: inset 0 0 0 1.5px var(--color-ink-dim);
+  }
+  .inst-plate[data-live]::before,
+  .inst-row-status[data-live]::before {
+    background: var(--color-lime);
+    box-shadow: none;
+  }
+  .inst-tile-icon {
+    position: absolute;
+    left: 0.875rem;
+    bottom: -1.375rem;
+    display: grid;
+    padding: 3px;
+    background: var(--color-panel);
+    border-radius: 4px;
+    corner-shape: notch;
+  }
+  .inst-tile-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.875rem 1rem 1rem;
+  }
+  .inst-tile-name {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .inst-tile-name > button,
+  .inst-row-open {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-ink);
+    text-align: left;
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .inst-tile-name > button:hover,
+  .inst-row-open:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .inst-tile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+  .inst-tile-actions > .inst-play {
+    flex: 1;
+  }
+  .inst-play {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  /* Like a server card's Play: lit only while the pointer or the keyboard is on it, never for the tile around it. */
+  .inst-play:is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+    --face: var(--color-amber);
+    --face-ink: var(--color-ground);
+    --base: var(--color-dirt);
+  }
+  /* Kept in the rail: the key sinks into its slot, and the bookmark takes the lime lamp's hue (chosen, never amber). */
+  .inst-pin[aria-pressed='true'] {
+    color: var(--color-lime);
+    background: var(--color-ground);
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
+
+  /* List: rows on the ground split by full-width seams, as Browse lists results. */
+  .inst-table {
+    margin-top: 1rem;
+  }
+  .inst-row {
+    display: grid;
+    /* The actions keep a fixed width, so the head (which has none) lines up with the rows. */
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) 10.5rem;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.9375rem;
+  }
+  .inst-row:not(.inst-head):hover {
+    background: var(--color-panel);
+  }
+  .inst-head {
+    min-height: 2.25rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--color-ink-dim);
+  }
+  .inst-row-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .inst-row-open {
+    font-weight: 650;
+  }
+  .inst-row-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  .inst-row-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .inst-row-actions > .inst-play {
+    min-height: 2.25rem;
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
   }
 }

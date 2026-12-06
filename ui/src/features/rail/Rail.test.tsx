@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { InstanceIcon } from '../../art/InstanceIcon';
 import { createMockBackend } from '../../ipc/mock';
 import type { InstanceListing } from '../../ipc/schema';
@@ -9,6 +9,17 @@ import { runStore } from '../../state/runStore';
 import { renderApp, sent } from '../../test/backend';
 import { renderWithProviders } from '../../test/render';
 import { Rail } from './Rail';
+import type { RailRoom } from '../instances/railPlan';
+
+// A test page has no heights, so the rail's room is set here: eight cabinets, seven beside the All instances key.
+const room = vi.hoisted(() => ({ current: { all: 8, capped: 7 } as RailRoom | null }));
+vi.mock('./railRoom', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./railRoom')>()),
+  useRailRoom: () => room.current,
+}));
+beforeEach(() => {
+  room.current = { all: 8, capped: 7 };
+});
 
 it('lists instances, then damaged ones, and selects on click', async () => {
   const { user } = renderApp(<Rail />);
@@ -471,7 +482,55 @@ it('finds an instance by name in the wide rail, whatever its case or accents', a
   expect(screen.getByText('No instance has that name.')).toBeInTheDocument();
   await user.clear(box);
   expect(cabinetNames()).toContain('Asalith Fields');
-  expect(cabinetNames()).toContain('Skyblock Co-op');
+  // With this many the rail keeps only the pinned and the recent; All instances has the rest.
+  expect(cabinetNames()).not.toContain('Skyblock Co-op');
+  expect(screen.getByRole('button', { name: /^All instances/ })).toBeInTheDocument();
+});
+
+it('keeps every instance in the rail, and no All instances key, while they all fit', async () => {
+  renderApp(<Rail />, { railExpanded: true });
+  await screen.findByRole('button', { name: 'Asalith Fields' });
+  expect(screen.queryByRole('button', { name: /^All instances/ })).toBeNull();
+});
+
+it('lists every instance when there is room for them all, however many', async () => {
+  room.current = { all: 60, capped: 59 };
+  const { backend } = renderApp(<Rail />, { railExpanded: true, many: true });
+  await screen.findByRole('button', { name: 'Redstone Lab' });
+  expect(cabinetNames()).toHaveLength(backend.state.listing.instances.length + backend.state.listing.damaged.length);
+  expect(screen.queryByRole('button', { name: /^All instances/ })).toBeNull();
+});
+
+it('caps once a short window would overflow, but never to hide nothing', async () => {
+  room.current = { all: 3, capped: 2 };
+  const { backend } = renderApp(<Rail />, { railExpanded: true });
+  await screen.findByRole('button', { name: 'Asalith Fields' });
+  // Pinned by default, the first four are every instance there is: no key.
+  expect(backend.state.listing.instances.length).toBeLessThanOrEqual(4);
+  expect(screen.queryByRole('button', { name: /^All instances/ })).toBeNull();
+});
+
+it('once capped keeps the pinned and the last played, and All instances opens the rest', async () => {
+  const { user, backend, calls } = renderApp(<Rail />, { railExpanded: true, many: true });
+  backend.state.settings.pinnedInstances = ['skyblock-realms', 'tech-factory'];
+  await screen.findByRole('button', { name: 'Survival con los panas' });
+  // Pinned first in the pinned order, then the recent: the instance on screen (Home's first) leads them, then the last played.
+  expect(cabinetNames().slice(0, 5)).toEqual(['Skyblock Realms', 'Tech Factory', 'Asalith Fields', 'Survival con los panas', 'Create & Steam']);
+  expect(cabinetNames()).not.toContain('Redstone Lab');
+  const total = backend.state.listing.instances.length;
+  await user.click(screen.getByRole('button', { name: `All instances (${total})` }));
+  expect(routeSnapshot()).toEqual({ name: 'instances' });
+  expect(sent(calls, 'instance_reorder')).toEqual([]);
+});
+
+it('once capped, moving a pinned cabinet saves the pinned order, not the instances', async () => {
+  const { user, backend, calls } = renderApp(<Rail />, { railExpanded: true });
+  manyInstances(backend);
+  backend.state.settings.pinnedInstances = ['extra-5', 'extra-0'];
+  const first = await screen.findByRole('button', { name: 'Skyblock Co-op' });
+  first.focus();
+  await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+  expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { pinnedInstances: ['extra-0', 'extra-5'] } });
 });
 
 it('opens the first match on Enter and puts the whole list back; Escape just clears', async () => {

@@ -122,7 +122,53 @@
     "collapse": "Hide names",
     "find": "Find an instance",
     "findNone": "No instance has that name.",
-    "moved": "{{name}} moved to position {{position}} of {{count}}"
+    "moved": "{{name}} moved to position {{position}} of {{count}}",
+    "recent": "Recent",
+    "all": "All instances",
+    "allLabel": "All instances ({{count}})"
+  },
+  "instances": {
+    "title": "All instances",
+    "subtitle_one": "{{count}} instance · {{pinned}} kept in the rail",
+    "subtitle_other": "{{count}} instances · {{pinned}} kept in the rail",
+    "search": "Search by name or version",
+    "sort": "Sort",
+    "sorts": {
+      "recent": "Last played",
+      "name": "Name",
+      "time": "Time played"
+    },
+    "view": "View",
+    "views": {
+      "grid": "Grid",
+      "list": "List"
+    },
+    "kind": "Show",
+    "kinds": {
+      "all": "All",
+      "modded": "Modded",
+      "vanilla": "Vanilla",
+      "server": "Servers"
+    },
+    "none": "No instance matches. Try another name, or show all of them.",
+    "pinnedTitle": "Kept in the rail",
+    "pinnedHint": "The rail always shows these, in this order, with your 3 most recent below them. Drag them in the rail to change the order.",
+    "restTitle": "Everything else",
+    "allTitle": "Your instances",
+    "noPinsHint": "The rail shows only your 3 most recent. Pin one with its bookmark key to keep it there.",
+    "columns": {
+      "name": "Name",
+      "game": "Game",
+      "last": "Last played",
+      "played": "Time played",
+      "actions": "Actions"
+    },
+    "lastPlayed": "Played {{when}}",
+    "neverPlayed": "Not played yet",
+    "never": "Not yet",
+    "open": "Open",
+    "pin": "Keep {{name}} in the rail",
+    "unpin": "Stop keeping {{name}} in the rail"
   },
   "places": {
     "label": "Places"

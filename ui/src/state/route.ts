@@ -18,6 +18,8 @@ export type Route =
   // `linkFor` is a vanilla or imported instance becoming a server instance.
   | { name: 'joinServer'; invite: string; relinkFor?: string; linkFor?: string }
   | { name: 'servers' }
+  // Every instance, searchable, with the ones the rail keeps pinned: the rail's All instances key once it holds too many.
+  | { name: 'instances' }
   // A server the player runs, by its team and its name there.
   | { name: 'manage'; tenantId: string; stack: string }
   // The Skins screen: the wardrobe, opened on a skin and wearing it on an account (the active one by default).
