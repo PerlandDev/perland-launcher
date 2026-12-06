@@ -18,7 +18,7 @@ pub enum Lang {
 }
 
 impl Lang {
-    #[cfg(test)]
+    /// Every language the setup speaks.
     pub const ALL: [Lang; 7] = [
         Lang::En,
         Lang::Es,
@@ -28,6 +28,19 @@ impl Lang {
         Lang::Pt,
         Lang::It,
     ];
+
+    /// The language's tag, for file names.
+    pub fn tag(self) -> &'static str {
+        match self {
+            Lang::En => "en",
+            Lang::Es => "es",
+            Lang::Ca => "ca",
+            Lang::Fr => "fr",
+            Lang::De => "de",
+            Lang::Pt => "pt",
+            Lang::It => "it",
+        }
+    }
 }
 
 /// The language for a Windows UI language id (`GetUserDefaultUILanguage`), by its primary language:
@@ -807,7 +820,7 @@ static UNINSTALL_FR: UninstallWords = UninstallWords {
     removes_also: "ainsi que ses raccourcis, les liens perland:// et son entrée dans Paramètres.",
     delete_box: "Supprimer aussi mes jeux, mondes, réglages et connexions",
     uninstall: "DÉSINSTALLER",
-    uninstall_delete: "DÉSINSTALLER ET SUPPRIMER",
+    uninstall_delete: "TOUT SUPPRIMER",
     cancel: "Annuler",
     uninstalling: "DÉSINSTALLATION…",
     removing_app: "Suppression de l’application",
@@ -828,7 +841,7 @@ static UNINSTALL_DE: UninstallWords = UninstallWords {
     removes_also: "samt Verknüpfungen, perland://-Links und dem Eintrag in den Einstellungen.",
     delete_box: "Auch meine Spiele, Welten, Einstellungen und Anmeldungen löschen",
     uninstall: "DEINSTALLIEREN",
-    uninstall_delete: "DEINSTALLIEREN UND LÖSCHEN",
+    uninstall_delete: "ALLES LÖSCHEN",
     cancel: "Abbrechen",
     uninstalling: "DEINSTALLATION…",
     removing_app: "App wird entfernt",

@@ -78,9 +78,16 @@ describe.each(Object.keys(translations))('%s translations', (lang) => {
   });
 
   it('never leave a string identical to a long English one by accident', () => {
+    // A bare web address (a placeholder naming a real site) reads the same in every language, and
+    // so does "Online" in the languages that borrow it.
+    const borrowed = new Set(['server.onlinePlayers']);
     const same = Object.keys(flatEn).filter(
-      // A bare web address (a placeholder naming a real site) reads the same in every language.
-      (k) => flatEn[k] === flat[k] && (flatEn[k]?.length ?? 0) > 24 && !k.startsWith('app.') && !/^https:\/\/\S+$/.test(flatEn[k] ?? ''),
+      (k) =>
+        flatEn[k] === flat[k] &&
+        (flatEn[k]?.length ?? 0) > 24 &&
+        !k.startsWith('app.') &&
+        !borrowed.has(k) &&
+        !/^https:\/\/\S+$/.test(flatEn[k] ?? ''),
     );
     expect(same).toEqual([]);
   });

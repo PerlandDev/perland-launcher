@@ -620,8 +620,6 @@
     "title": "Configuración",
     "language": "Idioma",
     "languageSystem": "El mismo que esta computadora",
-    "english": "English",
-    "spanish": "Español",
     "memory": "Memoria para instancias nuevas",
     "memoryEach": "Cada instancia puede tener su propia cantidad.",
     "memoryFor": "Cámbiala para {{name}}",

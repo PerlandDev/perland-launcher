@@ -33,7 +33,7 @@ function Steps({ current }: { current: number }) {
 }
 
 export function FirstRun() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const appInfo = useAppInfo();
   const settings = useSettings();
   const saveSettings = useSaveSettings({ inline: true });

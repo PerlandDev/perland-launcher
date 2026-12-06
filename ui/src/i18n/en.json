@@ -620,8 +620,6 @@
     "title": "Settings",
     "language": "Language",
     "languageSystem": "Same as this computer",
-    "english": "English",
-    "spanish": "Español",
     "memory": "Memory for new instances",
     "memoryEach": "Each instance can have its own amount.",
     "memoryFor": "Change it for {{name}}",

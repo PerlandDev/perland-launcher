@@ -1389,6 +1389,12 @@ mod tests {
                     assert!(fit.width <= fit.max, "{lang:?} {screen:?} {fit:?}");
                 }
             }
+            // The uninstall button's label grows when the delete box is ticked.
+            let mut ticked = ui(lang);
+            ticked.paths.delete_data = true;
+            for fit in texts(&Screen::Uninstall(UScreen::Confirm), &ticked) {
+                assert!(fit.width <= fit.max, "{lang:?} delete ticked {fit:?}");
+            }
         }
     }
 
