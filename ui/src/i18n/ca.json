@@ -37,6 +37,17 @@
     "personalizeNew": "Nou",
     "noAccount": "Afegeix un compte"
   },
+  "notifications": {
+    "open": "Notificacions",
+    "title": "Notificacions",
+    "empty": "Res de nou",
+    "update": "Perland Launcher {{version}} és a punt",
+    "updateHint": "S'instal·la en tancar",
+    "updateBusy": "Espera que acabin les partides i les instal·lacions",
+    "newsMore_one": "i {{count}} més",
+    "newsMore_other": "i {{count}} més",
+    "medal": "Has guanyat {{medal}} · {{tier}}"
+  },
   "personalize": {
     "title": "Personalització",
     "subtitle": "Tria com es veu el teu launcher. Tot canvia a l'instant.",
@@ -330,8 +341,6 @@
     "discord": "Uneix-te al nostre Discord",
     "discordHint": "Uneix-te al Discord de Perland per demanar ajuda i parlar amb altres jugadors",
     "title": "Activitat",
-    "updateReady": "Actualització a punt · s'instal·la en tancar",
-    "updateReadyBusy": "Actualització a punt · espera que acabin les partides i les instal·lacions",
     "restart": "Reinicia ara",
     "open": "Mostra l'activitat",
     "close": "Amaga l'activitat",
@@ -355,7 +364,10 @@
     "failedTitle": "{{name}} no s'ha pogut engegar",
     "copyForSupport": "Copia per al suport",
     "stopped": "Aturat",
-    "jumpToEnd": "Ves a l'última línia"
+    "jumpToEnd": "Ves a l'última línia",
+    "fullScreen": "Pantalla completa",
+    "leaveFullScreen": "Surt de la pantalla completa",
+    "resize": "Arrossega per fer Activitat més alta o més baixa"
   },
   "newInstance": {
     "title": "Nova instància",

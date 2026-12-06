@@ -328,14 +328,15 @@ export const NEWS_PAGE = 20;
 /** The newest page of a server's news, or null when it has none. Errors render nothing: news is a bonus, never a blocker.
  *  `enabled` is true while the card is on screen or Home is open. Read for 5 minutes. */
 export const useServerNews = (invite: string | null, enabled: boolean) =>
-  useQuery({
-    queryKey: qk.news(invite ?? ''),
-    queryFn: () => commands.serverNews(invite as string, null, NEWS_PAGE),
-    enabled: invite !== null && enabled,
-    staleTime: FIVE_MINUTES,
-    refetchInterval: FIVE_MINUTES,
-    retry: false,
-  });
+  useQuery({ ...serverNewsQuery(invite ?? ''), enabled: invite !== null && enabled });
+/** A server's newest news page, as `useServerNews` and the bell read it: one cache for both. */
+export const serverNewsQuery = (invite: string) => ({
+  queryKey: qk.news(invite),
+  queryFn: () => commands.serverNews(invite, null, NEWS_PAGE),
+  staleTime: FIVE_MINUTES,
+  refetchInterval: FIVE_MINUTES,
+  retry: false,
+});
 /** The news dialog's pages, 20 a page, each continuing from the last page's `nextBefore`. Reads only while `open`. */
 export const useServerNewsPages = (invite: string | null, open: boolean) =>
   useInfiniteQuery({

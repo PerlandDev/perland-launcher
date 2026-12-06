@@ -37,6 +37,19 @@
     "personalizeNew": "Новое",
     "noAccount": "Добавить аккаунт"
   },
+  "notifications": {
+    "open": "Уведомления",
+    "title": "Уведомления",
+    "empty": "Ничего нового",
+    "update": "Perland Launcher {{version}} готов",
+    "updateHint": "Установится при закрытии",
+    "updateBusy": "Дождитесь конца игр и установок",
+    "newsMore_one": "и ещё {{count}}",
+    "newsMore_few": "и ещё {{count}}",
+    "newsMore_many": "и ещё {{count}}",
+    "newsMore_other": "и ещё {{count}}",
+    "medal": "Получена медаль {{medal}} · {{tier}}"
+  },
   "personalize": {
     "title": "Оформление",
     "subtitle": "Выберите, как выглядит лаунчер. Всё меняется сразу.",
@@ -356,8 +369,6 @@
     "discord": "Наш Discord",
     "discordHint": "Заходите в Discord Perland: там помогут и можно пообщаться с другими игроками",
     "title": "Активность",
-    "updateReady": "Обновление готово · установится при закрытии",
-    "updateReadyBusy": "Обновление готово · дождитесь конца игр и установок",
     "restart": "Перезапустить",
     "open": "Показать активность",
     "close": "Скрыть активность",
@@ -381,7 +392,10 @@
     "failedTitle": "{{name}} не запускается",
     "copyForSupport": "Скопировать для поддержки",
     "stopped": "Остановлено",
-    "jumpToEnd": "К последней строке"
+    "jumpToEnd": "К последней строке",
+    "fullScreen": "Во весь экран",
+    "leaveFullScreen": "Выйти из полноэкранного режима",
+    "resize": "Перетащите, чтобы сделать «Активность» выше или ниже"
   },
   "newInstance": {
     "title": "Новая сборка",

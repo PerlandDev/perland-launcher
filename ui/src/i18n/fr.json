@@ -37,6 +37,17 @@
     "personalizeNew": "Nouveau",
     "noAccount": "Ajouter un compte"
   },
+  "notifications": {
+    "open": "Notifications",
+    "title": "Notifications",
+    "empty": "Rien de nouveau",
+    "update": "Perland Launcher {{version}} est prêt",
+    "updateHint": "S'installe quand tu fermes",
+    "updateBusy": "Attends la fin des parties et des installations",
+    "newsMore_one": "et {{count}} de plus",
+    "newsMore_other": "et {{count}} de plus",
+    "medal": "Tu as gagné {{medal}} · {{tier}}"
+  },
   "personalize": {
     "title": "Personnaliser",
     "subtitle": "Choisis l'apparence de ton launcher. Tout change d'un coup.",
@@ -330,8 +341,6 @@
     "discord": "Rejoins notre Discord",
     "discordHint": "Rejoins le Discord de Perland pour demander de l'aide et discuter avec d'autres joueurs",
     "title": "Activité",
-    "updateReady": "Mise à jour prête · s'installe quand tu fermes",
-    "updateReadyBusy": "Mise à jour prête · attends la fin des parties et des installations",
     "restart": "Redémarrer maintenant",
     "open": "Afficher l'activité",
     "close": "Masquer l'activité",
@@ -355,7 +364,10 @@
     "failedTitle": "{{name}} n'a pas pu démarrer",
     "copyForSupport": "Copier pour le support",
     "stopped": "Arrêté",
-    "jumpToEnd": "Aller à la dernière ligne"
+    "jumpToEnd": "Aller à la dernière ligne",
+    "fullScreen": "Plein écran",
+    "leaveFullScreen": "Quitter le plein écran",
+    "resize": "Fais glisser pour agrandir ou réduire Activité"
   },
   "newInstance": {
     "title": "Nouvelle instance",
