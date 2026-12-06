@@ -42,8 +42,8 @@ use launcher_core::{
     events::TaskId,
     instances::{
         ArtMode, BannerEdges, DamagedInstance, Focus, GameSpec, GameWindow, IconMode, Instance,
-        InstanceListing, JavaSettings, LoaderSpec, ServerAddress, ServerLink, ServerStatus,
-        ServerTrust, SourceRef, UpdateHold, UpdatePolicy,
+        InstanceListing, JavaSettings, LoaderSpec, ServerAddress, ServerLink, ServerManage,
+        ServerStatus, ServerTrust, SourceRef, UpdateHold, UpdatePolicy,
     },
     invite::invite_link_cases,
     java::JavaFit,
@@ -660,6 +660,10 @@ fn server_instance() -> Instance {
             last_seen: Some(1_791_720_000),
             gone: false,
             join: None,
+            manage: Some(ServerManage {
+                tenant_id: "4f9f3b8e-6a0e-4c5d-9a4f-1d2b3c4e5f60".into(),
+                stack: "survival".into(),
+            }),
         }),
         art_seed: None,
         art: ArtMode::Auto,

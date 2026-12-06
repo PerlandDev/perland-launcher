@@ -46,6 +46,8 @@ export const serverLink = z.strictObject({
   gone: z.boolean(),
   /** The server's join name (`survival.perland.world`), shown in place of `address`. */
   join: z.string().nullable(),
+  /** The team and server behind the invite, once the launcher learned the player runs it. */
+  manage: z.strictObject({ tenantId: z.string(), stack: z.string() }).nullable(),
 });
 export const serverPlayers = z.strictObject({ online: z.number().int(), max: z.number().int().nullable() });
 export const serverGame = z.strictObject({

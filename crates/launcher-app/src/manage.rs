@@ -18,9 +18,9 @@ use launcher_core::{
     invite::Url,
     perland::{
         self, Apply, AuthClient, BanList, ConsoleReply, CreateServer, CreatedServer, Diagnosis,
-        EngineVersion, Handoff, JwtSource, Lifecycle, ListKind, Membership, NameList, NameResult,
-        Online, Session, SessionJwt, SettingsDoc, SettingsSaved, StackClient, StackDetail,
-        StackIdle, StackItem, TeamUsage,
+        EngineVersion, Handoff, InviteState, JwtSource, Lifecycle, ListKind, Membership, NameList,
+        NameResult, Online, PackDraft, PackMods, PackOp, Saved, Session, SessionJwt, SettingsDoc,
+        SettingsSaved, StackClient, StackDetail, StackIdle, StackItem, TeamUsage,
     },
     ErrorCode, LauncherError, Result,
 };
@@ -171,6 +171,81 @@ pub trait StackApi: Send + Sync + 'static {
         connected: oneshot::Sender<()>,
         stop: watch::Receiver<bool>,
     ) -> BoxFuture<Result<()>>;
+    /// A server's modpack edited from the launcher: its Mod Studio draft, the change routes,
+    /// the modpack deploy and the invite (server-managed modpacks spec §6).
+    fn studio(
+        &self,
+        engine: Url,
+        jwt: SessionJwt,
+        stack: String,
+        call: StudioCall,
+    ) -> BoxFuture<Result<StudioAnswer>>;
+}
+
+/// One call of [`StackApi::studio`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum StudioCall {
+    Mods,
+    Draft,
+    Stage {
+        base: String,
+        ops: Vec<PackOp>,
+    },
+    Revert {
+        change: String,
+        paths: Vec<String>,
+        expected_head: String,
+    },
+    Publish {
+        change: String,
+        expected_head: String,
+    },
+    Restack {
+        change: String,
+    },
+    Deploy {
+        commit: String,
+        apply: Apply,
+    },
+    Invite,
+    EnableInvite,
+}
+
+impl StudioCall {
+    /// The call's name, for tests and logs.
+    pub fn name(&self) -> &'static str {
+        match self {
+            StudioCall::Mods => "mods",
+            StudioCall::Draft => "draft",
+            StudioCall::Stage { .. } => "stage",
+            StudioCall::Revert { .. } => "revert",
+            StudioCall::Publish { .. } => "publish",
+            StudioCall::Restack { .. } => "restack",
+            StudioCall::Deploy { .. } => "deploy",
+            StudioCall::Invite => "invite",
+            StudioCall::EnableInvite => "enable_invite",
+        }
+    }
+}
+
+/// What a [`StudioCall`] answered.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum StudioAnswer {
+    Mods(PackMods),
+    Draft(PackDraft),
+    Saved(Saved),
+    /// A draft's new head (revert, restack).
+    Head(String),
+    /// The commit a publish merged.
+    Commit(String),
+    /// `applied` or `pending`.
+    Deployed(String),
+    Invite(InviteState),
+}
+
+/// The wrong answer kind: a bug, never an Engine's answer.
+pub(crate) fn studio_mismatch() -> LauncherError {
+    LauncherError::game(ErrorCode::Internal, "Something went wrong. Try again.")
 }
 
 /// `StackApi` over `launcher_core::perland::{AuthClient, StackClient}`.
@@ -402,6 +477,52 @@ impl StackApi for CoreStack {
                 perland::log_stream::RECONNECT_AFTER,
             )
             .await
+        })
+    }
+
+    fn studio(
+        &self,
+        engine: Url,
+        jwt: SessionJwt,
+        stack: String,
+        call: StudioCall,
+    ) -> BoxFuture<Result<StudioAnswer>> {
+        let client = self.stacks(engine);
+        Box::pin(async move {
+            let c = client?;
+            let (jwt, stack) = (&jwt, stack.as_str());
+            Ok(match call {
+                StudioCall::Mods => StudioAnswer::Mods(c.pack_mods(jwt, stack).await?),
+                StudioCall::Draft => StudioAnswer::Draft(c.pack_draft(jwt, stack).await?),
+                StudioCall::Stage { base, ops } => {
+                    StudioAnswer::Saved(c.pack_stage(jwt, stack, &base, &ops).await?)
+                }
+                StudioCall::Revert {
+                    change,
+                    paths,
+                    expected_head,
+                } => StudioAnswer::Head(
+                    c.change_revert(jwt, stack, &change, &paths, &expected_head)
+                        .await?,
+                ),
+                StudioCall::Publish {
+                    change,
+                    expected_head,
+                } => StudioAnswer::Commit(
+                    c.change_publish(jwt, stack, &change, &expected_head)
+                        .await?,
+                ),
+                StudioCall::Restack { change } => {
+                    StudioAnswer::Head(c.change_restack(jwt, stack, &change).await?)
+                }
+                StudioCall::Deploy { commit, apply } => {
+                    StudioAnswer::Deployed(c.deploy_modpack(jwt, stack, &commit, apply).await?)
+                }
+                StudioCall::Invite => StudioAnswer::Invite(c.invite(jwt, stack).await?),
+                StudioCall::EnableInvite => {
+                    StudioAnswer::Invite(c.enable_invite(jwt, stack).await?)
+                }
+            })
         })
     }
 }

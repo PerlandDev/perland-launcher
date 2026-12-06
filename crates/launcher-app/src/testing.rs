@@ -69,7 +69,7 @@ use crate::{
     browser::Browser,
     dto::{NewInstance, PackUpdate},
     events::{AppEvent, ExitInfo, Host, RunStateKind},
-    manage::StackApi,
+    manage::{StackApi, StudioAnswer, StudioCall},
     msa::MsaApi,
     perland::PlayerApi,
     runner::{BoxFuture, CatalogApi, Kill, Runner, RunningGame},
@@ -1780,6 +1780,10 @@ pub(crate) struct FakeStack {
     minted: Mutex<HashMap<String, String>>,
     count: AtomicUsize,
     pub calls: Mutex<Vec<StackCall>>,
+    /// What `studio` answers, in order; an empty queue answers `ServerNotFound`.
+    pub studio: Mutex<VecDeque<Result<StudioAnswer>>>,
+    /// Every `studio` call, with its stack.
+    pub studio_calls: Mutex<Vec<(String, StudioCall)>>,
 }
 
 impl FakeStack {
@@ -1811,7 +1815,24 @@ impl FakeStack {
             minted: Mutex::new(HashMap::new()),
             count: AtomicUsize::new(0),
             calls: Mutex::new(Vec::new()),
+            studio: Mutex::new(VecDeque::new()),
+            studio_calls: Mutex::new(Vec::new()),
         })
+    }
+
+    /// `studio` answers these, in order.
+    pub fn serve_studio(&self, answers: impl IntoIterator<Item = Result<StudioAnswer>>) {
+        self.studio.lock().unwrap().extend(answers);
+    }
+
+    /// The `studio` calls so far, by name.
+    pub fn studio_names(&self) -> Vec<&'static str> {
+        self.studio_calls
+            .lock()
+            .unwrap()
+            .iter()
+            .map(|(_, c)| c.name())
+            .collect()
     }
 
     /// `get_all` with a JWT for `tenant` answers `answer`.
@@ -2200,6 +2221,26 @@ impl StackApi for FakeStack {
                 e = ended => Err(e),
             }
         })
+    }
+
+    fn studio(
+        &self,
+        engine: Url,
+        jwt: SessionJwt,
+        stack: String,
+        call: StudioCall,
+    ) -> BoxFuture<Result<StudioAnswer>> {
+        let answer = match self.note("studio", engine, Some(&jwt), &[&stack, call.name()]) {
+            Some(e) => Err(e),
+            None => self.studio.lock().unwrap().pop_front().unwrap_or_else(|| {
+                Err(LauncherError::network(
+                    ErrorCode::ServerNotFound,
+                    "That server wasn't found.",
+                ))
+            }),
+        };
+        self.studio_calls.lock().unwrap().push((stack, call));
+        Box::pin(async move { answer })
     }
 }
 

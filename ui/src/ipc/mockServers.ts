@@ -398,6 +398,7 @@ function instanceFromCard(card: PublicServerCard, id: string, canonical: string)
       lastSeen: null,
       gone: false,
       join: joinOf(card),
+      manage: null,
     },
   };
 }
