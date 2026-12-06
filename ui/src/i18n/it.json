@@ -383,6 +383,7 @@
     "loaderForge": "Forge",
     "loaderNeoForge": "NeoForge",
     "loaderVersion": "Versione del loader",
+    "loadingVersions": "Caricamento delle versioni…",
     "stable": "{{version}} (stabile)",
     "beta": "{{version}} (beta)",
     "noLoaderForVersion": "{{loader}} non è ancora disponibile per questa versione di Minecraft. Scegli un’altra versione di Minecraft oppure Nessuno.",

@@ -411,6 +411,7 @@
     "loaderForge": "Forge",
     "loaderNeoForge": "NeoForge",
     "loaderVersion": "Версия загрузчика",
+    "loadingVersions": "Загружаем версии…",
     "stable": "{{version}} (стабильная)",
     "beta": "{{version}} (бета)",
     "noLoaderForVersion": "{{loader}} пока нет для этой версии Minecraft. Выберите другую версию или «Нет».",

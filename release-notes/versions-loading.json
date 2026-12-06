@@ -1,0 +1,5 @@
+{
+  "kind": "fixed",
+  "en": "On a slow connection, the Minecraft and loader version lists in New instance now say they're loading instead of staying blank.",
+  "es": "Con la conexión lenta, las listas de versiones de Nueva instancia ahora dicen que están cargando en vez de quedar vacías."
+}

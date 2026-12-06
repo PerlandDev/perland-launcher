@@ -23,16 +23,19 @@ export interface MinecraftChoice {
   setMinecraft: (next: string) => void;
   snapshots: boolean;
   setSnapshots: (on: boolean) => void;
-  versions: { isError: boolean; error: unknown; refetch: () => unknown };
+  versions: { isLoading: boolean; isError: boolean; error: unknown; refetch: () => unknown };
 }
 
 export function MinecraftVersionField({ choice, error }: { choice: MinecraftChoice; error?: string | null }) {
   const { t } = useTranslation();
   const options = choice.list.map((v) => ({ value: v.id, label: v.id }));
   if (choice.mc && !options.some((o) => o.value === choice.mc)) options.unshift({ value: choice.mc, label: choice.mc });
+  // On a slow network the list takes a while: the empty, disabled select says why rather than staying blank.
+  const empty = options.length === 0;
+  if (empty && choice.versions.isLoading) options.push({ value: '', label: t('newInstance.loadingVersions') });
   return (
     <div className="grid gap-3">
-      <Select label={t('newInstance.version')} value={choice.mc ?? ''} onChange={choice.setMinecraft} options={options} disabled={options.length === 0} error={error} />
+      <Select label={t('newInstance.version')} value={choice.mc ?? ''} onChange={choice.setMinecraft} options={options} disabled={empty} error={error} />
       <div className="flex items-center gap-3">
         <Toggle checked={choice.snapshots} onChange={choice.setSnapshots} label={t('newInstance.showSnapshots')} />
         <span className="text-sm text-ink-dim" aria-hidden>
@@ -89,6 +92,9 @@ export function VersionFields({
                     value: v.version,
                     label: t(v.stable ? 'newInstance.stable' : 'newInstance.beta', { version: v.version }),
                   })),
+                  ...(choice.loaders.isLoading && choice.loaderList.length === 0 && !choice.chosenLoader
+                    ? [{ value: '', label: t('newInstance.loadingVersions') }]
+                    : []),
                 ]}
               />
             ))}
