@@ -10,6 +10,7 @@ pub mod pkce;
 pub mod session;
 pub mod session_jwt;
 pub mod stacks;
+pub mod studio;
 pub mod team_create;
 mod wire;
 
@@ -39,6 +40,10 @@ pub use stacks::{
     Apply, Ban, BanList, ConsoleReply, Diagnosis, Issue, IssueSubject, Lifecycle, ListKind,
     NameList, NameResult, Online, SettingsDoc, SettingsSaved, StackClient, StackContainer,
     StackDetail, StackIdle, StackItem,
+};
+pub use studio::{
+    DraftItem, DraftRef, DraftWarning, InviteState, OtherDraft, PackDraft, PackMod, PackMods,
+    PackOp, Saved,
 };
 pub use team_create::{
     CreateServer, CreatedServer, EngineVersion, ServerCustomization, TeamUsage, UsageAvailable,
