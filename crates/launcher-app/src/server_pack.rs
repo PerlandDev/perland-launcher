@@ -20,7 +20,7 @@ use crate::{
     app::AppCore,
     dto::{ServerPackApplied, ServerPackChange, ServerPackMod, ServerPackOther, ServerPackView},
     events::Host,
-    manage::{studio_mismatch, StudioAnswer, StudioCall},
+    manage::{signed_out, studio_mismatch, StudioAnswer, StudioCall},
     runner::Runner,
     servers::server_source,
 };
@@ -52,6 +52,13 @@ fn not_yours() -> LauncherError {
     LauncherError::auth(
         ErrorCode::ManageForbidden,
         "You can't change this server's modpack.",
+    )
+}
+
+fn changed_since_seen() -> LauncherError {
+    LauncherError::network(
+        ErrorCode::PackDraftChanged,
+        "Your changes for the server changed since you looked at them. Check them, then apply again.",
     )
 }
 
@@ -174,6 +181,7 @@ pub(crate) fn view_of(
         behind: head.is_some_and(|d| d.base_moved),
         stale: head.is_some_and(|d| d.stale),
         undeployed,
+        head: head.map(|d| d.head.clone()).filter(|h| !h.is_empty()),
     }
 }
 
@@ -189,6 +197,7 @@ fn not_editable(manage: &ServerManage) -> ServerPackView {
         behind: false,
         stale: false,
         undeployed: false,
+        head: None,
     }
 }
 
@@ -225,8 +234,12 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         }
     }
 
+    /// The write lock of instance `id`. Locks nobody holds or waits on any more are let go.
     fn pack_lock(&self, id: &str) -> Arc<tokio::sync::Mutex<()>> {
         let mut state = self.pack_state.lock().unwrap_or_else(|e| e.into_inner());
+        state
+            .writes
+            .retain(|key, lock| key == id || Arc::strong_count(lock) > 1);
         state.writes.entry(id.to_string()).or_default().clone()
     }
 
@@ -380,7 +393,11 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         result
     }
 
+    /// The team behind `id`, for a write: signed out asks to sign in, not "not yours".
     async fn owned(&self, id: &str) -> Result<ServerManage> {
+        if self.perland_session().await.is_none() {
+            return Err(signed_out());
+        }
         self.pack_owner(id).await?.ok_or_else(not_yours)
     }
 
@@ -497,7 +514,14 @@ impl<R: Runner, H: Host> AppCore<R, H> {
 
     /// Apply the draft: publish it, then deploy the commit now (`now`: a running server is
     /// warned and restarted) or at the server's next start.
-    pub async fn server_pack_apply(&self, id: &str, when: &str) -> Result<ServerPackApplied> {
+    /// `seen` is the draft's head the player looked at: a draft that changed since is refused,
+    /// so what they didn't see is never published.
+    pub async fn server_pack_apply(
+        &self,
+        id: &str,
+        when: &str,
+        seen: Option<String>,
+    ) -> Result<ServerPackApplied> {
         let apply = if when == "now" {
             Apply::Now
         } else {
@@ -506,7 +530,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         let manage = self.owned(id).await?;
         let lock = self.pack_lock(id);
         let _held = lock.lock().await;
-        let applied = self.apply_held(id, &manage, apply).await;
+        let applied = self.apply_held(id, &manage, apply, seen).await;
         self.forgetting(id, applied).await
     }
 
@@ -516,6 +540,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         id: &str,
         manage: &ServerManage,
         apply: Apply,
+        seen: Option<String>,
     ) -> Result<ServerPackApplied> {
         let draft = self.read_draft(manage).await?;
         let waiting = self
@@ -527,6 +552,9 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             .cloned();
         let commit = match (draft.draft, waiting) {
             (Some(head), _) if !draft.items.is_empty() => {
+                if seen.as_deref() != Some(head.head.as_str()) {
+                    return Err(changed_since_seen());
+                }
                 let call = StudioCall::Publish {
                     change: head.id,
                     expected_head: head.head,
@@ -968,7 +996,10 @@ mod tests {
             Ok(StudioAnswer::Commit("m1".into())),
             Ok(StudioAnswer::Deployed("pending".into())),
         ]);
-        let applied = core.server_pack_apply(&id, "next_restart").await.unwrap();
+        let applied = core
+            .server_pack_apply(&id, "next_restart", Some("h1".into()))
+            .await
+            .unwrap();
         assert_eq!(applied.result, "pending");
         let calls = runner.stack.studio_calls.lock().unwrap().clone();
         assert_eq!(
@@ -992,7 +1023,10 @@ mod tests {
             Ok(StudioAnswer::Deployed("applied".into())),
         ]);
         assert_eq!(
-            core.server_pack_apply(&id, "now").await.unwrap().result,
+            core.server_pack_apply(&id, "now", Some("h1".into()))
+                .await
+                .unwrap()
+                .result,
             "applied"
         );
         assert!(matches!(
@@ -1010,7 +1044,10 @@ mod tests {
         sign_in(&core);
         let id = server_instance(&core, 'A', Some(team())).await;
         runner.stack.serve_studio([no_draft()]);
-        let error = core.server_pack_apply(&id, "now").await.unwrap_err();
+        let error = core
+            .server_pack_apply(&id, "now", Some("h1".into()))
+            .await
+            .unwrap_err();
         assert_eq!(error.code, ErrorCode::PackDraftEmpty);
         assert_eq!(runner.stack.studio_names(), ["draft"]);
     }
@@ -1100,7 +1137,10 @@ mod tests {
                 "no backup",
             )),
         ]);
-        let error = core.server_pack_apply(&id, "now").await.unwrap_err();
+        let error = core
+            .server_pack_apply(&id, "now", Some("h1".into()))
+            .await
+            .unwrap_err();
         assert_eq!(error.code, ErrorCode::PackNotDeployed);
 
         runner.stack.serve_studio([mods(C2, vec![]), no_draft()]);
@@ -1114,7 +1154,10 @@ mod tests {
         runner
             .stack
             .serve_studio([no_draft(), Ok(StudioAnswer::Deployed("applied".into()))]);
-        let applied = core.server_pack_apply(&id, "now").await.unwrap();
+        let applied = core
+            .server_pack_apply(&id, "now", Some("h1".into()))
+            .await
+            .unwrap();
         assert_eq!(applied.result, "applied");
         let calls = runner.stack.studio_calls.lock().unwrap().clone();
         assert_eq!(
@@ -1158,6 +1201,65 @@ mod tests {
         assert_eq!(
             link.manage, None,
             "a viewer is not offered the controls again"
+        );
+    }
+
+    #[tokio::test]
+    async fn the_view_names_the_draft_it_shows() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        runner.stack.serve_studio([mods(C1, vec![]), draft(vec![])]);
+        let view = core.server_pack(&id).await.unwrap().unwrap();
+        assert_eq!(view.head.as_deref(), Some("h1"));
+    }
+
+    #[tokio::test]
+    async fn apply_refuses_a_draft_that_changed_since_it_was_shown() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        // The panel added to the draft after the Mods tab read it at h0.
+        runner
+            .stack
+            .serve_studio([draft(vec![add_item("mods/a.pw.toml", "A", true)])]);
+        let error = core
+            .server_pack_apply(&id, "now", Some("h0".into()))
+            .await
+            .unwrap_err();
+        assert_eq!(error.code, ErrorCode::PackDraftChanged);
+        assert_eq!(runner.stack.studio_names(), ["draft"], "nothing published");
+    }
+
+    #[tokio::test]
+    async fn writes_ask_to_sign_in_when_signed_out() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        let id = server_instance(&core, 'A', Some(team())).await;
+        for error in [
+            core.server_pack_add(&id, "P", None).await.unwrap_err(),
+            core.server_pack_apply(&id, "now", None).await.unwrap_err(),
+        ] {
+            assert_eq!(error.code, ErrorCode::PerlandSignedOut);
+        }
+        assert!(runner.stack.studio_calls.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn write_locks_are_let_go_once_done() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        let a = server_instance(&core, 'A', Some(team())).await;
+        let b = server_instance(&core, 'B', Some(team())).await;
+        for id in [&a, &b] {
+            runner
+                .stack
+                .serve_studio([mods(C1, vec![]), saved(), mods(C1, vec![]), draft(vec![])]);
+            core.server_pack_add(id, "P", None).await.unwrap();
+        }
+        let held = core.pack_state.lock().unwrap().writes.len();
+        assert!(
+            held <= 1,
+            "one lock per instance writing now, not per instance ever: {held}"
         );
     }
 

@@ -1685,6 +1685,9 @@ pub struct ServerPackView {
     /// Changes already merged into the server's modpack that the server hasn't taken yet (the
     /// deploy after the last Apply failed): Apply sends them again.
     pub undeployed: bool,
+    /// The draft's head as read for this view: Apply sends it back, so a draft that changed
+    /// since (the panel, another tab) is never published unseen.
+    pub head: Option<String>,
 }
 
 /// One line of the player's draft.

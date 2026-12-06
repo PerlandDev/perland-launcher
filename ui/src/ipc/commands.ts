@@ -325,7 +325,9 @@ export const commands = {
   /** Brings the draft up to date with the server's newer changes. */
   serverPackCatchUp: (id: string) => invoke<ServerPackView>('server_pack_catch_up', { id }),
   /** Applies the draft: the server runs it now (restarting it) or at its next start. Takes up to 150 s. */
-  serverPackApply: (id: string, when: 'now' | 'next_restart') => invoke<ServerPackApplied>('server_pack_apply', { id, when }),
+  /** `head` is the draft's head the player saw: the app refuses a draft that changed since. */
+  serverPackApply: (id: string, when: 'now' | 'next_restart', head: string | null) =>
+    invoke<ServerPackApplied>('server_pack_apply', { id, when, head }),
   /** Every server the player owns or helps run, free server first. Empty while signed out. */
   managedServers: () => invoke<ManagedServer[]>('managed_servers'),
   manageDetail: (tenantId: string, stack: string) => invoke<ManageDetail>('manage_detail', { tenantId, stack }),

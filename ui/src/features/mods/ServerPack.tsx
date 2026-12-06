@@ -77,6 +77,8 @@ export function ServerPackSections({
   const flow = useInstallFlow({ onError: fail });
   const state = packState(view);
   const busy = remove.isPending || undo.isPending || catchUp.isPending;
+  // The Engine takes no write on a draft that follows a branch the server left: it is finished in Perland.
+  const writable = state !== 'stale';
   const others = view.others[0];
 
   const act = (run: (done: () => void) => void) =>
@@ -131,6 +133,11 @@ export function ServerPackSections({
           )}
           {others && <p className="text-sm text-ink-dim">{t('serverPack.plate.others', { name: others.author, count: others.itemCount })}</p>}
         </div>
+        {state === 'stale' && (
+          <Button className="shrink-0 self-center" onClick={() => void commands.manageOpenPanel(view.tenantId, view.stack).catch(() => {})}>
+            {t('serverPack.openPanel')}
+          </Button>
+        )}
         {(state === 'waiting' || state === 'undeployed') && (
           <Button className="shrink-0 self-center" onClick={() => setApplying(true)}>
             {t('serverPack.apply')}
@@ -163,7 +170,7 @@ export function ServerPackSections({
                     {change.versionNumber && ` · ${t('serverPack.version', { version: change.versionNumber })}`}
                   </p>
                 </div>
-                {removable(change) && change.projectId && (
+                {writable && removable(change) && change.projectId && (
                   <Button
                     variant="ghost"
                     aria-label={t('serverPack.keepLocalLabel', { name: change.name })}
@@ -173,7 +180,7 @@ export function ServerPackSections({
                     {t('serverPack.keepLocal')}
                   </Button>
                 )}
-                {undoable(change) && (
+                {writable && undoable(change) && (
                   <Button
                     variant="ghost"
                     icon={<Undo />}
@@ -211,7 +218,7 @@ export function ServerPackSections({
                       .join(' · ')}
                   </p>
                 </div>
-                {mod.removable ? (
+                {writable && mod.removable ? (
                   <Button
                     variant="ghost"
                     size="icon"

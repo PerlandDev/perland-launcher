@@ -745,6 +745,7 @@ export const serverPackView = z.strictObject({
   behind: z.boolean(),
   stale: z.boolean(),
   undeployed: z.boolean(),
+  head: z.string().nullable(),
 });
 
 /** `server_pack_apply`: `applied` (the server runs it now) or `pending` (at its next start). */

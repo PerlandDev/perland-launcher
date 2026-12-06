@@ -39,7 +39,7 @@ export function ApplyDialog({
     onClose();
   };
   const confirm = () =>
-    apply.mutate(when, {
+    apply.mutate({ when, head: view.head }, {
       onSuccess: (done) => {
         pushNotice({ title: t(done.result === 'applied' ? 'serverPack.done.now' : 'serverPack.done.later', { server }), body: t('serverPack.done.body') });
         onClose();

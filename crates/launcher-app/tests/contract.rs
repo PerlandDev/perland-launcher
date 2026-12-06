@@ -2460,6 +2460,7 @@ fn check_server_pack() {
         behind: false,
         stale: false,
         undeployed: false,
+        head: Some("9f1c2e7a".into()),
     };
     let not_editable = ServerPackView {
         editable: false,

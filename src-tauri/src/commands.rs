@@ -918,10 +918,11 @@ pub async fn server_pack_apply(
     core: CoreState<'_>,
     id: String,
     when: String,
+    head: Option<String>,
 ) -> Res<ServerPackApplied> {
     logged(
         "server_pack_apply",
-        core.server_pack_apply(&id, &when).await,
+        core.server_pack_apply(&id, &when, head).await,
     )
 }
 

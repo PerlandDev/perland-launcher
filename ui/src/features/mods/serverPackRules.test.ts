@@ -36,6 +36,7 @@ const view = (over: Partial<ServerPackView> = {}): ServerPackView => ({
   behind: false,
   stale: false,
   undeployed: false,
+  head: null,
   ...over,
 });
 

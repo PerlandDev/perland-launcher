@@ -69,7 +69,8 @@
     ],
     "behind": false,
     "stale": false,
-    "undeployed": false
+    "undeployed": false,
+    "head": "9f1c2e7a"
   },
   {
     "editable": false,
@@ -81,6 +82,7 @@
     "warnings": [],
     "behind": false,
     "stale": false,
-    "undeployed": false
+    "undeployed": false,
+    "head": "9f1c2e7a"
   }
 ]

@@ -204,7 +204,8 @@ export function useServerPackMutations(id: string, opts: Opts = {}) {
     undo: useMutation({ mutationFn: (paths: string[]) => commands.serverPackUndo(id, paths), onSuccess, onError: failed }),
     catchUp: useMutation({ mutationFn: () => commands.serverPackCatchUp(id), onSuccess, onError: failed }),
     apply: useMutation({
-      mutationFn: (when: 'now' | 'next_restart') => commands.serverPackApply(id, when),
+      mutationFn: ({ when, head }: { when: 'now' | 'next_restart'; head: string | null }) =>
+        commands.serverPackApply(id, when, head),
       // The server's pack changed: the view, and the instance's update offer, are read again.
       onSettled: () => {
         void qc.invalidateQueries({ queryKey: qk.serverPack(id) });

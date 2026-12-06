@@ -49,12 +49,12 @@ it('undoes, removes and applies at the next restart', async () => {
   expect(within(dialog).getByRole('radio', { name: /At its next start/ })).toBeChecked();
   await user.click(within(dialog).getByRole('button', { name: 'Apply' }));
   expect(await screen.findByText(/Mods you add here go to survival when you apply them/, {}, { timeout: 3000 })).toBeInTheDocument();
-  expect(sent(calls, 'server_pack_apply')).toEqual([{ id: MOCK_SERVER_ID, when: 'next_restart' }]);
+  expect(sent(calls, 'server_pack_apply')).toEqual([{ id: MOCK_SERVER_ID, when: 'next_restart', head: 'h-5' }]);
   expect(toastsSnapshot().map((toast) => toast.notice?.title)).toEqual(['Saved. survival uses them at its next start.']);
 });
 
 it('offers Now only while the server runs', () => {
-  const view = { editable: true, tenantId: 't', stack: 's', waiting: [], onServer: [], others: [], warnings: [], behind: false, stale: false, undeployed: false };
+  const view = { editable: true, tenantId: 't', stack: 's', waiting: [], onServer: [], others: [], warnings: [], behind: false, stale: false, undeployed: false, head: null };
   const { unmount } = renderWithProviders(<ApplyDialog id="x" view={view} server="s" status="sleeping" onClose={() => {}} />);
   expect(screen.queryByRole('radio', { name: /^Now/ })).not.toBeInTheDocument();
   unmount();
@@ -187,4 +187,26 @@ it("doesn't read the server's modpack again for each page of Browse results", as
   await user.click(screen.getByRole('button', { name: 'Load more' }));
   await waitFor(() => expect(screen.getAllByRole('button', { name: 'Add…' }).length).toBeGreaterThan(first));
   expect(sent(calls, 'server_pack')).toHaveLength(reads);
+});
+
+it("refuses to apply changes the player hasn't seen", async () => {
+  const { user, backend, calls } = renderApp(<Mods id={MOCK_SERVER_ID} />, owned);
+  await user.click(await screen.findByRole('button', { name: 'Apply to server…' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Apply 3 changes to survival?' });
+  // Meanwhile the panel adds a mod to the same draft.
+  await backend.handle('server_pack_add', { id: MOCK_SERVER_ID, projectId: 'fFEIiSDQ', versionId: null });
+  await user.click(within(dialog).getByRole('button', { name: 'Apply' }));
+  expect(await within(dialog).findByText(/the changes waiting for it changed meanwhile/)).toBeInTheDocument();
+  expect(sent(calls, 'server_pack_apply')).toEqual([{ id: MOCK_SERVER_ID, when: 'next_restart', head: 'h-3' }]);
+  expect(await screen.findByText('4 changes are waiting for survival.')).toBeInTheDocument();
+});
+
+it('sends a draft the server moved away from to Perland', async () => {
+  const { user, calls } = renderApp(<Mods id={MOCK_SERVER_ID} />, { ...owned, serverPack: 'stale' });
+  expect(await screen.findByText(/survival now uses a different version of its modpack/)).toBeInTheDocument();
+  // Every write is refused on such a draft: no Undo, no Apply.
+  expect(screen.queryByRole('button', { name: 'Undo Create' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Apply to server…' })).toBeNull();
+  await user.click(screen.getByRole('button', { name: 'Open in Perland' }));
+  expect(sent(calls, 'manage_open_panel')).toEqual([{ tenantId: 't-builders', stack: 'survival' }]);
 });

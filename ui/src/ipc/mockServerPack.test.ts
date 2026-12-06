@@ -51,7 +51,7 @@ describe('mock server pack', () => {
     const jade = v.onServer.find((m) => m.name === 'Jade')!;
     v = (await b.handle('server_pack_remove', { id: MOCK_SERVER_ID, file: jade.file })) as ServerPackView;
     expect(v.waiting.map((w) => w.op)).toEqual(['add', 'remove']);
-    const pending = b.handle('server_pack_apply', { id: MOCK_SERVER_ID, when: 'next_restart' }) as Promise<ServerPackApplied>;
+    const pending = b.handle('server_pack_apply', { id: MOCK_SERVER_ID, when: 'next_restart', head: v.head }) as Promise<ServerPackApplied>;
     await vi.advanceTimersByTimeAsync(MOCK_PACK_APPLY_MS);
     expect(await pending).toEqual({ result: 'pending' });
     v = await view(b);
