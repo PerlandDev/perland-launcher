@@ -29,7 +29,7 @@ it('turns warnings into toasts and opens the drawer on a crash', () => {
     update: null,
   });
   const { result } = renderHook(() => useActivity());
-  expect(result.current).toEqual({ open: true, focus: 'pack' });
+  expect(result.current).toMatchObject({ open: true, full: false, focus: 'pack' });
   expect(runStore.run('pack').lastExit?.code).toBe(1);
 });
 
@@ -57,7 +57,7 @@ it('opens the drawer when a game fails to start', () => {
     update: null,
   });
   const { result } = renderHook(() => useActivity());
-  expect(result.current).toEqual({ open: true, focus: 'pack' });
+  expect(result.current).toMatchObject({ open: true, full: false, focus: 'pack' });
 });
 
 it('opens the sign-in prompt, not the drawer, when a run ends for want of a sign-in', () => {

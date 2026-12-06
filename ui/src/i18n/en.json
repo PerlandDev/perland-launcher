@@ -353,7 +353,10 @@
     "failedTitle": "{{name}} couldn't start",
     "copyForSupport": "Copy for support",
     "stopped": "Stopped",
-    "jumpToEnd": "Jump to the latest line"
+    "jumpToEnd": "Jump to the latest line",
+    "fullScreen": "Full screen",
+    "leaveFullScreen": "Leave full screen",
+    "resize": "Drag to make Activity taller or shorter"
   },
   "newInstance": {
     "title": "New instance",
