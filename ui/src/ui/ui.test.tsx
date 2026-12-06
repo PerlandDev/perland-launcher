@@ -118,6 +118,13 @@ describe('ErrorCard', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Details' }));
     expect(screen.getByText('permission denied')).toBeInTheDocument();
   });
+  it('offers Ask on Discord, but not for a connection failure', () => {
+    const { unmount } = render(<ErrorCard error={{ category: 'disk', code: 'disk_io', message: 'x', fix: null, detail: null, params: {} }} />);
+    expect(screen.getByRole('button', { name: 'Ask on Discord' })).toBeInTheDocument();
+    unmount();
+    render(<ErrorCard error={{ category: 'network', code: 'offline', message: 'x', fix: null, detail: null, params: {} }} />);
+    expect(screen.queryByRole('button', { name: 'Ask on Discord' })).not.toBeInTheDocument();
+  });
 });
 
 describe('ComingSoon', () => {

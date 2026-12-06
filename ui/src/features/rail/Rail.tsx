@@ -9,7 +9,6 @@ import {
   type PointerEvent,
   type Ref,
 } from 'react';
-import { openUrl } from '@tauri-apps/plugin-opener';
 import { useTranslation } from 'react-i18next';
 import { InstanceIcon } from '../../art/InstanceIcon';
 import { artSeed } from '../../art/seed';
@@ -18,16 +17,12 @@ import type { Instance, ServerStatus } from '../../ipc/schema';
 import { useInstances, useInstanceArt, useReorderInstances, useSaveSettings, useServerStatus, useSettings } from '../../state/queries';
 import { navigate, rememberInstance, useRoute, instanceOf } from '../../state/route';
 import { RAIL_POLL } from '../../state/serverPoll';
-import { DISCORD_INVITE } from '../../state/support';
-import { pushError } from '../../state/toasts';
 import { useRun } from '../../state/runStore';
 import { Button } from '../../ui/Button';
 import { Menu, type MenuHandle } from '../../ui/Menu';
-import { DiscordLogo } from '../../ui/DiscordLogo';
 import { ArrowBarLeft, ArrowBarRight, Plus, Search, WarningDiamond } from '../../ui/Icon';
 import { useInstanceActions } from '../home/InstanceMenu';
 import { pickId } from '../home/pick';
-import { useSingleFlight } from '../../ui/useSingleFlight';
 import { statusWord } from '../servers/statusWord';
 import { dropIndex, moveItem, preview } from './reorder';
 
@@ -231,7 +226,6 @@ function RailItem({
  *  The rail is the instances' alone: the launcher's places (Skins, Servers, Browse, Achievements) are in the title bar. */
 export function Rail() {
   const { t } = useTranslation();
-  const help = useSingleFlight();
   const { data } = useInstances();
   const settings = useSettings();
   const save = useSaveSettings();
@@ -540,17 +534,6 @@ export function Rail() {
         onClick={() => navigate({ name: 'newInstance' })}
       >
         {wide && t('rail.newInstance')}
-      </Button>
-      <Button
-        variant="ghost"
-        size={wide ? 'md' : 'icon'}
-        className="rail-key rail-help"
-        aria-label={t('rail.help')}
-        title={t('rail.help')}
-        icon={<DiscordLogo />}
-        onClick={() => help((done) => void openUrl(DISCORD_INVITE).catch(pushError).finally(done))}
-      >
-        {wide && t('rail.helpShort')}
       </Button>
     </nav>
   );

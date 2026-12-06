@@ -9,6 +9,7 @@ import { formatBytes, formatCount } from "../../ui/format";
 import { ChevronDown } from "../../ui/Icon";
 import { Meter } from "../../ui/Meter";
 import { CrashCard } from "./CrashCard";
+import { DiscordLink } from "./DiscordLink";
 import { LogView } from "./LogView";
 import { UpdateNote } from "./UpdateNote";
 
@@ -90,6 +91,7 @@ export function ActivityDrawer() {
           )}
         </button>
         <UpdateNote />
+        <DiscordLink />
       </div>
       {activity.open && (
         <div className="flex min-h-0 flex-1 flex-col">

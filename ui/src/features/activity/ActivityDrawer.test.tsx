@@ -140,3 +140,11 @@ describe('LogView', () => {
     expect(log).toHaveAttribute('tabindex', '0');
   });
 });
+
+it("ends the Activity bar with a link that opens Perland's Discord outside the app", async () => {
+  const { user, calls } = renderApp(<ActivityDrawer />);
+  await user.click(await screen.findByRole('button', { name: 'Join our Discord' }));
+  await vi.waitFor(() =>
+    expect(sent(calls, 'plugin:opener|open_url')).toEqual([expect.objectContaining({ url: 'https://discord.gg/H8tSuSTxV7' })]),
+  );
+});
