@@ -9,6 +9,7 @@ import { DropZone } from './features/drop/DropZone';
 import { FirstRun } from './features/first-run/FirstRun';
 import { HeroCopy, Home } from './features/home/Home';
 import { HeroPreview } from './features/home/heroPreview';
+import { AllInstances } from './features/instances/AllInstances';
 import { InstanceSettings } from './features/instance-settings/InstanceSettings';
 import { JoinServer } from './features/join/JoinServer';
 import { ManageScreen } from './features/manage/ManageScreen';
@@ -66,6 +67,8 @@ function Screen({ route }: { route: Route }) {
       );
     case 'servers':
       return <ServersScreen />;
+    case 'instances':
+      return <AllInstances />;
     case 'manage':
       return <ManageScreen key={`${route.tenantId}/${route.stack}`} tenantId={route.tenantId} stack={route.stack} />;
     case 'skins':

@@ -15,7 +15,7 @@ import { InstanceIcon } from '../../art/InstanceIcon';
 import { artSeed } from '../../art/seed';
 import { pixelUpscale } from '../../art/upscale';
 import type { Instance, ServerStatus } from '../../ipc/schema';
-import { useInstances, useInstanceArt, useReorderInstances, useSaveSettings, useServerStatus, useSettings } from '../../state/queries';
+import { useInstances, useInstanceArt, usePlaytime, useReorderInstances, useSaveSettings, useServerStatus, useSettings } from '../../state/queries';
 import { navigate, rememberInstance, useRoute, instanceOf } from '../../state/route';
 import { RAIL_POLL } from '../../state/serverPoll';
 import { DISCORD_INVITE } from '../../state/support';
@@ -24,11 +24,12 @@ import { useRun } from '../../state/runStore';
 import { Button } from '../../ui/Button';
 import { Menu, type MenuHandle } from '../../ui/Menu';
 import { DiscordLogo } from '../../ui/DiscordLogo';
-import { ArrowBarLeft, ArrowBarRight, Plus, Search, WarningDiamond } from '../../ui/Icon';
+import { ArrowBarLeft, ArrowBarRight, Grid, Plus, Search, WarningDiamond } from '../../ui/Icon';
 import { useInstanceActions } from '../home/InstanceMenu';
 import { pickId } from '../home/pick';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { statusWord } from '../servers/statusWord';
+import { railPlan } from '../instances/railPlan';
 import { dropIndex, moveItem, preview } from './reorder';
 
 /** From this many instances the rail offers its finder: about where the list starts to scroll at the smallest window. */
@@ -258,6 +259,31 @@ export function Rail() {
   );
   const selected = route.name === 'home' || 'id' in route ? pickId(data, instanceOf(route)) : null;
 
+  // Past the cap the rail keeps the pinned instances and the last played, and All instances holds them all.
+  const playtime = usePlaytime();
+  const plan = useMemo(
+    () =>
+      railPlan({
+        order: (data?.instances ?? []).map((i) => i.id),
+        pinned: settings.data?.pinnedInstances ?? null,
+        lastPlayed: new Map((playtime.data ?? []).map((p) => [p.id, p.lastPlayed])),
+        selected,
+      }),
+    [data, settings.data?.pinnedInstances, playtime.data, selected],
+  );
+  const capped = plan.capped;
+  const byId = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
+  const pinnedItems = useMemo(() => plan.pinned.map((id) => byId.get(id)).filter((i): i is Item => i !== undefined), [plan, byId]);
+  const recentItems = useMemo(() => plan.recent.map((id) => byId.get(id)).filter((i): i is Item => i !== undefined), [plan, byId]);
+  /** What the rail lists when nothing is being found: everything below the cap; the pinned, the recent and the damaged above it. */
+  const listed = useMemo(
+    () => (capped ? [...pinnedItems, ...recentItems, ...items.filter((i) => i.damaged)] : items),
+    [capped, pinnedItems, recentItems, items],
+  );
+  const allOpen = route.name === 'instances';
+  /** What All instances lists: every healthy instance (damaged ones stay in the rail, where their card is). */
+  const total = data?.instances.length ?? 0;
+
   // The finder: with many instances, a search box narrows the list to the names that match. Wide it is a field at the
   // top of the list; narrow it is a key that opens the field beside the rail.
   const [query, setQuery] = useState('');
@@ -265,7 +291,8 @@ export function Rail() {
   const findKey = useRef<HTMLButtonElement>(null);
   const hasFinder = items.length >= FINDER_FROM;
   const needle = hasFinder ? fold(query.trim()) : '';
-  const shown = useMemo(() => (needle ? items.filter((item) => fold(item.name).includes(needle)) : items), [items, needle]);
+  // The finder looks through every instance, capped or not.
+  const shown = useMemo(() => (needle ? items.filter((item) => fold(item.name).includes(needle)) : listed), [items, listed, needle]);
   /** Set when the narrow rail's field closes from the keyboard: the key that comes back in its place takes the focus. */
   const refocusKey = useRef(false);
   const closeFinder = (refocus: boolean) => {
@@ -318,8 +345,13 @@ export function Rail() {
     </span>
   );
 
-  // Only healthy instances have a place in the order; damaged ones always sit last and never move.
-  const ids = useMemo(() => (data?.instances ?? []).map((i) => i.id), [data]);
+  // Only healthy instances have a place in the order; damaged ones always sit last and never move. Capped, the order the
+  // rail moves is the pinned ones' (saved in the settings); recent cabinets keep their place by time.
+  const ids = useMemo(() => (capped ? plan.pinned : (data?.instances ?? []).map((i) => i.id)), [capped, plan, data]);
+  const commitOrder = (next: string[]) => {
+    if (!capped) reorder.mutate(next);
+    else if (settings.data) save.mutate({ ...settings.data, pinnedInstances: next });
+  };
 
   // A moved cabinet's node is taken out and put back, which drops focus; hand it back.
   useLayoutEffect(() => {
@@ -341,8 +373,8 @@ export function Rail() {
     }
     // With nothing chosen yet, Home shows the first instance; pin the one on screen so a move doesn't swap it.
     if (selected && !instanceOf(route)) rememberInstance(selected);
-    reorder.mutate(moveItem(ids, from, to));
-    const name = items[from]?.name ?? id;
+    commitOrder(moveItem(ids, from, to));
+    const name = byId.get(id)?.name ?? id;
     setAnnouncement(t('rail.moved', { name, position: to + 1, count: ids.length }));
   };
 
@@ -488,11 +520,14 @@ export function Rail() {
       <ul ref={listRef} className="rail-list" onKeyDown={onKeyDown}>
         {shown.map((item, index) => {
           const order = ids.indexOf(item.id);
+          const recentHead = capped && !needle && item.id === recentItems[0]?.id;
           const held = carry?.id === item.id;
           const place = carry && order >= 0 ? preview(carry, order) : null;
           return (
             <li
               key={item.id}
+              data-recent-head={recentHead ? '' : undefined}
+              data-label={recentHead && wide ? t('rail.recent') : undefined}
               data-carry={held ? '' : undefined}
               data-drop={held && place?.moved ? '' : undefined}
               data-shift={!held && place?.shift ? '' : undefined}
@@ -530,6 +565,28 @@ export function Rail() {
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
+      {capped && (
+        <button
+          type="button"
+          className="rail-all"
+          aria-current={allOpen ? 'page' : undefined}
+          aria-label={t('rail.allLabel', { count: total })}
+          title={t('rail.allLabel', { count: total })}
+          onClick={() => navigate({ name: 'instances' })}
+        >
+          <Grid aria-hidden />
+          {wide ? (
+            <>
+              <span className="rail-all-name">{t('rail.all')}</span>
+              <span className="badge tabular">{total}</span>
+            </>
+          ) : (
+            <span className="rail-all-count tabular" aria-hidden>
+              {total}
+            </span>
+          )}
+        </button>
+      )}
       <Button
         variant="ghost"
         size={wide ? 'md' : 'icon'}

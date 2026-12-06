@@ -584,6 +584,8 @@ export const settings = z.strictObject({
   anonymousData: dataSharing,
   graphicsCard,
   transitions,
+  /** The instances the rail keeps once it holds too many to show them all, in the rail's order; null until the player pins or unpins one. */
+  pinnedInstances: z.array(z.string()).nullable(),
 });
 /** One release note (release-notes/<id>.json) with the version it first shipped in; null while unreleased. */
 export const releaseNote = z.strictObject({

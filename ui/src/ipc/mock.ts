@@ -1,6 +1,7 @@
 // Browser-only backend for `pnpm --filter ui dev:mock` and tests: seeded from the Rust contract
 // fixtures, with a scripted Play. main.tsx only imports it in mock mode, so the Tauri build
 // never runs it.
+import { manyInstances } from './mockMany';
 import { emit } from '@tauri-apps/api/event';
 import { mockIPC, mockWindows } from '@tauri-apps/api/mocks';
 import accountsFx from './contract/accounts.json';
@@ -157,6 +158,8 @@ export interface MockOptions {
   savePath?: string | null;
   /** The rail starts wide, with names. */
   railExpanded?: boolean;
+  /** About two dozen more instances, played at different times: the rail caps itself and All instances has a list. */
+  many?: boolean;
   /** The rail draws round instance icons. */
   iconShape?: 'square' | 'round';
   /** The colour theme the settings start with. */
@@ -456,7 +459,7 @@ function mockDropAdd(state: MockState, instance: Instance, paths: string[]): Dro
 function seed(options: MockOptions) {
   const listing = clone(listingFx) as InstanceListing;
   const accounts = clone(accountsFx) as AccountsFile;
-  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', anonymousData: options.dataSharing ?? (options.firstRun ? 'ask' : 'share'), language: null };
+  const settings: Settings = { ...(clone(settingsFx) as Settings), firstRunDone: true, railExpanded: options.railExpanded ?? false, iconShape: options.iconShape ?? 'square', theme: options.theme ?? 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: options.font ?? 'hyperlegible', transitions: options.transitions ?? 'smooth', anonymousData: options.dataSharing ?? (options.firstRun ? 'ask' : 'share'), language: null, pinnedInstances: null };
   if (options.firstRun) {
     listing.instances = [];
     listing.damaged = [];
@@ -565,6 +568,8 @@ function seed(options: MockOptions) {
     listing.instances = [...listing.instances, castle];
     custom.set(castle.id, CASTLE_PICTURE);
   }
+  const many = options.many && !options.firstRun ? manyInstances(Math.floor(Date.now() / 1000)) : null;
+  if (many) listing.instances = [...listing.instances, ...many.instances];
   // The create dialog picks a Modrinth modpack instance; only a free-server preview or a signed-in player has them.
   const perland = seedPerland(options.perland, options.perlandSignIn);
   if (!options.firstRun && options.free !== 'off' && (options.free !== undefined || perland.account !== null)) {
@@ -654,8 +659,8 @@ function seed(options: MockOptions) {
     },
     pendingLink: options.link ?? null,
     // Seconds played per instance (the real one is .perland/playtime.json), and when each last ended.
-    playtime: new Map<string, number>(Object.entries(options.playtime ?? (options.firstRun ? {} : { 'asalith-fields': 12 * 3600 }))),
-    lastPlayed: new Map<string, number>(),
+    playtime: new Map<string, number>([...Object.entries(options.playtime ?? (options.firstRun ? {} : { 'asalith-fields': 12 * 3600 })), ...(many?.playtime ?? [])]),
+    lastPlayed: new Map<string, number>(many?.lastPlayed ?? []),
     // Where each instance's game was last (the real one is .perland/last-place.json).
     continueTargets: new Map<string, ContinueTarget>(
       Object.entries(
