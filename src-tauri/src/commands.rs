@@ -8,10 +8,10 @@ use launcher_app::dto::{
     ImportPreview, ImportRequest, InstallPlanView, InstallResult, InstanceArtData, JavaFound,
     JavaOverview, JoinPreview, LinkCodeView, ManageChangeResult, ManageConsoleReply, ManageDetail,
     ManageDiagnosis, ManageListChange, ManagePlayers, ManageSaved, ManageSettings,
-    ManageSettingsSave, ManagedServer, ManualProgress, MedalsView, NewInstance, OpenTarget,
-    PackAddRequest, PackContents, PackStatus, PerlandAccount, PerlandStats, PerlandStatus,
-    PlaytimeEntry, PublicServerPage, RestorePointDto, RunSnapshot, SearchRequest, ServerNews,
-    ServerPackApplied, ServerPackView, ServerStatusView, TrustPrompt, YourServersPage,
+    ManageSettingsSave, ManagedServer, ManualProgress, MedalsView, ModsAdded, NewInstance,
+    OpenTarget, PackAddRequest, PackContents, PackStatus, PerlandAccount, PerlandStats,
+    PerlandStatus, PlaytimeEntry, PublicServerPage, RestorePointDto, RunSnapshot, SearchRequest,
+    ServerNews, ServerPackApplied, ServerPackView, ServerStatusView, TrustPrompt, YourServersPage,
 };
 use launcher_app::updates::UpdateState;
 use launcher_core::{
@@ -301,7 +301,7 @@ pub async fn mod_set_enabled(
 }
 
 #[tauri::command]
-pub async fn mods_add(core: CoreState<'_>, id: String, paths: Vec<PathBuf>) -> Res<Vec<LocalMod>> {
+pub async fn mods_add(core: CoreState<'_>, id: String, paths: Vec<PathBuf>) -> Res<ModsAdded> {
     logged("mods_add", core.mods_add(&id, paths).await)
 }
 

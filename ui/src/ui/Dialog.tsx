@@ -39,9 +39,19 @@ export function Dialog({
 
   useEffect(() => {
     const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (!dialog || !open) return;
+    // The browser gives focus back only from close() on a dialog still in the page. Most dialogs are dropped from
+    // the tree when they close (`{removing && <Dialog open …>}`), and `open` turning false removes the body (and its
+    // focus) first, so the opener is remembered here and given focus back, unless closing put focus somewhere else.
+    const active = document.activeElement;
+    const opener = active instanceof HTMLElement && active !== document.body ? active : null;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+      const now = document.activeElement;
+      const lost = !now || now === document.body || !now.isConnected || dialog.contains(now);
+      if (lost && opener?.isConnected) opener.focus();
+    };
   }, [open]);
 
   return (

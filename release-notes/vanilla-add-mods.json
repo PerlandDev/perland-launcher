@@ -1,0 +1,5 @@
+{
+  "kind": "fixed",
+  "en": "On a vanilla instance, Mods & packs no longer copies in mods it can't load: choose a mod loader first, as dropping them already said.",
+  "es": "En una instancia vanilla, Mods y packs ya no copia mods que no puede cargar: primero elige un loader, como ya decía al soltarlos."
+}

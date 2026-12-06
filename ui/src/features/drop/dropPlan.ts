@@ -1,4 +1,4 @@
-import type { DroppedFile, DroppedKind, DropResult, DropSkipReason, InstanceListing } from '../../ipc/schema';
+import type { DroppedFile, DroppedKind, DropResult, DropSkipped, DropSkipReason, InstanceListing } from '../../ipc/schema';
 import type { ModsTab, Route } from '../../state/route';
 import { pickId } from '../home/pick';
 
@@ -58,6 +58,15 @@ type Translate = (key: string, options?: { count?: number }) => string;
 export function kindList(t: Translate, language: string, counts: KindCounts): string {
   const parts = ADDED_KINDS.filter((kind) => counts[kind] > 0).map((kind) => t(`drop.kinds.${kind}`, { count: counts[kind] }));
   return new Intl.ListFormat(language, { type: 'conjunction' }).format(parts);
+}
+
+/** "Skipped: a.jar (already there), b.zip (…)": the same words for a drop and for Add mods. */
+export function skipList(t: (key: string, options?: Record<string, string>) => string, skipped: DropSkipped[]): string {
+  const list = skipped.map((s) => {
+    const reason = s.reason === 'needs_loader' ? (s.kind === 'mod' ? 'needs_loader_mod' : 'needs_loader_shader') : s.reason;
+    return t('drop.skipItem', { name: s.name, reason: t(`drop.reasons.${reason}`) });
+  });
+  return t('drop.skipped', { list: list.join(', ') });
 }
 
 /** The Mods & packs tab that shows a kind. */

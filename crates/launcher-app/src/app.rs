@@ -859,14 +859,6 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         mods::list(&dir).await
     }
 
-    pub async fn mods_add(&self, id: &str, paths: Vec<PathBuf>) -> Result<Vec<LocalMod>> {
-        let dir = self.game_dir(id).await?;
-        for path in &paths {
-            mods::add(&dir, path).await?;
-        }
-        mods::list(&dir).await
-    }
-
     /// Refused while the game runs, an install writes into the instance or another process
     /// holds it. The restore point keeps the jar, so the removal can be undone.
     pub async fn mod_remove(&self, id: &str, file: &str) -> Result<Vec<LocalMod>> {
@@ -1176,6 +1168,17 @@ pub(crate) mod tests {
             name: name.into(),
             minecraft: "1.20.1".into(),
             loader: None,
+        }
+    }
+
+    /// An instance with a loader, which takes mods.
+    fn fabric(name: &str) -> NewInstance {
+        NewInstance {
+            loader: Some(LoaderSpec {
+                kind: LoaderKind::Fabric,
+                version: "0.16.14".into(),
+            }),
+            ..vanilla(name)
         }
     }
 
@@ -1547,11 +1550,11 @@ pub(crate) mod tests {
     #[tokio::test]
     async fn mods_round_trip_through_the_core() {
         let (core, _, _, tmp) = core(BuildKind::Dev);
-        let pack = core.instance_create(vanilla("Pack")).await.unwrap();
+        let pack = core.instance_create(fabric("Pack")).await.unwrap();
         let src = tmp.path().join("sodium.jar");
         std::fs::write(&src, b"jar").unwrap();
         let list = core.mods_add(&pack.id, vec![src]).await.unwrap();
-        assert_eq!(list.len(), 1);
+        assert_eq!(list.mods.len(), 1);
         let list = core
             .mod_set_enabled(&pack.id, "sodium.jar", false)
             .await
@@ -1656,7 +1659,7 @@ pub(crate) mod tests {
     async fn mod_icon_is_a_png_data_url_from_the_jar() {
         use std::io::Write;
         let (core, _, _, tmp) = core(BuildKind::Dev);
-        let inst = core.instance_create(vanilla("Icons")).await.unwrap();
+        let inst = core.instance_create(fabric("Icons")).await.unwrap();
         let mut w = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
         let opts = zip::write::SimpleFileOptions::default();
         w.start_file("fabric.mod.json", opts).unwrap();
@@ -1676,7 +1679,7 @@ pub(crate) mod tests {
     async fn a_jar_without_an_icon_gets_its_modrinth_projects_icon() {
         use launcher_core::{browse::images::Image, download::hash::sha1_hex};
         let (core, runner, _, tmp) = core(BuildKind::Dev);
-        let inst = core.instance_create(vanilla("Icons")).await.unwrap();
+        let inst = core.instance_create(fabric("Icons")).await.unwrap();
         let (known, unknown) = (tmp.path().join("known.jar"), tmp.path().join("mine.jar"));
         std::fs::write(&known, b"known jar").unwrap();
         std::fs::write(&unknown, b"my own jar").unwrap();
@@ -1707,7 +1710,7 @@ pub(crate) mod tests {
     #[tokio::test]
     async fn a_failed_modrinth_lookup_is_the_placeholder() {
         let (core, runner, _, tmp) = core(BuildKind::Dev);
-        let inst = core.instance_create(vanilla("Icons")).await.unwrap();
+        let inst = core.instance_create(fabric("Icons")).await.unwrap();
         let src = tmp.path().join("a.jar");
         std::fs::write(&src, b"jar").unwrap();
         core.mods_add(&inst.id, vec![src]).await.unwrap();
