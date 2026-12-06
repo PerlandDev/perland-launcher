@@ -35,6 +35,13 @@ export function currentLang(): Lang {
   return detectLang(i18n.language);
 }
 
+/** Keeps `<html lang>` in step with the interface, so screen readers use the right voice (WCAG 3.1.1). */
+function syncDocumentLang(language: string) {
+  if (typeof document !== 'undefined') document.documentElement.lang = detectLang(language);
+}
+
+i18n.on('languageChanged', syncDocumentLang);
+
 void i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },

@@ -1,5 +1,5 @@
 import { createInstance } from 'i18next';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import errorCodes from '../ipc/contract/error_codes.json';
 import { lang as langSchema } from '../ipc/schema';
 import ca from './ca.json';
@@ -7,10 +7,10 @@ import de from './de.json';
 import en from './en.json';
 import es from './es.json';
 import fr from './fr.json';
+import i18n, { detectLang, LANGUAGES } from './index';
 import itLang from './it.json';
 import pt from './pt.json';
 import ru from './ru.json';
-import { detectLang, LANGUAGES } from './index';
 
 type Tree = { [key: string]: string | Tree };
 
@@ -136,5 +136,25 @@ describe('detectLang', () => {
     expect(detectLang('it-CH')).toBe('it');
     expect(detectLang('nl')).toBe('en');
     expect(detectLang(undefined)).toBe('en');
+  });
+});
+
+describe('page language', () => {
+  // Screen readers pick their voice from <html lang>, which index.html fixes to "en" (WCAG 3.1.1).
+  afterEach(() => i18n.changeLanguage('en'));
+
+  it.each(LANGUAGES.map((l) => l.lang))('declares %s on the page', async (lang) => {
+    await i18n.changeLanguage(lang);
+    expect(document.documentElement.lang).toBe(lang);
+  });
+
+  it('uses the short code for a regional Spanish locale', async () => {
+    await i18n.changeLanguage('es-419');
+    expect(document.documentElement.lang).toBe('es');
+  });
+
+  it('uses the short code for a regional Portuguese locale', async () => {
+    await i18n.changeLanguage('pt-BR');
+    expect(document.documentElement.lang).toBe('pt');
   });
 });
