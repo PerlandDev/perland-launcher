@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Marquee } from '../../art/Marquee';
 import mark from '../../assets/mark.svg';
-import { applyLanguage } from '../../i18n';
+import { applyLanguage, currentLang, LANGUAGES } from '../../i18n';
 import type { DataSharing, Instance, Lang } from '../../ipc/schema';
 import { useAccountMutations, useAppInfo, useCreateInstance, useSaveSettings, useSettings } from '../../state/queries';
 import { navigate } from '../../state/route';
@@ -41,7 +41,7 @@ export function FirstRun() {
   const create = useCreateInstance({ inline: true });
   const choice = useVersionChoice();
   const [step, setStep] = useState(0);
-  const [lang, setLang] = useState<Lang>(i18n.language === 'es' ? 'es' : 'en');
+  const [lang, setLang] = useState<Lang>(currentLang());
   const [name, setName] = useState('');
   const [checked, setChecked] = useState(false);
   const [picking, setPicking] = useState(false);
@@ -149,12 +149,18 @@ export function FirstRun() {
                   {t('firstRun.languageTitle')}
                 </h1>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Button size="lg" data-pressed={lang === 'en'} aria-pressed={lang === 'en'} onClick={() => chooseLang('en')}>
-                    English
-                  </Button>
-                  <Button size="lg" data-pressed={lang === 'es'} aria-pressed={lang === 'es'} onClick={() => chooseLang('es')}>
-                    Español
-                  </Button>
+                  {LANGUAGES.map((l) => (
+                    <Button
+                      key={l.lang}
+                      size="lg"
+                      lang={l.lang}
+                      data-pressed={lang === l.lang}
+                      aria-pressed={lang === l.lang}
+                      onClick={() => chooseLang(l.lang)}
+                    >
+                      {l.name}
+                    </Button>
+                  ))}
                 </div>
               </>
             )}

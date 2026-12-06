@@ -2,7 +2,7 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 import { useTranslation } from 'react-i18next';
 import mark from '../../assets/mark.svg';
 import { InstanceThumb } from '../../art/InstanceThumb';
-import { applyLanguage } from '../../i18n';
+import { applyLanguage, LANGUAGES } from '../../i18n';
 import { commands } from '../../ipc/commands';
 import { type GraphicsCard, type Lang } from '../../ipc/schema';
 
@@ -97,8 +97,7 @@ export function Settings() {
           value={data.language ?? 'system'}
           options={[
             { value: 'system', label: t('settings.languageSystem') },
-            { value: 'en', label: t('settings.english') },
-            { value: 'es', label: t('settings.spanish') },
+            ...LANGUAGES.map((l) => ({ value: l.lang, label: l.name })),
           ]}
           onChange={(value) => {
             const language = value === 'system' ? null : (value as Lang);
