@@ -1927,6 +1927,10 @@
       "message": "Le diagnostic est enregistré dans un fichier .zip.",
       "fix": "Choisis un nom de fichier qui se termine par .zip."
     },
+    "diagnostics_write_failed": {
+      "message": "Impossible d'enregistrer le diagnostic dans ce dossier.",
+      "fix": "Choisis un autre dossier où tu peux enregistrer des fichiers, et vérifie qu'il reste de l'espace libre."
+    },
     "share_path_invalid": {
       "message": "Les instances partagées sont enregistrées dans un fichier .mrpack.",
       "fix": "Choisis un nom de fichier qui se termine par .mrpack."

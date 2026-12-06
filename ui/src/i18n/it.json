@@ -1927,6 +1927,10 @@
       "message": "La diagnostica viene salvata come file .zip.",
       "fix": "Scegli un nome di file che finisca con .zip."
     },
+    "diagnostics_write_failed": {
+      "message": "Impossibile salvare la diagnostica in questa cartella.",
+      "fix": "Scegli un'altra cartella in cui puoi salvare file e controlla che ci sia spazio libero."
+    },
     "share_path_invalid": {
       "message": "Le istanze condivise vengono salvate come file .mrpack.",
       "fix": "Scegli un nome di file che finisca con .mrpack."

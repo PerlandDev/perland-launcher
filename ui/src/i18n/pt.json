@@ -1927,6 +1927,10 @@
       "message": "O diagnóstico é salvo como um arquivo .zip.",
       "fix": "Escolha um nome de arquivo que termine em .zip."
     },
+    "diagnostics_write_failed": {
+      "message": "Não foi possível salvar o diagnóstico nessa pasta.",
+      "fix": "Escolha outra pasta onde você possa salvar arquivos e verifique se há espaço livre."
+    },
     "share_path_invalid": {
       "message": "Instâncias compartilhadas são salvas como um arquivo .mrpack.",
       "fix": "Escolha um nome de arquivo que termine em .mrpack."

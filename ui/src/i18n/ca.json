@@ -1927,6 +1927,10 @@
       "message": "El diagnòstic es desa com a fitxer .zip.",
       "fix": "Tria un nom de fitxer que acabi en .zip."
     },
+    "diagnostics_write_failed": {
+      "message": "No s'ha pogut desar el diagnòstic en aquesta carpeta.",
+      "fix": "Tria una altra carpeta on puguis desar fitxers i comprova que hi hagi espai lliure."
+    },
     "share_path_invalid": {
       "message": "Les instàncies compartides es desen com a fitxer .mrpack.",
       "fix": "Tria un nom de fitxer que acabi en .mrpack."

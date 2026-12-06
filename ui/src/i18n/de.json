@@ -1927,6 +1927,10 @@
       "message": "Die Diagnose wird als .zip-Datei gespeichert.",
       "fix": "Wähl einen Dateinamen, der auf .zip endet."
     },
+    "diagnostics_write_failed": {
+      "message": "Die Diagnose konnte in diesem Ordner nicht gespeichert werden.",
+      "fix": "Wähle einen anderen Ordner, in dem du Dateien speichern kannst, und prüfe, ob genug Speicherplatz frei ist."
+    },
     "share_path_invalid": {
       "message": "Geteilte Instanzen werden als .mrpack-Datei gespeichert.",
       "fix": "Wähl einen Dateinamen, der auf .mrpack endet."
