@@ -27,7 +27,8 @@ const OWNER_TOKEN = 'O'.repeat(43);
 const stats = (advancements: number, playtimeSeconds: number): ServerStats => ({
   token: OWNER_TOKEN,
   instance: null,
-  name: 'My world',
+  name: 'my_world',
+  displayName: 'My world',
   advancements,
   playtimeSeconds,
   advancementIds: [],
@@ -73,6 +74,14 @@ describe('ServerStatsLine', () => {
     expect(dialog).toHaveTextContent('Free the End');
     await user.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('names the server as its card does', async () => {
+    const { user } = renderApp(<ServerStatsLine token={OWNER_TOKEN} name="Casa de Sofía" />, { perland: 'linked' });
+    const line = await screen.findByRole('button', { name: /12 achievements/ });
+    expect(line).toHaveAccessibleName(/See your achievements on Casa de Sofía$/);
+    await user.click(line);
+    expect(screen.getByRole('dialog', { name: 'Achievements on Casa de Sofía' })).toBeInTheDocument();
   });
 
   it('renders nothing for a server without stats', async () => {

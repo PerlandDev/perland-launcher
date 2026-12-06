@@ -56,7 +56,7 @@ function AchievementsPlate({ id }: { id: string }) {
       <button
         type="button"
         className="stats-plate marquee-plate"
-        aria-label={`${t('servers.stats.label')} ${count}. ${t('achievements.open', { server: stats.name })}`}
+        aria-label={`${t('servers.stats.label')} ${count}. ${t('achievements.open', { server: stats.displayName })}`}
         onClick={show}
       >
         <Trophy aria-hidden />

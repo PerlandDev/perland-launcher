@@ -54,6 +54,9 @@ describe('Medals', () => {
     expect(medal('Server regular')).toHaveTextContent('Iron · 30 h');
     expect(medal('Traveler')).toHaveTextContent('Gold · 3');
     expect(await screen.findByRole('button', { name: 'See your achievements on My world' })).toHaveTextContent('12 achievements');
+    // The name players see, as the server's card shows it, never its own ("pure_vanilla").
+    expect(screen.getByRole('button', { name: 'See your achievements on Pure Vanilla' })).toHaveTextContent('Pure Vanilla');
+    expect(screen.queryByText('pure_vanilla')).toBeNull();
     // Linked: nothing left to sign in to or link.
     expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Link accounts' })).toBeNull();

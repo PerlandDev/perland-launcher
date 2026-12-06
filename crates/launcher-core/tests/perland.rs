@@ -1124,6 +1124,7 @@ async fn stats_success() {
             "servers": [
                 {
                     "name": "asalith",
+                    "displayName": "Asalith Fields",
                     "invite": { "token": invite, "url": format!("https://play.example.com/{invite}") },
                     "playtimeSeconds": 7200,
                     "advancements": 12,
@@ -1142,6 +1143,9 @@ async fn stats_success() {
     assert_eq!(stats.servers.len(), 2);
     let first = &stats.servers[0];
     assert_eq!(first.name, "asalith");
+    assert_eq!(first.display_name, "Asalith Fields");
+    // An Engine that doesn't send a display name leaves it empty.
+    assert_eq!(stats.servers[1].display_name, "");
     assert_eq!(first.invite.as_ref().unwrap().token, invite);
     assert_eq!(first.playtime_seconds, 7200);
     assert_eq!(first.advancements, 12);
