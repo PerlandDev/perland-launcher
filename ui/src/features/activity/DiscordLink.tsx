@@ -12,12 +12,13 @@ export function DiscordLink() {
   return (
     <button
       type="button"
-      className="flex h-7 flex-none items-center gap-2 rounded px-2 text-sm font-semibold text-ink-dim hover:bg-raised hover:text-ink"
+      className="discord-link flex h-7 flex-none items-center gap-2 rounded px-2 text-sm font-semibold text-ink-dim hover:bg-raised hover:text-ink"
+      aria-label={t('activity.discord')}
       title={t('activity.discordHint')}
       onClick={() => once((done) => void openUrl(DISCORD_INVITE).catch(pushError).finally(done))}
     >
       <DiscordLogo className="h-4 w-4" />
-      {t('activity.discord')}
+      <span className="discord-label">{t('activity.discord')}</span>
     </button>
   );
 }

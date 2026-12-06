@@ -74,7 +74,7 @@ export function ActivityDrawer() {
     <div
       className={`absolute inset-x-0 bottom-0 z-20 flex flex-col bg-panel ${activity.open ? "h-[18rem]" : ""}`}
     >
-      <div className="flex h-9 flex-none items-center gap-4 pr-3">
+      <div className="activity-bar flex h-9 flex-none items-center gap-4 pr-3">
         <button
           type="button"
           className="flex h-full min-w-0 flex-1 items-center gap-3 px-5 text-sm font-semibold text-ink-dim hover:text-ink"
