@@ -7,17 +7,17 @@ import { ActivityDrawer } from './ActivityDrawer';
 
 const ready = { beta: true, offlineLocked: true, update: { state: 'ready', version: '0.2.0-beta.2' } } as const;
 
-it('says in the Activity bar, not the title bar, that an update is ready, with Restart now', async () => {
-  const { user, calls } = renderApp(<ActivityDrawer />, ready);
+it("says at the window's foot, beside Discord, that an update is ready, with Restart now", async () => {
+  const { user, calls } = renderApp(<ActivityDrawer home />, ready);
   expect(await screen.findByText('Update ready · installs when you close')).toBeVisible();
-  // The bar's own toggle keeps its name.
+  // The Activity key keeps its name.
   expect(screen.getByRole('button', { name: 'Activity' })).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Restart now' }));
   expect(sent(calls, 'update_restart')).toHaveLength(1);
 });
 
 it('sends one restart for a double click', async () => {
-  const { user, backend, calls } = renderApp(<ActivityDrawer />, ready);
+  const { user, backend, calls } = renderApp(<ActivityDrawer home />, ready);
   // A real restart never answers: the launcher closes. Park it, so the second click lands while it's in flight.
   const handle = backend.handle;
   vi.spyOn(backend, 'handle').mockImplementation((cmd, args) => (cmd === 'update_restart' ? new Promise(() => {}) : handle(cmd, args)));
@@ -26,7 +26,7 @@ it('sends one restart for a double click', async () => {
 });
 
 it('disables Restart now while a game runs and says why', async () => {
-  renderApp(<ActivityDrawer />, ready);
+  renderApp(<ActivityDrawer home />, ready);
   const restart = await screen.findByRole('button', { name: 'Restart now' });
   expect(restart).toBeEnabled();
   expect(restart).not.toHaveAccessibleDescription();
@@ -38,7 +38,7 @@ it('disables Restart now while a game runs and says why', async () => {
 });
 
 it('disables Restart now while a Browse install runs', async () => {
-  renderApp(<ActivityDrawer />, ready);
+  renderApp(<ActivityDrawer home />, ready);
   expect(await screen.findByRole('button', { name: 'Restart now' })).toBeEnabled();
   let end = () => {};
   act(() => {
@@ -50,7 +50,7 @@ it('disables Restart now while a Browse install runs', async () => {
 });
 
 it('says nothing when no update is ready', async () => {
-  renderApp(<ActivityDrawer />, { beta: true, offlineLocked: true, update: { state: 'up_to_date' } });
+  renderApp(<ActivityDrawer home />, { beta: true, offlineLocked: true, update: { state: 'up_to_date' } });
   await screen.findByRole('button', { name: 'Activity' });
   expect(screen.queryByText(/Update ready/)).toBeNull();
   expect(screen.queryByRole('button', { name: 'Restart now' })).toBeNull();

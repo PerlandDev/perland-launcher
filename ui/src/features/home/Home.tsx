@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Marquee } from '../../art/Marquee';
 import { artSeed } from '../../art/seed';
 import { pixelUpscale } from '../../art/upscale';
 import { commands } from '../../ipc/commands';
 import type { Instance } from '../../ipc/schema';
+import { useActivity } from '../../state/activity';
 import { useAccounts, useAppInfo, useInstances, useInstanceArt, usePlaytime, useSettings } from '../../state/queries';
 import { navigate } from '../../state/route';
 import { useRun } from '../../state/runStore';
@@ -87,6 +89,19 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
   const actions = useInstanceActions(instance);
   const modCount = useModCount(instance.id, instance);
   const menu = useRef<MenuHandle>(null);
+  // While Activity covers Home, Play docks in Activity's bar, so the one lit button is never hidden under it.
+  const activity = useActivity();
+  const dock = !preview && activity.open ? activity.playSlot : null;
+  const play = (
+    <PlayButton
+      state={run.state}
+      progress={run.progress}
+      disabled={!hasAccount}
+      disabledReason={noAccount}
+      onPlay={() => playOnce((done) => void commands.play(instance.id).catch(pushError).finally(done))}
+      onStop={() => void commands.stop(instance.id).catch(pushError)}
+    />
+  );
   return (
     // Home measures its own width (`@container`), not the window's, so the wide rail narrows it honestly.
     <section
@@ -206,14 +221,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
             )}
             {/* Secondary, above Play and right-aligned to it: one quiet way back to where the player was. */}
             {run.state === 'idle' && <ContinueKey id={instance.id} disabled={!hasAccount} disabledReason={noAccount} once={playOnce} />}
-            <PlayButton
-              state={run.state}
-              progress={run.progress}
-              disabled={!hasAccount}
-              disabledReason={noAccount}
-              onPlay={() => playOnce((done) => void commands.play(instance.id).catch(pushError).finally(done))}
-              onStop={() => void commands.stop(instance.id).catch(pushError)}
-            />
+            {dock ? createPortal(play, dock) : play}
           </div>
         </div>
       </div>

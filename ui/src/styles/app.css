@@ -1810,26 +1810,210 @@
       padding: 0 0.5rem;
     }
   }
-  /* The Activity bar measures itself, so the Discord link can give way to a ready update in a narrow bar. */
-  .activity-bar {
-    container: activity-bar / inline-size;
+  /* Activity: it rises over the screen on laminate, the version plate's 12% see-through, so the art still reads
+     behind it. Nothing blurs. A drawer from the foot of `main` the player drags taller or shorter, or the whole of
+     `main` in full screen. Its top edge is a hard dirt-deep lip, like a cabinet's lid. */
+  .activity-drawer {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    height: min(26rem, 60%);
+    min-height: 12rem;
+    max-height: calc(100% - 3rem);
+    background: color-mix(in oklab, var(--color-panel), transparent 12%);
+    box-shadow: 0 -4px 0 var(--color-dirt-deep);
   }
-  /* While an update is ready and the bar is short of room (the wide rail in the smallest window), the Discord link keeps
-     only its logo (its name stays in aria-label and the hover title): the update and the way back to Activity matter more. */
-  @container activity-bar (width < 52rem) {
+  .activity-drawer[data-full] {
+    top: 0;
+    height: auto;
+    max-height: none;
+    box-shadow: none;
+  }
+  /* Under full screen only Home's art shows through the laminate: its keys and name, and any other screen, would
+     read as ghosts behind the log. */
+  .arrive[data-covered][data-arrive='screen'],
+  .arrive[data-covered] [data-home-hero] > :not(:first-child) {
+    visibility: hidden;
+  }
+  /* The drag lip: a band over the drawer's top edge, marked by a short dashed pixel bar in its middle. */
+  .activity-grip {
+    position: absolute;
+    inset-inline: 0;
+    top: -0.625rem;
+    height: 0.875rem;
+    cursor: ns-resize;
+    touch-action: none;
+  }
+  .activity-grip::after {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    width: 2.75rem;
+    height: 4px;
+    translate: -50% 0;
+    background: repeating-linear-gradient(90deg, var(--color-ink-dim) 0 4px, transparent 4px 8px);
+  }
+  .activity-grip:hover::after,
+  .activity-grip:focus-visible::after {
+    background: repeating-linear-gradient(90deg, var(--color-ink) 0 4px, transparent 4px 8px);
+  }
+  .activity-grip:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: -2px;
+  }
+  .activity-head {
+    display: flex;
+    flex: none;
+    min-height: 4rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem 0.5rem 0.75rem;
+  }
+  /* Full screen and Close: chrome, so flat and never lit, like the title bar's keys. */
+  .activity-icon-key {
+    display: grid;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    color: var(--color-ink-dim);
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    corner-shape: notch;
+    cursor: pointer;
+  }
+  /* Full screen and Hide sit together at the top-left, a key's width apart. */
+  .activity-icon-key + .activity-icon-key {
+    margin-left: -0.5rem;
+  }
+  .activity-icon-key:first-child {
+    color: var(--color-ink);
+    background: var(--color-raised);
+  }
+  .activity-icon-key:hover {
+    color: var(--color-ink);
+    background: var(--color-raised);
+  }
+  .activity-icon-key svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .activity-tab {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-dim);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    corner-shape: notch;
+    cursor: pointer;
+  }
+  .activity-tab:hover,
+  .activity-tab[aria-pressed='true'] {
+    color: var(--color-ink);
+  }
+  .activity-tab[aria-pressed='true'] {
+    background: var(--color-ground);
+  }
+  /* The foot keeps a lane for the corner keys, which stay over the drawer. */
+  .activity-body {
+    padding: 0 1.25rem 2.75rem;
+  }
+  /* Home's Play, docked in the bar while Activity covers it: the same lit key, at a bar's size. */
+  .activity-play:empty {
+    display: none;
+  }
+  .activity-play .play {
+    --step: 4px;
+    width: 13rem;
+    min-height: 3rem;
+    gap: 0.25rem;
+    padding: 0.375rem 1rem;
+    font-size: 1.25rem;
+  }
+  .activity-play .play[data-state='queued'],
+  .activity-play .play[data-state='preparing'] {
+    width: 16rem;
+    padding-block: 0.375rem;
+    font-size: 0.8125rem;
+  }
+  .activity-play .play .meter {
+    display: none;
+  }
+  .activity-play .play-sub {
+    font-size: 0.75rem;
+  }
+  /* The window's foot, where the Activity bar was: Activity at the left, a ready update and Discord at the right, each
+     a small key on a laminate plate so the art behind never decides its contrast. Never lit. */
+  .corner-key {
+    display: inline-flex;
+    flex: none;
+    height: 1.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.625rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--color-ink-dim);
+    background: color-mix(in oklab, var(--color-ground), transparent 12%);
+    border: 0;
+    border-radius: 4px;
+    corner-shape: notch;
+    cursor: pointer;
+  }
+  .corner-key:hover {
+    color: var(--color-ink);
+    background: var(--color-raised);
+  }
+  .corner-key svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .activity-key {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.5rem;
+    z-index: 30;
+  }
+  .activity-corner-end {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.5rem;
+    z-index: 30;
+    display: flex;
+    max-width: calc(100% - 9rem);
+    align-items: center;
+    gap: 0.5rem;
+  }
+  /* In a narrow window with an update ready, Discord keeps only its logo (its name stays in aria-label and the title). */
+  @media (width < 68rem) {
     .update-note ~ .discord-link .discord-label {
       display: none;
     }
   }
-  /* A ready launcher update, at the right of the Activity bar: the lime lamp, dim words and a flat Restart now, never
-     lit. One line; the words truncate first, so Restart now keeps its room. */
+  /* A ready launcher update, beside Discord at the window's foot, on the same laminate plate: the lime lamp, dim words
+     and a flat Restart now, never lit. One line; the words truncate first, so Restart now keeps its room. */
   .update-note {
     display: flex;
     min-width: 0;
-    max-width: 60%;
+    height: 1.75rem;
+    padding-left: 0.625rem;
+    background: color-mix(in oklab, var(--color-ground), transparent 12%);
+    border-radius: 4px;
+    corner-shape: notch;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--color-ink-dim);
     white-space: nowrap;
   }
