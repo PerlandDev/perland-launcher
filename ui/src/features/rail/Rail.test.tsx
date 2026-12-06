@@ -526,3 +526,12 @@ it('keeps the finder behind a key in the narrow rail, opening its field beside i
   expect(cabinetNames()).toContain('Asalith Fields');
   vi.unstubAllGlobals();
 });
+
+it('keeps a Discord help key at the foot that opens the invite outside the app', async () => {
+  const { user, calls } = renderApp(<Rail />);
+  const help = await screen.findByRole('button', { name: 'Get help on Discord' });
+  await user.click(help);
+  await vi.waitFor(() =>
+    expect(sent(calls, 'plugin:opener|open_url')).toEqual([expect.objectContaining({ url: 'https://discord.gg/H8tSuSTxV7' })]),
+  );
+});

@@ -100,6 +100,8 @@
     "languageLink": "Change it in Settings"
   },
   "rail": {
+    "help": "Get help on Discord",
+    "helpShort": "Help on Discord",
     "more": "More for {{name}}",
     "label": "Instances",
     "newInstance": "New instance",

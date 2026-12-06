@@ -8,6 +8,7 @@ import { type GraphicsCard, type Lang } from '../../ipc/schema';
 
 import { useAppInfo, useInstances, useSettings } from '../../state/queries';
 import { WHAT_IS_SENT } from '../../state/privacy';
+import { DISCORD_INVITE } from '../../state/support';
 import { lastInstance, navigate } from '../../state/route';
 import { pushError } from '../../state/toasts';
 import { Button } from '../../ui/Button';
@@ -25,8 +26,6 @@ import { useSettingsDraft } from './useSettingsDraft';
 
 const SOURCE = 'https://github.com/PerlandDev/perland-launcher';
 const LICENSE = 'https://www.gnu.org/licenses/gpl-3.0.html';
-/** Perland's Discord server, where players get support. */
-const DISCORD = 'https://discord.gg/H8tSuSTxV7';
 
 export function Settings() {
   const { t } = useTranslation();
@@ -163,7 +162,7 @@ export function Settings() {
           </h2>
           <p className="text-sm text-ink-dim">{t('settings.help.body')}</p>
           <div>
-            <Button icon={<ExternalLink />} onClick={() => open(() => openUrl(DISCORD))}>
+            <Button icon={<ExternalLink />} onClick={() => open(() => openUrl(DISCORD_INVITE))}>
               {t('settings.help.discord')}
             </Button>
           </div>
