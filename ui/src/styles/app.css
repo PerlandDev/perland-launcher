@@ -1778,6 +1778,17 @@
       padding: 0 0.5rem;
     }
   }
+  /* The Activity bar measures itself, so the Discord link can give way to a ready update in a narrow bar. */
+  .activity-bar {
+    container: activity-bar / inline-size;
+  }
+  /* While an update is ready and the bar is short of room (the wide rail in the smallest window), the Discord link keeps
+     only its logo (its name stays in aria-label and the hover title): the update and the way back to Activity matter more. */
+  @container activity-bar (width < 52rem) {
+    .update-note ~ .discord-link .discord-label {
+      display: none;
+    }
+  }
   /* A ready launcher update, at the right of the Activity bar: the lime lamp, dim words and a flat Restart now, never
      lit. One line; the words truncate first, so Restart now keeps its room. */
   .update-note {
@@ -1969,10 +1980,6 @@
   }
   .rail-key:hover:not(:disabled) {
     --face-ink: var(--color-ink);
-  }
-  /* The help key keeps the rail's bottom corner, under the list and New however few instances there are. */
-  .rail-help {
-    margin-top: auto;
   }
   /* Wide, the keys stretch to the plates' width with their icon centred over the cabinet icons
      (0.75rem gutter + 1.125rem = the 3.5rem slot's centre) and their words starting where the names do. */

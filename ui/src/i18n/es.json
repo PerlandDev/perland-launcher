@@ -1,6 +1,7 @@
 {
   "app": { "name": "Perland Launcher" },
   "common": {
+    "askOnDiscord": "Preguntar en Discord",
     "cancel": "Cancelar",
     "close": "Cerrar",
     "save": "Guardar",
@@ -100,8 +101,6 @@
     "languageLink": "Cámbialo en Configuración"
   },
   "rail": {
-    "help": "Pedir ayuda en Discord",
-    "helpShort": "Ayuda en Discord",
     "more": "Más opciones para {{name}}",
     "label": "Instancias",
     "newInstance": "Nueva instancia",
@@ -326,6 +325,8 @@
     "server_pack_wait": "El servidor está preparando el modpack…"
   },
   "activity": {
+    "discord": "Únete a nuestro Discord",
+    "discordHint": "Únete al Discord de Perland para pedir ayuda y hablar con otros jugadores",
     "title": "Actividad",
     "updateReady": "Actualización lista · se instala al cerrar",
     "updateReadyBusy": "Actualización lista · espera a que terminen los juegos y las instalaciones",
