@@ -79,6 +79,8 @@ import teamVersionsFx from './contract/team_versions.json';
 import teamCreateRequestsFx from './contract/team_create_requests.json';
 import teamInstanceRequestsFx from './contract/team_instance_requests.json';
 import teamServerCreatedFx from './contract/team_server_created.json';
+import serverPackViewFx from './contract/server_pack_view.json';
+import serverPackAppliedFx from './contract/server_pack_applied.json';
 import updateStates from './contract/update_states.json';
 import versions from './contract/versions.json';
 import yourServersPage from './contract/your_servers_page.json';
@@ -119,6 +121,8 @@ const cases: [string, ZodType, unknown][] = [
   ['team_create_requests', s.teamCreateRequest.array(), teamCreateRequestsFx],
   ['team_instance_requests', s.teamInstanceRequest.array(), teamInstanceRequestsFx],
   ['team_server_created', s.teamServerCreated.array(), teamServerCreatedFx],
+  ['server_pack_view', s.serverPackView.array(), serverPackViewFx],
+  ['server_pack_applied', s.serverPackApplied.array(), serverPackAppliedFx],
   ['share_choice', s.shareChoice, shareChoiceFx],
   ['import_request', s.importRequest, importRequest],
   ['open_targets', s.openTarget.array(), openTargets],

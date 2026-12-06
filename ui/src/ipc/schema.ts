@@ -704,6 +704,51 @@ export const teamInstanceRequest = z.strictObject({
   settings: freeServerSettings.nullable(),
 });
 /** A server made on a team. `started` false: the team had no room to run it, so it waits, stopped. */
+/** One line of the player's draft of a server's modpack (`server_pack`). */
+export const serverPackChange = z.strictObject({
+  op: z.string(),
+  name: z.string(),
+  file: z.string(),
+  projectId: z.string().nullable(),
+  versionId: z.string().nullable(),
+  versionNumber: z.string().nullable(),
+  /** Added by the Engine because another mod needs it. */
+  dependency: z.boolean(),
+  requiredBy: z.array(z.string()),
+  /** What Undo takes back. */
+  paths: z.array(z.string()),
+});
+
+/** One mod the server runs. */
+export const serverPackMod = z.strictObject({
+  file: z.string(),
+  name: z.string(),
+  filename: z.string(),
+  side: z.string(),
+  projectId: z.string().nullable(),
+  versionNumber: z.string().nullable(),
+  iconUrl: z.string().nullable(),
+  removable: z.boolean(),
+});
+
+/** `server_pack`: a server's modpack as the Mods tab of its instance shows it, for a server the player runs. */
+export const serverPackView = z.strictObject({
+  /** False when the Engine can't edit this server's modpack: adds stay on this computer. */
+  editable: z.boolean(),
+  tenantId: z.string(),
+  stack: z.string(),
+  waiting: z.array(serverPackChange),
+  onServer: z.array(serverPackMod),
+  others: z.array(z.strictObject({ author: z.string(), itemCount: z.number().int() })),
+  warnings: z.array(z.string()),
+  /** The server's modpack changed since the draft started. */
+  behind: z.boolean(),
+  stale: z.boolean(),
+});
+
+/** `server_pack_apply`: `applied` (the server runs it now) or `pending` (at its next start). */
+export const serverPackApplied = z.strictObject({ result: z.string() });
+
 export const teamServerCreated = z.strictObject({
   tenantId: z.string(),
   stack: z.string(),
@@ -1135,6 +1180,10 @@ export type TeamVersion = z.infer<typeof teamVersion>;
 export type TeamCreateRequest = z.infer<typeof teamCreateRequest>;
 export type TeamInstanceRequest = z.infer<typeof teamInstanceRequest>;
 export type TeamServerCreated = z.infer<typeof teamServerCreated>;
+export type ServerPackChange = z.infer<typeof serverPackChange>;
+export type ServerPackMod = z.infer<typeof serverPackMod>;
+export type ServerPackView = z.infer<typeof serverPackView>;
+export type ServerPackApplied = z.infer<typeof serverPackApplied>;
 export type ShareChoice = z.infer<typeof shareChoice>;
 export type ImportRequest = z.infer<typeof importRequest>;
 export type OpenTarget = z.infer<typeof openTarget>;
