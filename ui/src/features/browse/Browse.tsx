@@ -173,7 +173,7 @@ function BrowseList({ route }: { route: BrowseRoute }) {
               scoped={scoped}
               installed={installed.data?.includes(hit.projectId) ?? false}
               onOpen={() => navigate({ ...route, project: hit.slug })}
-              action={scope ? <RowInstall hit={hit} instanceId={scope.id} /> : undefined}
+              action={scope ? <RowInstall hit={hit} instanceId={scope.id} onOpen={() => navigate({ ...route, project: hit.slug })} /> : undefined}
             />
           ))}
         </ul>

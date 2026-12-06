@@ -1,0 +1,88 @@
+[
+  {
+    "editable": true,
+    "tenantId": "4f9f3b8e-6a0e-4c5d-9a4f-1d2b3c4e5f60",
+    "stack": "survival",
+    "waiting": [
+      {
+        "op": "add",
+        "name": "Create",
+        "file": "mods/create.pw.toml",
+        "projectId": "LNytGWDc",
+        "versionId": "Zf1hXp3a",
+        "versionNumber": "6.0.4",
+        "dependency": false,
+        "requiredBy": [],
+        "paths": [
+          "mods/create.pw.toml"
+        ]
+      },
+      {
+        "op": "add",
+        "name": "Flywheel",
+        "file": "mods/flywheel.pw.toml",
+        "projectId": "LNytGWDc",
+        "versionId": "Zf1hXp3a",
+        "versionNumber": "6.0.4",
+        "dependency": true,
+        "requiredBy": [
+          "Create"
+        ],
+        "paths": [
+          "mods/flywheel.pw.toml"
+        ]
+      },
+      {
+        "op": "remove",
+        "name": "Waystones",
+        "file": "mods/waystones.pw.toml",
+        "projectId": null,
+        "versionId": null,
+        "versionNumber": null,
+        "dependency": false,
+        "requiredBy": [],
+        "paths": [
+          "mods/waystones.pw.toml"
+        ]
+      }
+    ],
+    "onServer": [
+      {
+        "file": "mods/farmers-delight.pw.toml",
+        "name": "Farmer's Delight",
+        "filename": "FarmersDelight-1.20.1-1.2.4.jar",
+        "side": "both",
+        "projectId": "R2OftAxM",
+        "versionNumber": "1.2.4",
+        "iconUrl": "https://cdn.modrinth.com/data/R2OftAxM/icon.png",
+        "removable": true
+      }
+    ],
+    "others": [
+      {
+        "author": "ana",
+        "itemCount": 2
+      }
+    ],
+    "warnings": [
+      "needed_by"
+    ],
+    "behind": false,
+    "stale": false,
+    "undeployed": false,
+    "head": "9f1c2e7a"
+  },
+  {
+    "editable": false,
+    "tenantId": "4f9f3b8e-6a0e-4c5d-9a4f-1d2b3c4e5f60",
+    "stack": "survival",
+    "waiting": [],
+    "onServer": [],
+    "others": [],
+    "warnings": [],
+    "behind": false,
+    "stale": false,
+    "undeployed": false,
+    "head": "9f1c2e7a"
+  }
+]

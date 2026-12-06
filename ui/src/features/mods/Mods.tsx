@@ -4,10 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { commands } from '../../ipc/commands';
 import type { LocalMod } from '../../ipc/schema';
-import { useInstances, useModMutations, useMods, usePackContents, usePackOptional } from '../../state/queries';
+import { useInstances, useModMutations, useMods, usePackContents, usePackOptional, useServerPack } from '../../state/queries';
 import { navigate, type ModsTab } from '../../state/route';
 import { useRun } from '../../state/runStore';
-import { isPack } from '../home/labels';
+import { isPack, isServer } from '../home/labels';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { ErrorCard } from '../../ui/ErrorCard';
@@ -19,6 +19,7 @@ import { useSingleFlight } from '../../ui/useSingleFlight';
 import { ContentTabs } from './ContentTabs';
 import { ModIcon } from './ModIcon';
 import { PackList } from './PackList';
+import { ServerPackReadFailed, ServerPackSections } from './ServerPack';
 
 const displayName = (fileName: string) => fileName.replace(/\.disabled$/, '').replace(/\.jar$/i, '');
 const isJar = (path: string) => /\.jar$/i.test(path);
@@ -41,6 +42,9 @@ function ModList({ id }: { id: string }) {
   const pack = instance ? isPack(instance) : false;
   const contents = usePackContents(id, pack);
   const optional = usePackOptional(id, { inline: true });
+  // An instance of a server the player runs edits that server's modpack here; any other server instance answers null.
+  const serverPack = useServerPack(id, instance ? isServer(instance) : false, { fresh: true });
+  const ownPack = serverPack.data?.editable ? serverPack.data : null;
   // A pack instance lists its own mods apart; the jars below are only the player's. Until the
   // listing says which kind this is, nothing is listed: a pack's jars must never show as removable.
   const source = pack ? contents : mods;
@@ -136,7 +140,7 @@ function ModList({ id }: { id: string }) {
   return (
     <ScreenFrame
       title={t('mods.screenTitle')}
-      subtitle={instance ? `${instance.name} · ${t('mods.count', { count: list.length + (contents.data?.managed.length ?? 0) })}` : undefined}
+      subtitle={instance ? `${instance.name} · ${t('mods.count', { count: list.length + (ownPack ? ownPack.onServer.length : (contents.data?.managed.length ?? 0)) })}` : undefined}
       onBack={() => navigate({ name: 'home', id })}
       actions={
         <>
@@ -188,7 +192,11 @@ function ModList({ id }: { id: string }) {
             }
           />
         )}
-        {pack && contents.isSuccess && (
+        {instance?.server && <ServerPackReadFailed id={id} server={instance.server.name} />}
+        {serverPack.data && instance?.server && (
+          <ServerPackSections id={id} view={serverPack.data} server={instance.server.name} status={instance.server.lastStatus} />
+        )}
+        {pack && contents.isSuccess && !ownPack && (
           <section className="content-section" aria-labelledby="pack-mods">
             <h2 id="pack-mods" className="text-lg font-bold">{t('mods.fromPackTitle')}</h2>
             {contents.data.managed.length === 0 ? (
@@ -224,13 +232,13 @@ function ModList({ id }: { id: string }) {
           </section>
         )}
         {/* The player's own jars: their own section on a pack, so the pack's heading doesn't claim them. */}
-        <section className="content-section" aria-labelledby={pack && contents.isSuccess ? 'pack-additions' : undefined}>
-          {pack && contents.isSuccess && (
+        <section className="content-section" aria-labelledby={(pack && contents.isSuccess) || ownPack ? 'pack-additions' : undefined}>
+          {((pack && contents.isSuccess) || ownPack) && (
             <h2 id="pack-additions" className="text-lg font-bold">
-              {t('mods.additionsTitle')}
+              {ownPack ? t('serverPack.localTitle') : t('mods.additionsTitle')}
             </h2>
           )}
-          {!loading && source.isSuccess && list.length === 0 && <p className="empty-slot">{pack ? t('mods.noAdditions') : t('mods.empty')}</p>}
+          {!loading && source.isSuccess && list.length === 0 && <p className="empty-slot">{ownPack ? t('serverPack.localEmpty') : pack ? t('mods.noAdditions') : t('mods.empty')}</p>}
           <ul>
             {list.map((mod) => {
               const name = displayName(mod.fileName);

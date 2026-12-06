@@ -113,6 +113,12 @@ it('sends Manage arguments as Rust names them', async () => {
     version: null,
     apply: 'now',
   } as const;
+  await commands.serverPack('i');
+  await commands.serverPackAdd('i', 'P', null);
+  await commands.serverPackRemove('i', 'mods/x.pw.toml');
+  await commands.serverPackUndo('i', ['mods/x.pw.toml']);
+  await commands.serverPackCatchUp('i');
+  await commands.serverPackApply('i', 'next_restart', 'h');
   await commands.managedServers();
   await commands.manageDetail('t', 'w');
   await commands.manageAction('t', 'w', 'restart');
@@ -127,6 +133,12 @@ it('sends Manage arguments as Rust names them', async () => {
   await commands.manageOpenPanel('t', 'w');
   await commands.manageOpenPanel('t', null);
   expect(calls).toEqual([
+    ['server_pack', { id: 'i' }],
+    ['server_pack_add', { id: 'i', projectId: 'P', versionId: null }],
+    ['server_pack_remove', { id: 'i', file: 'mods/x.pw.toml' }],
+    ['server_pack_undo', { id: 'i', paths: ['mods/x.pw.toml'] }],
+    ['server_pack_catch_up', { id: 'i' }],
+    ['server_pack_apply', { id: 'i', when: 'next_restart', head: 'h' }],
     ['managed_servers', {}],
     ['manage_detail', { tenantId: 't', stack: 'w' }],
     ['manage_action', { tenantId: 't', stack: 'w', action: 'restart' }],

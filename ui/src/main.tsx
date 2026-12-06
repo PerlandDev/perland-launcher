@@ -74,6 +74,9 @@ async function bootstrap() {
         (v) => v === params.get("friends"),
       ),
       freeEngine: params.get("freeEngine") === "older" ? "older" : undefined,
+      serverPack: (["owned", "clean", "behind", "notEditable", "undeployed", "stale", "none"] as const).find(
+        (v) => v === params.get("serverPack"),
+      ),
     });
   }
   // The window's own uncaught errors go to Rust, which keeps them only if the player shares anonymous data.

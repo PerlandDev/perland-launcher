@@ -109,6 +109,8 @@ async function create(
     started: !team.full,
     notStartedReason: team.full ? 'quota_exceeded' : null,
     address,
+    invite: null,
+    instanceId: null,
   };
 }
 

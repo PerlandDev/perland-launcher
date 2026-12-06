@@ -11,7 +11,7 @@ use launcher_app::dto::{
     ManageSettingsSave, ManagedServer, ManualProgress, MedalsView, NewInstance, OpenTarget,
     PackAddRequest, PackContents, PackStatus, PerlandAccount, PerlandStats, PerlandStatus,
     PlaytimeEntry, PublicServerPage, RestorePointDto, RunSnapshot, SearchRequest, ServerNews,
-    ServerStatusView, TrustPrompt, YourServersPage,
+    ServerPackApplied, ServerPackView, ServerStatusView, TrustPrompt, YourServersPage,
 };
 use launcher_app::updates::UpdateState;
 use launcher_core::{
@@ -867,6 +867,63 @@ pub async fn free_server_delete(core: CoreState<'_>) -> Res<bool> {
 #[tauri::command]
 pub async fn free_server_play(core: CoreState<'_>) -> Res<String> {
     logged("free_server_play", core.free_server_play().await)
+}
+
+#[tauri::command]
+pub async fn server_pack(core: CoreState<'_>, id: String) -> Res<Option<ServerPackView>> {
+    logged("server_pack", core.server_pack(&id).await)
+}
+
+#[tauri::command]
+pub async fn server_pack_add(
+    core: CoreState<'_>,
+    id: String,
+    project_id: String,
+    version_id: Option<String>,
+) -> Res<ServerPackView> {
+    logged(
+        "server_pack_add",
+        core.server_pack_add(&id, &project_id, version_id).await,
+    )
+}
+
+#[tauri::command]
+pub async fn server_pack_remove(
+    core: CoreState<'_>,
+    id: String,
+    file: String,
+) -> Res<ServerPackView> {
+    logged(
+        "server_pack_remove",
+        core.server_pack_remove(&id, &file).await,
+    )
+}
+
+#[tauri::command]
+pub async fn server_pack_undo(
+    core: CoreState<'_>,
+    id: String,
+    paths: Vec<String>,
+) -> Res<ServerPackView> {
+    logged("server_pack_undo", core.server_pack_undo(&id, paths).await)
+}
+
+#[tauri::command]
+pub async fn server_pack_catch_up(core: CoreState<'_>, id: String) -> Res<ServerPackView> {
+    logged("server_pack_catch_up", core.server_pack_catch_up(&id).await)
+}
+
+#[tauri::command]
+pub async fn server_pack_apply(
+    core: CoreState<'_>,
+    id: String,
+    when: String,
+    head: Option<String>,
+) -> Res<ServerPackApplied> {
+    logged(
+        "server_pack_apply",
+        core.server_pack_apply(&id, &when, head).await,
+    )
 }
 
 #[tauri::command]
