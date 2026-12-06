@@ -15,6 +15,28 @@ use crate::{
 pub enum Lang {
     En,
     Es,
+    Ca,
+    Fr,
+    De,
+    Ru,
+    Pt,
+    It,
+}
+
+impl Lang {
+    /// The language's tag, as `settings.json` stores it.
+    pub fn tag(self) -> &'static str {
+        match self {
+            Lang::En => "en",
+            Lang::Es => "es",
+            Lang::Ca => "ca",
+            Lang::Fr => "fr",
+            Lang::De => "de",
+            Lang::Ru => "ru",
+            Lang::Pt => "pt",
+            Lang::It => "it",
+        }
+    }
 }
 
 /// How the rail draws instance icons: the notched square, or a pixel-stepped circle.
@@ -453,10 +475,31 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn every_language_loads_by_its_tag() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        for lang in [
+            Lang::En,
+            Lang::Es,
+            Lang::Ca,
+            Lang::Fr,
+            Lang::De,
+            Lang::Ru,
+            Lang::Pt,
+            Lang::It,
+        ] {
+            std::fs::write(&path, format!(r#"{{"language":"{}"}}"#, lang.tag())).unwrap();
+            let (settings, warning) = SettingsStore::new(&path).load().await;
+            assert_eq!(settings.language, Some(lang));
+            assert!(warning.is_none());
+        }
+    }
+
+    #[tokio::test]
     async fn settings_unknown_language_falls_back() {
         let tmp = tempfile::tempdir().unwrap();
         let path = tmp.path().join("settings.json");
-        std::fs::write(&path, r#"{"language":"fr","futureField":1}"#).unwrap();
+        std::fs::write(&path, r#"{"language":"nl","futureField":1}"#).unwrap();
         let (settings, warning) = SettingsStore::new(&path).load().await;
         assert_eq!(settings, Settings::default());
         assert_eq!(warning.unwrap().code, ErrorCode::SettingsDamaged);

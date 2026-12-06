@@ -23,7 +23,7 @@ it('starts it when the keyboard reaches Skins too', () => {
 
 it('leaves the other places alone', () => {
   render(<Places />);
-  for (const name of ['Servers', 'Mods & more', 'Medals and achievements']) {
+  for (const name of ['Servers', 'Mods & more']) {
     fireEvent.pointerEnter(screen.getByRole('button', { name }));
     fireEvent.focus(screen.getByRole('button', { name }));
   }

@@ -4,6 +4,7 @@ export {
   ArrowBarRight,
   ArrowDown,
   ArrowUp,
+  Bell,
   Calendar,
   Check,
   ChevronDown,

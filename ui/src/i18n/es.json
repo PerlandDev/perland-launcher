@@ -35,6 +35,17 @@
     "personalizeNew": "Nuevo",
     "noAccount": "Agregar cuenta"
   },
+  "notifications": {
+    "open": "Notificaciones",
+    "title": "Notificaciones",
+    "empty": "Nada nuevo",
+    "update": "Perland Launcher {{version}} está listo",
+    "updateHint": "Se instala al cerrar",
+    "updateBusy": "Espera a que terminen los juegos y las instalaciones",
+    "newsMore_one": "y {{count}} más",
+    "newsMore_other": "y {{count}} más",
+    "medal": "Ganaste {{medal}} · {{tier}}"
+  },
   "personalize": {
     "title": "Personalización",
     "subtitle": "Elige cómo se ve tu launcher. Todo cambia al momento.",
@@ -374,8 +385,6 @@
     "discord": "Únete a nuestro Discord",
     "discordHint": "Únete al Discord de Perland para pedir ayuda y hablar con otros jugadores",
     "title": "Actividad",
-    "updateReady": "Actualización lista · se instala al cerrar",
-    "updateReadyBusy": "Actualización lista · espera a que terminen los juegos y las instalaciones",
     "restart": "Reiniciar ahora",
     "open": "Mostrar actividad",
     "close": "Ocultar actividad",
@@ -399,7 +408,10 @@
     "failedTitle": "{{name}} no pudo iniciar",
     "copyForSupport": "Copiar para soporte",
     "stopped": "Detenido",
-    "jumpToEnd": "Ir a la última línea"
+    "jumpToEnd": "Ir a la última línea",
+    "fullScreen": "Pantalla completa",
+    "leaveFullScreen": "Salir de pantalla completa",
+    "resize": "Arrastra para hacer Actividad más alta o más baja"
   },
   "newInstance": {
     "title": "Nueva instancia",
@@ -666,8 +678,6 @@
     "title": "Configuración",
     "language": "Idioma",
     "languageSystem": "El mismo que esta computadora",
-    "english": "English",
-    "spanish": "Español",
     "memory": "Memoria para instancias nuevas",
     "memoryEach": "Cada instancia puede tener su propia cantidad.",
     "memoryFor": "Cámbiala para {{name}}",

@@ -1186,7 +1186,7 @@ mod tests {
 
     #[test]
     fn long_paths_fit_options_view() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for screen in all_screens() {
                 for fit in texts(&screen, &long_ui(lang)) {
                     assert!(fit.width <= fit.max, "{lang:?} {screen:?} {fit:?}");
@@ -1285,7 +1285,7 @@ mod tests {
             offer: Offer::Install,
             problem: Some(crate::options::FolderProblem::NeedsAdmin),
         };
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for u in [ui(lang), long_ui(lang)] {
                 for screen in [
                     options(Offer::Install),
@@ -1308,7 +1308,7 @@ mod tests {
 
     #[test]
     fn no_overlap_on_any_screen() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for u in [ui(lang), long_ui(lang)] {
                 for screen in all_screens() {
                     let boxes = boxes(&screen, &u);
@@ -1366,7 +1366,7 @@ mod tests {
 
     #[test]
     fn buttons_inside_window() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for screen in all_screens() {
                 for b in buttons(&screen, &ui(lang)) {
                     assert!(
@@ -1383,11 +1383,17 @@ mod tests {
 
     #[test]
     fn no_text_overflows() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for screen in all_screens() {
                 for fit in texts(&screen, &ui(lang)) {
                     assert!(fit.width <= fit.max, "{lang:?} {screen:?} {fit:?}");
                 }
+            }
+            // The uninstall button's label grows when the delete box is ticked.
+            let mut ticked = ui(lang);
+            ticked.paths.delete_data = true;
+            for fit in texts(&Screen::Uninstall(UScreen::Confirm), &ticked) {
+                assert!(fit.width <= fit.max, "{lang:?} delete ticked {fit:?}");
             }
         }
     }
@@ -1423,7 +1429,7 @@ mod tests {
 
     #[test]
     fn every_character_has_a_glyph() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for screen in all_screens() {
                 for fit in texts(&screen, &ui(lang)) {
                     for c in fit.text.chars() {
