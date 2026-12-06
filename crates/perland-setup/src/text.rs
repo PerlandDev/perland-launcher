@@ -1,4 +1,6 @@
-//! Every word the setup shows, in English and Spanish (neutral Latin American, informal "tú").
+//! Every word the setup shows: English, Spanish (neutral Latin American, informal "tú"), Catalan,
+//! French, German, Brazilian Portuguese and Italian, each informal as the launcher is. Russian is
+//! not here yet: the bundled fonts have no Cyrillic, so a Russian Windows gets English.
 
 use crate::model::{ErrorCode, Offer, Screen, Step};
 use crate::options::FolderProblem;
@@ -8,15 +10,37 @@ use crate::uninstall::{UScreen, UStep};
 pub enum Lang {
     En,
     Es,
+    Ca,
+    Fr,
+    De,
+    Pt,
+    It,
 }
 
-/// The language for a Windows UI language id (`GetUserDefaultUILanguage`): any Spanish is Spanish.
+impl Lang {
+    #[cfg(test)]
+    pub const ALL: [Lang; 7] = [
+        Lang::En,
+        Lang::Es,
+        Lang::Ca,
+        Lang::Fr,
+        Lang::De,
+        Lang::Pt,
+        Lang::It,
+    ];
+}
+
+/// The language for a Windows UI language id (`GetUserDefaultUILanguage`), by its primary language:
+/// any Spanish is Spanish, any Portuguese is Portuguese; a language the setup lacks is English.
 pub fn lang_from_langid(langid: u16) -> Lang {
-    const LANG_SPANISH: u16 = 0x0a;
-    if langid & 0x3ff == LANG_SPANISH {
-        Lang::Es
-    } else {
-        Lang::En
+    match langid & 0x3ff {
+        0x0a => Lang::Es,
+        0x03 => Lang::Ca,
+        0x0c => Lang::Fr,
+        0x07 => Lang::De,
+        0x16 => Lang::Pt,
+        0x10 => Lang::It,
+        _ => Lang::En,
     }
 }
 
@@ -102,10 +126,153 @@ static ES: Strings = Strings {
     window_title: "Instalador de Perland Launcher",
 };
 
+static CA: Strings = Strings {
+    brand: "PERLAND LAUNCHER",
+    tagline: "Juga a Minecraft als servidors de Perland, amb un clic.",
+    installing: "INSTAL·LANT…",
+    stop_title: "VOLS ATURAR LA INSTAL·LACIÓ?",
+    stop_detail: "Encara no s’ha instal·lat res.",
+    cant_stop: "Gairebé hi som, ara això no es pot aturar",
+    all_set: "TOT A PUNT",
+    opening: "Obrint Perland Launcher…",
+    installed_title: "INSTAL·LAT",
+    installed_detail: "Perland Launcher està instal·lat. Obre’l per començar a jugar.",
+    already_installed: "Perland Launcher ja està instal·lat.",
+    running_title: "TANCA EL LAUNCHER",
+    running_detail: "Tanca Perland Launcher per continuar. Si hi ha un joc obert, tanca’l primer.",
+    error_title: "ALGUNA COSA HA FALLAT",
+    install: "INSTAL·LA",
+    update: "ACTUALITZA",
+    open: "OBRE",
+    reinstall: "Reinstal·la",
+    try_again: "REINTENTA",
+    copy_details: "Copia els detalls",
+    stop: "ATURA",
+    keep_installing: "Continua instal·lant",
+    close: "Tanca",
+    window_title: "Instal·lador de Perland Launcher",
+};
+
+static FR: Strings = Strings {
+    brand: "PERLAND LAUNCHER",
+    tagline: "Joue à Minecraft sur les serveurs Perland, en un clic.",
+    installing: "INSTALLATION…",
+    stop_title: "ARRÊTER L’INSTALLATION\u{a0}?",
+    stop_detail: "Rien n’a encore été installé.",
+    cant_stop: "Presque fini, ça ne peut plus être arrêté",
+    all_set: "C’EST PRÊT",
+    opening: "Ouverture de Perland Launcher…",
+    installed_title: "INSTALLÉ",
+    installed_detail: "Perland Launcher est installé. Ouvre-le pour commencer à jouer.",
+    already_installed: "Perland Launcher est déjà installé.",
+    running_title: "FERME LE LAUNCHER",
+    running_detail:
+        "Ferme Perland Launcher pour continuer. Si un jeu est lancé, quitte-le d’abord.",
+    error_title: "UN PROBLÈME EST SURVENU",
+    install: "INSTALLER",
+    update: "METTRE À JOUR",
+    open: "OUVRIR",
+    reinstall: "Réinstaller",
+    try_again: "RÉESSAYER",
+    copy_details: "Copier les détails",
+    stop: "ARRÊTER",
+    keep_installing: "Continuer l’installation",
+    close: "Fermer",
+    window_title: "Installation de Perland Launcher",
+};
+
+static DE: Strings = Strings {
+    brand: "PERLAND LAUNCHER",
+    tagline: "Spiele Minecraft auf Perland-Servern, mit einem Klick.",
+    installing: "INSTALLATION…",
+    stop_title: "INSTALLATION ABBRECHEN?",
+    stop_detail: "Es wurde noch nichts installiert.",
+    cant_stop: "Fast fertig, das lässt sich jetzt nicht mehr abbrechen",
+    all_set: "FERTIG",
+    opening: "Perland Launcher wird geöffnet…",
+    installed_title: "INSTALLIERT",
+    installed_detail: "Perland Launcher ist installiert. Öffne ihn und leg los.",
+    already_installed: "Perland Launcher ist installiert.",
+    running_title: "LAUNCHER SCHLIESSEN",
+    running_detail:
+        "Schließe Perland Launcher, um fortzufahren. Läuft ein Spiel, beende es zuerst.",
+    error_title: "ETWAS IST SCHIEFGELAUFEN",
+    install: "INSTALLIEREN",
+    update: "AKTUALISIEREN",
+    open: "ÖFFNEN",
+    reinstall: "Neu installieren",
+    try_again: "WIEDERHOLEN",
+    copy_details: "Details kopieren",
+    stop: "ABBRECHEN",
+    keep_installing: "Weiter installieren",
+    close: "Schließen",
+    window_title: "Perland Launcher – Installation",
+};
+
+static PT: Strings = Strings {
+    brand: "PERLAND LAUNCHER",
+    tagline: "Jogue Minecraft nos servidores Perland, com um clique.",
+    installing: "INSTALANDO…",
+    stop_title: "PARAR A INSTALAÇÃO?",
+    stop_detail: "Nada foi instalado ainda.",
+    cant_stop: "Quase lá, isso não pode ser interrompido agora",
+    all_set: "PRONTO!",
+    opening: "Abrindo o Perland Launcher…",
+    installed_title: "INSTALADO",
+    installed_detail: "O Perland Launcher está instalado. Abra para começar a jogar.",
+    already_installed: "O Perland Launcher já está instalado.",
+    running_title: "FECHE O LAUNCHER",
+    running_detail:
+        "Feche o Perland Launcher para continuar. Se tiver um jogo aberto, feche-o primeiro.",
+    error_title: "ALGO DEU ERRADO",
+    install: "INSTALAR",
+    update: "ATUALIZAR",
+    open: "ABRIR",
+    reinstall: "Reinstalar",
+    try_again: "TENTAR DE NOVO",
+    copy_details: "Copiar detalhes",
+    stop: "PARAR",
+    keep_installing: "Continuar instalando",
+    close: "Fechar",
+    window_title: "Instalador do Perland Launcher",
+};
+
+static IT: Strings = Strings {
+    brand: "PERLAND LAUNCHER",
+    tagline: "Gioca a Minecraft sui server Perland, con un clic.",
+    installing: "INSTALLAZIONE…",
+    stop_title: "INTERROMPERE L’INSTALLAZIONE?",
+    stop_detail: "Non è stato ancora installato nulla.",
+    cant_stop: "Quasi fatto, ora non si può più interrompere",
+    all_set: "TUTTO PRONTO",
+    opening: "Apertura di Perland Launcher…",
+    installed_title: "INSTALLATO",
+    installed_detail: "Perland Launcher è installato. Aprilo per iniziare a giocare.",
+    already_installed: "Perland Launcher è già installato.",
+    running_title: "CHIUDI IL LAUNCHER",
+    running_detail: "Chiudi Perland Launcher per continuare. Se un gioco è aperto, chiudilo prima.",
+    error_title: "QUALCOSA È ANDATO STORTO",
+    install: "INSTALLA",
+    update: "AGGIORNA",
+    open: "APRI",
+    reinstall: "Reinstalla",
+    try_again: "RIPROVA",
+    copy_details: "Copia i dettagli",
+    stop: "INTERROMPI",
+    keep_installing: "Continua l’installazione",
+    close: "Chiudi",
+    window_title: "Installazione di Perland Launcher",
+};
+
 pub fn strings(lang: Lang) -> &'static Strings {
     match lang {
         Lang::En => &EN,
         Lang::Es => &ES,
+        Lang::Ca => &CA,
+        Lang::Fr => &FR,
+        Lang::De => &DE,
+        Lang::Pt => &PT,
+        Lang::It => &IT,
     }
 }
 
@@ -117,6 +284,21 @@ pub fn step_text(lang: Lang, step: Step) -> &'static str {
         (Lang::Es, Step::GettingReady) => "Preparando",
         (Lang::Es, Step::Installing) => "Copiando archivos",
         (Lang::Es, Step::FinishingUp) => "Terminando",
+        (Lang::Ca, Step::GettingReady) => "Preparant",
+        (Lang::Ca, Step::Installing) => "Copiant fitxers",
+        (Lang::Ca, Step::FinishingUp) => "Acabant",
+        (Lang::Fr, Step::GettingReady) => "Préparation",
+        (Lang::Fr, Step::Installing) => "Copie des fichiers",
+        (Lang::Fr, Step::FinishingUp) => "Finalisation",
+        (Lang::De, Step::GettingReady) => "Vorbereitung",
+        (Lang::De, Step::Installing) => "Dateien werden kopiert",
+        (Lang::De, Step::FinishingUp) => "Abschluss",
+        (Lang::Pt, Step::GettingReady) => "Preparando",
+        (Lang::Pt, Step::Installing) => "Copiando arquivos",
+        (Lang::Pt, Step::FinishingUp) => "Finalizando",
+        (Lang::It, Step::GettingReady) => "Preparazione",
+        (Lang::It, Step::Installing) => "Copia dei file",
+        (Lang::It, Step::FinishingUp) => "Completamento",
     }
 }
 
@@ -147,6 +329,31 @@ pub fn error_text(lang: Lang, code: &ErrorCode) -> String {
             "La instalación terminó, pero no se encontró Perland Launcher. Vuelve a intentarlo.".into()
         }
         (Lang::Es, ErrorCode::Unknown) => "Algo salió mal. Copia los detalles y envíanoslos.".into(),
+        (Lang::Ca, ErrorCode::PayloadMissing) => "Aquest instal·lador no porta res a dins. Torna’l a baixar de perland.online/launcher.".into(),
+        (Lang::Ca, ErrorCode::TempUnwritable) => "No s’ha pogut preparar la instal·lació. Comprova que hi hagi espai lliure al disc i torna-ho a provar.".into(),
+        (Lang::Ca, ErrorCode::InstallerFailed(n)) => format!("La instal·lació no s’ha acabat (codi {n}). Torna-ho a provar."),
+        (Lang::Ca, ErrorCode::InstallNotFound) => "La instal·lació s’ha acabat, però no s’ha trobat Perland Launcher. Torna-ho a provar.".into(),
+        (Lang::Ca, ErrorCode::Unknown) => "Alguna cosa ha fallat. Copia els detalls i envia’ns-els.".into(),
+        (Lang::Fr, ErrorCode::PayloadMissing) => "Ce programme d’installation est vide. Retélécharge-le depuis perland.online/launcher.".into(),
+        (Lang::Fr, ErrorCode::TempUnwritable) => "Impossible de préparer l’installation. Vérifie qu’il reste de la place sur ton disque et réessaie.".into(),
+        (Lang::Fr, ErrorCode::InstallerFailed(n)) => format!("L’installation n’est pas allée au bout (code {n}). Réessaie."),
+        (Lang::Fr, ErrorCode::InstallNotFound) => "L’installation est terminée, mais Perland Launcher est introuvable. Réessaie.".into(),
+        (Lang::Fr, ErrorCode::Unknown) => "Un problème est survenu. Copie les détails et envoie-les-nous.".into(),
+        (Lang::De, ErrorCode::PayloadMissing) => "In diesem Setup fehlt der Installer. Lade es neu von perland.online/launcher herunter.".into(),
+        (Lang::De, ErrorCode::TempUnwritable) => "Die Installation konnte nicht vorbereitet werden. Prüfe, ob auf deinem Laufwerk Platz frei ist, und versuche es noch einmal.".into(),
+        (Lang::De, ErrorCode::InstallerFailed(n)) => format!("Die Installation wurde nicht abgeschlossen (Code {n}). Versuche es noch einmal."),
+        (Lang::De, ErrorCode::InstallNotFound) => "Die Installation ist fertig, aber Perland Launcher wurde nicht gefunden. Versuche es noch einmal.".into(),
+        (Lang::De, ErrorCode::Unknown) => "Etwas ist schiefgelaufen. Kopiere die Details und schick sie uns.".into(),
+        (Lang::Pt, ErrorCode::PayloadMissing) => "Este instalador está vazio. Baixe de novo em perland.online/launcher.".into(),
+        (Lang::Pt, ErrorCode::TempUnwritable) => "Não foi possível preparar a instalação. Veja se há espaço livre no disco e tente de novo.".into(),
+        (Lang::Pt, ErrorCode::InstallerFailed(n)) => format!("A instalação não terminou (código {n}). Tente de novo."),
+        (Lang::Pt, ErrorCode::InstallNotFound) => "A instalação terminou, mas o Perland Launcher não foi encontrado. Tente de novo.".into(),
+        (Lang::Pt, ErrorCode::Unknown) => "Algo deu errado. Copie os detalhes e envie para a gente.".into(),
+        (Lang::It, ErrorCode::PayloadMissing) => "Questo programma di installazione è vuoto. Scaricalo di nuovo da perland.online/launcher.".into(),
+        (Lang::It, ErrorCode::TempUnwritable) => "Impossibile preparare l’installazione. Controlla che ci sia spazio libero sul disco e riprova.".into(),
+        (Lang::It, ErrorCode::InstallerFailed(n)) => format!("L’installazione non è stata completata (codice {n}). Riprova."),
+        (Lang::It, ErrorCode::InstallNotFound) => "L’installazione è finita, ma Perland Launcher non è stato trovato. Riprova.".into(),
+        (Lang::It, ErrorCode::Unknown) => "Qualcosa è andato storto. Copia i dettagli e inviaceli.".into(),
     }
 }
 
@@ -165,6 +372,44 @@ pub fn version_line(lang: Lang, offer: &Offer, payload: &str) -> String {
         (Lang::Es, Offer::Update { from }) => format!("Actualiza la versión {from} a la {payload}"),
         (Lang::Es, Offer::Reinstall) => format!("La versión {payload} está instalada"),
         (Lang::Es, Offer::Newer) => format!("Hay instalada una versión más nueva que la {payload}"),
+        (Lang::Ca, Offer::Install) => {
+            format!("Versió {payload} · S’instal·la només per a tu, sense permisos d’administrador")
+        }
+        (Lang::Ca, Offer::Update { from }) => format!("Actualitza la versió {from} a la {payload}"),
+        (Lang::Ca, Offer::Reinstall) => format!("La versió {payload} està instal·lada"),
+        (Lang::Ca, Offer::Newer) => {
+            format!("Hi ha instal·lada una versió més nova que la {payload}")
+        }
+        (Lang::Fr, Offer::Install) => format!(
+            "Version {payload} · S’installe pour toi uniquement, sans droits d’administrateur"
+        ),
+        (Lang::Fr, Offer::Update { from }) => {
+            format!("Met à jour la version {from} vers la {payload}")
+        }
+        (Lang::Fr, Offer::Reinstall) => format!("La version {payload} est installée"),
+        (Lang::Fr, Offer::Newer) => {
+            format!("Une version plus récente que la {payload} est installée")
+        }
+        (Lang::De, Offer::Install) => {
+            format!("Version {payload} · Nur für dich, keine Adminrechte nötig")
+        }
+        (Lang::De, Offer::Update { from }) => format!("Aktualisiert Version {from} auf {payload}"),
+        (Lang::De, Offer::Reinstall) => format!("Version {payload} ist installiert"),
+        (Lang::De, Offer::Newer) => format!("Eine neuere Version als {payload} ist installiert"),
+        (Lang::Pt, Offer::Install) => {
+            format!("Versão {payload} · Instala só para você, sem precisar de administrador")
+        }
+        (Lang::Pt, Offer::Update { from }) => format!("Atualiza a versão {from} para a {payload}"),
+        (Lang::Pt, Offer::Reinstall) => format!("A versão {payload} está instalada"),
+        (Lang::Pt, Offer::Newer) => format!("Há uma versão mais nova que a {payload} instalada"),
+        (Lang::It, Offer::Install) => format!(
+            "Versione {payload} · Si installa solo per te, senza permessi di amministratore"
+        ),
+        (Lang::It, Offer::Update { from }) => format!("Aggiorna la versione {from} alla {payload}"),
+        (Lang::It, Offer::Reinstall) => format!("La versione {payload} è installata"),
+        (Lang::It, Offer::Newer) => {
+            format!("È installata una versione più recente della {payload}")
+        }
     }
 }
 
@@ -215,6 +460,11 @@ pub fn detail(lang: Lang, screen: &Screen) -> String {
                     Lang::Es => format!(
                         "La desinstalación no terminó (código {code}). Vuelve a intentarlo desde Configuración > Aplicaciones."
                     ),
+                    Lang::Ca => format!("La desinstal·lació no s’ha acabat (codi {code}). Torna-ho a provar des de Configuració > Aplicacions."),
+                    Lang::Fr => format!("La désinstallation n’est pas allée au bout (code {code}). Réessaie depuis Paramètres > Applications."),
+                    Lang::De => format!("Die Deinstallation wurde nicht abgeschlossen (Code {code}). Versuche es noch einmal unter Einstellungen > Apps."),
+                    Lang::Pt => format!("A desinstalação não terminou (código {code}). Tente de novo em Configurações > Aplicativos."),
+                    Lang::It => format!("La disinstallazione non è stata completata (codice {code}). Riprova da Impostazioni > App."),
                 },
             }
         }
@@ -340,10 +590,130 @@ static OPTIONS_ES: OptionWords = OptionWords {
     reinstall: "REINSTALAR",
 };
 
+static OPTIONS_CA: OptionWords = OptionWords {
+    link: "Opcions",
+    title: "OPCIONS D’INSTAL·LACIÓ",
+    install_to: "Instal·la a",
+    change: "Canvia…",
+    for_you: "Només per a tu, sense permisos d’administrador",
+    about: "Uns",
+    update_folder: "Les actualitzacions fan servir la carpeta actual",
+    data_stays: "Els teus jocs, mons i ajustos es queden a",
+    what: "Què s’instal·la",
+    items: [
+        "Perland Launcher i el seu desinstal·lador",
+        "Microsoft WebView2, només si Windows no el té",
+        "Enllaços perland://, perquè les invitacions obrin el launcher",
+        "Una entrada a Configuració > Aplicacions",
+    ],
+    start_menu: "Drecera al menú Inicia",
+    desktop: "Drecera a l’escriptori",
+    shortcuts_stay: "Les dreceres es queden com estan",
+    back: "Enrere",
+    reinstall: "REINSTAL·LA",
+};
+
+static OPTIONS_FR: OptionWords = OptionWords {
+    link: "Options",
+    title: "OPTIONS D’INSTALLATION",
+    install_to: "Installer dans",
+    change: "Modifier…",
+    for_you: "Pour toi uniquement, sans droits d’administrateur",
+    about: "Environ",
+    update_folder: "Les mises à jour gardent le même dossier",
+    data_stays: "Tes jeux, mondes et réglages restent dans",
+    what: "Ce qui est installé",
+    items: [
+        "Perland Launcher et son programme de désinstallation",
+        "Microsoft WebView2, seulement s’il manque à Windows",
+        "Les liens perland://, pour que les invitations ouvrent le launcher",
+        "Une entrée dans Paramètres > Applications",
+    ],
+    start_menu: "Raccourci dans le menu Démarrer",
+    desktop: "Raccourci sur le Bureau",
+    shortcuts_stay: "Les raccourcis restent tels quels",
+    back: "Retour",
+    reinstall: "RÉINSTALLER",
+};
+
+static OPTIONS_DE: OptionWords = OptionWords {
+    link: "Optionen",
+    title: "INSTALLATIONSOPTIONEN",
+    install_to: "Installieren in",
+    change: "Ändern…",
+    for_you: "Nur für dich, keine Adminrechte nötig",
+    about: "Etwa",
+    update_folder: "Updates bleiben im bisherigen Ordner",
+    data_stays: "Deine Spiele, Welten und Einstellungen bleiben in",
+    what: "Was installiert wird",
+    items: [
+        "Perland Launcher und sein Deinstallationsprogramm",
+        "Microsoft WebView2, nur wenn es Windows fehlt",
+        "perland://-Links, damit Einladungen den Launcher öffnen",
+        "Ein Eintrag unter Einstellungen > Apps",
+    ],
+    start_menu: "Verknüpfung im Startmenü",
+    desktop: "Verknüpfung auf dem Desktop",
+    shortcuts_stay: "Verknüpfungen bleiben, wie sie sind",
+    back: "Zurück",
+    reinstall: "INSTALLIEREN",
+};
+
+static OPTIONS_PT: OptionWords = OptionWords {
+    link: "Opções",
+    title: "OPÇÕES DE INSTALAÇÃO",
+    install_to: "Instalar em",
+    change: "Alterar…",
+    for_you: "Só para você, sem precisar de administrador",
+    about: "Cerca de",
+    update_folder: "As atualizações usam a pasta atual",
+    data_stays: "Seus jogos, mundos e configurações ficam em",
+    what: "O que é instalado",
+    items: [
+        "Perland Launcher e seu desinstalador",
+        "Microsoft WebView2, só se o Windows não tiver",
+        "Links perland://, para os convites abrirem o launcher",
+        "Uma entrada em Configurações > Aplicativos",
+    ],
+    start_menu: "Atalho no menu Iniciar",
+    desktop: "Atalho na área de trabalho",
+    shortcuts_stay: "Os atalhos ficam como estão",
+    back: "Voltar",
+    reinstall: "REINSTALAR",
+};
+
+static OPTIONS_IT: OptionWords = OptionWords {
+    link: "Opzioni",
+    title: "OPZIONI DI INSTALLAZIONE",
+    install_to: "Installa in",
+    change: "Cambia…",
+    for_you: "Solo per te, senza permessi di amministratore",
+    about: "Circa",
+    update_folder: "Gli aggiornamenti usano la cartella attuale",
+    data_stays: "I tuoi giochi, mondi e impostazioni restano in",
+    what: "Cosa viene installato",
+    items: [
+        "Perland Launcher e il suo programma di disinstallazione",
+        "Microsoft WebView2, solo se Windows non ce l’ha",
+        "Link perland://, così gli inviti aprono il launcher",
+        "Una voce in Impostazioni > App",
+    ],
+    start_menu: "Collegamento nel menu Start",
+    desktop: "Collegamento sul desktop",
+    shortcuts_stay: "I collegamenti restano come sono",
+    back: "Indietro",
+    reinstall: "REINSTALLA",
+};
+
 pub fn options_words(lang: Lang) -> &'static OptionWords {
     match lang {
         Lang::En => &OPTIONS_EN,
         Lang::Es => &OPTIONS_ES,
+        Lang::Ca => &OPTIONS_CA,
+        Lang::Fr => &OPTIONS_FR,
+        Lang::De => &OPTIONS_DE,
+        Lang::Pt => &OPTIONS_PT,
+        Lang::It => &OPTIONS_IT,
     }
 }
 
@@ -410,22 +780,138 @@ static UNINSTALL_ES: UninstallWords = UninstallWords {
     sign_ins: "Inicios de sesión guardados",
 };
 
+static UNINSTALL_CA: UninstallWords = UninstallWords {
+    window_title: "Desinstal·la Perland Launcher",
+    title: "DESINSTAL·LA PERLAND LAUNCHER",
+    removes_from: "Treu l’aplicació de",
+    removes_also: "i les seves dreceres, els enllaços perland:// i l’entrada a Configuració.",
+    delete_box: "Esborra també els meus jocs, mons, ajustos i inicis de sessió",
+    uninstall: "DESINSTAL·LA",
+    uninstall_delete: "DESINSTAL·LA I ESBORRA",
+    cancel: "Cancel·la",
+    uninstalling: "DESINSTAL·LANT…",
+    removing_app: "Traient l’aplicació",
+    deleting_data: "Esborrant les teves dades",
+    uninstalled: "DESINSTAL·LAT",
+    done_kept: "Perland Launcher s’ha desinstal·lat. Els teus jocs i mons s’han conservat a:",
+    done_deleted: "Perland Launcher s’ha desinstal·lat i s’han esborrat els teus jocs, mons i inicis de sessió.",
+    partly: "L’aplicació s’ha desinstal·lat, però no s’ha pogut esborrar tot:",
+    close: "TANCA",
+    sign_ins: "Inicis de sessió desats",
+};
+
+static UNINSTALL_FR: UninstallWords = UninstallWords {
+    window_title: "Désinstaller Perland Launcher",
+    title: "DÉSINSTALLER PERLAND LAUNCHER",
+    removes_from: "Supprime l’application de",
+    removes_also: "ainsi que ses raccourcis, les liens perland:// et son entrée dans Paramètres.",
+    delete_box: "Supprimer aussi mes jeux, mondes, réglages et connexions",
+    uninstall: "DÉSINSTALLER",
+    uninstall_delete: "DÉSINSTALLER ET SUPPRIMER",
+    cancel: "Annuler",
+    uninstalling: "DÉSINSTALLATION…",
+    removing_app: "Suppression de l’application",
+    deleting_data: "Suppression de tes données",
+    uninstalled: "DÉSINSTALLÉ",
+    done_kept: "Perland Launcher est désinstallé. Tes jeux et mondes ont été gardés dans\u{a0}:",
+    done_deleted:
+        "Perland Launcher est désinstallé, et tes jeux, mondes et connexions sont supprimés.",
+    partly: "L’appli est désinstallée, mais tout n’a pas pu être supprimé\u{a0}:",
+    close: "FERMER",
+    sign_ins: "Connexions enregistrées",
+};
+
+static UNINSTALL_DE: UninstallWords = UninstallWords {
+    window_title: "Perland Launcher deinstallieren",
+    title: "PERLAND LAUNCHER DEINSTALLIEREN",
+    removes_from: "Entfernt die App aus",
+    removes_also: "samt Verknüpfungen, perland://-Links und dem Eintrag in den Einstellungen.",
+    delete_box: "Auch meine Spiele, Welten, Einstellungen und Anmeldungen löschen",
+    uninstall: "DEINSTALLIEREN",
+    uninstall_delete: "DEINSTALLIEREN UND LÖSCHEN",
+    cancel: "Abbrechen",
+    uninstalling: "DEINSTALLATION…",
+    removing_app: "App wird entfernt",
+    deleting_data: "Deine Daten werden gelöscht",
+    uninstalled: "DEINSTALLIERT",
+    done_kept: "Perland Launcher ist deinstalliert. Deine Spiele und Welten sind noch hier:",
+    done_deleted: "Perland Launcher ist deinstalliert, und deine Spiele, Welten und Anmeldungen sind gelöscht.",
+    partly: "Die App ist deinstalliert, aber nicht alles wurde gelöscht:",
+    close: "SCHLIESSEN",
+    sign_ins: "Gespeicherte Anmeldungen",
+};
+
+static UNINSTALL_PT: UninstallWords = UninstallWords {
+    window_title: "Desinstalar o Perland Launcher",
+    title: "DESINSTALAR O PERLAND LAUNCHER",
+    removes_from: "Remove o app de",
+    removes_also: "e seus atalhos, links perland:// e a entrada em Configurações.",
+    delete_box: "Apagar também meus jogos, mundos, configurações e logins",
+    uninstall: "DESINSTALAR",
+    uninstall_delete: "DESINSTALAR E APAGAR",
+    cancel: "Cancelar",
+    uninstalling: "DESINSTALANDO…",
+    removing_app: "Removendo o app",
+    deleting_data: "Apagando seus dados",
+    uninstalled: "DESINSTALADO",
+    done_kept: "O Perland Launcher foi desinstalado. Seus jogos e mundos ficaram em:",
+    done_deleted:
+        "O Perland Launcher foi desinstalado, e seus jogos, mundos e logins foram apagados.",
+    partly: "O app foi desinstalado, mas parte dos seus dados não pôde ser apagada:",
+    close: "FECHAR",
+    sign_ins: "Logins salvos",
+};
+
+static UNINSTALL_IT: UninstallWords = UninstallWords {
+    window_title: "Disinstalla Perland Launcher",
+    title: "DISINSTALLA PERLAND LAUNCHER",
+    removes_from: "Rimuove l’app da",
+    removes_also: "insieme ai collegamenti, ai link perland:// e alla voce in Impostazioni.",
+    delete_box: "Elimina anche giochi, mondi, impostazioni e accessi salvati",
+    uninstall: "DISINSTALLA",
+    uninstall_delete: "DISINSTALLA ED ELIMINA",
+    cancel: "Annulla",
+    uninstalling: "DISINSTALLAZIONE…",
+    removing_app: "Rimozione dell’app",
+    deleting_data: "Eliminazione dei tuoi dati",
+    uninstalled: "DISINSTALLATO",
+    done_kept: "Perland Launcher è stato disinstallato. I tuoi giochi e mondi sono rimasti in:",
+    done_deleted: "Perland Launcher è stato disinstallato, e i tuoi giochi, mondi e accessi sono stati eliminati.",
+    partly: "L’app è stata disinstallata, ma alcuni dei tuoi dati non sono stati eliminati:",
+    close: "CHIUDI",
+    sign_ins: "Accessi salvati",
+};
+
 pub fn uninstall_words(lang: Lang) -> &'static UninstallWords {
     match lang {
         Lang::En => &UNINSTALL_EN,
         Lang::Es => &UNINSTALL_ES,
+        Lang::Ca => &UNINSTALL_CA,
+        Lang::Fr => &UNINSTALL_FR,
+        Lang::De => &UNINSTALL_DE,
+        Lang::Pt => &UNINSTALL_PT,
+        Lang::It => &UNINSTALL_IT,
     }
 }
 
-/// "850 MB", "3.2 GB" ("3,2 GB" in Spanish): MB under a GB, else GB to one decimal.
+/// "850 MB", "3.2 GB" ("3,2 GB" with a decimal comma, "3,2 Go" in French): MB under a GB, else
+/// GB to one decimal.
 pub fn bytes_text(lang: Lang, bytes: u64) -> String {
     if bytes < 1_000_000_000 {
-        return format!("{} MB", bytes / 1_000_000);
+        return units(lang, format!("{} MB", bytes / 1_000_000));
     }
     let gb = format!("{:.1}", bytes as f64 / 1e9);
     match lang {
         Lang::En => format!("{gb} GB"),
-        Lang::Es => format!("{} GB", gb.replace('.', ",")),
+        _ => units(lang, format!("{} GB", gb.replace('.', ","))),
+    }
+}
+
+/// French writes octets: "Mo", "Go".
+fn units(lang: Lang, text: String) -> String {
+    match lang {
+        Lang::Fr => text.replace(" MB", "\u{a0}Mo").replace(" GB", "\u{a0}Go"),
+        _ => text,
     }
 }
 
@@ -436,7 +922,7 @@ pub fn size_line(lang: Lang, installed_bytes: Option<u64>) -> String {
         Some(bytes) => format!(
             "{} {} · {}",
             w.about,
-            crate::options::size_text(bytes),
+            units(lang, crate::options::size_text(bytes)),
             w.for_you
         ),
         None => w.for_you.into(),
@@ -459,6 +945,21 @@ pub fn folder_problem_text(lang: Lang, problem: FolderProblem) -> &'static str {
         (Lang::Es, FolderProblem::NotEmpty) => {
             "Ya hay una carpeta Perland Launcher aquí con otros archivos. Elige otra carpeta."
         }
+        (Lang::Ca, FolderProblem::NotWritable) => "No pots escriure en aquesta carpeta. Tria’n una altra.",
+        (Lang::Ca, FolderProblem::NeedsAdmin) => "Aquesta carpeta necessita permisos d’administrador. Tria’n una a la teva carpeta d’usuari o en un altre disc.",
+        (Lang::Ca, FolderProblem::NotEmpty) => "Aquí ja hi ha una carpeta Perland Launcher amb altres fitxers. Tria una altra carpeta.",
+        (Lang::Fr, FolderProblem::NotWritable) => "Tu ne peux pas écrire dans ce dossier. Choisis-en un autre.",
+        (Lang::Fr, FolderProblem::NeedsAdmin) => "Ce dossier demande des droits d’administrateur. Choisis-en un dans ton dossier utilisateur ou sur un autre disque.",
+        (Lang::Fr, FolderProblem::NotEmpty) => "Il y a déjà ici un dossier Perland Launcher avec d’autres fichiers. Choisis un autre dossier.",
+        (Lang::De, FolderProblem::NotWritable) => "In diesen Ordner kannst du nicht schreiben. Wähle einen anderen.",
+        (Lang::De, FolderProblem::NeedsAdmin) => "Dieser Ordner braucht Administratorrechte. Wähle einen in deinem Benutzerordner oder auf einem anderen Laufwerk.",
+        (Lang::De, FolderProblem::NotEmpty) => "Hier gibt es schon einen Ordner Perland Launcher mit anderen Dateien. Wähle einen anderen Ordner.",
+        (Lang::Pt, FolderProblem::NotWritable) => "Você não pode gravar nesta pasta. Escolha outra.",
+        (Lang::Pt, FolderProblem::NeedsAdmin) => "Esta pasta precisa de permissão de administrador. Escolha uma na sua pasta de usuário ou em outro disco.",
+        (Lang::Pt, FolderProblem::NotEmpty) => "Já existe uma pasta Perland Launcher aqui com outros arquivos. Escolha outra pasta.",
+        (Lang::It, FolderProblem::NotWritable) => "Non puoi scrivere in questa cartella. Scegline un’altra.",
+        (Lang::It, FolderProblem::NeedsAdmin) => "Questa cartella richiede i permessi di amministratore. Scegline una nella tua cartella utente o su un altro disco.",
+        (Lang::It, FolderProblem::NotEmpty) => "C’è già una cartella Perland Launcher qui con altri file. Scegli un’altra cartella.",
     }
 }
 
@@ -548,14 +1049,26 @@ mod tests {
         for id in [0x0c0a, 0x080a, 0x2c0a, 0x540a] {
             assert_eq!(lang_from_langid(id), Lang::Es, "{id:#x}");
         }
-        for id in [0x0409, 0x0809, 0x0403, 0x0416, 0] {
+        for id in [0x0409, 0x0809, 0x0419, 0x0413, 0] {
             assert_eq!(lang_from_langid(id), Lang::En, "{id:#x}");
+        }
+        for (id, lang) in [
+            (0x0403, Lang::Ca),
+            (0x040c, Lang::Fr),
+            (0x0c0c, Lang::Fr),
+            (0x0407, Lang::De),
+            (0x0807, Lang::De),
+            (0x0416, Lang::Pt),
+            (0x0816, Lang::Pt),
+            (0x0410, Lang::It),
+        ] {
+            assert_eq!(lang_from_langid(id), lang, "{id:#x}");
         }
     }
 
     #[test]
-    fn every_screen_has_words_in_both_languages() {
-        for lang in [Lang::En, Lang::Es] {
+    fn every_screen_has_words_in_every_language() {
+        for lang in Lang::ALL {
             for screen in all_screens() {
                 assert!(!headline(lang, &screen).is_empty(), "{lang:?} {screen:?}");
                 assert!(!detail(lang, &screen).is_empty(), "{lang:?} {screen:?}");
@@ -619,7 +1132,14 @@ mod tests {
     #[test]
     fn error_text_names_code() {
         assert!(error_text(Lang::En, &ErrorCode::InstallerFailed(2)).contains("(code 2)"));
-        assert!(error_text(Lang::Es, &ErrorCode::InstallerFailed(1603)).contains("1603"));
+        for lang in Lang::ALL {
+            assert!(error_text(lang, &ErrorCode::InstallerFailed(1603)).contains("1603"));
+            let failed = Screen::Uninstall(UScreen::Failed {
+                code: 1603,
+                not_deleted: vec![],
+            });
+            assert!(detail(lang, &failed).contains("1603"), "{lang:?}");
+        }
     }
 
     #[test]
@@ -648,6 +1168,9 @@ mod tests {
         assert_eq!(bytes_text(Lang::En, 3_240_000_000), "3.2 GB");
         assert_eq!(bytes_text(Lang::Es, 3_240_000_000), "3,2 GB");
         assert_eq!(bytes_text(Lang::En, 0), "0 MB");
+        assert_eq!(bytes_text(Lang::De, 3_240_000_000), "3,2 GB");
+        assert_eq!(bytes_text(Lang::Fr, 3_240_000_000), "3,2\u{a0}Go");
+        assert_eq!(bytes_text(Lang::Fr, 850_000_000), "850\u{a0}Mo");
         assert_eq!(
             size_line(Lang::En, Some(25_000_000)),
             "About 25 MB · For you only, no admin needed"
@@ -657,7 +1180,7 @@ mod tests {
 
     #[test]
     fn folder_problems_have_words() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             for p in [
                 FolderProblem::NotWritable,
                 FolderProblem::NeedsAdmin,
@@ -671,7 +1194,7 @@ mod tests {
 
     #[test]
     fn options_words_complete() {
-        for lang in [Lang::En, Lang::Es] {
+        for lang in Lang::ALL {
             let w = options_words(lang);
             assert_eq!(w.items.len(), 4);
             assert!(w.items.iter().all(|i| !i.is_empty()));
