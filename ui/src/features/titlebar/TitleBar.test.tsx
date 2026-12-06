@@ -1,7 +1,7 @@
 import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { markPersonalizeSeen, resetPersonalizeSeen } from '../../state/personalizeSeen';
-import { routeSnapshot } from '../../state/route';
+import { navigate, routeSnapshot } from '../../state/route';
 import { renderApp, sent } from '../../test/backend';
 import { TitleBar } from './TitleBar';
 
@@ -43,7 +43,7 @@ it("names the launcher's places as tabs after the mark, before the account", asy
   renderApp(<TitleBar />);
   const account = await screen.findByRole('button', { name: /Steve/ });
   const places = within(screen.getByRole('navigation', { name: 'Places' })).getAllByRole('button');
-  expect(places.map((p) => p.textContent)).toEqual(['Skins', 'Servers', 'Mods & more', 'Medals and achievements']);
+  expect(places.map((p) => p.textContent)).toEqual(['Skins', 'Servers', 'Mods & more']);
   for (const place of places) expect(place.compareDocumentPosition(account) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   // The account is followed by Personalize and then Settings: Skins is a tab now, not an icon beside it.
   const buttons = screen.getAllByRole('button');
@@ -55,7 +55,7 @@ it('opens each place and marks the one that is open', async () => {
   const { user } = renderApp(<TitleBar />);
   await screen.findByRole('button', { name: /Steve/ });
   // On an instance's Home (where the launcher starts) no place is open: the rail marks the instance.
-  for (const name of ['Skins', 'Servers', 'Mods & more', 'Medals and achievements']) expect(screen.getByRole('button', { name })).not.toHaveAttribute('aria-current');
+  for (const name of ['Skins', 'Servers', 'Mods & more']) expect(screen.getByRole('button', { name })).not.toHaveAttribute('aria-current');
   await user.click(screen.getByRole('button', { name: 'Servers' }));
   expect(routeSnapshot()).toEqual({ name: 'servers' });
   expect(screen.getByRole('button', { name: 'Servers' })).toHaveAttribute('aria-current', 'page');
@@ -65,10 +65,14 @@ it('opens each place and marks the one that is open', async () => {
   expect(routeSnapshot()).toEqual({ name: 'skins' });
   expect(screen.getByRole('button', { name: 'Skins' })).toHaveAttribute('aria-current', 'page');
   expect(screen.getByRole('button', { name: 'Servers' })).not.toHaveAttribute('aria-current');
-  await user.click(screen.getByRole('button', { name: 'Medals and achievements' }));
-  expect(routeSnapshot()).toEqual({ name: 'achievements' });
-  expect(screen.getByRole('button', { name: 'Medals and achievements' })).toHaveAttribute('aria-current', 'page');
-  expect(screen.getByRole('button', { name: 'Skins' })).not.toHaveAttribute('aria-current');
+});
+
+it('leaves Medals and achievements to the Profile and Quick jump', async () => {
+  renderApp(<TitleBar />);
+  await screen.findByRole('button', { name: /Steve/ });
+  expect(screen.queryByRole('button', { name: 'Medals and achievements' })).toBeNull();
+  act(() => navigate({ name: 'achievements' }));
+  for (const place of within(screen.getByRole('navigation', { name: 'Places' })).getAllByRole('button')) expect(place).not.toHaveAttribute('aria-current');
 });
 
 it('walks the places with the arrow keys from one tab stop', async () => {
@@ -79,9 +83,9 @@ it('walks the places with the arrow keys from one tab stop', async () => {
   await user.keyboard('{ArrowRight}');
   expect(screen.getByRole('button', { name: 'Servers' })).toHaveFocus();
   await user.keyboard('{End}');
-  expect(screen.getByRole('button', { name: 'Medals and achievements' })).toHaveFocus();
-  await user.keyboard('{ArrowLeft}');
   expect(screen.getByRole('button', { name: 'Mods & more' })).toHaveFocus();
+  await user.keyboard('{ArrowLeft}');
+  expect(screen.getByRole('button', { name: 'Servers' })).toHaveFocus();
   await user.keyboard('{End}');
   // One stop for the places: the next Tab is the search key (Go to), then the account.
   await user.tab();
