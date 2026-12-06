@@ -612,6 +612,11 @@ function seed(options: MockOptions) {
   if (ownedServer?.server && options.serverPack && options.serverPack !== 'none') {
     ownedServer.server = { ...ownedServer.server, manage: { tenantId: MOCK_TEAM_TENANT, stack: 'survival' } };
     seedServerPack(serverPack, MOCK_SERVER_ID, MOCK_TEAM_TENANT, 'survival', options.serverPack);
+    // As in the app, a server instance installed its pack: its Mods tab reads the pack's contents (and the player's own jars).
+    if (!packs.has(MOCK_SERVER_ID)) {
+      const contents = clone(packContentsFx) as PackContents;
+      packs.set(MOCK_SERVER_ID, { installed: '1.0.3', update: null, contents, art: { icon: null, banner: null }, manual: [], found: 0 });
+    }
   }
   return {
     listing,
