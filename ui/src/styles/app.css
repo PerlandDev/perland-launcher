@@ -2291,7 +2291,7 @@
   .rail-key:hover:not(:disabled) {
     --face-ink: var(--color-ink);
   }
-  /* Past the cap (railPlan): the last played sit under a seam, and wide under a small "Recent" head. They are never
+  /* Capped (railPlan, once the cabinets would overflow): the last played sit under a seam, and wide under a small "Recent" head. They are never
      carried, so the head can use the <li>'s ::before. */
   .rail-list > li[data-recent-head] {
     margin-top: 0.875rem;

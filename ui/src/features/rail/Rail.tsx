@@ -26,6 +26,7 @@ import { pickId } from '../home/pick';
 import { statusWord } from '../servers/statusWord';
 import { railPlan } from '../instances/railPlan';
 import { dropIndex, moveItem, preview } from './reorder';
+import { useRailRoom } from './railRoom';
 
 /** From this many instances the rail offers its finder: about where the list starts to scroll at the smallest window. */
 const FINDER_FROM = 7;
@@ -237,6 +238,7 @@ export function Rail() {
   const route = useRoute();
   const reorder = useReorderInstances();
   const refs = useRef(new Map<string, HTMLButtonElement>());
+  const navRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const press = useRef<Press | null>(null);
   const endedDrag = useRef(false);
@@ -253,17 +255,23 @@ export function Rail() {
   );
   const selected = route.name === 'home' || 'id' in route ? pickId(data, instanceOf(route)) : null;
 
-  // Past the cap the rail keeps the pinned instances and the last played, and All instances holds them all.
+  // The finder: with many instances, a search box narrows the list to the names that match.
+  const hasFinder = items.length >= FINDER_FROM;
+  // When the cabinets would overflow the rail, it keeps the pinned instances and the last played, and All instances
+  // holds them all. The room is measured, so a tall window lists more before it caps.
+  const room = useRailRoom(navRef, listRef, wide, [hasFinder, items.length > 0]);
   const playtime = usePlaytime();
   const plan = useMemo(
     () =>
       railPlan({
         order: (data?.instances ?? []).map((i) => i.id),
+        damaged: data?.damaged.length ?? 0,
         pinned: settings.data?.pinnedInstances ?? null,
         lastPlayed: new Map((playtime.data ?? []).map((p) => [p.id, p.lastPlayed])),
         selected,
+        room,
       }),
-    [data, settings.data?.pinnedInstances, playtime.data, selected],
+    [data, settings.data?.pinnedInstances, playtime.data, selected, room],
   );
   const capped = plan.capped;
   const byId = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
@@ -278,12 +286,10 @@ export function Rail() {
   /** What All instances lists: every healthy instance (damaged ones stay in the rail, where their card is). */
   const total = data?.instances.length ?? 0;
 
-  // The finder: with many instances, a search box narrows the list to the names that match. Wide it is a field at the
-  // top of the list; narrow it is a key that opens the field beside the rail.
+  // The finder: wide it is a field at the top of the list; narrow it is a key that opens the field beside the rail.
   const [query, setQuery] = useState('');
   const [finding, setFinding] = useState(false);
   const findKey = useRef<HTMLButtonElement>(null);
-  const hasFinder = items.length >= FINDER_FROM;
   const needle = hasFinder ? fold(query.trim()) : '';
   // The finder looks through every instance, capped or not.
   const shown = useMemo(() => (needle ? items.filter((item) => fold(item.name).includes(needle)) : listed), [items, listed, needle]);
@@ -480,7 +486,7 @@ export function Rail() {
   };
 
   return (
-    <nav aria-label={t('rail.label')} className="rail" data-wide={wide ? '' : undefined} data-icon-shape={settings.data?.iconShape ?? 'square'}>
+    <nav ref={navRef} aria-label={t('rail.label')} className="rail" data-wide={wide ? '' : undefined} data-icon-shape={settings.data?.iconShape ?? 'square'}>
       <Button
         variant="ghost"
         size={wide ? 'md' : 'icon'}
