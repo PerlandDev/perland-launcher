@@ -42,6 +42,15 @@ it('lists, toggles, adds and removes mods', async () => {
   expect(sent(calls, 'mod_remove')).toEqual([{ id: 'asalith-fields', file: 'sodium-fabric-0.5.8+mc1.20.1.jar' }]);
 });
 
+it('gives focus back to the remove key when the remove dialog is cancelled', async () => {
+  const { user } = renderApp(<Mods id="asalith-fields" />);
+  const remove = await screen.findByRole('button', { name: `Remove ${sodium}` });
+  await user.click(remove);
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(remove).toHaveFocus();
+});
+
 it('tells vanilla players they need a loader', async () => {
   renderApp(<Mods id="creative-flat" />);
   expect(await screen.findByText(/Mods need a mod loader/)).toBeInTheDocument();
