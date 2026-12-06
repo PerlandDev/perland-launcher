@@ -691,6 +691,70 @@
       "whatIsSent": "Qué se envía"
     }
   },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "{{count}} cambio espera para {{server}}.",
+      "waiting_other": "{{count}} cambios esperan para {{server}}.",
+      "waitingBody": "Tu servidor, y todos los que juegan en él, los reciben cuando los apliques.",
+      "clean": "Los mods que agregues aquí van a {{server}} cuando los apliques. Los que solo necesitas tú, como Sodium, se quedan en esta computadora.",
+      "behind": "El modpack de {{server}} cambió desde que empezaste. Pon tus cambios al día antes de aplicarlos.",
+      "stale": "{{server}} usa otro modpack ahora. Deshaz tus cambios y vuelve a agregarlos.",
+      "readOnly": "{{server}} usa su modpack tal como está publicado, así que los mods que agregues se quedan en esta computadora.",
+      "others_one": "{{name}} también tiene {{count}} cambio esperando.",
+      "others_other": "{{name}} también tiene {{count}} cambios esperando.",
+      "loading": "Leyendo el modpack de tu servidor…"
+    },
+    "apply": "Aplicar al servidor…",
+    "catchUp": "Poner al día",
+    "waitingTitle": "Esperando para aplicar",
+    "onServerTitle": "En el servidor",
+    "localTitle": "Solo en tu computadora",
+    "localEmpty": "Nada todavía. Los mods que solo necesitas tú, como Sodium o un minimapa, van aquí.",
+    "serverEmpty": "El servidor todavía no usa mods.",
+    "added": "Agregado para todos",
+    "neededBy": "Lo necesita {{names}}",
+    "removed": "Quitado para todos",
+    "version": "Versión {{version}}",
+    "clientOnly": "Solo en las computadoras de los jugadores",
+    "serverOnly": "Solo en el servidor",
+    "undo": "Deshacer",
+    "undoLabel": "Deshacer {{name}}",
+    "keepLocal": "Solo para mí",
+    "keepLocalLabel": "Dejar {{name}} solo en esta computadora",
+    "remove": "Quitar {{name}} del servidor",
+    "dialog": {
+      "title_one": "¿Aplicar {{count}} cambio a {{server}}?",
+      "title_other": "¿Aplicar {{count}} cambios a {{server}}?",
+      "adds": "Agrega",
+      "removes": "Quita",
+      "with": "con {{names}}",
+      "when": "Cuándo",
+      "nextRestart": "Al próximo inicio",
+      "nextRestartHint": "El servidor los toma la próxima vez que inicie. Un servidor dormido inicia cuando alguien entra.",
+      "now": "Ahora",
+      "nowHint": "Los jugadores del servidor reciben un aviso y luego se reinicia.",
+      "everyone": "Todos los que juegan, tú incluido, reciben los mods nuevos la próxima vez que presionen Jugar.",
+      "confirm": "Aplicar",
+      "applying": "Aplicando…"
+    },
+    "done": {
+      "now": "{{server}} ya usa los mods nuevos.",
+      "later": "Guardado. {{server}} los usa en su próximo inicio.",
+      "body": "Presiona Jugar para recibirlos."
+    },
+    "browse": {
+      "add": "Agregar al servidor",
+      "adding": "Agregando…",
+      "hint": "Espera en la pestaña Mods hasta que lo apliques a {{server}}.",
+      "localHint": "Este mod solo funciona en tu computadora, así que se queda aquí.",
+      "waiting": "Esperando para aplicar en {{server}}",
+      "onServer": "Ya está en {{server}}",
+      "added": "{{name}} espera para aplicarse",
+      "addedBody": "Aplícalo a {{server}} desde la pestaña Mods.",
+      "open": "Abrir Mods",
+      "row": "Agregar…"
+    }
+  },
   "friends": {
     "menu": "Jugar esto con amigos…",
     "title": "Juega {{name}} con amigos",

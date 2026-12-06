@@ -691,6 +691,70 @@
       "whatIsSent": "What is sent"
     }
   },
+  "serverPack": {
+    "plate": {
+      "waiting_one": "{{count}} change is waiting for {{server}}.",
+      "waiting_other": "{{count}} changes are waiting for {{server}}.",
+      "waitingBody": "Your server, and everyone who plays on it, gets them when you apply.",
+      "clean": "Mods you add here go to {{server}} when you apply them. Mods only you need, like Sodium, stay on this computer.",
+      "behind": "{{server}}'s modpack changed since you started. Bring your changes up to date before you apply them.",
+      "stale": "{{server}} uses a different modpack now. Undo your changes, then add them again.",
+      "readOnly": "{{server}} runs its modpack as published, so mods you add stay on this computer.",
+      "others_one": "{{name}} also has {{count}} change waiting.",
+      "others_other": "{{name}} also has {{count}} changes waiting.",
+      "loading": "Reading your server's modpack…"
+    },
+    "apply": "Apply to server…",
+    "catchUp": "Bring up to date",
+    "waitingTitle": "Waiting to apply",
+    "onServerTitle": "On the server",
+    "localTitle": "Only on your computer",
+    "localEmpty": "Nothing yet. Mods only you need, like Sodium or a minimap, go here.",
+    "serverEmpty": "The server runs no mods yet.",
+    "added": "Added for everyone",
+    "neededBy": "Needed by {{names}}",
+    "removed": "Removed for everyone",
+    "version": "Version {{version}}",
+    "clientOnly": "Only on players' computers",
+    "serverOnly": "Only on the server",
+    "undo": "Undo",
+    "undoLabel": "Undo {{name}}",
+    "keepLocal": "Just for me",
+    "keepLocalLabel": "Keep {{name}} on this computer only",
+    "remove": "Remove {{name}} from the server",
+    "dialog": {
+      "title_one": "Apply {{count}} change to {{server}}?",
+      "title_other": "Apply {{count}} changes to {{server}}?",
+      "adds": "Adds",
+      "removes": "Removes",
+      "with": "with {{names}}",
+      "when": "When",
+      "nextRestart": "At its next start",
+      "nextRestartHint": "The server picks them up the next time it starts. A sleeping server starts when someone joins.",
+      "now": "Now",
+      "nowHint": "Players on the server get a warning, then it restarts.",
+      "everyone": "Everyone who plays, you included, gets the new mods the next time they press Play.",
+      "confirm": "Apply",
+      "applying": "Applying…"
+    },
+    "done": {
+      "now": "{{server}} runs the new mods.",
+      "later": "Saved. {{server}} uses them at its next start.",
+      "body": "Press Play to get them."
+    },
+    "browse": {
+      "add": "Add to server",
+      "adding": "Adding…",
+      "hint": "It waits on the Mods tab until you apply it to {{server}}.",
+      "localHint": "This mod only runs on your computer, so it stays here.",
+      "waiting": "Waiting to apply on {{server}}",
+      "onServer": "Already on {{server}}",
+      "added": "{{name}} waits to be applied",
+      "addedBody": "Apply it to {{server}} from the Mods tab.",
+      "open": "Open Mods",
+      "row": "Add…"
+    }
+  },
   "friends": {
     "menu": "Play this with friends…",
     "title": "Play {{name}} with friends",

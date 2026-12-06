@@ -61,6 +61,7 @@ export const qk = {
   shaderSupport: (id: string) => ['shaderSupport', id] as const,
   packStatus: (id: string) => ['pack', 'status', id] as const,
   packContents: (id: string) => ['pack', 'contents', id] as const,
+  serverPack: (id: string) => ['serverPack', id] as const,
   restorePoint: (id: string) => ['restore', id] as const,
   instanceArt: (id: string) => ['instance', 'art', id] as const,
   instanceScreenshots: (id: string) => ['instance', 'screenshots', id] as const,
@@ -170,6 +171,42 @@ export function usePackStatus(id: string, enabled: boolean) {
 }
 export const usePackContents = (id: string, enabled: boolean) =>
   useQuery({ queryKey: qk.packContents(id), queryFn: () => commands.packContents(id), enabled });
+/** The server's modpack and the player's draft, on the instance of a server the player runs (null for any other instance).
+ *  Asked only for server instances; read fresh each time the Mods tab opens, since the panel or a teammate may have moved it. */
+export const useServerPack = (id: string, enabled: boolean) =>
+  useQuery({ queryKey: qk.serverPack(id), queryFn: () => commands.serverPack(id), enabled, staleTime: 0, retry: false });
+
+/** Staging, undoing and applying the server's modpack changes: each answers the fresh view, which replaces the cached one. */
+export function useServerPackMutations(id: string, opts: Opts = {}) {
+  const qc = useQueryClient();
+  const onSuccess = (view: Awaited<ReturnType<typeof commands.serverPackAdd>>) => qc.setQueryData(qk.serverPack(id), view);
+  // A refused write may still have moved the draft (another tab, the panel): read it again.
+  const failed = (error: unknown) => {
+    void qc.invalidateQueries({ queryKey: qk.serverPack(id) });
+    onError(opts)(error);
+  };
+  return {
+    add: useMutation({
+      mutationFn: ({ projectId, versionId }: { projectId: string; versionId: string | null }) =>
+        commands.serverPackAdd(id, projectId, versionId),
+      onSuccess,
+      onError: failed,
+    }),
+    remove: useMutation({ mutationFn: (file: string) => commands.serverPackRemove(id, file), onSuccess, onError: failed }),
+    undo: useMutation({ mutationFn: (paths: string[]) => commands.serverPackUndo(id, paths), onSuccess, onError: failed }),
+    catchUp: useMutation({ mutationFn: () => commands.serverPackCatchUp(id), onSuccess, onError: failed }),
+    apply: useMutation({
+      mutationFn: (when: 'now' | 'next_restart') => commands.serverPackApply(id, when),
+      // The server's pack changed: the view, and the instance's update offer, are read again.
+      onSettled: () => {
+        void qc.invalidateQueries({ queryKey: qk.serverPack(id) });
+        void qc.invalidateQueries({ queryKey: qk.packStatus(id) });
+      },
+      onError: onError(opts),
+    }),
+  };
+}
+
 export const useInstanceArt = (id: string) =>
   useQuery({ queryKey: qk.instanceArt(id), queryFn: () => commands.instanceArt(id), staleTime: Infinity });
 /** The instance's newest screenshots by name, read each time "Change image…" opens (the game adds more while it runs). */

@@ -1,0 +1,197 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { ServerPackChange, ServerPackView, ServerStatus } from '../../ipc/schema';
+import { useServerPackMutations } from '../../state/queries';
+import { Button } from '../../ui/Button';
+import { ErrorCard } from '../../ui/ErrorCard';
+import { Trash, Undo } from '../../ui/Icon';
+import { useSingleFlight } from '../../ui/useSingleFlight';
+import { InstallDialog } from '../browse/InstallDialog';
+import { useInstallFlow } from '../browse/useInstallFlow';
+import { ApplyDialog } from './ApplyDialog';
+import { ModIcon } from './ModIcon';
+import { onServerRows, packState, removable, undoable } from './serverPack';
+
+/** The line under a waiting change: what it does for everyone. */
+function changeLine(t: ReturnType<typeof useTranslation>['t'], change: ServerPackChange) {
+  if (change.op === 'remove') return t('serverPack.removed');
+  if (change.dependency && change.requiredBy.length > 0) return t('serverPack.neededBy', { names: change.requiredBy.join(', ') });
+  return t('serverPack.added');
+}
+
+/** The top of the Mods tab on an instance of the player's own server: what is waiting for the server, the way to apply it,
+ *  then the server's mods. The player's own jars follow, under "Only on your computer", in the tab itself. */
+export function ServerPackSections({
+  id,
+  view,
+  server,
+  status,
+}: {
+  id: string;
+  view: ServerPackView;
+  server: string;
+  status: ServerStatus | null;
+}) {
+  const { t } = useTranslation();
+  const [failure, setFailure] = useState<{ error: unknown } | null>(null);
+  const fail = (error: unknown) => setFailure({ error });
+  const { remove, undo, catchUp } = useServerPackMutations(id, { inline: true });
+  const [applying, setApplying] = useState(false);
+  const once = useSingleFlight();
+  // "Just for me" installs the mod on this computer the way Browse does, after it leaves the server's draft.
+  const flow = useInstallFlow({ onError: fail });
+  const state = packState(view);
+  const busy = remove.isPending || undo.isPending || catchUp.isPending;
+  const others = view.others[0];
+
+  const act = (run: (done: () => void) => void) =>
+    once((done) => {
+      setFailure(null);
+      run(done);
+    });
+
+  const keepLocal = (change: ServerPackChange) =>
+    act((done) =>
+      undo.mutate(change.paths, {
+        onError: fail,
+        onSuccess: () => {
+          if (change.projectId)
+            void flow.start({ project: change.projectId, version: change.versionId, target: { kind: 'instance', id } });
+        },
+        onSettled: done,
+      }),
+    );
+
+  if (state === 'readOnly') {
+    return (
+      <p className="note-plate" data-lamp="none">
+        {t('serverPack.plate.readOnly', { server })}
+      </p>
+    );
+  }
+
+  const rows = onServerRows(view);
+  return (
+    <>
+      <div className="note-plate" data-lamp={state === 'clean' ? 'none' : undefined} role="status">
+        <div className="grid min-w-0 flex-1 gap-1">
+          {state === 'clean' ? (
+            <p>{t('serverPack.plate.clean', { server })}</p>
+          ) : (
+            <>
+              <p className="font-semibold">{t('serverPack.plate.waiting', { count: view.waiting.length, server })}</p>
+              <p className="text-ink-dim">
+                {state === 'behind'
+                  ? t('serverPack.plate.behind', { server })
+                  : state === 'stale'
+                    ? t('serverPack.plate.stale', { server })
+                    : t('serverPack.plate.waitingBody')}
+              </p>
+            </>
+          )}
+          {others && <p className="text-sm text-ink-dim">{t('serverPack.plate.others', { name: others.author, count: others.itemCount })}</p>}
+        </div>
+        {state === 'waiting' && (
+          <Button className="shrink-0 self-center" onClick={() => setApplying(true)}>
+            {t('serverPack.apply')}
+          </Button>
+        )}
+        {state === 'behind' && (
+          <Button
+            className="shrink-0 self-center"
+            disabled={busy}
+            onClick={() => act((done) => catchUp.mutate(undefined, { onError: fail, onSettled: done }))}
+          >
+            {t('serverPack.catchUp')}
+          </Button>
+        )}
+      </div>
+      {failure && <ErrorCard error={failure.error} />}
+      {view.waiting.length > 0 && (
+        <section className="content-section" aria-labelledby="server-waiting">
+          <h2 id="server-waiting" className="text-lg font-bold">
+            {t('serverPack.waitingTitle')}
+          </h2>
+          <ul>
+            {view.waiting.map((change) => (
+              <li key={`${change.op}:${change.file}`} className="content-row">
+                <ModIcon id={id} file={null} off={change.op === 'remove'} />
+                <div className="min-w-0 flex-1">
+                  <p className={`truncate font-semibold ${change.op === 'remove' ? 'text-ink-dim line-through' : ''}`}>{change.name}</p>
+                  <p className="text-sm text-ink-dim">
+                    {changeLine(t, change)}
+                    {change.versionNumber && ` · ${t('serverPack.version', { version: change.versionNumber })}`}
+                  </p>
+                </div>
+                {removable(change) && change.projectId && (
+                  <Button
+                    variant="ghost"
+                    aria-label={t('serverPack.keepLocalLabel', { name: change.name })}
+                    disabled={busy || flow.busy}
+                    onClick={() => keepLocal(change)}
+                  >
+                    {t('serverPack.keepLocal')}
+                  </Button>
+                )}
+                {undoable(change) && (
+                  <Button
+                    variant="ghost"
+                    icon={<Undo />}
+                    aria-label={t('serverPack.undoLabel', { name: change.name })}
+                    disabled={busy}
+                    onClick={() => act((done) => undo.mutate(change.paths, { onError: fail, onSettled: done }))}
+                  >
+                    {t('serverPack.undo')}
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section className="content-section" aria-labelledby="server-mods">
+        <h2 id="server-mods" className="text-lg font-bold">
+          {t('serverPack.onServerTitle')}
+        </h2>
+        {rows.length === 0 ? (
+          <p className="empty-slot">{t('serverPack.serverEmpty')}</p>
+        ) : (
+          <ul>
+            {rows.map((mod) => (
+              <li key={mod.file} className="content-row">
+                <ModIcon id={id} file={mod.filename} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold">{mod.name}</p>
+                  <p className="text-sm text-ink-dim">
+                    {[
+                      mod.versionNumber && t('serverPack.version', { version: mod.versionNumber }),
+                      mod.side === 'client' ? t('serverPack.clientOnly') : mod.side === 'server' ? t('serverPack.serverOnly') : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+                {mod.removable ? (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={t('serverPack.remove', { name: mod.name })}
+                    disabled={busy}
+                    icon={<Trash />}
+                    onClick={() => act((done) => remove.mutate(mod.file, { onError: fail, onSettled: done }))}
+                  />
+                ) : (
+                  <span className="w-9 flex-none" aria-hidden />
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {applying && <ApplyDialog id={id} view={view} server={server} status={status} onClose={() => setApplying(false)} />}
+      {flow.confirming && (
+        <InstallDialog view={flow.confirming} busy={flow.busy} onConfirm={() => void flow.install(flow.confirming!)} onClose={flow.cancel} />
+      )}
+    </>
+  );
+}

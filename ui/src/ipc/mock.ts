@@ -362,6 +362,9 @@ const CATALOG: MockProject[] = [
   mockProject('HVnmMxH1', 'Complementary', 'shader', ['iris']),
   mockProject('FAITHFUL', 'Faithful', 'resource_pack', ['minecraft']),
   mockProject('1KVo5zza', 'Fabulously Optimized', 'modpack', ['fabric']),
+  // Two mods a server runs too, for an owned server's Add to server (every other mod here is client-only, like Sodium).
+  mockProject('LNytGWDc', 'Create', 'mod', ['fabric', 'forge', 'neoforge'], [], { serverSide: 'required' }),
+  mockProject('fFEIiSDQ', 'Supplementaries', 'mod', ['fabric', 'forge'], [], { serverSide: 'required' }),
   ...Array.from({ length: 24 }, (_, i) =>
     mockProject(`FILL${String(i + 1).padStart(4, '0')}`, `Mod ${i + 1}`, 'mod', ['fabric', 'forge']),
   ),
