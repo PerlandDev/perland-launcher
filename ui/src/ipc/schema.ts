@@ -710,6 +710,10 @@ export const teamServerCreated = z.strictObject({
   started: z.boolean(),
   notStartedReason: z.string().nullable(),
   address: z.string().nullable(),
+  /** The server's invite, when it was made from an instance and its invite is on. */
+  invite: z.string().nullable(),
+  /** The instance it was made from, once that became the server's instance. */
+  instanceId: z.string().nullable(),
 });
 
 export const shareChoice = z.strictObject({

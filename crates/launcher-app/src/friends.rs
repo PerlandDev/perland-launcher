@@ -6,8 +6,8 @@
 //! `share::write_server`), checks against the Engine's numbers before anything is sent, and
 //! uploads; the Engine checks it again. A server's own instance is refused.
 use launcher_core::{
-    instances::{Instance, SourceRef},
-    perland::{CreateFreeServer, FreeLimits, FreeServerSettings, Session},
+    instances::{Instance, ServerManage, SourceRef},
+    perland::{CreateFreeServer, FreeLimits, FreeServer, FreeServerSettings, Session},
     share::{self, PackMeta},
     ErrorCode, LauncherError, Result,
 };
@@ -172,17 +172,19 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             if state.and_then(|s| s.limits.settings).is_none() {
                 return Err(versions_closed());
             }
-            return self
-                .free_server_create_checked(request("vanilla", Some(version), None))
-                .await;
+            let created = self
+                .free_server_create_raw(request("vanilla", Some(version), None))
+                .await?;
+            return Ok(self.friends_card(&instance.id, &created).await);
         }
         if let SourceRef::Modrinth { version_id, .. } = &instance.source {
             if !valid_version_id(version_id) {
                 return Err(bad_pack_version());
             }
-            return self
-                .free_server_create_checked(request("modrinth", None, Some(version_id.clone())))
-                .await;
+            let created = self
+                .free_server_create_raw(request("modrinth", None, Some(version_id.clone())))
+                .await?;
+            return Ok(self.friends_card(&instance.id, &created).await);
         }
         let session = self.free_session().await?;
         let (limits, max_bytes) = self.pack_limits(&session).await?;
@@ -231,7 +233,31 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         self.config
             .telemetry
             .count(launcher_core::telemetry::Counter::FreeServersCreated);
-        Ok(self.free_card_of(&created).await)
+        Ok(self.friends_card(&instance.id, &created).await)
+    }
+
+    /// The new server's card, after the instance it was made from became its instance. The
+    /// server exists whatever happens here, so a failed link is logged and the card answered
+    /// as is: Play then joins through the invite as before.
+    async fn friends_card(&self, id: &str, created: &FreeServer) -> FreeServerCard {
+        let manage = self.free_manage_ref(created).await;
+        let mut card = self.free_card_of(created).await;
+        card.manage = manage.clone();
+        let Some(invite) = created.invite_url.as_deref() else {
+            return card;
+        };
+        let manage = manage.map(|m| ServerManage {
+            tenant_id: m.tenant_id,
+            stack: m.stack,
+        });
+        match self.link_made_server(id, invite, manage).await {
+            Ok(_) => {
+                card.card.instance = Some(id.to_string());
+                card.card.joinable = true;
+            }
+            Err(e) => tracing::warn!(code = ?e.code, "the new server's instance wasn't linked"),
+        }
+        card
     }
 }
 
@@ -242,7 +268,7 @@ mod tests {
     use launcher_core::{
         accounts::BuildKind,
         instances::LoaderSpec,
-        instances::SourceRef,
+        instances::{ServerManage, SourceRef, UpdatePolicy},
         invite::Url,
         meta::loaders::LoaderKind,
         perland::{
@@ -256,7 +282,7 @@ mod tests {
     use crate::{
         app::tests::{core, TestCore},
         dto::NewInstance,
-        testing::{free_state, player_token, FakeRunner},
+        testing::{free_state, free_view, invite, player_token, serve, server_view, FakeRunner},
     };
 
     const CDN: &str = "https://cdn.modrinth.com/data/AAAA/versions/v1/known.jar";
@@ -640,5 +666,103 @@ mod tests {
         assert!(!error.message.contains("name"), "{}", error.message);
         assert_eq!(error.params.get("field").map(String::as_str), Some("pack"));
         assert!(runner.player.calls_to("create_free_server").is_empty());
+    }
+
+    /// The created server is the player's free team's `survival`; its view is served.
+    fn owns_the_created_server(runner: &FakeRunner) {
+        let team = launcher_core::perland::Membership {
+            tenant_id: "t-free".into(),
+            tenant_name: "player-abc".into(),
+            display_name: "Perland".into(),
+            role: "owner".into(),
+            plan: None,
+        };
+        *runner.stack.memberships.lock().unwrap() = Ok(vec![team]);
+        runner.stack.serve_all(
+            "t-free",
+            Ok(vec![launcher_core::perland::StackItem {
+                stack_name: "survival".into(),
+                status: "running".into(),
+                ..Default::default()
+            }]),
+        );
+        serve(runner, &invite('F'), Ok(server_view("Survival")));
+    }
+
+    #[tokio::test]
+    async fn friends_create_links_the_instance() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        takes_settings(&runner);
+        owns_the_created_server(&runner);
+        let id = instance(&core, false, &[("saves/World/level.dat", b"w")]).await;
+        let card = core
+            .friends_create(&id, "Amigos", None, "en")
+            .await
+            .unwrap();
+        assert_eq!(card.card.instance.as_deref(), Some(id.as_str()));
+        assert_eq!(
+            card.manage.as_ref().map(|m| m.stack.as_str()),
+            Some("survival")
+        );
+
+        let linked = core.instances.load(&id).await.unwrap();
+        let canonical = launcher_core::invite::InviteLink::parse(&invite('F'))
+            .unwrap()
+            .canonical();
+        assert!(
+            matches!(&linked.source, SourceRef::Perland { invite, .. } if *invite == canonical),
+            "{:?}",
+            linked.source
+        );
+        let server = linked.server.clone().unwrap();
+        assert_eq!(
+            server.manage,
+            Some(ServerManage {
+                tenant_id: "t-free".into(),
+                stack: "survival".into(),
+            })
+        );
+        assert_eq!(linked.update_policy, UpdatePolicy::Auto);
+        assert!(
+            linked.server_trust.is_some(),
+            "the owner trusts their own pack"
+        );
+        // The player's own files stay.
+        assert!(core
+            .instances
+            .game_dir(&id)
+            .join("saves/World/level.dat")
+            .exists());
+
+        // Play joins this instance: no second one is made.
+        let mut state = free_state(Some(free_view("online")));
+        state.limits.settings = None;
+        *runner.player.free.lock().unwrap() = Ok(Some(state));
+        assert_eq!(core.free_server_play().await.unwrap(), id);
+        assert!(runner.added.lock().unwrap().is_empty());
+        assert_eq!(core.instances.list().await.unwrap().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn friends_create_keeps_the_card_when_the_link_fails() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        takes_settings(&runner);
+        // No view served: reading it fails, so nothing links.
+        let id = instance(&core, false, &[]).await;
+        let card = core
+            .friends_create(&id, "Amigos", None, "en")
+            .await
+            .unwrap();
+        assert_eq!(card.card.name, "Survival");
+        assert_eq!(card.card.instance, None);
+        let unchanged = core.instances.load(&id).await.unwrap();
+        assert!(
+            matches!(unchanged.source, SourceRef::None),
+            "{:?}",
+            unchanged.source
+        );
+        assert!(unchanged.server.is_none());
     }
 }

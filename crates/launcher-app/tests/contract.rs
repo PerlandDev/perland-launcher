@@ -2399,6 +2399,8 @@ fn check_team_create() {
                 started: true,
                 not_started_reason: None,
                 address: Some("play.example.com:25571".into()),
+                invite: Some(format!("https://play.example.com/{}", "T".repeat(43))),
+                instance_id: Some("amigos".into()),
             },
             TeamServerCreated {
                 tenant_id: "t-2".into(),
@@ -2406,6 +2408,8 @@ fn check_team_create() {
                 started: false,
                 not_started_reason: Some("quota_exceeded".into()),
                 address: None,
+                invite: None,
+                instance_id: None,
             },
         ],
     );

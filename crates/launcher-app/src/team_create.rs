@@ -4,7 +4,7 @@
 //! a type and version or from one of the player's instances. Every call carries a JWT scoped to
 //! the team, minted as Manage mints it; nothing here logs one.
 use launcher_core::{
-    instances::SourceRef,
+    instances::{ServerManage, SourceRef},
     meta::loaders::LoaderKind,
     perland::{
         CreateServer, CreatedServer, EngineVersion, FreeServerSettings, ServerCustomization,
@@ -22,7 +22,7 @@ use crate::{
     },
     events::Host,
     free_servers::{checked_settings, valid_minecraft_version, valid_name, valid_version_id},
-    manage::is_free,
+    manage::{is_free, studio_mismatch, StudioAnswer, StudioCall},
     perland::host_of,
     runner::Runner,
 };
@@ -130,6 +130,8 @@ fn created(tenant: &str, made: CreatedServer) -> TeamServerCreated {
         started: made.started,
         not_started_reason: made.not_started_reason.filter(|r| !r.is_empty()),
         address: made.address.filter(|a| !a.trim().is_empty()),
+        invite: None,
+        instance_id: None,
     }
 }
 
@@ -246,6 +248,60 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         Ok(created(tenant, made))
     }
 
+    /// `send_create`, then the instance the server was made from becomes its instance
+    /// (server-managed modpacks spec §6.1): the invite is turned on when it is off, since the
+    /// server is made to play with friends, and the instance is linked. The server exists
+    /// whatever happens after the create, so a failure there is logged and the answer stands.
+    async fn send_linked(
+        &self,
+        id: &str,
+        tenant: &str,
+        server: CreateServer,
+        pack: Option<Vec<u8>>,
+    ) -> Result<TeamServerCreated> {
+        let mut made = self.send_create(tenant, server, pack).await?;
+        match self.link_team_server(id, tenant, &made.stack).await {
+            Ok(invite) => {
+                made.invite = Some(invite);
+                made.instance_id = Some(id.to_string());
+            }
+            Err(e) => {
+                tracing::warn!(code = ?e.code, "the new team server's instance wasn't linked")
+            }
+        }
+        Ok(made)
+    }
+
+    /// Turn `stack`'s invite on and link instance `id` to it; answers the canonical invite.
+    async fn link_team_server(&self, id: &str, tenant: &str, stack: &str) -> Result<String> {
+        let api = self.runner.stack();
+        let call = |call: StudioCall| {
+            let api = api.clone();
+            let stack = stack.to_string();
+            move |engine, jwt| api.studio(engine, jwt, stack.clone(), call.clone())
+        };
+        let mut invite = match self.with_jwt(tenant, call(StudioCall::Invite)).await? {
+            StudioAnswer::Invite(invite) => invite,
+            _ => return Err(studio_mismatch()),
+        };
+        if !invite.enabled || invite.url.is_none() {
+            invite = match self
+                .with_jwt(tenant, call(StudioCall::EnableInvite))
+                .await?
+            {
+                StudioAnswer::Invite(invite) => invite,
+                _ => return Err(studio_mismatch()),
+            };
+        }
+        let url = invite.url.ok_or_else(studio_mismatch)?;
+        let manage = ServerManage {
+            tenant_id: tenant.to_string(),
+            stack: stack.to_string(),
+        };
+        self.link_made_server(id, &url, Some(manage)).await?;
+        Ok(launcher_core::invite::InviteLink::parse(&url)?.canonical())
+    }
+
     /// Create a server on a team from a type, a Minecraft version and, for a modded type, a
     /// loader version (left out: the newest). Everything is checked before anything is sent.
     pub async fn team_create(&self, request: TeamCreateRequest) -> Result<TeamServerCreated> {
@@ -355,7 +411,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
                 version: Some(minecraft),
                 ..base
             };
-            return self.send_create(tenant, server, None).await;
+            return self.send_linked(&instance.id, tenant, server, None).await;
         };
         if let SourceRef::Modrinth { version_id, .. } = &instance.source {
             if !valid_version_id(version_id) {
@@ -368,7 +424,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
                 modrinth_version_id: Some(version_id.clone()),
                 ..base
             };
-            return self.send_create(tenant, server, None).await;
+            return self.send_linked(&instance.id, tenant, server, None).await;
         }
         let kept = self
             .share_plans
@@ -387,7 +443,7 @@ impl<R: Runner, H: Host> AppCore<R, H> {
                 loader_version: Some(loader.version.clone()).filter(|v| valid_loader_version(v)),
                 ..base
             };
-            return self.send_create(tenant, server, None).await;
+            return self.send_linked(&instance.id, tenant, server, None).await;
         }
         if !check.not_on_modrinth.is_empty() {
             return Err(not_on_modrinth(&check.not_on_modrinth));
@@ -422,7 +478,8 @@ impl<R: Runner, H: Host> AppCore<R, H> {
                 "Your settings are too big for a server.",
             ));
         }
-        self.send_create(tenant, base, Some(pack)).await
+        self.send_linked(&instance.id, tenant, base, Some(pack))
+            .await
     }
 }
 
@@ -438,7 +495,7 @@ fn team_words(e: LauncherError) -> LauncherError {
 mod tests {
     use launcher_core::{
         accounts::BuildKind,
-        instances::LoaderSpec,
+        instances::{LoaderSpec, ServerManage, SourceRef},
         invite::Url,
         perland::{Membership, Profile, Session, UsageAvailable, UsageLimits},
         share::Linked,
@@ -448,7 +505,8 @@ mod tests {
     use crate::{
         app::tests::{core, TestCore},
         dto::NewInstance,
-        testing::{player_token, FakeRunner, FakeStack},
+        manage::StudioAnswer,
+        testing::{invite, player_token, serve, server_view, FakeRunner, FakeStack},
     };
 
     const CDN: &str = "https://cdn.modrinth.com/data/AAAA/versions/v1/known.jar";
@@ -668,6 +726,8 @@ mod tests {
                 started: true,
                 not_started_reason: None,
                 address: None,
+                invite: None,
+                instance_id: None,
             }
         );
         let fake = stack(&runner);
@@ -955,5 +1015,72 @@ mod tests {
             .unwrap_err();
         assert_eq!(e.code, ErrorCode::InvalidTeamServer);
         assert!(stack(&runner).created.lock().unwrap().is_empty());
+    }
+
+    fn invite_state(enabled: bool, url: Option<String>) -> Result<StudioAnswer> {
+        Ok(StudioAnswer::Invite(launcher_core::perland::InviteState {
+            enabled,
+            url,
+        }))
+    }
+
+    #[tokio::test]
+    async fn team_create_turns_the_invite_on_and_links() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        roomy(&runner);
+        stack(&runner).serve_studio([
+            invite_state(false, None),
+            invite_state(true, Some(invite('T'))),
+        ]);
+        serve(&runner, &invite('T'), Ok(server_view("Amigos")));
+        let id = instance(&core, false, &[]).await;
+        let made = core.team_create_from_instance(from(&id, 2)).await.unwrap();
+        let canonical = launcher_core::invite::InviteLink::parse(&invite('T'))
+            .unwrap()
+            .canonical();
+        assert_eq!(made.invite.as_deref(), Some(canonical.as_str()));
+        assert_eq!(made.instance_id.as_deref(), Some(id.as_str()));
+        assert_eq!(stack(&runner).studio_names(), ["invite", "enable_invite"]);
+        let linked = core.instances.load(&id).await.unwrap();
+        assert!(
+            matches!(&linked.source, SourceRef::Perland { invite, .. } if *invite == canonical)
+        );
+        assert_eq!(
+            linked.server.unwrap().manage,
+            Some(ServerManage {
+                tenant_id: "t-b".into(),
+                stack: made.stack.clone(),
+            })
+        );
+    }
+
+    #[tokio::test]
+    async fn an_invite_already_on_is_not_turned_on_again() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        roomy(&runner);
+        stack(&runner).serve_studio([invite_state(true, Some(invite('T')))]);
+        serve(&runner, &invite('T'), Ok(server_view("Amigos")));
+        let id = instance(&core, false, &[]).await;
+        let made = core.team_create_from_instance(from(&id, 2)).await.unwrap();
+        assert_eq!(made.instance_id.as_deref(), Some(id.as_str()));
+        assert_eq!(stack(&runner).studio_names(), ["invite"]);
+    }
+
+    #[tokio::test]
+    async fn the_create_stands_when_the_invite_cant_be_read() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        roomy(&runner);
+        // Nothing queued: the invite read fails.
+        let id = instance(&core, false, &[]).await;
+        let made = core.team_create_from_instance(from(&id, 2)).await.unwrap();
+        assert_eq!(made.invite, None);
+        assert_eq!(made.instance_id, None);
+        assert!(matches!(
+            core.instances.load(&id).await.unwrap().source,
+            SourceRef::None
+        ));
     }
 }

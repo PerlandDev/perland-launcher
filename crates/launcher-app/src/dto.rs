@@ -1303,6 +1303,10 @@ pub struct TeamServerCreated {
     pub started: bool,
     pub not_started_reason: Option<String>,
     pub address: Option<String>,
+    /// The server's invite, when it was made from an instance and its invite is on.
+    pub invite: Option<String>,
+    /// The instance it was made from, once that became the server's instance.
+    pub instance_id: Option<String>,
 }
 
 /// A settings save from Manage.
