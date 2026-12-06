@@ -355,7 +355,10 @@
     "failedTitle": "{{name}} no s'ha pogut engegar",
     "copyForSupport": "Copia per al suport",
     "stopped": "Aturat",
-    "jumpToEnd": "Ves a l'última línia"
+    "jumpToEnd": "Ves a l'última línia",
+    "fullScreen": "Pantalla completa",
+    "leaveFullScreen": "Surt de la pantalla completa",
+    "resize": "Arrossega per fer Activitat més alta o més baixa"
   },
   "newInstance": {
     "title": "Nova instància",

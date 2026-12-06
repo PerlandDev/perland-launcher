@@ -355,7 +355,10 @@
     "failedTitle": "Impossibile avviare {{name}}",
     "copyForSupport": "Copia per l’assistenza",
     "stopped": "Fermato",
-    "jumpToEnd": "Vai all’ultima riga"
+    "jumpToEnd": "Vai all’ultima riga",
+    "fullScreen": "Schermo intero",
+    "leaveFullScreen": "Esci dallo schermo intero",
+    "resize": "Trascina per rendere Attività più alta o più bassa"
   },
   "newInstance": {
     "title": "Nuova istanza",

@@ -355,7 +355,10 @@
     "failedTitle": "{{name}} konnte nicht starten",
     "copyForSupport": "Für den Support kopieren",
     "stopped": "Gestoppt",
-    "jumpToEnd": "Zur neuesten Zeile springen"
+    "jumpToEnd": "Zur neuesten Zeile springen",
+    "fullScreen": "Vollbild",
+    "leaveFullScreen": "Vollbild verlassen",
+    "resize": "Ziehen, um Aktivität höher oder niedriger zu machen"
   },
   "newInstance": {
     "title": "Neue Instanz",

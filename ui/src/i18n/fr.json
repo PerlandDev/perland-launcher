@@ -355,7 +355,10 @@
     "failedTitle": "{{name}} n'a pas pu démarrer",
     "copyForSupport": "Copier pour le support",
     "stopped": "Arrêté",
-    "jumpToEnd": "Aller à la dernière ligne"
+    "jumpToEnd": "Aller à la dernière ligne",
+    "fullScreen": "Plein écran",
+    "leaveFullScreen": "Quitter le plein écran",
+    "resize": "Fais glisser pour agrandir ou réduire Activité"
   },
   "newInstance": {
     "title": "Nouvelle instance",
