@@ -37,6 +37,17 @@
     "personalizeNew": "Novità",
     "noAccount": "Aggiungi account"
   },
+  "notifications": {
+    "open": "Notifiche",
+    "title": "Notifiche",
+    "empty": "Niente di nuovo",
+    "update": "Perland Launcher {{version}} è pronto",
+    "updateHint": "Si installa alla chiusura",
+    "updateBusy": "Aspetta che finiscano partite e installazioni",
+    "newsMore_one": "e {{count}} in più",
+    "newsMore_other": "e {{count}} in più",
+    "medal": "Hai ottenuto {{medal}} · {{tier}}"
+  },
   "personalize": {
     "title": "Personalizza",
     "subtitle": "Scegli l’aspetto del tuo launcher. Tutto cambia subito.",
@@ -330,8 +341,6 @@
     "discord": "Unisciti al nostro Discord",
     "discordHint": "Unisciti al Discord di Perland per chiedere aiuto e parlare con altri giocatori",
     "title": "Attività",
-    "updateReady": "Aggiornamento pronto · si installa alla chiusura",
-    "updateReadyBusy": "Aggiornamento pronto · aspetta che finiscano partite e installazioni",
     "restart": "Riavvia ora",
     "open": "Mostra attività",
     "close": "Nascondi attività",

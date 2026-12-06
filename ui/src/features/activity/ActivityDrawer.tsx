@@ -20,7 +20,6 @@ import { Meter } from "../../ui/Meter";
 import { CrashCard } from "./CrashCard";
 import { DiscordLink } from "./DiscordLink";
 import { LogView } from "./LogView";
-import { UpdateNote } from "./UpdateNote";
 
 function InstanceActivity({ instance }: { instance: Instance }) {
   const { t, i18n } = useTranslation();
@@ -129,7 +128,7 @@ function ResizeHandle({ drawer }: { drawer: RefObject<HTMLElement | null> }) {
 }
 
 /** The two quiet keys at the window's foot, where the Activity bar used to be: Activity (on Home, or while something
- *  runs) at the left, a ready update and Discord at the right. On Home they sit on laminate plates over the art. */
+ *  runs) at the left, Discord at the right (a ready update is the title bar's bell's). On Home they sit on laminate plates over the art. */
 function ActivityCorner({ home }: { home: boolean }) {
   const { t } = useTranslation();
   const activity = useActivity();
@@ -145,7 +144,6 @@ function ActivityCorner({ home }: { home: boolean }) {
         </button>
       )}
       <div className="activity-corner-end">
-        <UpdateNote />
         <DiscordLink />
       </div>
     </>

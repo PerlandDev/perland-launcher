@@ -37,6 +37,17 @@
     "personalizeNew": "Neu",
     "noAccount": "Konto hinzufügen"
   },
+  "notifications": {
+    "open": "Benachrichtigungen",
+    "title": "Benachrichtigungen",
+    "empty": "Nichts Neues",
+    "update": "Perland Launcher {{version}} ist bereit",
+    "updateHint": "Wird beim Schließen installiert",
+    "updateBusy": "Warte, bis Spiele und Installationen fertig sind",
+    "newsMore_one": "und {{count}} weitere",
+    "newsMore_other": "und {{count}} weitere",
+    "medal": "Du hast {{medal}} · {{tier}} verdient"
+  },
   "personalize": {
     "title": "Anpassen",
     "subtitle": "Wähle, wie dein Launcher aussieht. Alles ändert sich sofort.",
@@ -330,8 +341,6 @@
     "discord": "Unserem Discord beitreten",
     "discordHint": "Tritt Perlands Discord bei, um Hilfe zu bekommen und mit anderen Spielern zu reden",
     "title": "Aktivität",
-    "updateReady": "Update bereit · wird beim Schließen installiert",
-    "updateReadyBusy": "Update bereit · warte, bis Spiele und Installationen fertig sind",
     "restart": "Jetzt neu starten",
     "open": "Aktivität zeigen",
     "close": "Aktivität ausblenden",
