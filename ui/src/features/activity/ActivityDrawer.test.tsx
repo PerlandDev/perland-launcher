@@ -148,3 +148,12 @@ it("ends the Activity bar with a link that opens Perland's Discord outside the a
     expect(sent(calls, 'plugin:opener|open_url')).toEqual([expect.objectContaining({ url: 'https://discord.gg/H8tSuSTxV7' })]),
   );
 });
+
+it('leaves a ready update to the bell', async () => {
+  renderApp(<ActivityDrawer />, { beta: true, offlineLocked: true, update: { state: 'ready', version: '0.2.0-beta.2' } });
+  await screen.findByRole('button', { name: 'Activity' });
+  // Long enough for the update state to arrive from the mock, so "no note" is not just "not loaded yet".
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(screen.queryByText(/Update ready/)).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Restart now' })).toBeNull();
+});

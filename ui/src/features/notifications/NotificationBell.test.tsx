@@ -1,6 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { markBellSeen, resetBellSeen } from '../../state/bellSeen';
+import { beginContentInstall } from '../../state/contentProgress';
 import { routeSnapshot } from '../../state/route';
 import { runStore } from '../../state/runStore';
 import { renderApp, sent } from '../../test/backend';
@@ -104,4 +105,17 @@ it("leaves out a server whose news can't be read", async () => {
   await user.click(await bell());
   expect(within(panel()).getByText('Perland Launcher 0.2.0-beta.2 is ready')).toBeVisible();
   expect(within(panel()).queryByRole('button', { name: /^News from / })).toBeNull();
+});
+
+it('disables Restart now while a Browse install runs', async () => {
+  const { user } = renderApp(<NotificationBell />, ready);
+  await user.click(await bell());
+  expect(await within(panel()).findByRole('button', { name: 'Restart now' })).toBeEnabled();
+  let end = () => {};
+  act(() => {
+    end = beginContentInstall();
+  });
+  expect(within(panel()).getByRole('button', { name: 'Restart now' })).toBeDisabled();
+  act(() => end());
+  expect(within(panel()).getByRole('button', { name: 'Restart now' })).toBeEnabled();
 });

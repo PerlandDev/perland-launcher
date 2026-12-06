@@ -339,8 +339,6 @@
     "discord": "Join our Discord",
     "discordHint": "Join Perland's Discord to ask for help and talk with other players",
     "title": "Activity",
-    "updateReady": "Update ready · installs when you close",
-    "updateReadyBusy": "Update ready · wait for games and installs to finish",
     "restart": "Restart now",
     "open": "Show activity",
     "close": "Hide activity",

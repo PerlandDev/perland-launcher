@@ -339,8 +339,6 @@
     "discord": "Únete a nuestro Discord",
     "discordHint": "Únete al Discord de Perland para pedir ayuda y hablar con otros jugadores",
     "title": "Actividad",
-    "updateReady": "Actualización lista · se instala al cerrar",
-    "updateReadyBusy": "Actualización lista · espera a que terminen los juegos y las instalaciones",
     "restart": "Reiniciar ahora",
     "open": "Mostrar actividad",
     "close": "Ocultar actividad",
