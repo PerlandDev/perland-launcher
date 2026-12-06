@@ -859,14 +859,6 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         mods::list(&dir).await
     }
 
-    pub async fn mods_add(&self, id: &str, paths: Vec<PathBuf>) -> Result<Vec<LocalMod>> {
-        let dir = self.game_dir(id).await?;
-        for path in &paths {
-            mods::add(&dir, path).await?;
-        }
-        mods::list(&dir).await
-    }
-
     /// Refused while the game runs, an install writes into the instance or another process
     /// holds it. The restore point keeps the jar, so the removal can be undone.
     pub async fn mod_remove(&self, id: &str, file: &str) -> Result<Vec<LocalMod>> {
@@ -1551,7 +1543,7 @@ pub(crate) mod tests {
         let src = tmp.path().join("sodium.jar");
         std::fs::write(&src, b"jar").unwrap();
         let list = core.mods_add(&pack.id, vec![src]).await.unwrap();
-        assert_eq!(list.len(), 1);
+        assert_eq!(list.mods.len(), 1);
         let list = core
             .mod_set_enabled(&pack.id, "sodium.jar", false)
             .await

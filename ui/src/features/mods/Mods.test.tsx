@@ -116,6 +116,19 @@ it('sends one add for a double click and disables Add mods while it runs', async
   expect(sent(calls, 'mods_add')).toHaveLength(1);
 });
 
+it('adds the rest when one chosen jar is already there, and names the one it skipped', async () => {
+  const { user, calls, backend } = renderApp(<Mods id="asalith-fields" />);
+  const handle = backend.handle;
+  const chosen = ['C:/Downloads/lithium-fabric-0.11.2.jar', `C:/Downloads/${sodium}.jar`, 'C:/Downloads/modmenu-7.2.2.jar'];
+  vi.spyOn(backend, 'handle').mockImplementation((cmd, args) => (cmd === 'plugin:dialog|open' ? Promise.resolve(chosen) : handle(cmd, args)));
+  await user.click(await screen.findByRole('button', { name: 'Add mods' }));
+  expect(sent(calls, 'mods_add')).toEqual([{ id: 'asalith-fields', paths: chosen }]);
+  expect(await screen.findByText('lithium-fabric-0.11.2')).toBeInTheDocument();
+  expect(screen.getByText('modmenu-7.2.2')).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent(`Skipped: ${sodium}.jar (already there)`);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
 it('shows a failed add in the screen', async () => {
   const { user, backend } = renderApp(<Mods id="asalith-fields" />);
   intercept(backend, 'mods_add').mode = 'fail';

@@ -2000,8 +2000,8 @@ mod tests {
             .mods_add("alpha", vec![jar("lithium.jar")])
             .await
             .unwrap();
-        assert_eq!(list.len(), 2);
-        assert!(list.iter().all(|m| m.enabled));
+        assert_eq!(list.mods.len(), 2);
+        assert!(list.mods.iter().all(|m| m.enabled));
         runner.finish("alpha", exit(Some(0)));
         host.wait_for("alpha", Idle).await;
         let list = core

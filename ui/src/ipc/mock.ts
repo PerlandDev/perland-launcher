@@ -39,6 +39,7 @@ import type {
   ContentKind,
   DroppedKind,
   DropResult,
+  DropSkipped,
   DropSkipReason,
   DataSharing,
   DeepLink,
@@ -51,6 +52,7 @@ import type {
   InstanceListing,
   LauncherError,
   LocalMod,
+  ModsAdded,
   ManualFile,
   ImportPreview,
   ImportRequest,
@@ -418,6 +420,25 @@ function mockDropKind(path: string): DroppedKind {
 }
 
 /** `drop_add`, as the core does it: mods to `mods/`, packs to their folders, the rest skipped with why. */
+/** Add mods: like the core, a jar already there or from the pack is skipped and the rest still go in. */
+function mockModsAdd(state: MockState, instance: Instance, paths: string[]): ModsAdded {
+  const skipped: DropSkipped[] = [];
+  for (const path of paths) {
+    const name = baseName(path);
+    const reason = mockModTaken(state, instance.id, name);
+    if (reason) skipped.push({ name, kind: 'mod', reason });
+    else editMods(state, instance.id, (list) => [...list, { fileName: name, enabled: true, size: 1_200_000 }].sort((a, b) => a.fileName.localeCompare(b.fileName)));
+  }
+  return { mods: state.mods.get(instance.id) ?? [], skipped };
+}
+
+/** Why a jar named `name` can't go in an instance's mods folder, or null when it can. */
+function mockModTaken(state: MockState, id: string, name: string): 'managed' | 'exists' | null {
+  const taken = (f: string) => f.replace(/\.disabled$/, '').toLowerCase() === name.toLowerCase();
+  if (state.packs.get(id)?.contents.managed.some((m) => taken(baseName(m.path)))) return 'managed';
+  return (state.mods.get(id) ?? []).some((m) => taken(m.fileName)) ? 'exists' : null;
+}
+
 function mockDropAdd(state: MockState, instance: Instance, paths: string[]): DropResult {
   const result: DropResult = { added: [], skipped: [] };
   const modded = instance.game.loader !== null;
@@ -430,11 +451,8 @@ function mockDropAdd(state: MockState, instance: Instance, paths: string[]): Dro
     if (reason) skip(reason);
     else if (!modded && kind !== 'resource_pack') skip('needs_loader');
     else if (kind === 'mod') {
-      const mods = state.mods.get(instance.id) ?? [];
-      const pack = state.packs.get(instance.id);
-      const taken = (f: string) => f.replace(/\.disabled$/, '').toLowerCase() === name.toLowerCase();
-      if (pack?.contents.managed.some((m) => taken(baseName(m.path)))) skip('managed');
-      else if (mods.some((m) => taken(m.fileName))) skip('exists');
+      const taken = mockModTaken(state, instance.id, name);
+      if (taken) skip(taken);
       else {
         editMods(state, instance.id, (list) => [...list, { fileName: name, enabled: true, size: 1_200_000 }].sort((a, b) => a.fileName.localeCompare(b.fileName)));
         result.added.push({ name, kind });
@@ -1638,10 +1656,8 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
         list.map((m) => (m.fileName === file ? { ...m, fileName: args.enabled ? base : `${base}.disabled`, enabled: Boolean(args.enabled) } : m)),
       );
     }
-    case 'mods_add': {
-      const added = (args.paths as string[]).map((p) => ({ fileName: p.split(/[\\/]/).pop() ?? p, enabled: true, size: 1_200_000 }));
-      return editMods(state, String(args.id), (list) => [...list, ...added].sort((a, b) => a.fileName.localeCompare(b.fileName)));
-    }
+    case 'mods_add':
+      return mockModsAdd(state, find(args.id) ?? fail('disk', 'instance_not_found', 'gone', { id: String(args.id) }), args.paths as string[]);
     case 'mod_remove':
       return editMods(state, String(args.id), (list) => list.filter((m) => m.fileName !== args.file));
     case 'drop_inspect':

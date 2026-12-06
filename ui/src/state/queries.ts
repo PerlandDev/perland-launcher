@@ -890,7 +890,7 @@ export function useModMutations(id: string, opts: Opts = {}) {
       onSuccess,
       onError: failed,
     }),
-    add: useMutation({ mutationFn: (paths: string[]) => commands.modsAdd(id, paths), onSuccess, onError: failed }),
+    add: useMutation({ mutationFn: (paths: string[]) => commands.modsAdd(id, paths), onSuccess: (added) => onSuccess(added.mods), onError: failed }),
     remove: useMutation({ mutationFn: (file: string) => commands.modRemove(id, file), onSuccess: onRemoved, onError: failed }),
   };
 }

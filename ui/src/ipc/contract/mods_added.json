@@ -1,0 +1,16 @@
+{
+  "mods": [
+    {
+      "fileName": "lithium-fabric-0.11.2.jar",
+      "enabled": true,
+      "size": 734003
+    }
+  ],
+  "skipped": [
+    {
+      "name": "sodium-fabric-0.5.8+mc1.20.1.jar",
+      "kind": "mod",
+      "reason": "exists"
+    }
+  ]
+}

@@ -36,6 +36,7 @@ import type {
   LoaderKind,
   LoaderVersion,
   LocalMod,
+  ModsAdded,
   ManageChangeResult,
   ManageConsoleReply,
   ManageDetail,
@@ -209,7 +210,8 @@ export const commands = {
   modIcon: (id: string, file: string) => invoke<string | null>('mod_icon', { id, file }),
   modSetEnabled: (id: string, file: string, enabled: boolean) =>
     invoke<LocalMod[]>('mod_set_enabled', { id, file, enabled }),
-  modsAdd: (id: string, paths: string[]) => invoke<LocalMod[]>('mods_add', { id, paths }),
+  /** Adds the jars that fit and names the ones it skipped (already there, from the pack), as a drop does. */
+  modsAdd: (id: string, paths: string[]) => invoke<ModsAdded>('mods_add', { id, paths }),
   modRemove: (id: string, file: string) => invoke<LocalMod[]>('mod_remove', { id, file }),
   /** What each file dragged over the window is (a zip by what is inside), for the drop overlay. */
   dropInspect: (paths: string[]) => invoke<DroppedFile[]>('drop_inspect', { paths }),
