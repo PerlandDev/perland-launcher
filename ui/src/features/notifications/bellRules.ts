@@ -57,7 +57,18 @@ export function bellItems({
   return update?.state === 'ready' ? [{ kind: 'update', version: update.version }, ...timed] : timed;
 }
 
-/** Does the bell's dot light? An update it hasn't shown yet, or a row newer than the last time it was opened. */
+/** Does the bell's dot light? An update it hasn't shown yet, or a row newer than the last time it was opened; news only
+ *  while unread, so reading it on Home puts the dot out here too. */
 export function hasNew(items: BellItem[], seen: { at: number; update: string | null }): boolean {
-  return items.some((item) => (item.kind === 'update' ? item.version !== seen.update : item.at > seen.at));
+  return items.some((item) => {
+    if (item.kind === 'update') return item.version !== seen.update;
+    if (item.kind === 'news' && !item.unread) return false;
+    return item.at > seen.at;
+  });
+}
+
+/** The marker the bell sets when the player has seen it: now, or the newest row when its time is ahead of this computer's
+ *  clock, so a clock running behind can't keep the dot lit after the bell was opened. */
+export function seenUntil(items: BellItem[], now: number): number {
+  return Math.max(now, ...items.map((item) => (item.kind === 'update' ? -Infinity : item.at)));
 }

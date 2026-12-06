@@ -1,6 +1,8 @@
 import { act, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { MedalsView } from '../../ipc/schema';
 import { markBellSeen, resetBellSeen } from '../../state/bellSeen';
+import { qk } from '../../state/queries';
 import { beginContentInstall } from '../../state/contentProgress';
 import { routeSnapshot } from '../../state/route';
 import { runStore } from '../../state/runStore';
@@ -118,4 +120,51 @@ it('disables Restart now while a Browse install runs', async () => {
   expect(within(panel()).getByRole('button', { name: 'Restart now' })).toBeDisabled();
   act(() => end());
   expect(within(panel()).getByRole('button', { name: 'Restart now' })).toBeEnabled();
+});
+
+it('puts the lamp out when opened, even for a medal ahead of this computer\'s clock', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  // The mock's medals were earned on 7 November: two days ahead of this clock.
+  vi.setSystemTime(new Date('2026-11-05T12:00:00Z'));
+  const { user } = renderApp(<NotificationBell />);
+  const key = await bell();
+  await vi.waitFor(() => expect(key).toHaveAccessibleDescription('New'));
+  await user.click(key);
+  await user.keyboard('{Escape}');
+  expect(key).not.toHaveAccessibleDescription();
+});
+
+it('keeps the lamp out for what arrived while the panel was open', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-06T12:00:00Z'));
+  markBellSeen(Date.now(), null);
+  const { user, qc } = renderApp(<NotificationBell />);
+  const key = await bell();
+  await user.click(key);
+  await within(panel()).findByText('Nothing new');
+  vi.setSystemTime(new Date('2026-12-06T12:01:00Z'));
+  act(() =>
+    qc.setQueryData<MedalsView>(qk.medals, {
+      savedToAccount: false,
+      medals: [{ id: 'firstGame', group: 'local', kind: 'single', unit: 'count', tier: 1, rim: 1, value: 1, goal: null, steps: [], earnedAt: '2026-12-06T12:00:30Z' }],
+    }),
+  );
+  await within(panel()).findAllByRole('button', { name: /^You earned / });
+  await user.keyboard('{Escape}');
+  expect(key).not.toHaveAccessibleDescription();
+});
+
+it('closes when the keyboard leaves it', async () => {
+  const { user } = renderApp(
+    <>
+      <NotificationBell />
+      <button type="button">Next key</button>
+    </>,
+    ready,
+  );
+  await user.click(await bell());
+  expect(await within(panel()).findByRole('button', { name: 'Restart now' })).toHaveFocus();
+  await user.tab();
+  expect(screen.getByRole('button', { name: 'Next key' })).toHaveFocus();
+  expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
 });

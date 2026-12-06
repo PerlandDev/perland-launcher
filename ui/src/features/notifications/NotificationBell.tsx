@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { markBellSeen, useBellSeen } from '../../state/bellSeen';
@@ -9,7 +9,7 @@ import { MedalBadge } from '../medals/MedalBadge';
 import { day, tierName } from '../medals/words';
 import { lineLabel, modpackSummary } from '../news/newsRules';
 import { NewsDialog } from '../news/NewsDialog';
-import { hasNew, type BellItem } from './bellRules';
+import { hasNew, seenUntil, type BellItem } from './bellRules';
 import { RestartNow } from './RestartNow';
 import { useBellFeed } from './useBellFeed';
 
@@ -41,7 +41,7 @@ export function NotificationBell() {
 
   const toggle = () => {
     if (open) return close(false);
-    markBellSeen(Date.now(), ready);
+    markBellSeen(seenUntil(items, Date.now()), ready);
     setOpen(true);
   };
 
@@ -62,15 +62,22 @@ export function NotificationBell() {
     (first ?? panel.current)?.focus();
   }, [open]);
 
-  // An update that arrives while the panel is open has been seen.
+  // What arrives while the panel is open (a news read, a medal, an update) has been seen too.
+  const until = seenUntil(items, 0);
   useEffect(() => {
-    if (open && ready !== seen.update) markBellSeen(Date.now(), ready);
-  }, [open, ready, seen.update]);
+    if (open && (ready !== seen.update || until > seen.at)) markBellSeen(Math.max(seen.at, until), ready);
+  }, [open, ready, until, seen.at, seen.update]);
 
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Escape') return;
+  // Escape closes it from the bell as well as from inside, and gives the keyboard back to the bell.
+  const onKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
+    if (!open || event.key !== 'Escape') return;
     event.stopPropagation();
     close(true);
+  };
+  // The keyboard leaving the bell and its panel (Tab past the last row) closes it, as the launcher's menus do.
+  const onBlur = (event: FocusEvent<HTMLSpanElement>) => {
+    const next = event.relatedTarget as Node | null;
+    if (open && next !== null && !wrap.current?.contains(next)) setOpen(false);
   };
 
   const openNews = (item: NewsItem) => {
@@ -84,7 +91,7 @@ export function NotificationBell() {
   };
 
   return (
-    <span ref={wrap} className="bell">
+    <span ref={wrap} className="bell" onKeyDown={onKeyDown} onBlur={onBlur}>
       <button
         ref={key}
         type="button"
@@ -105,7 +112,7 @@ export function NotificationBell() {
         )}
       </button>
       {open && (
-        <div ref={panel} id={panelId} role="dialog" aria-label={t('notifications.title')} className="bell-panel" tabIndex={-1} onKeyDown={onKeyDown}>
+        <div ref={panel} id={panelId} role="dialog" aria-label={t('notifications.title')} className="bell-panel" tabIndex={-1}>
           <p className="bell-title">{t('notifications.title')}</p>
           {items.length === 0 ? (
             <p className="bell-empty">{t('notifications.empty')}</p>

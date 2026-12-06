@@ -115,6 +115,14 @@ describe('hasNew', () => {
     expect(hasNew(items, { at: now.getTime(), update: '1.2.0' })).toBe(false);
   });
 
+  it('is not new for news already read elsewhere', () => {
+    const posts = [post('1', ago(1))];
+    const read = bellItems({ update: undefined, news: [source('a', 'Alpha', page(posts, ago(0.5)))], medals: [], now });
+    expect(hasNew(read, { at: Date.parse(ago(2)), update: null })).toBe(false);
+    const unread = bellItems({ update: undefined, news: [source('a', 'Alpha', page(posts, ago(3)))], medals: [], now });
+    expect(hasNew(unread, { at: Date.parse(ago(2)), update: null })).toBe(true);
+  });
+
   it('is new for a row after the marker', () => {
     const items = bellItems({ update: undefined, news: [], medals: [medal('m', ago(1))], now });
     const at = Date.parse(ago(1));
