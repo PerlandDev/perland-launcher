@@ -812,6 +812,11 @@
     "oldVersion": "Les serveurs gratuits ne peuvent pas faire tourner Minecraft {{version}}."
   },
   "together": {
+    "hintTitle": "Nouveau : joue avec tes amis",
+    "hintPlay": "Obtiens un serveur avec tes mods, ou partage le modpack. Tes amis auront les mêmes mods.",
+    "hintInvite": "Envoie un lien à tes amis : ils auront les mêmes mods et rejoindront ce serveur.",
+    "hintLater": "Pas maintenant",
+    "hintShow": "Montre-moi",
     "play": "Jouer avec des amis",
     "invite": "Inviter des amis",
     "inviteTitle": "Inviter des amis sur {{name}}",

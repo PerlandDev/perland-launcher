@@ -812,6 +812,11 @@
     "oldVersion": "Servidores grátis não rodam o Minecraft {{version}}."
   },
   "together": {
+    "hintTitle": "Novidade: jogue com amigos",
+    "hintPlay": "Consiga um servidor com seus mods ou compartilhe o modpack. Seus amigos recebem os mesmos mods.",
+    "hintInvite": "Mande um link para seus amigos: eles recebem os mesmos mods e entram neste servidor.",
+    "hintLater": "Agora não",
+    "hintShow": "Mostrar",
     "play": "Jogar com amigos",
     "invite": "Convidar amigos",
     "inviteTitle": "Convidar amigos para {{name}}",

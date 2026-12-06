@@ -812,6 +812,11 @@
     "oldVersion": "Kostenlose Server können Minecraft {{version}} nicht ausführen."
   },
   "together": {
+    "hintTitle": "Neu: mit Freunden spielen",
+    "hintPlay": "Hol dir einen Server mit deinen Mods oder teile das Modpack. Deine Freunde bekommen dieselben Mods.",
+    "hintInvite": "Schick deinen Freunden einen Link: Sie bekommen dieselben Mods und kommen auf diesen Server.",
+    "hintLater": "Nicht jetzt",
+    "hintShow": "Zeig’s mir",
     "play": "Mit Freunden spielen",
     "invite": "Freunde einladen",
     "inviteTitle": "Freunde zu {{name}} einladen",

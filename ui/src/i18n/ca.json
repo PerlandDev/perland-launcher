@@ -812,6 +812,11 @@
     "oldVersion": "Els servidors gratuïts no poden fer servir Minecraft {{version}}."
   },
   "together": {
+    "hintTitle": "Novetat: juga amb amics",
+    "hintPlay": "Aconsegueix un servidor amb els teus mods o comparteix el modpack. Els teus amics tindran els mateixos mods.",
+    "hintInvite": "Envia un enllaç als teus amics: tindran els mateixos mods i entraran en aquest servidor.",
+    "hintLater": "Ara no",
+    "hintShow": "Ensenya-m’ho",
     "play": "Juga amb amics",
     "invite": "Convida amics",
     "inviteTitle": "Convida amics a {{name}}",
