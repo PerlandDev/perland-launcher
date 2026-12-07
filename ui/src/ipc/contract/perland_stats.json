@@ -4,7 +4,8 @@
       {
         "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
         "instance": "asalith-fields",
-        "name": "Asalith",
+        "name": "asalith",
+        "displayName": "Asalith",
         "playtimeSeconds": 45000,
         "advancements": 2,
         "advancementIds": [
@@ -16,6 +17,7 @@
         "token": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
         "instance": null,
         "name": "Skyblock",
+        "displayName": "Skyblock",
         "playtimeSeconds": 0,
         "advancements": 0,
         "advancementIds": []

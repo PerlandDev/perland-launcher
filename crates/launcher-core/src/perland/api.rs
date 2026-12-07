@@ -161,6 +161,9 @@ impl fmt::Debug for StatsInvite {
 #[serde(rename_all = "camelCase", default)]
 pub struct ServerStats {
     pub name: String,
+    /// The name players see (the team's display name); empty from an Engine that doesn't send
+    /// it, which then reads as `name`.
+    pub display_name: String,
     /// Absent while the server's invite is off.
     pub invite: Option<StatsInvite>,
     pub playtime_seconds: u64,

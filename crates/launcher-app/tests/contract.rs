@@ -1571,7 +1571,8 @@ fn contract_fixtures_are_current() {
                     ServerStatsView {
                         token: "A".repeat(43),
                         instance: Some("asalith-fields".into()),
-                        name: "Asalith".into(),
+                        name: "asalith".into(),
+                        display_name: "Asalith".into(),
                         playtime_seconds: 45_000,
                         advancements: 2,
                         advancement_ids: vec![
@@ -1583,6 +1584,7 @@ fn contract_fixtures_are_current() {
                         token: "B".repeat(43),
                         instance: None,
                         name: "Skyblock".into(),
+                        display_name: "Skyblock".into(),
                         playtime_seconds: 0,
                         advancements: 0,
                         advancement_ids: vec![],

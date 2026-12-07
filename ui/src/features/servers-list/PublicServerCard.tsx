@@ -141,7 +141,7 @@ export function PublicServerCard({
         </p>
       ))}
       <NewsLine invite={card.invite} name={card.displayName || card.name} visible={onScreen} />
-      <ServerStatsLine token={card.token} />
+      <ServerStatsLine token={card.token} name={card.displayName || card.name} />
       {(card.whitelisted || (!joinable && card.address)) && (
         <div className="server-tile-facts">
           {card.whitelisted && <InviteOnly owner={tag === 'owner'} />}

@@ -17,6 +17,7 @@
     "comingSoon": "Скоро",
     "details": "Подробности",
     "hideDetails": "Скрыть подробности",
+    "copyDetails": "Скопировать подробности",
     "copy": "Копировать",
     "copied": "Скопировано",
     "retry": "Повторить",
@@ -458,6 +459,7 @@
     "loaderForge": "Forge",
     "loaderNeoForge": "NeoForge",
     "loaderVersion": "Версия загрузчика",
+    "loadingVersions": "Загружаем версии…",
     "stable": "{{version}} (стабильная)",
     "beta": "{{version}} (бета)",
     "noLoaderForVersion": "{{loader}} пока нет для этой версии Minecraft. Выберите другую версию или «Нет».",
@@ -2074,6 +2076,10 @@
     "diagnostics_path_invalid": {
       "message": "Диагностика сохраняется в файл .zip.",
       "fix": "Выберите имя файла, которое заканчивается на .zip."
+    },
+    "diagnostics_write_failed": {
+      "message": "Не удалось сохранить диагностику в эту папку.",
+      "fix": "Выберите другую папку, в которую можно сохранять файлы, и проверьте, что на диске есть свободное место."
     },
     "share_path_invalid": {
       "message": "Сборки для обмена сохраняются в файл .mrpack.",

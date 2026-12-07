@@ -10,7 +10,9 @@ import { TABS, VANILLA } from './advancements';
 const server = (advancementIds: string[]): ServerStats => ({
   token: 'T'.repeat(43),
   instance: null,
-  name: 'Asalith',
+  // The title reads the name players see, never the server's own ("asalith").
+  name: 'asalith',
+  displayName: 'Asalith',
   playtimeSeconds: 0,
   advancements: advancementIds.length,
   advancementIds,

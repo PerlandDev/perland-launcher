@@ -17,6 +17,7 @@
     "comingSoon": "Bientôt",
     "details": "Détails",
     "hideDetails": "Masquer les détails",
+    "copyDetails": "Copier les détails",
     "copy": "Copier",
     "copied": "Copié",
     "retry": "Réessayer",
@@ -428,6 +429,7 @@
     "loaderForge": "Forge",
     "loaderNeoForge": "NeoForge",
     "loaderVersion": "Version du loader",
+    "loadingVersions": "Chargement des versions…",
     "stable": "{{version}} (stable)",
     "beta": "{{version}} (bêta)",
     "noLoaderForVersion": "{{loader}} n'est pas encore disponible pour cette version de Minecraft. Choisis une autre version de Minecraft, ou Aucun.",
@@ -1970,6 +1972,10 @@
     "diagnostics_path_invalid": {
       "message": "Le diagnostic est enregistré dans un fichier .zip.",
       "fix": "Choisis un nom de fichier qui se termine par .zip."
+    },
+    "diagnostics_write_failed": {
+      "message": "Impossible d'enregistrer le diagnostic dans ce dossier.",
+      "fix": "Choisis un autre dossier où tu peux enregistrer des fichiers, et vérifie qu'il reste de l'espace libre."
     },
     "share_path_invalid": {
       "message": "Les instances partagées sont enregistrées dans un fichier .mrpack.",

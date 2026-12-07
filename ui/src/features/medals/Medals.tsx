@@ -67,8 +67,8 @@ function ServerRow({ server }: { server: ServerStats }) {
   const { show, dialog } = useAchievementsDialog(server);
   return (
     <li>
-      <button type="button" className="medal-server" aria-label={t('achievements.open', { server: server.name })} onClick={show}>
-        <span className="min-w-0 flex-1 truncate font-bold">{server.name}</span>
+      <button type="button" className="medal-server" aria-label={t('achievements.open', { server: server.displayName })} onClick={show}>
+        <span className="min-w-0 flex-1 truncate font-bold">{server.displayName}</span>
         <span className="tabular text-sm text-ink-dim">{t('servers.stats.achievements', { count: server.advancements })}</span>
         <ChevronRight aria-hidden className="h-4 w-4 text-ink-dim" />
       </button>

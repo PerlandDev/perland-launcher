@@ -349,7 +349,10 @@ export const linkCode = z.strictObject({ code: z.string(), expiresIn: z.number()
 export const serverStats = z.strictObject({
   token: z.string(),
   instance: z.string().nullable(),
+  /** The server's own name, which never changes. */
   name: z.string(),
+  /** The name players see, as its card shows it: the team's display name, else `name`. */
+  displayName: z.string(),
   playtimeSeconds: z.number(),
   advancements: z.number(),
   /** The completed advancements' IDs (`minecraft:story/mine_stone`), sorted. */
