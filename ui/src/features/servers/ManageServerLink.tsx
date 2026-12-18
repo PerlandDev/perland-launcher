@@ -90,7 +90,7 @@ export function ManageServerLink({ instance, onClose }: { instance: Instance; on
         </>
       }
     >
-      <div className="manage-link grid gap-5 text-ink">
+      <div className="server-link-body grid gap-5 text-ink">
         {preview.isLoading && (
           <p role="status" className="text-sm text-ink-dim">
             {t('server.manage.checking')}

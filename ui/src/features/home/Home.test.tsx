@@ -598,6 +598,8 @@ describe('server instances', () => {
     expect(await within(sheet).findByRole('article', { name: 'survival' })).toBeInTheDocument();
     expect(within(sheet).getByText(`https://play.example.com/${'A'.repeat(43)}`)).toBeInTheDocument();
     expect(within(sheet).getByText('play.example.com:25566')).toBeInTheDocument();
+    // The sheet's body is not one of the Manage screen's underlined links (they once shared a class name).
+    expect(sheet.querySelector('.manage-link')).toBeNull();
     await user.click(within(sheet).getByRole('button', { name: 'Copy invite link' }));
     expect(await navigator.clipboard.readText()).toBe(`https://play.example.com/${'A'.repeat(43)}`);
     await user.click(within(sheet).getByRole('button', { name: 'Copy server address' }));
