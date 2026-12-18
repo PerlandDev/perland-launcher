@@ -44,3 +44,13 @@ it('switches to the list and remembers it', async () => {
   expect(localStorage.getItem('perland.instancesView')).toBe('list');
   localStorage.removeItem('perland.instancesView');
 });
+
+it("opens a tile's ⋯ menu in the window's own layer, so the tile never scrolls or clips it", async () => {
+  const { user } = renderApp(<AllInstances />, { many: true });
+  await screen.findByRole('heading', { name: 'Ocean Base' });
+  const tile = screen.getByRole('heading', { name: 'Ocean Base' }).closest('article')!;
+  await user.click(within(tile).getByRole('button', { name: 'More for Ocean Base' }));
+  const menu = screen.getByRole('menu');
+  expect(menu).toHaveAttribute('data-placement', 'float');
+  expect(tile).not.toContainElement(menu);
+});
