@@ -20,6 +20,7 @@ export function ScreenFrame({
   onBack,
   actions,
   wide,
+  actionsBelow,
   backLabel,
   children,
 }: {
@@ -29,6 +30,8 @@ export function ScreenFrame({
   actions?: ReactNode;
   /** A column that grows with the window up to 92rem instead of 48rem, for screens with a grid or a list. */
   wide?: boolean;
+  /** The actions on their own row under the title, at every width (Mods & packs), instead of at the title's right. */
+  actionsBelow?: boolean;
   /** The back button's accessible name; "Back" by default. */
   backLabel?: string;
   children: ReactNode;
@@ -54,7 +57,7 @@ export function ScreenFrame({
     <section className="flex h-full flex-col">
       {/* The header spans the same column as the content (plus its padding), so actions line up with it. Both are
           centred, so a large window shares its room evenly on both sides instead of leaving it all on the right. */}
-      <header className={`mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[61rem]'} flex-wrap items-end justify-between gap-6 px-10 pt-9 pb-6`}>
+      <header className={`mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[56rem]'} ${actionsBelow ? 'flex-col items-start' : 'flex-wrap items-end justify-between'} gap-6 px-10 pt-9 pb-6`}>
         <div className="flex min-w-0 items-center gap-4">
           {onBack && (
             <Button
@@ -78,7 +81,7 @@ export function ScreenFrame({
           `relative` makes the scroller the containing block of visually hidden radios (`.sr-only` is absolute):
           otherwise they belong to the shell's `main`, and focusing one scrolls the whole frame away (#121). */}
       <div className="relative min-h-0 flex-1 overflow-auto px-10">
-        <div className={`mx-auto pb-10 ${wide ? 'max-w-[92rem]' : 'max-w-[56rem]'}`}>{children}</div>
+        <div className={`mx-auto pb-10 ${wide ? 'max-w-[92rem]' : 'max-w-[51rem]'}`}>{children}</div>
       </div>
     </section>
   );

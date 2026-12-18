@@ -141,6 +141,7 @@ function ModList({ id }: { id: string }) {
     <ScreenFrame
       title={t('mods.screenTitle')}
       wide
+      actionsBelow
       subtitle={instance ? `${instance.name} · ${t('mods.count', { count: list.length + (ownPack ? ownPack.onServer.length : (contents.data?.managed.length ?? 0)) })}` : undefined}
       onBack={() => navigate({ name: 'home', id })}
       actions={

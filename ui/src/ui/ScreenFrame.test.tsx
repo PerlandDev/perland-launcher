@@ -70,12 +70,26 @@ it('centres its column, and lets a wide screen grow with the window', () => {
   const { unmount } = render(<ScreenFrame title="Settings">{<p>Body</p>}</ScreenFrame>);
   const header = screen.getByRole('heading', { name: 'Settings' }).closest('header')!;
   const column = screen.getByText('Body').parentElement!;
-  // A form keeps its column (room for a row of tabs over a 42rem form), centred under its title.
-  expect(header).toHaveClass('mx-auto', 'max-w-[61rem]');
-  expect(column).toHaveClass('mx-auto', 'max-w-[56rem]');
+  // A form keeps its column (room for a row of tabs over a 42rem form), centred under its title, so an action at the
+  // title's right ends near where the tabs do.
+  expect(header).toHaveClass('mx-auto', 'max-w-[56rem]');
+  expect(column).toHaveClass('mx-auto', 'max-w-[51rem]');
   unmount();
 
   render(<ScreenFrame title="Servers" wide>{<p>Cards</p>}</ScreenFrame>);
   expect(screen.getByRole('heading', { name: 'Servers' }).closest('header')).toHaveClass('mx-auto', 'max-w-[97rem]');
   expect(screen.getByText('Cards').parentElement).toHaveClass('mx-auto', 'max-w-[92rem]');
+});
+
+it('can put its actions on their own row under the title', () => {
+  render(
+    <ScreenFrame title="Mods & packs" wide actionsBelow actions={<button type="button">Add mods</button>}>
+      {null}
+    </ScreenFrame>,
+  );
+  const header = screen.getByRole('heading', { name: 'Mods & packs' }).closest('header')!;
+  expect(header).toHaveClass('flex-col', 'items-start');
+  // The actions come after the title, not beside it.
+  const title = screen.getByRole('heading', { name: 'Mods & packs' });
+  expect(title.compareDocumentPosition(screen.getByRole('button', { name: 'Add mods' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });

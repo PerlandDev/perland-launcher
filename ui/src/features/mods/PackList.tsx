@@ -111,6 +111,7 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
     <ScreenFrame
       title={t('mods.screenTitle')}
       wide
+      actionsBelow
       subtitle={instance?.name}
       onBack={() => navigate({ name: 'home', id })}
       actions={
