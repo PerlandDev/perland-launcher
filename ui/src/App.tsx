@@ -122,7 +122,8 @@ function Shell() {
   // The rail is 4.5rem of icons, or 15rem with names when the player widens it; the switch snaps.
   const settings = useSettings().data;
   const wide = settings?.railExpanded ?? false;
-  const backdrop = (settings?.glass ?? false) && route.name !== 'home';
+  // Glass: Home's chrome is glass over the art too, but its middle is the art itself, so only the chrome takes the glass.
+  const backdrop = settings?.glass ? (route.name === 'home' ? 'home' : 'screen') : undefined;
   const beat = useBeat(placeKey(route));
   // Once the shell exists (after first run), pick up a link that started the app.
   useEffect(() => void takeDeepLink(), []);
@@ -130,10 +131,10 @@ function Shell() {
   return (
     // The rail's menu opens Change image too, so its background preview can draw Home's header from anywhere.
     <HeroPreview.Provider value={heroCopy}>
-      {/* Glass (Personalize): away from Home, the last instance's art lies behind the window and the chrome is tinted
-          glass over it. Home is the art itself, so nothing is drawn behind it there. */}
-      {backdrop && <GlassBackdrop />}
-      <div className="grid h-full grid-rows-[2.75rem_1fr]" data-backdrop={backdrop ? '' : undefined}>
+      {/* Glass (Personalize): the instance's art lies behind the window and the title bar and rail are tinted glass over
+          it, on every screen. On Home the middle is the art itself; elsewhere the screen is glass over it too. */}
+      {backdrop && <GlassBackdrop instance={route.name === 'home' ? route.id : null} />}
+      <div className="grid h-full grid-rows-[2.75rem_1fr]" data-backdrop={backdrop}>
         <TitleBar />
         <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_minmax(0,1fr)]' : 'grid-cols-[4.5rem_minmax(0,1fr)]'}`}>
           <Rail />

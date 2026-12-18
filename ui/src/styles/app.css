@@ -5497,11 +5497,11 @@
     background: color-mix(in srgb, var(--color-ground) 86%, transparent);
     backdrop-filter: blur(20px) saturate(1.15);
   }
-  [data-backdrop] main {
+  [data-backdrop='screen'] main {
     background: color-mix(in srgb, var(--color-ground) 64%, transparent);
     backdrop-filter: blur(20px) saturate(1.1);
   }
-  [data-backdrop] main :is(.panel, .note-plate, .preview-strip):not(dialog, dialog *) {
+  [data-backdrop='screen'] main :is(.panel, .note-plate, .preview-strip):not(dialog, dialog *) {
     background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
   }
 }

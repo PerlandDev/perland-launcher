@@ -4,13 +4,13 @@ import { artSeed } from '../../art/seed';
 import { useInstanceArt, useInstances } from '../../state/queries';
 import { lastInstance } from '../../state/route';
 
-/** Glass (Personalize, off by default): away from Home, the instance the player last opened lies behind the whole
+/** Glass (Personalize, off by default): the instance on Home, or the one the player last opened, lies behind the whole
  *  window, dimmed and still, and the chrome over it is tinted glass (`[data-backdrop]` in app.css). It is a picture
  *  behind the interface, never part of it, so it is hidden from assistive tech and takes no pointer. */
-export function GlassBackdrop() {
+export function GlassBackdrop({ instance: shown = null }: { instance?: string | null }) {
   const instances = useInstances().data?.instances ?? [];
-  const last = lastInstance();
-  const instance = instances.find((i) => i.id === last) ?? instances[0];
+  const wanted = shown ?? lastInstance();
+  const instance = instances.find((i) => i.id === wanted) ?? instances[0];
   if (!instance) return null;
   return <Backdrop instance={instance} />;
 }

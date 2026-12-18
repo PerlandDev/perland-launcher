@@ -30,17 +30,19 @@ describe('App', () => {
     expect(shell.className).not.toMatch(/_1fr\]/);
   });
 
-  it('with glass on, shows the instance art blurred behind every screen but Home', async () => {
+  it('with glass on, shows the instance art blurred behind the chrome on every screen, Home included', async () => {
     const { user } = renderApp(<App />, { glass: true });
     await screen.findByRole('heading', { name: 'Asalith Fields' });
-    // Home is the art itself: nothing is drawn behind it.
-    expect(document.querySelector('.glass-backdrop')).toBeNull();
+    // Home: the title bar and the rail are glass over the art; the middle is Home's own art, so it is left alone.
+    const atHome = document.querySelector('.glass-backdrop');
+    expect(atHome).toHaveAttribute('aria-hidden', 'true');
+    expect(atHome?.querySelector('svg')).not.toBeNull();
+    expect(document.querySelector('[data-backdrop]')).toHaveAttribute('data-backdrop', 'home');
     await user.click(screen.getByRole('button', { name: 'Servers' }));
     await screen.findByRole('heading', { name: 'Servers', level: 1 });
-    const backdrop = document.querySelector('.glass-backdrop');
-    expect(backdrop).toHaveAttribute('aria-hidden', 'true');
-    expect(backdrop?.querySelector('svg')).not.toBeNull();
-    expect(document.querySelector('[data-backdrop]')).not.toBeNull();
+    // Any other screen: the middle is glass too.
+    expect(document.querySelector('.glass-backdrop')).not.toBeNull();
+    expect(document.querySelector('[data-backdrop]')).toHaveAttribute('data-backdrop', 'screen');
   });
 
   it('draws nothing behind the screens while glass is off', async () => {
