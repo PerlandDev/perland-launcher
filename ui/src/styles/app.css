@@ -5527,12 +5527,18 @@
     z-index: 20;
   }
   /* The glass's edge: one fine line of light where each bar meets the screen, so the bars read as glass even over the
-     art's dark sky and edges. */
-  [data-backdrop] > header {
+     art's dark sky and edges. Home has its own: the marquee's molding, whose ground band turns the bars' glass so the
+     molding's one line stays the only one, as without Glass. */
+  [data-backdrop='screen'] > header {
     box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-ink) 18%, transparent);
   }
-  [data-backdrop] .rail {
+  [data-backdrop='screen'] .rail {
     box-shadow: inset -1px 0 0 color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+  [data-backdrop='home'] main .marquee::after {
+    box-shadow:
+      inset 4px 4px 0 0 color-mix(in srgb, var(--color-ground) 82%, transparent),
+      inset 6px 6px 0 0 var(--color-dirt-deep);
   }
   [data-backdrop='screen'] main {
     background: color-mix(in srgb, var(--color-ground) 64%, transparent);
