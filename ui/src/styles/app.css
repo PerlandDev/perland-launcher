@@ -4162,6 +4162,18 @@
     gap: 1.25rem 1.5rem;
     padding: 1.25rem;
   }
+  /* The Medals and achievements screen grows with the window: its cases and server rows fill as many columns as fit (two
+     at the 960 px minimum, as before), and its sentences keep a reading measure. */
+  .achievements .medal-case {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .achievements .medal-servers {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+    gap: 0.25rem 0.5rem;
+  }
+  .achievements p.text-sm {
+    max-width: 60rem;
+  }
   .medal {
     display: flex;
     align-items: flex-start;
@@ -5540,7 +5552,7 @@
   }
   /* Over glass a card needs its edge: every panel and tile is ringed in the room's line, so it never floats as a loose
      block (the action plate keeps its ground collar, which is its edge). */
-  [data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected])):not(dialog, dialog *) {
+  [data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected]), .medal-server):not(dialog, dialog *) {
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
   /* The rail's cabinets too, on every screen; the chosen one keeps its step under the ring. Round cabinets draw their

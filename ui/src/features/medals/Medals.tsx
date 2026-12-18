@@ -164,7 +164,7 @@ export function Medals() {
           <AccountsLink />
         </p>
         {signedIn && servers.length > 0 && (
-          <ul className="grid gap-1">
+          <ul className="medal-servers grid gap-1">
             {servers.map((server) => (
               <ServerRow key={server.token} server={server} />
             ))}
