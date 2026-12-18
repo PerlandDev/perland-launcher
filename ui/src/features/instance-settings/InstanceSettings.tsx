@@ -25,6 +25,7 @@ import { JumpLinks, type Jump } from './JumpLinks';
 import { reveal } from './reveal';
 import { ServerTrustFields } from './ServerTrustFields';
 import { useJavaChoice } from './useJavaChoice';
+import { SaveBar } from '../../ui/ActionRow';
 
 /** The fields this screen saves, written the same way whatever order their keys came in, to tell an edit from what is
  *  saved. */
@@ -230,12 +231,12 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
         />
       </Field>
       {update.isError && !argsRefused && <ErrorCard error={update.error} />}
-      <div className="sticky bottom-0 flex items-center justify-end gap-4 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+      <SaveBar>
         <p role="status" className="text-sm text-ink-dim">{update.isSuccess ? t('common.saved') : t('instanceSettings.applyNote')}</p>
         <Button variant="primary" size="lg" disabled={!ready || !changed || update.isPending} onClick={save}>
           {update.isPending ? t('common.saving') : t('common.save')}
         </Button>
-      </div>
+      </SaveBar>
     </div>
   );
 }

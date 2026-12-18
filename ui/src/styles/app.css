@@ -3217,6 +3217,12 @@
     gap: 0.25rem;
     margin-inline-start: -1rem;
   }
+  /* A form's last row (Cancel, Create): a separator, then the keys, at the end of the form rather than stuck over it. */
+  .form-actions {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--color-line);
+    padding-block: 1.25rem 1rem;
+  }
   .action-plate {
     position: sticky;
     top: 0;
@@ -5522,12 +5528,6 @@
   }
   [data-backdrop='screen'] main :is(.panel:not(.action-plate), .note-plate, .preview-strip):not(dialog, dialog *) {
     background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
-  }
-  /* A sticky action row (Save, Create, Add pack) is the screen's own glass, not a solid ground band: it blurs what
-     scrolls under it and keeps its hairline. */
-  [data-backdrop='screen'] main .sticky.bottom-0 {
-    background: transparent;
-    backdrop-filter: blur(20px);
   }
   /* Browse's action plate stays solid, so text scrolling under it never shows through; over glass it is ringed like
      every card instead of wearing its ground collar, and the strip above it blurs rather than paints ground. */

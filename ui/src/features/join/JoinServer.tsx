@@ -29,6 +29,7 @@ import { InviteOnly } from '../servers/InviteOnly';
 import { savedServerName } from '../servers/serverName';
 import { AutoUpdateSwitch, TrustFacts } from '../trust/TrustFacts';
 import { ServerCard } from './ServerCard';
+import { SaveBar } from '../../ui/ActionRow';
 
 const notAnInvite: LauncherError = {
   category: 'pack',
@@ -257,7 +258,7 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
         {relink.isError && <ErrorCard error={relink.error} />}
         {linkTo.isError && <ErrorCard error={linkTo.error} />}
         {/* Cancel is always here, so a link that fails (or a deep link the player didn't mean) has a way out. */}
-        <div className="sticky bottom-0 flex items-center justify-end gap-4 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+        <SaveBar>
           {data && !relinkFor && !linkFor && !data.existing && <p className="text-sm text-ink-dim">{t('join.note')}</p>}
           <Button onClick={leave}>{t('common.cancel')}</Button>
           {data && (
@@ -265,7 +266,7 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
               {label}
             </Button>
           )}
-        </div>
+        </SaveBar>
       </div>
     </ScreenFrame>
   );

@@ -11,6 +11,7 @@ import { ImportForm } from './ImportForm';
 import { PackFileForm, PackLinkForm } from './PackSource';
 import { useVersionChoice } from './useVersionChoice';
 import { VersionFields } from './VersionFields';
+import { FormActions } from '../../ui/ActionRow';
 
 type Mode = 'version' | 'link' | 'file' | 'import';
 
@@ -72,12 +73,12 @@ export function NewInstance({ link, file }: { link?: string; file?: string }) {
           </Field>
           <VersionFields choice={choice} />
           {create.isError && <ErrorCard error={create.error} />}
-          <div className="sticky bottom-0 flex justify-end gap-3 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+          <FormActions>
             <Button onClick={() => navigate({ name: 'home', id: null })}>{t('common.cancel')}</Button>
             <Button type="submit" variant="primary" size="lg" disabled={!choice.resolved.ready || create.isPending}>
               {create.isPending ? t('newInstance.creating') : t('newInstance.create')}
             </Button>
-          </div>
+          </FormActions>
         </form>
       )}
       {mode === 'link' && <PackLinkForm initial={link} />}

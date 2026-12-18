@@ -24,6 +24,7 @@ import { Meter } from '../../ui/Meter';
 import { formatPlaytime } from '../../ui/playtime';
 import { useVersionChoice } from './useVersionChoice';
 import { VersionFields } from './VersionFields';
+import { FormActions } from '../../ui/ActionRow';
 
 const folderParts = (path: string) => path.split(/[/\\]/).filter(Boolean);
 const folderName = (path: string) => folderParts(path).pop() ?? path;
@@ -80,7 +81,7 @@ function ActionRow({ meter, onCancel, cancelPending, disabled, pending }: {
 }) {
   const { t } = useTranslation();
   return (
-    <div className="sticky bottom-0 flex items-end justify-end gap-3 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+    <FormActions className="items-end">
       {meter && <div className="grid min-w-0 flex-1 gap-2 self-center">{meter}</div>}
       <Button onClick={onCancel} aria-disabled={cancelPending || undefined}>
         {t('common.cancel')}
@@ -88,7 +89,7 @@ function ActionRow({ meter, onCancel, cancelPending, disabled, pending }: {
       <Button type="submit" variant="primary" size="lg" disabled={disabled} aria-disabled={pending || undefined}>
         {pending ? t('import.importing') : t('import.submit')}
       </Button>
-    </div>
+    </FormActions>
   );
 }
 
