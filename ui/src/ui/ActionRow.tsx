@@ -2,12 +2,12 @@ import type { HTMLAttributes } from 'react';
 
 type RowProps = HTMLAttributes<HTMLDivElement>;
 
-/** A screen's save bar (its note and Save): stuck to the bottom on a solid ground band, centred, so it never shows
- *  what scrolls under it, with or without Glass. */
+/** A screen's save bar (its note and Save): stuck to the bottom on a solid ground band, centred, and 1.5rem wider than
+ *  the form on each side, so it never shows what scrolls under it, with or without Glass. */
 export function SaveBar({ className, ...props }: RowProps) {
   return (
     <div
-      className={`sticky bottom-0 flex items-center justify-center gap-4 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)] ${className ?? ''}`}
+      className={`sticky bottom-0 -mx-6 flex items-center justify-center gap-4 bg-ground px-6 py-4 shadow-[0_-1px_0_var(--color-line)] ${className ?? ''}`}
       {...props}
     />
   );

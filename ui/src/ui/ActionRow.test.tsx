@@ -6,6 +6,8 @@ it('keeps a save bar on screen, solid and centred, so its note and key read as o
   render(<SaveBar data-testid="bar"><button>Save</button></SaveBar>);
   const bar = screen.getByTestId('bar');
   expect(bar).toHaveClass('sticky', 'bottom-0', 'bg-ground', 'justify-center');
+  // A little wider than the form on both sides, so the band reads as the screen's own bar.
+  expect(bar).toHaveClass('-mx-6', 'px-6');
 });
 
 it('ends a form with its actions after a separator, not stuck over the form', () => {
