@@ -5539,11 +5539,18 @@
     z-index: 20;
   }
   /* No lines of its own: the bars meet the screen as they do without Glass. The molding (Home's marquee, every other
-     screen's frame) keeps its one line, laid straight against the bars' glass (its ground band would read as a second,
-     solid strip). */
-  [data-backdrop='screen'] main.screen-molding::after,
-  [data-backdrop='home'] main .marquee::after {
-    box-shadow: inset 2px 2px 0 0 var(--color-dirt-deep);
+     screen's frame) keeps its line exactly where it is without Glass; its ground band turns glass, tinted so it reads as
+     part of the bars: over Home's art at the bars' 82%, over the screen's own 64% glass at 50% (together, the bars' 82%). */
+  [data-backdrop='home'] main .marquee::after,
+  [data-backdrop='screen'] main.screen-molding::after {
+    /* The line is drawn under the band's edge, not under the band, so the glass band never shows it through. */
+    background:
+      linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)) 4px 4px / 100% 2px no-repeat,
+      linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)) 4px 4px / 2px 100% no-repeat;
+    box-shadow: inset 4px 4px 0 0 color-mix(in srgb, var(--color-ground) 82%, transparent);
+  }
+  [data-backdrop='screen'] main.screen-molding::after {
+    box-shadow: inset 4px 4px 0 0 color-mix(in srgb, var(--color-ground) 50%, transparent);
   }
   [data-backdrop='screen'] main {
     background: color-mix(in srgb, var(--color-ground) 64%, transparent);
