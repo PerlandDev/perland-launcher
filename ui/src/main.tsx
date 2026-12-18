@@ -19,7 +19,7 @@ import "./styles/app.css";
 // The last look, before anything renders, so the window never opens in the wrong theme. The settings
 // confirm or correct it once they load (App).
 applyAppearance(readMirror());
-// Past 1600 × 900 the whole interface grows with the window, so a large screen never shows a small launcher.
+// Past 1920 × 1080 the whole interface grows a little with the window, so a large screen never shows a small launcher.
 installUiScale();
 
 async function bootstrap() {

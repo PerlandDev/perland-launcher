@@ -1,20 +1,24 @@
 import { isTauri } from '@tauri-apps/api/core';
 
-/** The window the launcher is drawn for at its own size. Larger windows draw the same layout bigger. */
-const BASE_WIDTH = 1600;
-const BASE_HEIGHT = 900;
-/** The most the interface grows: a 4K window draws like 1600 × 900, a little roomier. */
-const MAX_SCALE = 2.4;
+/** The largest window the launcher is drawn for at its own size. Larger windows draw the same layout a little bigger. */
+const BASE_WIDTH = 1920;
+const BASE_HEIGHT = 1080;
+/** How much of the window's extra size the interface follows: half, so a full screen never makes the chrome loom. */
+const PACE = 0.5;
+/** The most the interface grows. */
+const MAX_SCALE = 1.5;
 
 /**
- * How much the whole interface grows for a window of this logical size. Up to 1600 × 900 nothing changes; past it,
- * everything grows with the side the window fills first, without steps, up to `MAX_SCALE`. So an ultrawide grows by
- * its height and nothing runs off the bottom, and the layout itself never changes between sizes.
+ * How much the whole interface grows for a window of this logical size (after the system's own display scaling, which
+ * already enlarges everything). Up to 1920 × 1080 nothing changes; past it, everything grows at half the pace of the
+ * side the window fills first, without steps, up to `MAX_SCALE`. So an ultrawide grows by its height, nothing runs off
+ * the bottom, and a full screen only adds a little on top of the system's scaling. The layout never changes with it.
  */
 export function uiScale(width: number, height: number): number {
   if (!(width > 0) || !(height > 0)) return 1;
   const grow = Math.min(width / BASE_WIDTH, height / BASE_HEIGHT);
-  return Math.round(Math.min(MAX_SCALE, Math.max(1, grow)) * 100) / 100;
+  const scale = 1 + Math.max(0, grow - 1) * PACE;
+  return Math.round(Math.min(MAX_SCALE, scale) * 100) / 100;
 }
 
 /**
