@@ -5494,8 +5494,8 @@
   }
   [data-backdrop] > header,
   [data-backdrop] .rail {
-    background: color-mix(in srgb, var(--color-ground) 58%, transparent);
-    backdrop-filter: blur(24px) saturate(1.8);
+    background: color-mix(in srgb, var(--color-ground) 70%, transparent);
+    backdrop-filter: blur(24px) saturate(1.3);
   }
   /* The glass's edge: one fine line of light where each bar meets the screen, so the bars read as glass even over the
      art's dark sky and edges. */
@@ -5511,6 +5511,11 @@
   }
   [data-backdrop='screen'] main :is(.panel, .note-plate, .preview-strip):not(dialog, dialog *) {
     background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
+  }
+  /* Over glass a card needs its edge: every panel and tile is ringed in the room's line, so it never floats as a loose
+     block (the action plate keeps its ground collar, which is its edge). */
+  [data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate):not(dialog, dialog *) {
+    box-shadow: inset 0 0 0 1px var(--color-line);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
