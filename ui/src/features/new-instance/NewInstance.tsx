@@ -44,25 +44,27 @@ export function NewInstance({ link, file }: { link?: string; file?: string }) {
   return (
     <ScreenFrame
       title={t('newInstance.title')}
-      actionsAtForm
       onBack={() => navigate({ name: 'home', id: null })}
       actions={
         <Button icon={<Search />} onClick={() => navigate({ name: 'browse', kind: 'modpack' })}>
           {t('browse.browseModpacks')}
         </Button>
       }
+      // The modes ride in the header with the title, so Browse modpacks ends just inside their row at every size.
+      head={
+        <fieldset className="grid gap-1.5">
+          <legend className="sr-only">{t('newInstance.title')}</legend>
+          <div className="flex flex-wrap gap-2">
+            {(['version', 'link', 'file', 'import'] as const).map((m) => (
+              <label key={m} className="seg" data-checked={mode === m ? '' : undefined}>
+                <input type="radio" name="new-instance-mode" className="sr-only" checked={mode === m} onChange={() => setMode(m)} />
+                {t(MODE_LABEL[m])}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      }
     >
-      <fieldset className="mb-8 grid gap-1.5">
-        <legend className="sr-only">{t('newInstance.title')}</legend>
-        <div className="flex flex-wrap gap-2">
-          {(['version', 'link', 'file', 'import'] as const).map((m) => (
-            <label key={m} className="seg" data-checked={mode === m ? '' : undefined}>
-              <input type="radio" name="new-instance-mode" className="sr-only" checked={mode === m} onChange={() => setMode(m)} />
-              {t(MODE_LABEL[m])}
-            </label>
-          ))}
-        </div>
-      </fieldset>
       {mode === 'version' && (
         <form onSubmit={submit} className="grid max-w-2xl gap-8">
           <Field label={t('newInstance.name')}>

@@ -94,12 +94,17 @@ it('can put its actions on their own row under the title', () => {
   expect(title.compareDocumentPosition(screen.getByRole('button', { name: 'Add mods' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
-it("can end its actions at a 42rem form's right edge instead of the column's", () => {
+it('can carry a row under the title, its actions ending just inside that row', () => {
   render(
-    <ScreenFrame title="New instance" actionsAtForm actions={<button type="button">Browse modpacks</button>}>
+    <ScreenFrame title="New instance" actions={<button type="button">Browse modpacks</button>} head={<div role="radiogroup" aria-label="Modes" />}>
       {null}
     </ScreenFrame>,
   );
-  // The column is 51rem: 9rem more inset than the usual 2.5rem gutter puts the actions over the form's edge.
-  expect(screen.getByRole('heading', { name: 'New instance' }).closest('header')).toHaveClass('pr-[11.5rem]');
+  const header = screen.getByRole('heading', { name: 'New instance' }).closest('header')!;
+  // The title row and the row under it share one block as wide as the wider of the two, so the actions end by the
+  // row's end whatever its language, not at the column's edge.
+  const block = screen.getByRole('radiogroup', { name: 'Modes' }).parentElement!;
+  expect(header).toContainElement(block);
+  expect(block).toHaveClass('w-fit');
+  expect(block).toContainElement(screen.getByRole('button', { name: 'Browse modpacks' }));
 });
