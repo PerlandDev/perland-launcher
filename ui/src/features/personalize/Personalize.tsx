@@ -11,7 +11,6 @@ import { Brush, WarningDiamond } from '../../ui/Icon';
 import { PlayButton } from '../../ui/PlayButton';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { ScreenLoading } from '../../ui/ScreenLoading';
-import { SwitchRow } from '../../ui/SwitchRow';
 import { useSettingsDraft } from '../settings/useSettingsDraft';
 
 // Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room, the button
@@ -20,6 +19,7 @@ import { useSettingsDraft } from '../settings/useSettingsDraft';
 /** The rooms added in this version, which carry a New tag. */
 const NEW_ROOMS: readonly Theme[] = ['nether', 'end', 'cherry'];
 const TRANSITIONS = transitionsSchema.options;
+const GLASS = ['off', 'on'] as const;
 
 /** One titled block of the screen. `radios` makes it a radio group, which names its options for assistive tech. */
 function Section({ title, hint, radios, children }: { title: string; hint?: string; radios?: 'radiogroup' | 'group'; children: ReactNode }) {
@@ -180,8 +180,10 @@ export function Personalize() {
           </Section>
 
           {/* Glass is off until the player turns it on: away from Home, the instance's art shows blurred through the
-              chrome, tinted with the room (`:root[data-glass]` in app.css). */}
-          <SwitchRow label={t('personalize.glass')} hint={t('personalize.glassHint')} checked={data.glass} onChange={(glass) => edit({ glass })} />
+              chrome, tinted with the room ([data-backdrop] in app.css). Two keys like every other choice here. */}
+          <Section title={t('personalize.glass')} hint={t('personalize.glassHint')} radios="group">
+            <Segments name="glass" options={GLASS} value={data.glass ? 'on' : 'off'} onChange={(choice) => edit({ glass: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
+          </Section>
 
           {/* Many players count the language as part of the look; it lives in Settings, so say where and go there. */}
           <p className="text-sm text-ink-dim">

@@ -115,10 +115,12 @@ it('keeps the text font, instance icons and transitions', async () => {
 
 it('offers glass, off by default, and puts it on at once', async () => {
   const { user, calls } = open();
-  const glass = await screen.findByRole('switch', { name: 'Glass' });
-  expect(glass).not.toBeChecked();
+  // Built like the other choices: a titled group of two keys, Off pressed until the player picks On.
+  const glass = await screen.findByRole('group', { name: 'Glass' });
+  expect(within(glass).getAllByRole('radio').map((r) => r.parentElement?.textContent)).toEqual(['Off', 'On']);
+  expect(within(glass).getByRole('radio', { name: 'Off' })).toBeChecked();
   expect(document.documentElement).not.toHaveAttribute('data-glass');
-  await user.click(glass);
+  await user.click(within(glass).getByRole('radio', { name: 'On' }));
   expect(document.documentElement).toHaveAttribute('data-glass');
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { glass: true } }));
 });
