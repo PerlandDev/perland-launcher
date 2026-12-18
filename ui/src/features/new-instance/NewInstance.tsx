@@ -44,6 +44,7 @@ export function NewInstance({ link, file }: { link?: string; file?: string }) {
   return (
     <ScreenFrame
       title={t('newInstance.title')}
+      actionsAtForm
       onBack={() => navigate({ name: 'home', id: null })}
       actions={
         <Button icon={<Search />} onClick={() => navigate({ name: 'browse', kind: 'modpack' })}>

@@ -93,3 +93,13 @@ it('can put its actions on their own row under the title', () => {
   const title = screen.getByRole('heading', { name: 'Mods & packs' });
   expect(title.compareDocumentPosition(screen.getByRole('button', { name: 'Add mods' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
+
+it("can end its actions at a 42rem form's right edge instead of the column's", () => {
+  render(
+    <ScreenFrame title="New instance" actionsAtForm actions={<button type="button">Browse modpacks</button>}>
+      {null}
+    </ScreenFrame>,
+  );
+  // The column is 51rem: 9rem more inset than the usual 2.5rem gutter puts the actions over the form's edge.
+  expect(screen.getByRole('heading', { name: 'New instance' }).closest('header')).toHaveClass('pr-[11.5rem]');
+});

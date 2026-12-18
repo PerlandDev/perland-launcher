@@ -1057,6 +1057,42 @@
     corner-shape: notch;
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
+  /* Personalize grows with the window like the Profile. Narrow, the preview heads the choices in a 48rem column, as it
+     always has; once the page has room for both, the preview stands in its own column beside the choices and stays in
+     view while they scroll, so every change shows next to the key that made it. */
+  div:has(> .personalize) {
+    container: personalize / inline-size;
+  }
+  .personalize {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .personalize-choices {
+    max-width: 48rem;
+  }
+  @container personalize (width >= 64rem) {
+    .personalize {
+      grid-template-columns: minmax(0, 1fr) clamp(18rem, 28%, 24rem);
+      column-gap: 3rem;
+    }
+    .personalize-choices {
+      grid-column: 1;
+      grid-row: 1;
+      max-width: none;
+    }
+    .personalize > .preview-strip {
+      position: sticky;
+      top: 0;
+      grid-column: 2;
+      grid-row: 1;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .personalize > .preview-strip > .w-72 {
+      width: auto;
+    }
+  }
   /* The native colour picker, sunk into the room like every other field. */
   .colour-well {
     width: 4rem;

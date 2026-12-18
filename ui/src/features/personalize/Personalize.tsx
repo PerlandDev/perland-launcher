@@ -63,7 +63,7 @@ export function Personalize() {
 
   if (!data)
     return (
-      <ScreenFrame title={t('personalize.title')} subtitle={t('personalize.subtitle')} onBack={() => navigate({ name: 'home', id: null })}>
+      <ScreenFrame title={t('personalize.title')} subtitle={t('personalize.subtitle')} wide onBack={() => navigate({ name: 'home', id: null })}>
         <ScreenLoading label={t('loading.settings')} onRetry={() => void settings.refetch()} />
       </ScreenFrame>
     );
@@ -75,8 +75,10 @@ export function Personalize() {
   const pickButtons = (buttons: string) => edit({ customRoom: { ...room, buttons } });
 
   return (
-    <ScreenFrame title={t('personalize.title')} subtitle={t('personalize.subtitle')} onBack={() => navigate({ name: 'home', id: null })}>
-      <div className="grid max-w-3xl gap-10 pb-10">
+    <ScreenFrame title={t('personalize.title')} subtitle={t('personalize.subtitle')} wide onBack={() => navigate({ name: 'home', id: null })}>
+      {/* Like the Profile, it grows with the window: once there is room the preview stands beside the choices and stays in
+          view while they scroll (app.css, "Personalize"); narrower, it heads them as it always has. */}
+      <div className="personalize pb-10">
         {/* The look applies at once, so the strip shows the choice being made rather than describing it. */}
         <div className="preview-strip">
           <div className="w-72 flex-none">
@@ -90,103 +92,105 @@ export function Personalize() {
           <span className="text-sm text-ink-dim">{t('personalize.previewHint')}</span>
         </div>
 
-        <Section title={t('personalize.room')} hint={t('personalize.roomHint')} radios="radiogroup">
-          <div className="swatch-keys swatch-keys-wide">
-            {MADE_THEMES.map((theme) => (
-              <label key={theme} className="swatch-key" data-checked={data.theme === theme ? '' : undefined}>
-                <input type="radio" name="room" className="sr-only" checked={data.theme === theme} onChange={() => edit({ theme })} />
-                <span className="swatch" data-swatch={theme} aria-hidden>
-                  <span className="swatch-face" />
-                  <span className="swatch-lamp" />
-                </span>
-                <span className="swatch-name">
-                  {t(`personalize.rooms.${theme}`)}
-                  {/* The space keeps the key's name "Nether New" rather than one word. */}
-                  {NEW_ROOMS.includes(theme) && <> <span className="new-tag">{t('personalize.new')}</span></>}
-                </span>
-              </label>
-            ))}
-          </div>
-        </Section>
-
-        {/* The player's own theme is not one of the made ones: one wide key below them makes it. It presses into its slot
-            with the lime lamp while it is on, as a chosen theme does, and shows a sample of the colours it is mixed from,
-            painted inline since it has no stylesheet block. */}
-        <button type="button" className="swatch-key customize-key" aria-pressed={own} data-checked={own ? '' : undefined} onClick={() => edit({ theme: 'custom' })}>
-          <Brush className="h-6 w-6 flex-none" aria-hidden />
-          <span className="grid min-w-0 flex-1 gap-0.5 text-left">
-            <span className="swatch-name">{t('personalize.customize')}</span>
-            <span className="px-1 text-sm font-normal text-ink-dim">{t(own ? 'personalize.customizeOn' : 'personalize.customizeHint')}</span>
-          </span>
-          <span className="swatch customize-sample" style={ownSwatch(room)} aria-hidden>
-            <span className="swatch-face" />
-            <span className="swatch-lamp" />
-          </span>
-        </button>
-
-        {own && (
-          <Section title={t('personalize.yourColours')} hint={t('personalize.yourColoursHint')}>
-            {!roomOk(room) && (
-              <p className="flex items-start gap-2 text-sm font-semibold text-ink">
-                <WarningDiamond className="mt-0.5 h-4 w-4 flex-none text-coral" aria-hidden />
-                {t('personalize.oldColours')}
-              </p>
-            )}
-            <Palette label={t('personalize.background')} name="room-background" swatches={BACKGROUNDS} value={room.background} onPick={pickBackground} nameOf={name} />
-            <Palette label={t('personalize.buttons')} name="room-buttons" swatches={buttonsFor(room.background)} value={room.buttons} onPick={pickButtons} nameOf={name} />
-          </Section>
-        )}
-
-        {/* The own room carries its own act hue, so the button colour is only offered beside a made room. */}
-        {!own && (
-          <Section title={t('personalize.accent')} hint={t('personalize.accentHint')} radios="radiogroup">
+        <div className="personalize-choices grid gap-10">
+          <Section title={t('personalize.room')} hint={t('personalize.roomHint')} radios="radiogroup">
             <div className="swatch-keys swatch-keys-wide">
-              {ACCENTS.map((accent) => (
-                <label key={accent} className="swatch-key" data-checked={data.accent === accent ? '' : undefined}>
-                  <input type="radio" name="accent" className="sr-only" checked={data.accent === accent} onChange={() => edit({ accent })} />
-                  <span className="chip-face" data-chip={accent === 'room' ? undefined : (accent as Exclude<Accent, 'room'>)} data-swatch={accent === 'room' ? roomSwatch(data.theme) : undefined} aria-hidden />
-                  <span className="swatch-name">{t(`personalize.accents.${accent}`)}</span>
+              {MADE_THEMES.map((theme) => (
+                <label key={theme} className="swatch-key" data-checked={data.theme === theme ? '' : undefined}>
+                  <input type="radio" name="room" className="sr-only" checked={data.theme === theme} onChange={() => edit({ theme })} />
+                  <span className="swatch" data-swatch={theme} aria-hidden>
+                    <span className="swatch-face" />
+                    <span className="swatch-lamp" />
+                  </span>
+                  <span className="swatch-name">
+                    {t(`personalize.rooms.${theme}`)}
+                    {/* The space keeps the key's name "Nether New" rather than one word. */}
+                    {NEW_ROOMS.includes(theme) && <> <span className="new-tag">{t('personalize.new')}</span></>}
+                  </span>
                 </label>
               ))}
             </div>
           </Section>
-        )}
 
-        <Section title={t('settings.font')} radios="group">
-          <Segments
-            name="font"
-            options={FONTS}
-            value={data.font}
-            onChange={(font) => edit({ font })}
-            label={(font) => <span className={font === 'system' ? 'font-system' : 'font-hyperlegible'}>{t(font === 'system' ? 'settings.fontSystem' : 'settings.fontHyperlegible')}</span>}
-          />
-        </Section>
-
-        <Section title={t('settings.iconShape')} radios="group">
-          <Segments
-            name="icon-shape"
-            options={['square', 'round'] as const}
-            value={data.iconShape}
-            onChange={(iconShape) => edit({ iconShape })}
-            label={(shape) => t(shape === 'square' ? 'settings.iconSquare' : 'settings.iconRound')}
-          />
-        </Section>
-
-        <Section title={t('settings.transitions')} radios="group">
-          <Segments name="transitions" options={TRANSITIONS} value={data.transitions} onChange={(transitions) => edit({ transitions })} label={(style) => t(`settings.transitionsOptions.${style}`)} />
-        </Section>
-
-        {/* Glass is off until the player turns it on: away from Home, the instance's art shows blurred through the
-            chrome, tinted with the room (`:root[data-glass]` in app.css). */}
-        <SwitchRow label={t('personalize.glass')} hint={t('personalize.glassHint')} checked={data.glass} onChange={(glass) => edit({ glass })} />
-
-        {/* Many players count the language as part of the look; it lives in Settings, so say where and go there. */}
-        <p className="text-sm text-ink-dim">
-          {t('personalize.languageHint')}{' '}
-          <button type="button" className="text-blue-ink underline underline-offset-4" onClick={() => navigate({ name: 'settings' })}>
-            {t('personalize.languageLink')}
+          {/* The player's own theme is not one of the made ones: one wide key below them makes it. It presses into its slot
+              with the lime lamp while it is on, as a chosen theme does, and shows a sample of the colours it is mixed from,
+              painted inline since it has no stylesheet block. */}
+          <button type="button" className="swatch-key customize-key" aria-pressed={own} data-checked={own ? '' : undefined} onClick={() => edit({ theme: 'custom' })}>
+            <Brush className="h-6 w-6 flex-none" aria-hidden />
+            <span className="grid min-w-0 flex-1 gap-0.5 text-left">
+              <span className="swatch-name">{t('personalize.customize')}</span>
+              <span className="px-1 text-sm font-normal text-ink-dim">{t(own ? 'personalize.customizeOn' : 'personalize.customizeHint')}</span>
+            </span>
+            <span className="swatch customize-sample" style={ownSwatch(room)} aria-hidden>
+              <span className="swatch-face" />
+              <span className="swatch-lamp" />
+            </span>
           </button>
-        </p>
+
+          {own && (
+            <Section title={t('personalize.yourColours')} hint={t('personalize.yourColoursHint')}>
+              {!roomOk(room) && (
+                <p className="flex items-start gap-2 text-sm font-semibold text-ink">
+                  <WarningDiamond className="mt-0.5 h-4 w-4 flex-none text-coral" aria-hidden />
+                  {t('personalize.oldColours')}
+                </p>
+              )}
+              <Palette label={t('personalize.background')} name="room-background" swatches={BACKGROUNDS} value={room.background} onPick={pickBackground} nameOf={name} />
+              <Palette label={t('personalize.buttons')} name="room-buttons" swatches={buttonsFor(room.background)} value={room.buttons} onPick={pickButtons} nameOf={name} />
+            </Section>
+          )}
+
+          {/* The own room carries its own act hue, so the button colour is only offered beside a made room. */}
+          {!own && (
+            <Section title={t('personalize.accent')} hint={t('personalize.accentHint')} radios="radiogroup">
+              <div className="swatch-keys swatch-keys-wide">
+                {ACCENTS.map((accent) => (
+                  <label key={accent} className="swatch-key" data-checked={data.accent === accent ? '' : undefined}>
+                    <input type="radio" name="accent" className="sr-only" checked={data.accent === accent} onChange={() => edit({ accent })} />
+                    <span className="chip-face" data-chip={accent === 'room' ? undefined : (accent as Exclude<Accent, 'room'>)} data-swatch={accent === 'room' ? roomSwatch(data.theme) : undefined} aria-hidden />
+                    <span className="swatch-name">{t(`personalize.accents.${accent}`)}</span>
+                  </label>
+                ))}
+              </div>
+            </Section>
+          )}
+
+          <Section title={t('settings.font')} radios="group">
+            <Segments
+              name="font"
+              options={FONTS}
+              value={data.font}
+              onChange={(font) => edit({ font })}
+              label={(font) => <span className={font === 'system' ? 'font-system' : 'font-hyperlegible'}>{t(font === 'system' ? 'settings.fontSystem' : 'settings.fontHyperlegible')}</span>}
+            />
+          </Section>
+
+          <Section title={t('settings.iconShape')} radios="group">
+            <Segments
+              name="icon-shape"
+              options={['square', 'round'] as const}
+              value={data.iconShape}
+              onChange={(iconShape) => edit({ iconShape })}
+              label={(shape) => t(shape === 'square' ? 'settings.iconSquare' : 'settings.iconRound')}
+            />
+          </Section>
+
+          <Section title={t('settings.transitions')} radios="group">
+            <Segments name="transitions" options={TRANSITIONS} value={data.transitions} onChange={(transitions) => edit({ transitions })} label={(style) => t(`settings.transitionsOptions.${style}`)} />
+          </Section>
+
+          {/* Glass is off until the player turns it on: away from Home, the instance's art shows blurred through the
+              chrome, tinted with the room (`:root[data-glass]` in app.css). */}
+          <SwitchRow label={t('personalize.glass')} hint={t('personalize.glassHint')} checked={data.glass} onChange={(glass) => edit({ glass })} />
+
+          {/* Many players count the language as part of the look; it lives in Settings, so say where and go there. */}
+          <p className="text-sm text-ink-dim">
+            {t('personalize.languageHint')}{' '}
+            <button type="button" className="text-blue-ink underline underline-offset-4" onClick={() => navigate({ name: 'settings' })}>
+              {t('personalize.languageLink')}
+            </button>
+          </p>
+        </div>
       </div>
     </ScreenFrame>
   );

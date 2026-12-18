@@ -21,6 +21,7 @@ export function ScreenFrame({
   actions,
   wide,
   actionsBelow,
+  actionsAtForm,
   backLabel,
   children,
 }: {
@@ -32,6 +33,8 @@ export function ScreenFrame({
   wide?: boolean;
   /** The actions on their own row under the title, at every width (Mods & packs), instead of at the title's right. */
   actionsBelow?: boolean;
+  /** The actions end over a 42rem form's right edge (New instance), 9rem inside the 51rem column's. */
+  actionsAtForm?: boolean;
   /** The back button's accessible name; "Back" by default. */
   backLabel?: string;
   children: ReactNode;
@@ -57,7 +60,7 @@ export function ScreenFrame({
     <section className="flex h-full flex-col">
       {/* The header spans the same column as the content (plus its padding), so actions line up with it. Both are
           centred, so a large window shares its room evenly on both sides instead of leaving it all on the right. */}
-      <header className={`mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[56rem]'} ${actionsBelow ? 'flex-col items-start' : 'flex-wrap items-end justify-between'} gap-6 px-10 pt-9 pb-6`}>
+      <header className={`mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[56rem]'} ${actionsBelow ? 'flex-col items-start' : 'flex-wrap items-end justify-between'} gap-6 ${actionsAtForm ? 'pr-[11.5rem] pl-10' : 'px-10'} pt-9 pb-6`}>
         <div className="flex min-w-0 items-center gap-4">
           {onBack && (
             <Button
