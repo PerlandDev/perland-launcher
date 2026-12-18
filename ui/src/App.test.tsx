@@ -20,6 +20,16 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Asalith Fields' })).toBeInTheDocument();
   });
 
+  it('never lets a screen widen the window past its edge, with either rail', async () => {
+    // A bare `1fr` column grows to its content's narrowest width, which pushed the title bar's close key out of a small
+    // window (Mods & more with the wide rail). The screen's column may only ever take the room that is left.
+    renderApp(<App />, { railExpanded: true });
+    const rail = await screen.findByRole('navigation', { name: 'Instances' });
+    const shell = rail.parentElement!;
+    expect(shell.className).toContain('grid-cols-[15rem_minmax(0,1fr)]');
+    expect(shell.className).not.toMatch(/_1fr\]/);
+  });
+
   it('with glass on, shows the instance art blurred behind every screen but Home', async () => {
     const { user } = renderApp(<App />, { glass: true });
     await screen.findByRole('heading', { name: 'Asalith Fields' });

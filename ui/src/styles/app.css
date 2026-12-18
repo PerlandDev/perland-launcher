@@ -2943,6 +2943,25 @@
     align-items: end;
     gap: 0.75rem;
   }
+  /* Too narrow for the search and every select in one row (the wide rail at the smallest window): the search takes its
+     own row and the selects share the one below, so nothing runs past the screen's edge. */
+  div:has(> .browse-controls) {
+    container: browse-controls / inline-size;
+  }
+  @container browse-controls (width < 42rem) {
+    .browse-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .browse-controls > * {
+      flex: 1 1 9rem;
+      min-width: 0;
+    }
+    .browse-controls > :first-child {
+      flex-basis: 100%;
+    }
+  }
   /* The search field draws the icon set's own Search and Close glyphs (pixelarticons, the same paths
      as the rail's Browse key) in dim ink, at the 1.25rem button-icon size. */
   input[type='search'].field-input {

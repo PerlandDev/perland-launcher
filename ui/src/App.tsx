@@ -135,7 +135,7 @@ function Shell() {
       {backdrop && <GlassBackdrop />}
       <div className="grid h-full grid-rows-[2.75rem_1fr]" data-backdrop={backdrop ? '' : undefined}>
         <TitleBar />
-        <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_1fr]' : 'grid-cols-[4.5rem_1fr]'}`}>
+        <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_minmax(0,1fr)]' : 'grid-cols-[4.5rem_minmax(0,1fr)]'}`}>
           <Rail />
           {/* Activity rises over the screen, so nothing is padded for it. Home's art runs to the window's foot under the
               corner keys; every other screen keeps a 2.5rem lane for them, so they never sit on a sticky action row.
