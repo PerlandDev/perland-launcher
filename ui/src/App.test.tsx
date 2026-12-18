@@ -45,6 +45,16 @@ describe('App', () => {
     expect(document.querySelector('[data-backdrop]')).toHaveAttribute('data-backdrop', 'screen');
   });
 
+  it('frames every screen with the molding Home has where it meets the title bar and the rail', async () => {
+    const { user } = renderApp(<App />);
+    await screen.findByRole('heading', { name: 'Asalith Fields' });
+    // Home's marquee draws its own molding, so the screen's frame stays off there.
+    expect(screen.getByRole('main')).not.toHaveClass('screen-molding');
+    await user.click(screen.getByRole('button', { name: 'Servers' }));
+    await screen.findByRole('heading', { name: 'Servers', level: 1 });
+    expect(screen.getByRole('main')).toHaveClass('screen-molding');
+  });
+
   it('draws nothing behind the screens while glass is off', async () => {
     const { user } = renderApp(<App />);
     await screen.findByRole('heading', { name: 'Asalith Fields' });

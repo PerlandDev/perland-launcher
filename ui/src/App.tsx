@@ -142,7 +142,7 @@ function Shell() {
               corner keys; every other screen keeps a 2.5rem lane for them, so they never sit on a sticky action row.
               `overflow-clip`, not `hidden`: a hidden box still scrolls to show a focused element, which would slide
               the screen and the drawer up and leave the window half empty (#121). Screens scroll inside themselves. */}
-          <main className={`relative min-h-0 overflow-clip ${route.name === 'home' ? '' : 'pb-10'}`}>
+          <main className={`relative min-h-0 overflow-clip ${route.name === 'home' ? '' : 'screen-molding pb-10'}`}>
             {/* Each place arrives (app.css, "Arrivals") in the style Settings give: eased (the default), the arcade
                 cabinet's own snapped frames, or not at all. The beat flips at every move, which replays the entrance without building the
                 screen again. */}

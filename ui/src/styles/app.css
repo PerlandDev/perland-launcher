@@ -1716,6 +1716,18 @@
       inset 4px 4px 0 0 var(--color-ground),
       inset 6px 6px 0 0 var(--color-dirt-deep);
   }
+  /* Every other screen wears the marquee's molding too, where it meets the title bar and the rail, so the screens and
+     Home share one frame. Above the scroller (a sticky row included), never in the pointer's way. */
+  .screen-molding::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    box-shadow:
+      inset 4px 4px 0 0 var(--color-ground),
+      inset 6px 6px 0 0 var(--color-dirt-deep);
+  }
   .marquee-layer {
     animation: marquee-drift linear infinite;
   }
@@ -5526,8 +5538,10 @@
   [data-backdrop] .rail {
     z-index: 20;
   }
-  /* No lines of its own: the bars meet the screen as they do without Glass. On Home the marquee's molding keeps its one
-     line, laid straight against the bars' glass (its ground band would read as a second, solid strip). */
+  /* No lines of its own: the bars meet the screen as they do without Glass. The molding (Home's marquee, every other
+     screen's frame) keeps its one line, laid straight against the bars' glass (its ground band would read as a second,
+     solid strip). */
+  [data-backdrop='screen'] main.screen-molding::after,
   [data-backdrop='home'] main .marquee::after {
     box-shadow: inset 2px 2px 0 0 var(--color-dirt-deep);
   }
