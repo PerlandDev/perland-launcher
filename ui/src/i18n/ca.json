@@ -110,6 +110,8 @@
       "bold": "intens"
     },
     "oldColours": "Els teus colors d'abans no es llegien bé junts, així que el launcher no els fa servir. Tria'n d'altres aquí.",
+    "glass": "Vidre",
+    "glassHint": "Fora d'Inici, el paisatge de la teva instància es veu difuminat darrere del launcher, amb el color del teu tema.",
     "languageHint": "Busques l'idioma?",
     "languageLink": "Canvia'l a Configuració"
   },

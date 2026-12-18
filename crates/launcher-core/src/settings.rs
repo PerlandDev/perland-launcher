@@ -240,6 +240,9 @@ pub struct Settings {
     pub graphics_card: GraphicsCard,
     /// How screens come in.
     pub transitions: Transitions,
+    /// Glass: away from Home, the instance's art shows blurred through tinted chrome. Off until the
+    /// player turns it on in Personalize.
+    pub glass: bool,
     /// The instances the rail keeps once it holds too many to show them all, in the rail's order.
     /// `None` until the player pins or unpins one; the UI then keeps the first few of the order.
     pub pinned_instances: Option<Vec<String>>,
@@ -266,6 +269,7 @@ impl Default for Settings {
             anonymous_data: DataSharing::Ask,
             graphics_card: GraphicsCard::Automatic,
             transitions: Transitions::Smooth,
+            glass: false,
             pinned_instances: None,
         }
     }
@@ -434,6 +438,27 @@ mod tests {
         let (settings, warning) = store.load().await;
         assert!(warning.is_none(), "{warning:?}");
         assert_eq!(settings.transitions, Transitions::Smooth);
+    }
+
+    #[tokio::test]
+    async fn glass_is_off_for_older_files_and_round_trips() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        std::fs::write(&path, r#"{"version": 1, "firstRunDone": true}"#).unwrap();
+        let store = SettingsStore::new(&path);
+        let (settings, warning) = store.load().await;
+        assert!(warning.is_none());
+        assert!(!settings.glass);
+        assert!(!Settings::default().glass);
+
+        let chosen = Settings {
+            glass: true,
+            ..settings
+        };
+        store.save(&chosen).await.unwrap();
+        let raw = std::fs::read_to_string(&path).unwrap();
+        assert!(raw.contains("\"glass\": true"), "{raw}");
+        assert_eq!(store.load().await, (chosen, None));
     }
 
     #[tokio::test]

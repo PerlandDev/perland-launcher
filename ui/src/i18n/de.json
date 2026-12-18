@@ -110,6 +110,8 @@
       "bold": "kräftig"
     },
     "oldColours": "Deine bisherigen Farben waren zusammen schlecht lesbar, deshalb nutzt der Launcher sie nicht. Wähl hier neue aus.",
+    "glass": "Glas",
+    "glassHint": "Außerhalb von Start scheint die Landschaft deiner Instanz verschwommen hinter dem Launcher durch, getönt in deinem Design.",
     "languageHint": "Suchst du die Sprache?",
     "languageLink": "In den Einstellungen ändern"
   },

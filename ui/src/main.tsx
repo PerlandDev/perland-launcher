@@ -7,6 +7,7 @@ import { onAppEvent } from "./ipc/events";
 import type { ServerScenario } from "./ipc/mockServers";
 import { dataSharing, theme, transitions, uiFont } from "./ipc/schema";
 import { applyAppearance, readMirror } from "./state/appearance";
+import { installUiScale } from "./state/uiScale";
 import { handleEvent } from "./state/handleEvent";
 import { hydrateRuns } from "./state/hydrateRuns";
 import { queryClient } from "./state/queries";
@@ -18,6 +19,8 @@ import "./styles/app.css";
 // The last look, before anything renders, so the window never opens in the wrong theme. The settings
 // confirm or correct it once they load (App).
 applyAppearance(readMirror());
+// Past 1600 × 900 the whole interface grows with the window, so a large screen never shows a small launcher.
+installUiScale();
 
 async function bootstrap() {
   // The Vite dev server (tauri dev, dev:mock) keeps the browser's menu and Inspect for developers.
@@ -67,6 +70,7 @@ async function bootstrap() {
       theme: themeParam.success ? themeParam.data : undefined,
       font: fontParam.success ? fontParam.data : undefined,
       transitions: transitionsParam.success ? transitionsParam.data : undefined,
+      glass: params.has("glass"),
       pictureBackground: !params.has("noPicture"),
       held: params.has("held"),
       share: (["some", "all", "error"] as const).find(

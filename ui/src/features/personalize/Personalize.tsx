@@ -11,6 +11,7 @@ import { Brush, WarningDiamond } from '../../ui/Icon';
 import { PlayButton } from '../../ui/PlayButton';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { ScreenLoading } from '../../ui/ScreenLoading';
+import { SwitchRow } from '../../ui/SwitchRow';
 import { useSettingsDraft } from '../settings/useSettingsDraft';
 
 // Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room, the button
@@ -174,6 +175,10 @@ export function Personalize() {
         <Section title={t('settings.transitions')} radios="group">
           <Segments name="transitions" options={TRANSITIONS} value={data.transitions} onChange={(transitions) => edit({ transitions })} label={(style) => t(`settings.transitionsOptions.${style}`)} />
         </Section>
+
+        {/* Glass is off until the player turns it on: away from Home, the instance's art shows blurred through the
+            chrome, tinted with the room (`:root[data-glass]` in app.css). */}
+        <SwitchRow label={t('personalize.glass')} hint={t('personalize.glassHint')} checked={data.glass} onChange={(glass) => edit({ glass })} />
 
         {/* Many players count the language as part of the look; it lives in Settings, so say where and go there. */}
         <p className="text-sm text-ink-dim">

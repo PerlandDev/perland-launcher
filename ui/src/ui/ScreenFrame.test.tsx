@@ -65,3 +65,17 @@ it('keeps a hidden control positioned inside its scroller, so focusing it scroll
   expect(scroller).not.toBeNull();
   expect(containingBlock === scroller || scroller!.contains(containingBlock ?? null)).toBe(true);
 });
+
+it('centres its column, and lets a wide screen grow with the window', () => {
+  const { unmount } = render(<ScreenFrame title="Settings">{<p>Body</p>}</ScreenFrame>);
+  const header = screen.getByRole('heading', { name: 'Settings' }).closest('header')!;
+  const column = screen.getByText('Body').parentElement!;
+  // A form keeps its column (room for a row of tabs over a 42rem form), centred under its title.
+  expect(header).toHaveClass('mx-auto', 'max-w-[61rem]');
+  expect(column).toHaveClass('mx-auto', 'max-w-[56rem]');
+  unmount();
+
+  render(<ScreenFrame title="Servers" wide>{<p>Cards</p>}</ScreenFrame>);
+  expect(screen.getByRole('heading', { name: 'Servers' }).closest('header')).toHaveClass('mx-auto', 'max-w-[97rem]');
+  expect(screen.getByText('Cards').parentElement).toHaveClass('mx-auto', 'max-w-[92rem]');
+});

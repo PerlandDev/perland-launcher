@@ -110,6 +110,8 @@
       "bold": "intenso"
     },
     "oldColours": "I tuoi colori di prima non si leggevano bene insieme, quindi il launcher non li usa. Scegline altri qui.",
+    "glass": "Vetro",
+    "glassHint": "Fuori dalla Home, il paesaggio della tua istanza si vede sfocato dietro il launcher, con il colore del tuo tema.",
     "languageHint": "Cerchi la lingua?",
     "languageLink": "Cambiala nelle Impostazioni"
   },

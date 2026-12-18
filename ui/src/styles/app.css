@@ -3012,9 +3012,11 @@
   }
 
   /* Results: rows on the ground split by seam hairlines. A row lifts to panel under the pointer. */
+  /* One column of results, two once the column has room for two at a comfortable width, as the window grows. */
   .browse-list {
     display: grid;
-    gap: 1px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 36rem), 1fr));
+    gap: 1px 2.5rem;
   }
   .browse-row {
     display: grid;
@@ -4542,8 +4544,11 @@
     flex-direction: column;
     height: 100%;
   }
+  /* Centred and fluid like every screen frame: the head and the two columns share a large window's room evenly. */
   .profile-head {
-    max-width: 69rem;
+    width: 100%;
+    max-width: 97rem;
+    margin-inline: auto;
     padding: 1.75rem 2.5rem 1rem;
   }
   .profile-scroll {
@@ -4561,7 +4566,8 @@
     grid-template-columns: 18rem minmax(0, 1fr);
     align-items: start;
     column-gap: 1rem;
-    max-width: 64rem;
+    max-width: 92rem;
+    margin-inline: auto;
   }
   .profile-col {
     display: grid;
@@ -4586,6 +4592,18 @@
     .profile-grid {
       grid-template-columns: 22rem minmax(0, 1fr);
       column-gap: 2.5rem;
+    }
+  }
+  /* A wide page puts the latest medals and what is next side by side, under one heading and over one key. */
+  @container profile (width >= 72rem) {
+    /* Doubled to outrank .profile-card's single column, which comes later. */
+    .profile-card.profile-medals-card {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+    /* Only the two lists share a row; the heading, any note and the key span both. */
+    .profile-card.profile-medals-card > :not(div.grid) {
+      grid-column: 1 / -1;
     }
   }
   /* One column that never grows past the panel: a long name or address truncates in its row, and can't push the row
@@ -4648,7 +4666,9 @@
     padding: 0 0.75rem;
   }
   /* A narrow panel has no room for the state beside the words, so it drops under them, on the names' edge. */
-  @container accounts (width < 19.5rem) {
+  /* Just under 19.5rem: the card is exactly that wide in its usual column, and a scaled window can measure it a hair
+     narrower, which must not fold the rows. */
+  @container accounts (width < 19.4rem) {
     .profile-state {
       grid-row: 2;
       grid-column: 2 / -1;
@@ -5401,5 +5421,37 @@
     min-height: 2.25rem;
     padding-inline: 0.875rem;
     font-size: 0.875rem;
+  }
+}
+
+/* Glass (Personalize, off by default; see DESIGN.md "Glass"). Away from Home the last instance's art lies behind the
+   window, dimmed, and the chrome is tinted glass over it: the title bar and the rail stay almost opaque so the frame
+   reads as solid, the screen lets the art through. Steps stay solid dirt, so every key still stands on its step.
+   Outside any layer so it outranks the `bg-ground` utility on the title bar. A player who asks the system for less
+   transparency gets the solid launcher. */
+@media not (prefers-reduced-transparency: reduce) {
+  .glass-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  [data-backdrop] > header,
+  [data-backdrop] .rail {
+    background: color-mix(in srgb, var(--color-ground) 94%, transparent);
+    backdrop-filter: blur(20px) saturate(1.15);
+  }
+  [data-backdrop] main {
+    background: color-mix(in srgb, var(--color-ground) 64%, transparent);
+    backdrop-filter: blur(20px) saturate(1.1);
+  }
+  [data-backdrop] main :is(.panel, .note-plate, .preview-strip):not(dialog, dialog *) {
+    background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-backdrop {
+    display: none;
   }
 }

@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { applyAppearance, DEFAULT_APPEARANCE, readMirror, resetAppearance, writeMirror } from './appearance';
 
-const LOOK = { theme: 'night', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system' } as const;
+const LOOK = { theme: 'night', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false } as const;
 
 const KEY = 'perland.appearance';
 
@@ -49,9 +49,21 @@ it("puts the player's own room on the page, and keeps a room that fails a check 
   expect(document.documentElement.style.getPropertyValue('--color-ground')).toBe('');
 });
 
+it('marks the page with glass only while it is on, and remembers it', () => {
+  applyAppearance({ ...LOOK, glass: true });
+  expect(document.documentElement).toHaveAttribute('data-glass');
+  expect(readMirror().glass).toBe(true);
+  applyAppearance(LOOK);
+  expect(document.documentElement).not.toHaveAttribute('data-glass');
+  expect(readMirror().glass).toBe(false);
+  // Anything but a real true reads as off.
+  localStorage.setItem(KEY, JSON.stringify({ glass: 'yes' }));
+  expect(readMirror().glass).toBe(false);
+});
+
 it('starts from the defaults when nothing is remembered', () => {
   expect(readMirror()).toEqual(DEFAULT_APPEARANCE);
-  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible' });
+  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false });
 });
 
 it('reads garbage as the defaults, keeping whichever half is valid', () => {

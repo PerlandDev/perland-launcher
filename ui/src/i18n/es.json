@@ -108,6 +108,8 @@
       "bold": "intenso"
     },
     "oldColours": "Tus colores de antes no se leían bien juntos, así que el launcher no los usa. Elige otros aquí.",
+    "glass": "Cristal",
+    "glassHint": "Fuera de Inicio, el paisaje de tu instancia se ve difuminado detrás del launcher, con el color de tu tema.",
     "languageHint": "¿Buscas el idioma?",
     "languageLink": "Cámbialo en Configuración"
   },

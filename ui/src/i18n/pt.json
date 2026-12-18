@@ -110,6 +110,8 @@
       "bold": "intenso"
     },
     "oldColours": "Suas cores anteriores não ficavam legíveis juntas, então o launcher não está usando elas. Escolha novas aqui.",
+    "glass": "Vidro",
+    "glassHint": "Fora do Início, a paisagem da sua instância aparece desfocada atrás do launcher, com a cor do seu tema.",
     "languageHint": "Procurando o idioma?",
     "languageLink": "Mude em Configurações"
   },

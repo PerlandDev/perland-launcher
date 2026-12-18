@@ -1066,6 +1066,7 @@ fn contract_fixtures_are_current() {
             },
             font: UiFont::System,
             transitions: Transitions::Stepped,
+            glass: true,
             anonymous_data: DataSharing::DontShare,
             pinned_instances: Some(vec!["survival".into(), "asalith-fields".into()]),
             ..Settings::default()

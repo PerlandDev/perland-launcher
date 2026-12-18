@@ -113,6 +113,16 @@ it('keeps the text font, instance icons and transitions', async () => {
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { transitions: 'stepped' } }));
 });
 
+it('offers glass, off by default, and puts it on at once', async () => {
+  const { user, calls } = open();
+  const glass = await screen.findByRole('switch', { name: 'Glass' });
+  expect(glass).not.toBeChecked();
+  expect(document.documentElement).not.toHaveAttribute('data-glass');
+  await user.click(glass);
+  expect(document.documentElement).toHaveAttribute('data-glass');
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { glass: true } }));
+});
+
 it('puts the stored room back when saving it fails', async () => {
   const { user, backend } = open();
   const handle = backend.handle;

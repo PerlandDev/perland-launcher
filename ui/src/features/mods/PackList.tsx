@@ -110,6 +110,7 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
   return (
     <ScreenFrame
       title={t('mods.screenTitle')}
+      wide
       subtitle={instance?.name}
       onBack={() => navigate({ name: 'home', id })}
       actions={
@@ -125,7 +126,7 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
         </>
       }
     >
-      <div className="grid max-w-3xl gap-4">
+      <div className="grid gap-4">
         <ContentTabs id={id} active={kind} />
         {needsLoader && (
           <div className="note-plate">

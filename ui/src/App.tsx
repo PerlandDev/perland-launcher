@@ -11,6 +11,7 @@ import { FirstRun } from './features/first-run/FirstRun';
 import { HeroCopy, Home } from './features/home/Home';
 import { HeroPreview } from './features/home/heroPreview';
 import { AllInstances } from './features/instances/AllInstances';
+import { GlassBackdrop } from './features/glass/GlassBackdrop';
 import { InstanceSettings } from './features/instance-settings/InstanceSettings';
 import { JoinServer } from './features/join/JoinServer';
 import { ManageScreen } from './features/manage/ManageScreen';
@@ -121,6 +122,7 @@ function Shell() {
   // The rail is 4.5rem of icons, or 15rem with names when the player widens it; the switch snaps.
   const settings = useSettings().data;
   const wide = settings?.railExpanded ?? false;
+  const backdrop = (settings?.glass ?? false) && route.name !== 'home';
   const beat = useBeat(placeKey(route));
   // Once the shell exists (after first run), pick up a link that started the app.
   useEffect(() => void takeDeepLink(), []);
@@ -128,7 +130,10 @@ function Shell() {
   return (
     // The rail's menu opens Change image too, so its background preview can draw Home's header from anywhere.
     <HeroPreview.Provider value={heroCopy}>
-      <div className="grid h-full grid-rows-[2.75rem_1fr]">
+      {/* Glass (Personalize): away from Home, the last instance's art lies behind the window and the chrome is tinted
+          glass over it. Home is the art itself, so nothing is drawn behind it there. */}
+      {backdrop && <GlassBackdrop />}
+      <div className="grid h-full grid-rows-[2.75rem_1fr]" data-backdrop={backdrop ? '' : undefined}>
         <TitleBar />
         <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_1fr]' : 'grid-cols-[4.5rem_1fr]'}`}>
           <Rail />

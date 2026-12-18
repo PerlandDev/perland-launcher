@@ -20,6 +20,28 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Asalith Fields' })).toBeInTheDocument();
   });
 
+  it('with glass on, shows the instance art blurred behind every screen but Home', async () => {
+    const { user } = renderApp(<App />, { glass: true });
+    await screen.findByRole('heading', { name: 'Asalith Fields' });
+    // Home is the art itself: nothing is drawn behind it.
+    expect(document.querySelector('.glass-backdrop')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Servers' }));
+    await screen.findByRole('heading', { name: 'Servers', level: 1 });
+    const backdrop = document.querySelector('.glass-backdrop');
+    expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    expect(backdrop?.querySelector('svg')).not.toBeNull();
+    expect(document.querySelector('[data-backdrop]')).not.toBeNull();
+  });
+
+  it('draws nothing behind the screens while glass is off', async () => {
+    const { user } = renderApp(<App />);
+    await screen.findByRole('heading', { name: 'Asalith Fields' });
+    await user.click(screen.getByRole('button', { name: 'Servers' }));
+    await screen.findByRole('heading', { name: 'Servers', level: 1 });
+    expect(document.querySelector('.glass-backdrop')).toBeNull();
+    expect(document.querySelector('[data-backdrop]')).toBeNull();
+  });
+
   it('lets each place arrive in its own way, again at every move, without starting anything over', async () => {
     const { user } = renderApp(<App />);
     const name = await screen.findByRole('heading', { name: 'Asalith Fields' });

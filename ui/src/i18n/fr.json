@@ -110,6 +110,8 @@
       "bold": "vif"
     },
     "oldColours": "Tes anciennes couleurs n'allaient pas bien ensemble, alors le launcher ne les utilise pas. Choisis-en de nouvelles ici.",
+    "glass": "Verre",
+    "glassHint": "En dehors de l'Accueil, le paysage de ton instance apparaît flou derrière le launcher, teinté aux couleurs de ton thème.",
     "languageHint": "Tu cherches la langue ?",
     "languageLink": "Change-la dans les Paramètres"
   },
