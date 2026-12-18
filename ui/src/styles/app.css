@@ -5482,8 +5482,8 @@
 }
 
 /* Glass (Personalize, off by default; see DESIGN.md "Glass"). Away from Home the last instance's art lies behind the
-   window, dimmed, and the chrome is tinted glass over it: the title bar and the rail let the art's colours through and
-   carry a fine edge of light, the screen lets the art through. Steps stay solid dirt, so every key still stands on its step.
+   window, dimmed, and the chrome is smoked glass over it: the title bar and the rail hint at the art's colours without
+   boosting them, and carry a fine edge of light, the screen lets the art through. Steps stay solid dirt, so every key still stands on its step.
    Outside any layer so it outranks the `bg-ground` utility on the title bar. A player who asks the system for less
    transparency gets the solid launcher. */
 @media not (prefers-reduced-transparency: reduce) {
@@ -5499,8 +5499,8 @@
   [data-backdrop] > header,
   [data-backdrop] .rail {
     position: relative;
-    background: color-mix(in srgb, var(--color-ground) 70%, transparent);
-    backdrop-filter: blur(24px) saturate(1.3);
+    background: color-mix(in srgb, var(--color-ground) 82%, transparent);
+    backdrop-filter: blur(24px);
   }
   [data-backdrop] > header {
     z-index: 30;
