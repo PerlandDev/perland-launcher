@@ -1057,6 +1057,12 @@
     corner-shape: notch;
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
+  /* The preview's Play: 18rem in the strip over the choices; in the side column it takes the column's width. */
+  .preview-play {
+    flex: none;
+    width: 18rem;
+    max-width: 100%;
+  }
   /* Personalize grows with the window like the Profile. Narrow, the preview heads the choices in a 48rem column, as it
      always has; once the page has room for both, the preview stands in its own column beside the choices and stays in
      view while they scroll, so every change shows next to the key that made it. */
@@ -1089,8 +1095,15 @@
       flex-direction: column;
       align-items: stretch;
     }
-    .personalize > .preview-strip > .w-72 {
+    .personalize > .preview-strip > .preview-play {
       width: auto;
+    }
+    /* Home's Play is 17.5rem; in the column it is the column's width, so it never runs out of the preview. */
+    .personalize > .preview-strip > .preview-play > .play {
+      width: 100%;
+    }
+    .personalize > .preview-strip > * {
+      min-width: 0;
     }
   }
   /* The native colour picker, sunk into the room like every other field. */

@@ -81,7 +81,7 @@ export function Personalize() {
       <div className="personalize pb-10">
         {/* The look applies at once, so the strip shows the choice being made rather than describing it. */}
         <div className="preview-strip">
-          <div className="w-72 flex-none">
+          <div className="preview-play">
             <PlayButton state="idle" progress={null} onPlay={() => {}} onStop={() => {}} />
           </div>
           <Button>{t('personalize.previewButton')}</Button>

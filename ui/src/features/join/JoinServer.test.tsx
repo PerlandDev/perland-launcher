@@ -13,6 +13,16 @@ import { JoinServer } from './JoinServer';
 const OTHER = `https://play.example.com/${'B'.repeat(43)}`;
 
 describe('JoinServer', () => {
+  it('ends the form after a separator with Cancel at its end, and lets the link field narrow with the window', async () => {
+    renderApp(<JoinServer invite="" linkFor="x" />);
+    const cancel = await screen.findByRole('button', { name: 'Cancel' });
+    const row = cancel.parentElement!;
+    expect(row).toHaveClass('form-actions', 'justify-end');
+    expect(row).not.toHaveClass('sticky');
+    // The field takes what room there is (up to 28rem) and the check key wraps under it in a narrow window.
+    expect(screen.getByRole('textbox', { name: 'Invite link' })).not.toHaveClass('min-w-[28rem]');
+  });
+
   it('previews a server and adds it', async () => {
     const { user, calls } = renderApp(<JoinServer invite={OTHER} />, { server: 'online' });
     expect(await screen.findByRole('heading', { name: 'survival' })).toBeInTheDocument();

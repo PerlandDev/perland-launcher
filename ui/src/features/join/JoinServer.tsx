@@ -29,7 +29,7 @@ import { InviteOnly } from '../servers/InviteOnly';
 import { savedServerName } from '../servers/serverName';
 import { AutoUpdateSwitch, TrustFacts } from '../trust/TrustFacts';
 import { ServerCard } from './ServerCard';
-import { SaveBar } from '../../ui/ActionRow';
+import { FormActions } from '../../ui/ActionRow';
 
 const notAnInvite: LauncherError = {
   category: 'pack',
@@ -174,17 +174,20 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
       <div className="grid max-w-3xl gap-6">
         {asking && (
           <form onSubmit={check} noValidate className="flex flex-wrap items-end gap-3">
-            <Field label={t('join.linkLabel')}>
-              <input
-                className="field-input min-w-[28rem]"
-                type="url"
-                inputMode="url"
-                spellCheck={false}
-                value={draft}
-                placeholder={t('join.linkPlaceholder')}
-                onChange={(e) => setDraft(e.target.value)}
-              />
-            </Field>
+            {/* The field takes what room there is, up to 28rem; in a narrow window the check key wraps under it. */}
+            <div className="min-w-0 max-w-[28rem] flex-[1_1_18rem]">
+              <Field label={t('join.linkLabel')}>
+                <input
+                  className="field-input w-full"
+                  type="url"
+                  inputMode="url"
+                  spellCheck={false}
+                  value={draft}
+                  placeholder={t('join.linkPlaceholder')}
+                  onChange={(e) => setDraft(e.target.value)}
+                />
+              </Field>
+            </div>
             {/* Until a server is on screen, checking the link is the act; then the screen's own button is. */}
             <Button type="submit" variant={data ? 'secondary' : 'primary'} disabled={!draft.trim() || resolve.isPending}>
               {t('join.check')}
@@ -258,7 +261,7 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
         {relink.isError && <ErrorCard error={relink.error} />}
         {linkTo.isError && <ErrorCard error={linkTo.error} />}
         {/* Cancel is always here, so a link that fails (or a deep link the player didn't mean) has a way out. */}
-        <SaveBar>
+        <FormActions className="items-center gap-4">
           {data && !relinkFor && !linkFor && !data.existing && <p className="text-sm text-ink-dim">{t('join.note')}</p>}
           <Button onClick={leave}>{t('common.cancel')}</Button>
           {data && (
@@ -266,7 +269,7 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
               {label}
             </Button>
           )}
-        </SaveBar>
+        </FormActions>
       </div>
     </ScreenFrame>
   );

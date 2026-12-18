@@ -135,6 +135,10 @@ it('grows with the window like the Profile, the preview beside the choices once 
   // Two columns of one grid: the choices, and the preview that stays in view beside them.
   expect(preview.parentElement).toBe(choices.parentElement);
   expect(preview.parentElement).toHaveClass('personalize');
+  // Play's width is the stylesheet's, not a fixed utility, so in the side column it fits the preview instead of
+  // running out of it.
+  const play = within(preview as HTMLElement).getByRole('button', { name: /Play/ }).closest('.preview-play')!;
+  expect(play).not.toHaveClass('w-72');
 });
 
 it('puts the stored room back when saving it fails', async () => {
