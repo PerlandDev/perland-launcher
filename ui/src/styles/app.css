@@ -5573,16 +5573,6 @@
   [data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected]), .medal-server):not(dialog, dialog *) {
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
-  /* The rail's cabinets too, on every screen; the chosen one keeps its step under the ring. Round cabinets draw their
-     own pixel ring. */
-  [data-backdrop] .rail:is([data-wide], :not([data-icon-shape='round'])) .rail-item {
-    box-shadow: inset 0 0 0 1px var(--color-line);
-  }
-  [data-backdrop] .rail:is([data-wide], :not([data-icon-shape='round'])) .rail-item[data-selected] {
-    box-shadow:
-      inset 0 0 0 1px var(--color-line),
-      0 4px 0 var(--color-dirt-deep);
-  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-backdrop {
