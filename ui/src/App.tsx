@@ -11,6 +11,7 @@ import { FirstRun } from './features/first-run/FirstRun';
 import { HeroCopy, Home } from './features/home/Home';
 import { HeroPreview } from './features/home/heroPreview';
 import { AllInstances } from './features/instances/AllInstances';
+import { GlassBackdrop } from './features/glass/GlassBackdrop';
 import { InstanceSettings } from './features/instance-settings/InstanceSettings';
 import { JoinServer } from './features/join/JoinServer';
 import { ManageScreen } from './features/manage/ManageScreen';
@@ -121,6 +122,8 @@ function Shell() {
   // The rail is 4.5rem of icons, or 15rem with names when the player widens it; the switch snaps.
   const settings = useSettings().data;
   const wide = settings?.railExpanded ?? false;
+  // Glass: Home's chrome is glass over the art too, but its middle is the art itself, so only the chrome takes the glass.
+  const backdrop = settings?.glass ? (route.name === 'home' ? 'home' : 'screen') : undefined;
   const beat = useBeat(placeKey(route));
   // Once the shell exists (after first run), pick up a link that started the app.
   useEffect(() => void takeDeepLink(), []);
@@ -128,15 +131,18 @@ function Shell() {
   return (
     // The rail's menu opens Change image too, so its background preview can draw Home's header from anywhere.
     <HeroPreview.Provider value={heroCopy}>
-      <div className="grid h-full grid-rows-[2.75rem_1fr]">
+      {/* Glass (Personalize): the instance's art lies behind the window and the title bar and rail are tinted glass over
+          it, on every screen. On Home the middle is the art itself; elsewhere the screen is glass over it too. */}
+      {backdrop && <GlassBackdrop instance={route.name === 'home' ? route.id : null} />}
+      <div className="grid h-full grid-rows-[2.75rem_1fr]" data-backdrop={backdrop}>
         <TitleBar />
-        <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_1fr]' : 'grid-cols-[4.5rem_1fr]'}`}>
+        <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_minmax(0,1fr)]' : 'grid-cols-[4.5rem_minmax(0,1fr)]'}`}>
           <Rail />
           {/* Activity rises over the screen, so nothing is padded for it. Home's art runs to the window's foot under the
               corner keys; every other screen keeps a 2.5rem lane for them, so they never sit on a sticky action row.
               `overflow-clip`, not `hidden`: a hidden box still scrolls to show a focused element, which would slide
               the screen and the drawer up and leave the window half empty (#121). Screens scroll inside themselves. */}
-          <main className={`relative min-h-0 overflow-clip ${route.name === 'home' ? '' : 'pb-10'}`}>
+          <main className={`relative min-h-0 overflow-clip ${route.name === 'home' ? '' : 'screen-molding pb-10'}`}>
             {/* Each place arrives (app.css, "Arrivals") in the style Settings give: eased (the default), the arcade
                 cabinet's own snapped frames, or not at all. The beat flips at every move, which replays the entrance without building the
                 screen again. */}

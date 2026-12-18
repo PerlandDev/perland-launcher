@@ -297,7 +297,7 @@ function InstanceTile({ instance, shared }: { instance: Instance; shared: Shared
             {entry.busy ? t('instances.open') : t('play.play')}
           </Button>
           <PinKey instance={instance} shared={shared} pinned={entry.isPinned} />
-          <Menu label={t('rail.more', { name: instance.name })} items={entry.actions.items} compact />
+          <Menu label={t('rail.more', { name: instance.name })} items={entry.actions.items} compact floating />
         </div>
       </div>
       {entry.actions.dialogs}
@@ -340,7 +340,7 @@ function InstanceRow({ instance, shared }: { instance: Instance; shared: Shared 
           {entry.busy ? t('instances.open') : t('play.play')}
         </Button>
         <PinKey instance={instance} shared={shared} pinned={entry.isPinned} />
-        <Menu label={t('rail.more', { name: instance.name })} items={entry.actions.items} compact />
+        <Menu label={t('rail.more', { name: instance.name })} items={entry.actions.items} compact floating />
         {entry.actions.dialogs}
       </span>
     </div>

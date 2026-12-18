@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Instance } from '../../ipc/schema';
-import { arrange, countKinds, kindOf, lastPlayedWhen, type Played } from './view';
+import { arrange, countKinds, kindsOf, lastPlayedWhen, type Played } from './view';
 
 const inst = (id: string, name: string, extra: Partial<Instance> = {}): Instance =>
   ({
@@ -16,6 +16,10 @@ const vanilla = inst('a', 'Árbol Survival');
 const fabric = inst('b', 'Ocean Base', { game: { minecraft: '1.21.1', loader: { kind: 'fabric', version: '0.16.14' } } });
 const server = inst('c', 'asalith fields', { source: { kind: 'perland', invite: 'x' } as Instance['source'] });
 const never = inst('d', 'Creative Builds');
+const moddedServer = inst('e', 'Modded Server', {
+  source: { kind: 'perland', invite: 'y' } as Instance['source'],
+  game: { minecraft: '1.20.1', loader: { kind: 'forge', version: '47.4.22' } },
+});
 const all = [vanilla, fabric, server, never];
 const played = new Map<string, Played>([
   ['a', { seconds: 10, lastPlayed: 300 }],
@@ -24,10 +28,10 @@ const played = new Map<string, Played>([
 ]);
 const base = { query: '', kind: 'all' as const, played, locale: 'en' };
 
-describe('kindOf', () => {
-  it('tells servers, modded and vanilla apart', () => {
-    expect([vanilla, fabric, server].map(kindOf)).toEqual(['vanilla', 'modded', 'server']);
-    expect(countKinds(all)).toEqual({ all: 4, vanilla: 2, modded: 1, server: 1 });
+describe('kindsOf', () => {
+  it('tells modded from vanilla, and a Perland server is also one of the two', () => {
+    expect([vanilla, fabric, server, moddedServer].map(kindsOf)).toEqual([['vanilla'], ['modded'], ['server', 'vanilla'], ['server', 'modded']]);
+    expect(countKinds([...all, moddedServer])).toEqual({ all: 5, vanilla: 3, modded: 2, server: 2 });
   });
 });
 
@@ -44,8 +48,11 @@ describe('arrange', () => {
     expect(arrange(all, { ...base, sort: 'name', query: '1.21.1' }).map((i) => i.id)).toEqual(['b']);
     expect(arrange(all, { ...base, sort: 'name', query: 'fabric' }).map((i) => i.id)).toEqual(['b']);
   });
-  it('keeps one kind', () => {
-    expect(arrange(all, { ...base, sort: 'name', kind: 'vanilla' }).map((i) => i.id)).toEqual(['a', 'd']);
+  it('keeps one kind, a server with mods under both Servers and Modded', () => {
+    const more = [...all, moddedServer];
+    expect(arrange(more, { ...base, sort: 'name', kind: 'vanilla' }).map((i) => i.id)).toEqual(['a', 'c', 'd']);
+    expect(arrange(more, { ...base, sort: 'name', kind: 'modded' }).map((i) => i.id)).toEqual(['e', 'b']);
+    expect(arrange(more, { ...base, sort: 'name', kind: 'server' }).map((i) => i.id)).toEqual(['c', 'e']);
   });
 });
 

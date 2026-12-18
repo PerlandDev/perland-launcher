@@ -20,6 +20,50 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Asalith Fields' })).toBeInTheDocument();
   });
 
+  it('never lets a screen widen the window past its edge, with either rail', async () => {
+    // A bare `1fr` column grows to its content's narrowest width, which pushed the title bar's close key out of a small
+    // window (Mods & more with the wide rail). The screen's column may only ever take the room that is left.
+    renderApp(<App />, { railExpanded: true });
+    const rail = await screen.findByRole('navigation', { name: 'Instances' });
+    const shell = rail.parentElement!;
+    expect(shell.className).toContain('grid-cols-[15rem_minmax(0,1fr)]');
+    expect(shell.className).not.toMatch(/_1fr\]/);
+  });
+
+  it('with glass on, shows the instance art blurred behind the chrome on every screen, Home included', async () => {
+    const { user } = renderApp(<App />, { glass: true });
+    await screen.findByRole('heading', { name: 'Asalith Fields' });
+    // Home: the title bar and the rail are glass over the art; the middle is Home's own art, so it is left alone.
+    const atHome = document.querySelector('.glass-backdrop');
+    expect(atHome).toHaveAttribute('aria-hidden', 'true');
+    expect(atHome?.querySelector('svg')).not.toBeNull();
+    expect(document.querySelector('[data-backdrop]')).toHaveAttribute('data-backdrop', 'home');
+    await user.click(screen.getByRole('button', { name: 'Servers' }));
+    await screen.findByRole('heading', { name: 'Servers', level: 1 });
+    // Any other screen: the middle is glass too.
+    expect(document.querySelector('.glass-backdrop')).not.toBeNull();
+    expect(document.querySelector('[data-backdrop]')).toHaveAttribute('data-backdrop', 'screen');
+  });
+
+  it('frames every screen with the molding Home has where it meets the title bar and the rail', async () => {
+    const { user } = renderApp(<App />);
+    await screen.findByRole('heading', { name: 'Asalith Fields' });
+    // Home's marquee draws its own molding, so the screen's frame stays off there.
+    expect(screen.getByRole('main')).not.toHaveClass('screen-molding');
+    await user.click(screen.getByRole('button', { name: 'Servers' }));
+    await screen.findByRole('heading', { name: 'Servers', level: 1 });
+    expect(screen.getByRole('main')).toHaveClass('screen-molding');
+  });
+
+  it('draws nothing behind the screens while glass is off', async () => {
+    const { user } = renderApp(<App />);
+    await screen.findByRole('heading', { name: 'Asalith Fields' });
+    await user.click(screen.getByRole('button', { name: 'Servers' }));
+    await screen.findByRole('heading', { name: 'Servers', level: 1 });
+    expect(document.querySelector('.glass-backdrop')).toBeNull();
+    expect(document.querySelector('[data-backdrop]')).toBeNull();
+  });
+
   it('lets each place arrive in its own way, again at every move, without starting anything over', async () => {
     const { user } = renderApp(<App />);
     const name = await screen.findByRole('heading', { name: 'Asalith Fields' });

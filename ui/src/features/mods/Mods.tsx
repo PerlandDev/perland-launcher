@@ -140,6 +140,8 @@ function ModList({ id }: { id: string }) {
   return (
     <ScreenFrame
       title={t('mods.screenTitle')}
+      wide
+      actionsBelow
       subtitle={instance ? `${instance.name} · ${t('mods.count', { count: list.length + (ownPack ? ownPack.onServer.length : (contents.data?.managed.length ?? 0)) })}` : undefined}
       onBack={() => navigate({ name: 'home', id })}
       actions={
@@ -158,7 +160,7 @@ function ModList({ id }: { id: string }) {
         </>
       }
     >
-      <div className="grid max-w-3xl gap-4">
+      <div className="grid gap-4">
         <ContentTabs id={id} active="mod" />
         {instance && !pack && !instance.game.loader && (
           <div className="note-plate">

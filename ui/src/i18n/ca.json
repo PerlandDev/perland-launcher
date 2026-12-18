@@ -110,6 +110,10 @@
       "bold": "intens"
     },
     "oldColours": "Els teus colors d'abans no es llegien bé junts, així que el launcher no els fa servir. Tria'n d'altres aquí.",
+    "glass": "Vidre",
+    "glassHint": "Efectes de transparència.",
+    "glassOff": "Desactivat",
+    "glassOn": "Activat",
     "languageHint": "Busques l'idioma?",
     "languageLink": "Canvia'l a Configuració"
   },

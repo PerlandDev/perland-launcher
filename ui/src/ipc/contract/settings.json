@@ -17,6 +17,7 @@
   "anonymousData": "dontShare",
   "graphicsCard": "automatic",
   "transitions": "stepped",
+  "glass": true,
   "pinnedInstances": [
     "survival",
     "asalith-fields"

@@ -7,6 +7,7 @@ import { navigate } from '../../state/route';
 import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Field } from '../../ui/Field';
+import { FormActions } from '../../ui/ActionRow';
 
 /** The host of an https link, for "From perlanddev.github.io"; null for anything else. */
 function hostOf(link: string): string | null {
@@ -21,13 +22,13 @@ function hostOf(link: string): string | null {
 function AddBar({ disabled, pending }: { disabled: boolean; pending: boolean }) {
   const { t } = useTranslation();
   return (
-    <div className="sticky bottom-0 flex items-center justify-end gap-4 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+    <FormActions className="items-center gap-4">
       <p className="text-sm text-ink-dim">{t('newInstance.packNote')}</p>
       <Button onClick={() => navigate({ name: 'home', id: null })}>{t('common.cancel')}</Button>
       <Button type="submit" variant="primary" size="lg" disabled={disabled || pending}>
         {pending ? t('newInstance.adding') : t('newInstance.addPack')}
       </Button>
-    </div>
+    </FormActions>
   );
 }
 

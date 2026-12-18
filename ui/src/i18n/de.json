@@ -110,6 +110,10 @@
       "bold": "kräftig"
     },
     "oldColours": "Deine bisherigen Farben waren zusammen schlecht lesbar, deshalb nutzt der Launcher sie nicht. Wähl hier neue aus.",
+    "glass": "Glas",
+    "glassHint": "Transparenzeffekte.",
+    "glassOff": "Aus",
+    "glassOn": "An",
     "languageHint": "Suchst du die Sprache?",
     "languageLink": "In den Einstellungen ändern"
   },

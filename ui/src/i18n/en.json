@@ -108,6 +108,10 @@
       "bold": "bold"
     },
     "oldColours": "Your earlier colours didn't read well together, so the launcher isn't using them. Pick new ones here.",
+    "glass": "Glass",
+    "glassHint": "Transparency effects.",
+    "glassOff": "Off",
+    "glassOn": "On",
     "languageHint": "Looking for the language?",
     "languageLink": "Change it in Settings"
   },

@@ -110,6 +110,10 @@
       "bold": "intenso"
     },
     "oldColours": "Suas cores anteriores não ficavam legíveis juntas, então o launcher não está usando elas. Escolha novas aqui.",
+    "glass": "Vidro",
+    "glassHint": "Efeitos de transparência.",
+    "glassOff": "Desativado",
+    "glassOn": "Ativado",
     "languageHint": "Procurando o idioma?",
     "languageLink": "Mude em Configurações"
   },

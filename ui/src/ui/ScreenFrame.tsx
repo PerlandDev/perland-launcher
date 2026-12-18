@@ -20,6 +20,8 @@ export function ScreenFrame({
   onBack,
   actions,
   wide,
+  actionsBelow,
+  head,
   backLabel,
   children,
 }: {
@@ -27,8 +29,13 @@ export function ScreenFrame({
   subtitle?: string;
   onBack?: () => void;
   actions?: ReactNode;
-  /** A 64rem column instead of 48rem, for screens with a grid or a side panel. */
+  /** A column that grows with the window up to 92rem instead of 48rem, for screens with a grid or a list. */
   wide?: boolean;
+  /** The actions on their own row under the title, at every width (Mods & packs), instead of at the title's right. */
+  actionsBelow?: boolean;
+  /** A row under the title, in the header (New instance's modes). The title row and it share one block as wide as the
+   *  wider of the two, so the actions end just inside the row's end in every language, and it stays in view. */
+  head?: ReactNode;
   /** The back button's accessible name; "Back" by default. */
   backLabel?: string;
   children: ReactNode;
@@ -50,34 +57,51 @@ export function ScreenFrame({
     return () => window.removeEventListener('keydown', onKey);
   }, [hasBack]);
   const label = backLabel ?? t('common.back');
+  const titleBlock = (
+    <div className="flex min-w-0 items-center gap-4">
+      {onBack && (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={label}
+          aria-keyshortcuts="Alt+ArrowLeft"
+          title={t('common.backTitle', { label })}
+          onClick={onBack}
+          icon={<ChevronDown className="rotate-90" />}
+        />
+      )}
+      <div className="min-w-0">
+        <h1 className="truncate font-display text-[2rem] leading-none">{title}</h1>
+        {subtitle && <p className="mt-2 text-ink-dim">{subtitle}</p>}
+      </div>
+    </div>
+  );
   return (
     <section className="flex h-full flex-col">
-      {/* The header spans the same 48rem column as the content (plus its padding), so actions line up with it. */}
-      <header className={`flex ${wide ? 'max-w-[69rem]' : 'max-w-[53rem]'} flex-wrap items-end justify-between gap-6 px-10 pt-9 pb-6`}>
-        <div className="flex min-w-0 items-center gap-4">
-          {onBack && (
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={label}
-              aria-keyshortcuts="Alt+ArrowLeft"
-              title={t('common.backTitle', { label })}
-              onClick={onBack}
-              icon={<ChevronDown className="rotate-90" />}
-            />
-          )}
-          <div className="min-w-0">
-            <h1 className="truncate font-display text-[2rem] leading-none">{title}</h1>
-            {subtitle && <p className="mt-2 text-ink-dim">{subtitle}</p>}
+      {/* The header spans the same column as the content (plus its padding), so actions line up with it. Both are
+          centred, so a large window shares its room evenly on both sides instead of leaving it all on the right. */}
+      <header className={`mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[56rem]'} ${actionsBelow ? 'flex-col items-start' : 'flex-wrap items-end justify-between'} gap-6 px-10 pt-9 pb-6`}>
+        {head ? (
+          // `relative`: visually hidden radios in the row (`.sr-only` is absolute) stay in it, as in the scroller (#121).
+          <div className="relative grid w-fit max-w-full gap-6">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              {titleBlock}
+              {actions && <div className="mr-5 flex flex-wrap gap-3">{actions}</div>}
+            </div>
+            {head}
           </div>
-        </div>
-        {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+        ) : (
+          <>
+            {titleBlock}
+            {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+          </>
+        )}
       </header>
       {/* Bottom padding lives inside the scroller's content, so a sticky action row meets the scroller's edge.
           `relative` makes the scroller the containing block of visually hidden radios (`.sr-only` is absolute):
           otherwise they belong to the shell's `main`, and focusing one scrolls the whole frame away (#121). */}
       <div className="relative min-h-0 flex-1 overflow-auto px-10">
-        <div className={`pb-10 ${wide ? 'max-w-[64rem]' : ''}`}>{children}</div>
+        <div className={`mx-auto pb-10 ${wide ? 'max-w-[92rem]' : 'max-w-[51rem]'}`}>{children}</div>
       </div>
     </section>
   );

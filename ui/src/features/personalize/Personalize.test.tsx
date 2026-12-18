@@ -113,6 +113,34 @@ it('keeps the text font, instance icons and transitions', async () => {
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { transitions: 'stepped' } }));
 });
 
+it('offers glass, off by default, and puts it on at once', async () => {
+  const { user, calls } = open();
+  // Built like the other choices: a titled group of two keys, Off pressed until the player picks On.
+  const glass = await screen.findByRole('group', { name: 'Glass' });
+  expect(within(glass).getAllByRole('radio').map((r) => r.parentElement?.textContent)).toEqual(['Off', 'On']);
+  expect(within(glass).getByRole('radio', { name: 'Off' })).toBeChecked();
+  expect(document.documentElement).not.toHaveAttribute('data-glass');
+  await user.click(within(glass).getByRole('radio', { name: 'On' }));
+  expect(document.documentElement).toHaveAttribute('data-glass');
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { glass: true } }));
+});
+
+it('grows with the window like the Profile, the preview beside the choices once there is room', async () => {
+  open();
+  const themes = await screen.findByRole('radiogroup', { name: 'Themes' });
+  const title = screen.getByRole('heading', { name: 'Personalize', level: 1 });
+  expect(title.closest('header')).toHaveClass('max-w-[97rem]');
+  const preview = screen.getByRole('button', { name: 'Ordinary button' }).closest('.preview-strip')!;
+  const choices = themes.closest('.personalize-choices')!;
+  // Two columns of one grid: the choices, and the preview that stays in view beside them.
+  expect(preview.parentElement).toBe(choices.parentElement);
+  expect(preview.parentElement).toHaveClass('personalize');
+  // Play's width is the stylesheet's, not a fixed utility, so in the side column it fits the preview instead of
+  // running out of it.
+  const play = within(preview as HTMLElement).getByRole('button', { name: /Play/ }).closest('.preview-play')!;
+  expect(play).not.toHaveClass('w-72');
+});
+
 it('puts the stored room back when saving it fails', async () => {
   const { user, backend } = open();
   const handle = backend.handle;

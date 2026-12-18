@@ -584,6 +584,8 @@ export const settings = z.strictObject({
   anonymousData: dataSharing,
   graphicsCard,
   transitions,
+  /** Glass: away from Home, the instance's art shows blurred through tinted chrome. Off by default. */
+  glass: z.boolean(),
   /** The instances the rail keeps once it holds too many to show them all, in the rail's order; null until the player pins or unpins one. */
   pinnedInstances: z.array(z.string()).nullable(),
 });

@@ -11,6 +11,7 @@ import { Select } from '../../ui/Select';
 import { SwitchRow } from '../../ui/SwitchRow';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { Motd } from '../servers/MotdText';
+import { SaveBar } from '../../ui/ActionRow';
 
 const MODES = ['survival', 'creative', 'adventure', 'spectator'];
 const DIFFICULTIES = ['peaceful', 'easy', 'normal', 'hard'];
@@ -269,7 +270,7 @@ function SettingsForm({
           </Button>
         </div>
       )}
-      <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-x-6 gap-y-3 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+      <SaveBar className="flex-wrap gap-x-6 gap-y-3">
         {running && (
           <fieldset className="flex flex-wrap items-center gap-2">
             <legend className="sr-only">{t('manage.settings.applyLegend')}</legend>
@@ -284,7 +285,7 @@ function SettingsForm({
         <Button type="submit" size="lg" aria-disabled={save.isPending || undefined}>
           {save.isPending ? t('common.saving') : t('common.save')}
         </Button>
-      </div>
+      </SaveBar>
       {asking === 'version' && (
         <Dialog
           open

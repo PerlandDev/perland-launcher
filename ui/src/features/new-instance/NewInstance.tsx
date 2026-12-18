@@ -11,6 +11,7 @@ import { ImportForm } from './ImportForm';
 import { PackFileForm, PackLinkForm } from './PackSource';
 import { useVersionChoice } from './useVersionChoice';
 import { VersionFields } from './VersionFields';
+import { FormActions } from '../../ui/ActionRow';
 
 type Mode = 'version' | 'link' | 'file' | 'import';
 
@@ -50,18 +51,21 @@ export function NewInstance({ link, file }: { link?: string; file?: string }) {
           {t('browse.browseModpacks')}
         </Button>
       }
+      // The modes ride in the header with the title, so Browse modpacks ends just inside their row at every size.
+      head={
+        <fieldset className="grid gap-1.5">
+          <legend className="sr-only">{t('newInstance.title')}</legend>
+          <div className="flex flex-wrap gap-2">
+            {(['version', 'link', 'file', 'import'] as const).map((m) => (
+              <label key={m} className="seg" data-checked={mode === m ? '' : undefined}>
+                <input type="radio" name="new-instance-mode" className="sr-only" checked={mode === m} onChange={() => setMode(m)} />
+                {t(MODE_LABEL[m])}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      }
     >
-      <fieldset className="mb-8 grid gap-1.5">
-        <legend className="sr-only">{t('newInstance.title')}</legend>
-        <div className="flex flex-wrap gap-2">
-          {(['version', 'link', 'file', 'import'] as const).map((m) => (
-            <label key={m} className="seg" data-checked={mode === m ? '' : undefined}>
-              <input type="radio" name="new-instance-mode" className="sr-only" checked={mode === m} onChange={() => setMode(m)} />
-              {t(MODE_LABEL[m])}
-            </label>
-          ))}
-        </div>
-      </fieldset>
       {mode === 'version' && (
         <form onSubmit={submit} className="grid max-w-2xl gap-8">
           <Field label={t('newInstance.name')}>
@@ -69,12 +73,12 @@ export function NewInstance({ link, file }: { link?: string; file?: string }) {
           </Field>
           <VersionFields choice={choice} />
           {create.isError && <ErrorCard error={create.error} />}
-          <div className="sticky bottom-0 flex justify-end gap-3 bg-ground py-4 shadow-[0_-1px_0_var(--color-line)]">
+          <FormActions>
             <Button onClick={() => navigate({ name: 'home', id: null })}>{t('common.cancel')}</Button>
             <Button type="submit" variant="primary" size="lg" disabled={!choice.resolved.ready || create.isPending}>
               {create.isPending ? t('newInstance.creating') : t('newInstance.create')}
             </Button>
-          </div>
+          </FormActions>
         </form>
       )}
       {mode === 'link' && <PackLinkForm initial={link} />}

@@ -110,6 +110,10 @@
       "bold": "vif"
     },
     "oldColours": "Tes anciennes couleurs n'allaient pas bien ensemble, alors le launcher ne les utilise pas. Choisis-en de nouvelles ici.",
+    "glass": "Verre",
+    "glassHint": "Effets de transparence.",
+    "glassOff": "Désactivé",
+    "glassOn": "Activé",
     "languageHint": "Tu cherches la langue ?",
     "languageLink": "Change-la dans les Paramètres"
   },
