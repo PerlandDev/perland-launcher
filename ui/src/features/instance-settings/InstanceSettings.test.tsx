@@ -303,6 +303,21 @@ it('shows a refused argument under the field', async () => {
   expect(field).not.toHaveAttribute('aria-invalid');
 });
 
+it('keeps the game window in the Game card, and Performance in the right column with Game and Mods & packs on the left', async () => {
+  renderApp(<InstanceSettings id="asalith-fields" />);
+  await screen.findByRole('slider', { name: 'Memory' });
+  const card = (name: string) => screen.getByRole('heading', { name, level: 2 }).closest('.settings-card') as HTMLElement;
+  expect(within(card('Game')).getByRole('group', { name: 'Game window' })).toBeInTheDocument();
+  expect(card('Game').dataset.column).toBe('1');
+  expect(card('Mods & packs').dataset.column).toBe('1');
+  expect(card('Performance').dataset.column).toBe('2');
+  // A card with no pin fills whichever side is shorter.
+  expect(card('Server').dataset.column).toBeUndefined();
+  // One column reads top to bottom: Game, Mods & packs, Performance, Server.
+  const board = card('Game').parentElement!;
+  expect([...board.children].map((c) => c.querySelector('h2')?.textContent)).toEqual(['Game', 'Mods & packs', 'Performance', 'Server']);
+});
+
 it('opens the game window as before until the player picks a size', async () => {
   const { user, calls } = renderApp(<InstanceSettings id="asalith-fields" />);
   expect(await screen.findByRole('radio', { name: "Game's default" })).toBeChecked();
@@ -459,7 +474,7 @@ describe('jump links', () => {
   it('lists the sections this instance has and moves to each', async () => {
     const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
     await screen.findByRole('slider', { name: 'Memory' });
-    expect(jumps().getAllByRole('button').map((b) => b.textContent)).toEqual(['Game', 'Mods & packs', 'Server', 'Game window', 'Memory', 'Java']);
+    expect(jumps().getAllByRole('button').map((b) => b.textContent)).toEqual(['Game', 'Game window', 'Mods & packs', 'Memory', 'Java', 'Server']);
     await user.click(jumps().getByRole('button', { name: 'Java' }));
     expect(screen.getByRole('group', { name: 'Java' }).querySelector('legend')).toHaveFocus();
     await user.click(jumps().getByRole('button', { name: 'Memory' }));

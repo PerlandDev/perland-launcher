@@ -17,7 +17,8 @@ function contentHeight(card: HTMLElement): number {
  * Settings' cards in one column, or, once the page is wide enough for two (app.css), in two columns balanced by the
  * cards' real heights: each card goes where the column is shorter so far, keeping their order, and the shorter
  * column's last card stretches to where the other ends, so the board ends square with any instance, language or
- * window. It lays out again whenever a card or the board changes size.
+ * window. A card with `data-column="1"` or `"2"` always stays in that column (balance's pins). It lays out again
+ * whenever a card or the board changes size.
  */
 export function BalancedBoard({ children }: { children: ReactNode }) {
   const board = useRef<HTMLDivElement>(null);
@@ -33,7 +34,8 @@ export function BalancedBoard({ children }: { children: ReactNode }) {
         shown = '';
         return;
       }
-      const { cards: placed } = balance(cards.map(contentHeight), { unit: UNIT, gap: GAP });
+      const pins = cards.map((card) => (card.dataset.column === '1' ? 1 : card.dataset.column === '2' ? 2 : null));
+      const { cards: placed } = balance(cards.map(contentHeight), { unit: UNIT, gap: GAP, pins });
       const next = placed.map((p) => `${p.start} / ${p.column} / span ${p.span} / auto`).join('|');
       if (next === shown) return;
       shown = next;

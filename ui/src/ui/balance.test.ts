@@ -29,3 +29,22 @@ it('ends both columns on the same line, whatever the cards weigh', () => {
 it('lays out nothing for no cards', () => {
   expect(balance([], { unit: 4, gap: 24 })).toEqual({ cards: [], end: 1 });
 });
+
+it('keeps a pinned card in its column, whatever the others weigh, and lets the rest go where it is shorter', () => {
+  // Game and Mods pinned left, Performance pinned right, the server card free: it fills the shorter side.
+  const { cards } = balance([600, 300, 200, 150], { unit: 4, gap: 24, pins: [1, 1, 2, null] });
+  expect(cards.map((c) => [c.column, c.start])).toEqual([
+    [1, 1],
+    [1, 157],
+    [2, 1],
+    [2, 57],
+  ]);
+  // Light left cards don't pull a right-pinned card over.
+  expect(balance([50, 50, 900], { unit: 4, gap: 24, pins: [1, 1, 2] }).cards.map((c) => c.column)).toEqual([1, 1, 2]);
+});
+
+it('still ends square with pinned cards', () => {
+  const { cards, end } = balance([600, 300, 200], { unit: 4, gap: 24, pins: [1, 1, 2] });
+  expect(cards[1]!.start + cards[1]!.span).toBe(end);
+  expect(cards[2]!.start + cards[2]!.span).toBe(end);
+});

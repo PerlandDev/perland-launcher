@@ -1087,6 +1087,11 @@
     border-radius: var(--radius-panel);
     corner-shape: notch;
   }
+  /* A part of a card under its own title (Instance settings' Game window, in Game): a line above it, as in a form. */
+  .settings-card-part {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.5rem;
+  }
   /* New instance (2026-12-19): the source keys over the form in its card, in the 51rem column. */
   .new-instance {
     display: grid;

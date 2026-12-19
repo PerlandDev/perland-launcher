@@ -105,11 +105,11 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
   const hasServer = server || !pack;
   const jumps: Jump[] = [
     { key: 'game', label: t('instanceSettings.game'), target: '#game-heading' },
-    { key: 'content', label: t('mods.screenTitle'), target: '#content-heading' },
-    ...(hasServer ? [{ key: 'server', label: t('server.settingsTitle'), target: '#server-settings' }] : []),
     { key: 'window', label: t('instanceSettings.window'), target: '#window-heading' },
+    { key: 'content', label: t('mods.screenTitle'), target: '#content-heading' },
     { key: 'memory', label: t('instanceSettings.memory'), target: '#memory-section input[type="range"]', block: 'center' as const },
     { key: 'java', label: t('instanceSettings.java'), target: '#java-heading' },
+    ...(hasServer ? [{ key: 'server', label: t('server.settingsTitle'), target: '#server-settings' }] : []),
   ];
   // Arriving with a focus (a "Choose a loader" elsewhere, say) opens on that part. A pack picks its own loader, so the
   // Game heading stands in for the choice it doesn't have.
@@ -127,10 +127,11 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
       <div className="settings-jumps">
         <JumpLinks jumps={jumps} />
       </div>
-      {/* Cards by subject, like Settings, balanced in two columns by their heights (BalancedBoard). A new option goes in
-          the card it belongs to, or a new card in this list, in reading order. */}
+      {/* Cards by subject, like Settings. Side by side, Game and Mods & packs stay on the left and Performance on the
+          right, so they never move; Server, and any card without a pin, fills the shorter side (BalancedBoard). A new
+          option goes in the card it belongs to, or a new card in this list, in reading order. */}
       <BalancedBoard>
-      <section className="settings-card" aria-labelledby="game-heading">
+      <section className="settings-card" aria-labelledby="game-heading" data-column="1">
         <h2 id="game-heading" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
           {t('instanceSettings.game')}
         </h2>
@@ -162,12 +163,12 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
           </div>
         </fieldset>
       )}
+        <div className="settings-card-part">
+          <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
+        </div>
       </section>
-      <ContentSection instance={instance} />
-      <div className="settings-card">
-        <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
-      </div>
-      <section className="settings-card" aria-labelledby="performance-heading">
+      <ContentSection instance={instance} column={1} />
+      <section className="settings-card" aria-labelledby="performance-heading" data-column="2">
       <h2 id="performance-heading" className="text-lg font-bold">
         {t('settings.groups.performance')}
       </h2>
