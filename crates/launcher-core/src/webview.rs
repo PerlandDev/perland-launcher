@@ -1,0 +1,24 @@
+//! The window's web engine on Linux (WebKitGTK).
+
+/// What WebKitGTK is told before the window opens: its DMABUF renderer off, since with some graphics drivers (a virtual
+/// machine's among them) it leaves the whole window blank. A value the player set themselves is left alone.
+pub fn linux_env(already_set: impl Fn(&str) -> bool) -> Vec<(&'static str, &'static str)> {
+    [("WEBKIT_DISABLE_DMABUF_RENDERER", "1")]
+        .into_iter()
+        .filter(|(name, _)| !already_set(name))
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn turns_the_dmabuf_renderer_off_unless_the_player_chose() {
+        assert_eq!(
+            linux_env(|_| false),
+            vec![("WEBKIT_DISABLE_DMABUF_RENDERER", "1")]
+        );
+        assert!(linux_env(|name| name == "WEBKIT_DISABLE_DMABUF_RENDERER").is_empty());
+    }
+}
