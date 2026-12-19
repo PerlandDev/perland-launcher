@@ -29,6 +29,7 @@
   --font-system: system-ui, 'Segoe UI', sans-serif;
 
   --radius-step: 4px;
+  --radius-panel: 6px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
