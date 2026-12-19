@@ -225,3 +225,4 @@ it('offers a fourth mode that imports from another launcher', async () => {
   expect(screen.getByRole('button', { name: 'Choose folder…' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Create instance' })).not.toBeInTheDocument();
 });
+

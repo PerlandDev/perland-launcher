@@ -1092,6 +1092,23 @@
     border-radius: var(--radius-panel);
     corner-shape: notch;
   }
+  /* New instance (2026-12-19): the source keys over the form in its card, in the 51rem column. */
+  .new-instance {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 51rem;
+    margin-inline: auto;
+  }
+  /* Two by two, every key the same width, so none is left alone on a row and none breaks its name. */
+  .source-keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+  }
+  .source-seg {
+    gap: 0.5rem;
+    min-width: 0;
+  }
   /* Settings' foot (About): across every column, its three parts side by side once they fit, stacked otherwise. */
   .settings-footer {
     grid-column: 1 / -1;
