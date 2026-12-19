@@ -6,12 +6,13 @@ import { navigate } from '../../state/route';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { ErrorCard } from '../../ui/ErrorCard';
-import { Check, Plus, Shirt, Trash } from '../../ui/Icon';
+import { Check, Pencil, Plus, Shirt, Trash } from '../../ui/Icon';
 import { Menu } from '../../ui/Menu';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { AccountAvatar } from '../accounts/AccountAvatar';
 import { MinecraftLink } from '../accounts/MinecraftLink';
 import { AddAccount } from './AddAccount';
+import { RenameAccount } from './RenameAccount';
 import { PerlandRow } from './PerlandRow';
 import { useFocusOn } from './useFocusOn';
 
@@ -21,7 +22,7 @@ const ADD_KEY = '.profile [data-add-account]';
 
 /** The Profile's Accounts panel: the Perland account first (once signed in) with its link to a Minecraft
  *  account under it, then every Minecraft account as a row (its
- *  face, its name over its kind in words, the lime In use or a raised Use, and a menu with Edit skin and Remove), then Add
+ *  face, its name over its kind in words, the lime In use or a raised Use, and a menu with Edit skin, Change name for an offline account, and Remove), then Add
  *  an account as the list's last row, which opens its dialog. `say` speaks a change to screen readers; `add` opens the dialog on arrival. */
 export function AccountsPanel({ say, add = false }: { say: (text: string) => void; add?: boolean }) {
   const { t } = useTranslation();
@@ -31,10 +32,11 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
   const { setActive } = useAccountMutations();
   const { remove } = useAccountMutations({ inline: true });
   const [removing, setRemoving] = useState<Account | null>(null);
+  const [renaming, setRenaming] = useState<Account | null>(null);
   const [adding, setAdding] = useState(add);
   const switchOnce = useSingleFlight();
   const removeOnce = useSingleFlight();
-  const focusOn = useFocusOn(removing !== null || adding);
+  const focusOn = useFocusOn(removing !== null || renaming !== null || adding);
 
   const list = accounts.data?.accounts ?? [];
   const sayActive = (file: AccountsFile) => {
@@ -154,6 +156,10 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
                     icon: <Shirt aria-hidden />,
                     onSelect: () => navigate({ name: 'skins', account: account.uuid }),
                   },
+                  // An offline name is the player's own pick; a Microsoft account's name is Microsoft's.
+                  ...(account.provider === 'offline'
+                    ? [{ id: 'rename', label: t('accounts.rename'), icon: <Pencil aria-hidden />, onSelect: () => setRenaming(account) }]
+                    : []),
                   { id: 'remove', label: t('accounts.remove'), icon: <Trash aria-hidden />, danger: true, onSelect: () => setRemoving(account) },
                 ]}
               />
@@ -169,6 +175,15 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
         {t('accounts.addTitle')}
       </button>
       <AddAccount open={adding} onClose={() => setAdding(false)} onAdded={added} />
+      {renaming && (
+        <RenameAccount
+          account={renaming}
+          onClose={() => {
+            setRenaming(null);
+            focusOn(menuKey(renaming.uuid));
+          }}
+        />
+      )}
       {removing && (
         <Dialog
           open

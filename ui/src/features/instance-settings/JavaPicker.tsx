@@ -54,7 +54,7 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
   return (
     <fieldset className="grid gap-3">
       {/* The settings' jump links land here. */}
-      <legend id="java-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 text-lg font-bold">
+      <legend id="java-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 font-semibold">
         {t('instanceSettings.java')}
       </legend>
       <div className="flex flex-wrap gap-2">

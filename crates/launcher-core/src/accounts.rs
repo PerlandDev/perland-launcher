@@ -200,12 +200,59 @@ impl AccountStore {
             )
             .with_fix("Sign in with a Microsoft account that owns Minecraft"));
         }
-        let account = offline_account(name)?;
-        file.accounts.retain(|a| a.uuid != account.uuid);
+        let mut account = offline_account(name)?;
+        // A name that is already here (in any letters) picks that account again.
+        if let Some(existing) = file
+            .accounts
+            .iter()
+            .find(|a| a.provider == Provider::Offline && a.username.eq_ignore_ascii_case(name))
+        {
+            let existing = existing.clone();
+            file.active = Some(existing.uuid.clone());
+            self.save(&file).await?;
+            return Ok(existing);
+        }
+        // An account renamed away from this name still has its uuid: the new one takes the next free one, so the
+        // renamed account (and its skins) is never replaced.
+        let mut n = 1;
+        while file.accounts.iter().any(|a| a.uuid == account.uuid) {
+            account.uuid = offline_uuid(&format!("{name}#{n}"));
+            n += 1;
+        }
         file.accounts.push(account.clone());
         file.active = Some(account.uuid.clone());
         self.save(&file).await?;
         Ok(account)
+    }
+
+    /// Give the offline account `uuid` a new player name. It stays the same account: its uuid (which its skins and its
+    /// place as the active account hang on) is kept. A name another account has, in any letters, is refused.
+    pub async fn rename_offline(&self, uuid: &str, name: &str) -> Result<AccountsFile> {
+        validate_offline_name(name)?;
+        let mut file = self.load().await?;
+        if file
+            .accounts
+            .iter()
+            .any(|a| a.uuid != uuid && a.username.eq_ignore_ascii_case(name))
+        {
+            return Err(LauncherError::auth(
+                ErrorCode::OfflineNameTaken,
+                "Another account already has this name",
+            ));
+        }
+        let Some(account) = file
+            .accounts
+            .iter_mut()
+            .find(|a| a.uuid == uuid && a.provider == Provider::Offline)
+        else {
+            return Err(LauncherError::auth(
+                ErrorCode::NoAccount,
+                "No offline account to rename",
+            ));
+        };
+        account.username = name.to_string();
+        self.save(&file).await?;
+        Ok(file)
     }
 
     /// Add a Microsoft account, or refresh the one with the same uuid, and make it active.
@@ -504,5 +551,63 @@ mod tests {
         let file = store.remove(&alex.uuid).await.unwrap();
         assert!(file.accounts.is_empty());
         assert_eq!(file.active, None);
+    }
+
+    #[tokio::test]
+    async fn renames_an_offline_account_keeping_its_identity() {
+        let tmp = tempfile::tempdir().unwrap();
+        let store = AccountStore::new(tmp.path().join("accounts.json"));
+        let steve = store.add_offline("Steve", BuildKind::Dev).await.unwrap();
+        let file = store.rename_offline(&steve.uuid, "Alex_2").await.unwrap();
+        // The same account (its skins and its place as the active one stay with it), under the new name.
+        assert_eq!(file.accounts.len(), 1);
+        assert_eq!(file.accounts[0].username, "Alex_2");
+        assert_eq!(file.accounts[0].uuid, steve.uuid);
+        assert_eq!(file.active.as_deref(), Some(steve.uuid.as_str()));
+    }
+
+    #[tokio::test]
+    async fn refuses_a_bad_or_taken_name_and_a_microsoft_account() {
+        let tmp = tempfile::tempdir().unwrap();
+        let store = AccountStore::new(tmp.path().join("accounts.json"));
+        let steve = store.add_offline("Steve", BuildKind::Dev).await.unwrap();
+        store.add_offline("Alex", BuildKind::Dev).await.unwrap();
+        let bad = store
+            .rename_offline(&steve.uuid, "no spaces")
+            .await
+            .unwrap_err();
+        assert_eq!(bad.code, ErrorCode::OfflineNameInvalid);
+        let taken = store.rename_offline(&steve.uuid, "alex").await.unwrap_err();
+        assert_eq!(taken.code, ErrorCode::OfflineNameTaken);
+        // Its own name in other letters is fine.
+        store.rename_offline(&steve.uuid, "STEVE").await.unwrap();
+        let ms = Account {
+            provider: Provider::Microsoft,
+            username: "Notch".into(),
+            uuid: "ms-uuid".into(),
+        };
+        store.add_microsoft(ms).await.unwrap();
+        let refused = store.rename_offline("ms-uuid", "Notch2").await.unwrap_err();
+        assert_eq!(refused.code, ErrorCode::NoAccount);
+    }
+
+    #[tokio::test]
+    async fn adding_the_old_name_after_a_rename_makes_a_new_account() {
+        let tmp = tempfile::tempdir().unwrap();
+        let store = AccountStore::new(tmp.path().join("accounts.json"));
+        let steve = store.add_offline("Steve", BuildKind::Dev).await.unwrap();
+        store.rename_offline(&steve.uuid, "Alex").await.unwrap();
+        let again = store.add_offline("Steve", BuildKind::Dev).await.unwrap();
+        let file = store.load().await.unwrap();
+        assert_eq!(
+            file.accounts.len(),
+            2,
+            "the renamed account is not replaced"
+        );
+        assert_ne!(again.uuid, steve.uuid);
+        // Adding a name that is already there picks that account again.
+        let alex = store.add_offline("alex", BuildKind::Dev).await.unwrap();
+        assert_eq!(alex.uuid, steve.uuid);
+        assert_eq!(store.load().await.unwrap().accounts.len(), 2);
     }
 }

@@ -28,7 +28,7 @@ export function JumpLinks({ jumps }: { jumps: Jump[] }) {
                 type="button"
                 className="jump-link"
                 // Looked up within the page the links belong to, so a target is whatever is there at the click.
-                onClick={(event) => reveal(event.currentTarget.closest('nav')?.parentElement?.querySelector(jump.target) ?? null, jump.block)}
+                onClick={(event) => reveal(event.currentTarget.closest('[data-jump-root]')?.querySelector(jump.target) ?? null, jump.block)}
               >
                 {jump.label}
               </button>

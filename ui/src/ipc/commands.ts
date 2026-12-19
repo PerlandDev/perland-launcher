@@ -140,6 +140,7 @@ export const commands = {
   catalogLoaders: (kind: LoaderKind, mc: string) => invoke<LoaderVersion[]>('catalog_loaders', { kind, mc }),
   accountsList: () => invoke<AccountsFile>('accounts_list'),
   accountAddOffline: (name: string) => invoke<AccountsFile>('account_add_offline', { name }),
+  accountRenameOffline: (uuid: string, name: string) => invoke<AccountsFile>('account_rename_offline', { uuid, name }),
   accountSetActive: (uuid: string) => invoke<AccountsFile>('account_set_active', { uuid }),
   accountRemove: (uuid: string) => invoke<AccountsFile>('account_remove', { uuid }),
   // The Skins screen. Textures cross as PNG `data:` URLs.

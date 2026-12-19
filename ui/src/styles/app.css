@@ -1063,6 +1063,64 @@
     width: 18rem;
     max-width: 100%;
   }
+  /* Settings and Instance settings (2026-12-19): cards by subject, like the Profile. In a narrow page they stack in one
+     51rem column, as the screen used to read; once the page is 60rem wide they stand in two columns that each keep their
+     own order, so a long card never leaves a hole beside it. */
+  div:has(> .settings-board) {
+    container: settings / inline-size;
+  }
+  .settings-board {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 51rem;
+    margin-inline: auto;
+  }
+  .settings-col {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .settings-card {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--color-panel);
+    border-radius: var(--radius-panel);
+    corner-shape: notch;
+  }
+  /* Settings' foot (About): across every column, its three parts side by side once they fit, stacked otherwise. */
+  .settings-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2.5rem;
+  }
+  .settings-footer > :nth-child(2) {
+    flex: 1 1 22rem;
+  }
+  .settings-jumps {
+    width: 100%;
+    max-width: 51rem;
+    margin-inline: auto;
+  }
+  @container settings (width >= 60rem) {
+    .settings-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: none;
+    }
+    .settings-jumps {
+      display: none;
+    }
+  }
+  /* A choice that can't be made here (one graphics card): the keys stay readable but don't take a press. */
+  .seg:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
   /* Personalize grows with the window like the Profile. Narrow, the preview heads the choices in a 48rem column, as it
      always has; once the page has room for both, the preview stands in its own column beside the choices and stays in
      view while they scroll, so every change shows next to the key that made it. */
@@ -1867,6 +1925,40 @@
     background: var(--color-panel);
   }
   button.bell-row:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: -2px;
+  }
+  /* A row and its close key: the row keeps its full width for the pointer; the key is a small ghost square at its end. */
+  .bell-item {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+  .bell-item > :first-child {
+    min-width: 0;
+    flex: 1;
+  }
+  .bell-dismiss {
+    display: grid;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    color: var(--color-ink-dim);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    cursor: pointer;
+  }
+  .bell-dismiss > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .bell-dismiss:hover,
+  .bell-dismiss:focus-visible {
+    color: var(--color-ink);
+    background: var(--color-panel);
+  }
+  .bell-dismiss:focus-visible {
     outline: 2px solid var(--color-amber);
     outline-offset: -2px;
   }
@@ -5573,7 +5665,7 @@
 [data-backdrop='screen'] main {
   background: color-mix(in srgb, var(--color-ground) 64%, transparent);
 }
-[data-backdrop='screen'] main :is(.panel:not(.action-plate), .note-plate, .preview-strip):not(dialog, dialog *) {
+[data-backdrop='screen'] main :is(.panel:not(.action-plate), .note-plate, .preview-strip, .settings-card):not(dialog, dialog *) {
   background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
 }
 /* Browse's action plate stays solid, so text scrolling under it never shows through; over glass it is ringed like
@@ -5587,6 +5679,6 @@
 }
 /* Over glass a card needs its edge: every panel and tile is ringed in the room's line, so it never floats as a loose
    block (the action plate keeps its ground collar, which is its edge). */
-[data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected]), .medal-server):not(dialog, dialog *) {
+[data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected]), .medal-server, .settings-card):not(dialog, dialog *) {
   box-shadow: inset 0 0 0 1px var(--color-line);
 }

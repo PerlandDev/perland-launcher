@@ -245,54 +245,52 @@ it('links to the list of what is sent', async () => {
   );
 });
 
-const graphics = () => screen.findByRole('combobox', { name: 'Graphics card' });
+/** The graphics card choice: three keys in a group named by its legend, described by its hint. */
+const graphics = () => screen.findByRole('group', { name: 'Graphics card' });
+const choices = (group: HTMLElement) => within(group).getAllByRole('radio');
+const names = (group: HTMLElement) => choices(group).map((radio) => radio.closest('label')!.textContent);
 
-it('chooses the graphics card and saves it', async () => {
+it('chooses the graphics card from its keys and saves it', async () => {
   const { user, calls } = renderApp(<Settings />);
-  const select = await graphics();
-  expect(select).toBeEnabled();
-  expect(select).toHaveValue('automatic');
-  expect(within(select).getAllByRole('option').map((o) => o.textContent)).toEqual([
-    'Automatic',
-    'Dedicated (more performance)',
-    'Integrated (saves battery)',
-  ]);
-  expect(select).toHaveAccessibleDescription(
+  const group = await graphics();
+  expect(names(group)).toEqual(['Automatic', 'Dedicated (more performance)', 'Integrated (saves battery)']);
+  expect(within(group).getByRole('radio', { name: 'Automatic' })).toBeChecked();
+  expect(group).toHaveAccessibleDescription(
     'The graphics card Minecraft runs on. It applies the next time you start a game. Found: Intel(R) UHD Graphics 770, NVIDIA GeForce RTX 4060.',
   );
-  await user.selectOptions(select, 'Dedicated (more performance)');
-  expect(select).toHaveValue('dedicated');
+  await user.click(within(group).getByRole('radio', { name: 'Dedicated (more performance)' }));
+  expect(within(group).getByRole('radio', { name: 'Dedicated (more performance)' })).toBeChecked();
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { graphicsCard: 'dedicated' } }));
-  await user.selectOptions(select, 'Integrated (saves battery)');
+  await user.click(within(group).getByRole('radio', { name: 'Integrated (saves battery)' }));
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { graphicsCard: 'integrated' } }));
 });
 
 it('locks the graphics card choice on a computer with one card', async () => {
   renderApp(<Settings />, { graphics: 'one' });
-  const select = await graphics();
-  expect(select).toBeDisabled();
-  expect(select).toHaveAccessibleDescription('This computer has only one graphics card. Found: NVIDIA GeForce RTX 4060.');
+  const group = await graphics();
+  for (const radio of choices(group)) expect(radio).toBeDisabled();
+  expect(group).toHaveAccessibleDescription('This computer has only one graphics card. Found: NVIDIA GeForce RTX 4060.');
 });
 
 it('locks the graphics card choice where the system decides', async () => {
   renderApp(<Settings />, { graphics: 'unsupported' });
-  const select = await graphics();
-  expect(select).toBeDisabled();
-  expect(select).toHaveAccessibleDescription('On this computer, the system chooses the graphics card.');
+  const group = await graphics();
+  for (const radio of choices(group)) expect(radio).toBeDisabled();
+  expect(group).toHaveAccessibleDescription('On this computer, the system chooses the graphics card.');
 });
 
 it('names the graphics card choices by what they do when no card is integrated', async () => {
   renderApp(<Settings />, { graphics: 'dedicated' });
-  const select = await graphics();
-  expect(select).toBeEnabled();
-  expect(within(select).getAllByRole('option').map((o) => o.textContent)).toEqual(['Automatic', 'More performance', 'Less power']);
+  const group = await graphics();
+  for (const radio of choices(group)) expect(radio).toBeEnabled();
+  expect(names(group)).toEqual(['Automatic', 'More performance', 'Less power']);
 });
 
 it('keeps the graphics card choice open when the cards could not be read', async () => {
   renderApp(<Settings />, { graphics: 'unknown' });
-  const select = await graphics();
-  expect(select).toBeEnabled();
-  expect(select).toHaveAccessibleDescription('The graphics card Minecraft runs on. It applies the next time you start a game.');
+  const group = await graphics();
+  for (const radio of choices(group)) expect(radio).toBeEnabled();
+  expect(group).toHaveAccessibleDescription('The graphics card Minecraft runs on. It applies the next time you start a game.');
 });
 
 it('offers the graphics card in Spanish', async () => {
@@ -300,13 +298,9 @@ it('offers the graphics card in Spanish', async () => {
   await i18n.changeLanguage('es');
   try {
     renderApp(<Settings />);
-    const select = await screen.findByRole('combobox', { name: 'Tarjeta gráfica' });
-    expect(within(select).getAllByRole('option').map((o) => o.textContent)).toEqual([
-      'Automática',
-      'Dedicada (más rendimiento)',
-      'Integrada (ahorra batería)',
-    ]);
-    expect(select).toHaveAccessibleDescription(
+    const group = await screen.findByRole('group', { name: 'Tarjeta gráfica' });
+    expect(names(group)).toEqual(['Automática', 'Dedicada (más rendimiento)', 'Integrada (ahorra batería)']);
+    expect(group).toHaveAccessibleDescription(
       'La tarjeta gráfica con la que corre Minecraft. Se aplica la próxima vez que inicies un juego. Detectadas: Intel(R) UHD Graphics 770, NVIDIA GeForce RTX 4060.',
     );
   } finally {
@@ -314,15 +308,21 @@ it('offers the graphics card in Spanish', async () => {
   }
 });
 
-
-it('points to Personalize in one line above Language', async () => {
+it('groups the settings in cards, Personalize one row of General', async () => {
   const { user } = renderApp(<Settings />);
-  const language = await screen.findByRole('combobox', { name: 'Language' });
-  expect(screen.getByText('Themes, colours, the font, icons and transitions are in Personalize.')).toBeInTheDocument();
-  const personalize = screen.getByRole('button', { name: 'Personalize' });
-  expect(personalize.compareDocumentPosition(language) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  await user.click(personalize);
+  const general = await screen.findByRole('region', { name: 'General' });
+  expect(within(general).getByRole('combobox', { name: 'Language' })).toBeInTheDocument();
+  expect(within(general).getByText('Themes, colours, the font, icons and transitions are in Personalize.')).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Performance' })).toContainElement(screen.getByRole('slider', { name: 'Memory for new instances' }));
+  await user.click(within(general).getByRole('button', { name: 'Personalize' }));
   expect(routeSnapshot()).toEqual({ name: 'personalize' });
+});
+
+it('shows the whole data folder, wrapping instead of cutting it off', async () => {
+  renderApp(<Settings />);
+  const path = await screen.findByText(/PerlandLauncher$/);
+  expect(path).not.toHaveClass('truncate');
+  expect(path).toHaveClass('break-all');
 });
 
 it("points from the memory for new instances to the last instance's own", async () => {

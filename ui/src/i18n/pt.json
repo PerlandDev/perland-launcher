@@ -38,6 +38,7 @@
     "noAccount": "Adicionar conta"
   },
   "notifications": {
+    "dismiss": "Remover esta notificação",
     "open": "Notificações",
     "title": "Notificações",
     "empty": "Nada de novo",
@@ -613,6 +614,9 @@
     "shadersNeedLoader": "Shaders precisam de um loader de mods: Fabric, Quilt, Forge ou NeoForge."
   },
   "accounts": {
+    "rename": "Mudar nome",
+    "renameTitle": "Mudar o nome de {{name}}",
+    "renameHint": "Nos servidores você vai entrar com esse nome. Suas skins continuam nesta conta.",
     "title": "Contas",
     "inUse": "Em uso",
     "use": "Usar",
@@ -697,6 +701,11 @@
     "memory": "Memória para novas instâncias",
     "memoryEach": "Cada instância pode ter sua própria quantidade.",
     "memoryFor": "Mudar para {{name}}",
+    "appearance": "Aparência",
+    "groups": {
+      "general": "Geral",
+      "performance": "Desempenho"
+    },
     "personalizeHint": "Temas, cores, fonte, ícones e transições ficam em Personalizar.",
     "personalizeLink": "Personalizar",
     "minimize": "Minimizar enquanto joga",
@@ -1684,6 +1693,7 @@
     "invalid_team_server": {
       "message": "Não foi possível criar o servidor com essas escolhas."
     },
+    "offline_name_taken": { "message": "Você já tem uma conta com esse nome." },
     "offline_name_invalid": {
       "message": "Nomes de jogador precisam ter de 3 a 16 letras, números ou sublinhados."
     },

@@ -71,6 +71,31 @@ it('switches, adds and removes offline accounts', async () => {
   expect(sent(calls, 'account_remove')).toHaveLength(1);
 });
 
+it('renames an offline account from its menu, and says when the name is taken', async () => {
+  const { user, calls } = renderApp(<Profile />);
+  await pick(user, 'Alex_Builds', 'Change name');
+  const dialog = screen.getByRole('dialog', { name: 'Change the name of Alex_Builds' });
+  const input = within(dialog).getByRole('textbox', { name: 'Player name' });
+  expect(input).toHaveValue('Alex_Builds');
+  await user.clear(input);
+  await user.type(input, 'steve');
+  await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+  expect(await within(dialog).findByText('You already have an account with this name.')).toBeInTheDocument();
+  await user.clear(input);
+  await user.type(input, 'Alex_2');
+  await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+  const alex = sent(calls, 'account_rename_offline').at(-1) as { uuid: string; name: string };
+  expect(alex.name).toBe('Alex_2');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(await row('Alex_2')).toBeInTheDocument();
+});
+
+it('offers Change name only for offline accounts', async () => {
+  const { user } = renderApp(<Profile />, { microsoft: 'signedIn' });
+  await user.click(await screen.findByRole('button', { name: `More for ${MOCK_MICROSOFT_ACCOUNT.username}` }));
+  expect(screen.queryByRole('menuitem', { name: 'Change name' })).toBeNull();
+});
+
 it('closes the list with Add an account as its last row, after every account', async () => {
   renderApp(<Profile />);
   const alex = await row('Alex_Builds');

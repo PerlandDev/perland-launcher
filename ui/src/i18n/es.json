@@ -36,6 +36,7 @@
     "noAccount": "Agregar cuenta"
   },
   "notifications": {
+    "dismiss": "Quitar esta notificación",
     "open": "Notificaciones",
     "title": "Notificaciones",
     "empty": "Nada nuevo",
@@ -607,6 +608,9 @@
     "shadersNeedLoader": "Los shaders necesitan un loader de mods: Fabric, Quilt, Forge o NeoForge."
   },
   "accounts": {
+    "rename": "Cambiar nombre",
+    "renameTitle": "Cambiar el nombre de {{name}}",
+    "renameHint": "En los servidores entrarás con este nombre. Tus skins siguen en esta cuenta.",
     "title": "Cuentas",
     "inUse": "En uso",
     "use": "Usar",
@@ -685,6 +689,11 @@
     "memory": "Memoria para instancias nuevas",
     "memoryEach": "Cada instancia puede tener su propia cantidad.",
     "memoryFor": "Cámbiala para {{name}}",
+    "appearance": "Apariencia",
+    "groups": {
+      "general": "General",
+      "performance": "Rendimiento"
+    },
     "personalizeHint": "Los temas, los colores, la fuente, los íconos y las transiciones están en Personalización.",
     "personalizeLink": "Personalizar",
     "minimize": "Minimizar mientras juegas",
@@ -1620,6 +1629,7 @@
     "team_server_too_big": { "message": "El plan de tu equipo no tiene espacio para un servidor de este tamaño." },
     "server_name_taken": { "message": "Tu equipo ya tiene un servidor con ese nombre." },
     "invalid_team_server": { "message": "No se pudo crear el servidor con estas opciones." },
+    "offline_name_taken": { "message": "Ya tienes una cuenta con este nombre." },
     "offline_name_invalid": { "message": "Los nombres deben tener de 3 a 16 letras, números o guiones bajos." },
     "accounts_damaged": { "message": "Tu archivo de cuentas está dañado.", "fix": "Borra accounts.json de la carpeta de datos y vuelve a agregar tus cuentas." },
     "offline_locked": { "message": "Las cuentas sin conexión solo están disponibles en las versiones de desarrollo.", "fix": "Inicia sesión con Microsoft para jugar." },

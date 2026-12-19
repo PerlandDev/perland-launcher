@@ -80,7 +80,7 @@ export function LauncherUpdates({
 
   if (appInfo.build === 'dev') {
     return (
-      <section className="grid gap-2" aria-labelledby="updates-heading">
+      <section className="settings-card" aria-labelledby="updates-heading">
         <h2 id="updates-heading" className="text-lg font-bold">
           {t('settings.updates.title')}
         </h2>
@@ -103,7 +103,7 @@ export function LauncherUpdates({
   const hintId = `${ids}-hint`;
   const busyId = `${ids}-busy`;
   return (
-    <section className="grid gap-4" aria-labelledby="updates-heading">
+    <section className="settings-card" aria-labelledby="updates-heading">
       <h2 id="updates-heading" className="text-lg font-bold">
         {t('settings.updates.title')}
       </h2>

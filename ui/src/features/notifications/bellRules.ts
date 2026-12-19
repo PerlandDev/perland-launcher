@@ -72,3 +72,16 @@ export function hasNew(items: BellItem[], seen: { at: number; update: string | n
 export function seenUntil(items: BellItem[], now: number): number {
   return Math.max(now, ...items.map((item) => (item.kind === 'update' ? -Infinity : item.at)));
 }
+
+/** What a row is, for closing it: a newer post from the same server, a medal's next tier or a newer update is a new row,
+ *  so it comes back. */
+export function bellKey(item: BellItem): string {
+  if (item.kind === 'update') return `update:${item.version}`;
+  if (item.kind === 'news') return `news:${item.invite}:${item.post.id}`;
+  return `medal:${item.medal.id}:${item.medal.tier}`;
+}
+
+/** The rows the player hasn't closed. */
+export function withoutDismissed(items: BellItem[], dismissed: ReadonlySet<string>): BellItem[] {
+  return items.filter((item) => !dismissed.has(bellKey(item)));
+}

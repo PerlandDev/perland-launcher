@@ -121,15 +121,21 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
   }, [focus]);
 
   return (
-    <div ref={root} className="grid max-w-2xl gap-10">
-      <JumpLinks jumps={jumps} />
-      <Field label={t('home.nameLabel')}>
-        <input className="field-input" value={name} maxLength={64} onChange={(e) => edit(setName)(e.target.value)} />
-      </Field>
-      <section className="grid gap-4" aria-labelledby="game-heading">
+    <div ref={root} className="grid gap-6" data-jump-root>
+      {/* In one column the page is long, so it opens on its parts; side by side every card is in view and they go. */}
+      <div className="settings-jumps">
+        <JumpLinks jumps={jumps} />
+      </div>
+      {/* Cards by subject, like Settings: the game and what it carries on one side, how it runs on the other. */}
+      <div className="settings-board">
+      <div className="settings-col">
+      <section className="settings-card" aria-labelledby="game-heading">
         <h2 id="game-heading" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
           {t('instanceSettings.game')}
         </h2>
+        <Field label={t('home.nameLabel')}>
+          <input className="field-input" value={name} maxLength={64} onChange={(e) => edit(setName)(e.target.value)} />
+        </Field>
         {pack ? (
           <div className="grid gap-1">
             <p>{versionLine(t, instance)}</p>
@@ -142,8 +148,6 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
             {choice.loader === 'none' && <p className="info-line">{t('instanceSettings.loaderHint')}</p>}
           </>
         )}
-      </section>
-      <ContentSection instance={instance} />
       {pack && !server && (
         <fieldset className="grid gap-3">
           <legend className="mb-1.5 text-lg font-bold">{t('instanceSettings.updates')}</legend>
@@ -157,8 +161,39 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
           </div>
         </fieldset>
       )}
+      </section>
+      <ContentSection instance={instance} />
+      </div>
+      <div className="settings-col">
+      <div className="settings-card">
+        <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
+      </div>
+      <section className="settings-card" aria-labelledby="performance-heading">
+      <h2 id="performance-heading" className="text-lg font-bold">
+        {t('settings.groups.performance')}
+      </h2>
+      <div id="memory-section">
+        <MemorySlider label={t('instanceSettings.memory')} valueMb={memoryMb} onChange={edit(setMemoryMb)} systemMb={systemMb} />
+      </div>
+      <JavaPicker choice={java} />
+      <Field
+        label={t('instanceSettings.javaArgs')}
+        hint={t('instanceSettings.javaArgsHint')}
+        error={argsRefused ? describeError(i18n, update.error).message : null}
+      >
+        <textarea
+          ref={argsField}
+          className="field-input resize-y font-mono text-sm"
+          rows={2}
+          spellCheck={false}
+          autoComplete="off"
+          value={javaArgs}
+          onChange={(e) => edit(setJavaArgs)(e.target.value)}
+        />
+      </Field>
+      </section>
       {server && (
-        <section className="grid gap-3" aria-labelledby="server-settings">
+        <section className="settings-card" aria-labelledby="server-settings">
           <h2 id="server-settings" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
             {t('server.settingsTitle')}
           </h2>
@@ -189,7 +224,7 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
         </section>
       )}
       {!pack && (
-        <section className="grid gap-3" aria-labelledby="server-settings">
+        <section className="settings-card" aria-labelledby="server-settings">
           <h2 id="server-settings" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
             {t('server.settingsTitle')}
           </h2>
@@ -210,26 +245,8 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
           )}
         </section>
       )}
-      <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
-      <div id="memory-section">
-        <MemorySlider label={t('instanceSettings.memory')} valueMb={memoryMb} onChange={edit(setMemoryMb)} systemMb={systemMb} />
       </div>
-      <JavaPicker choice={java} />
-      <Field
-        label={t('instanceSettings.javaArgs')}
-        hint={t('instanceSettings.javaArgsHint')}
-        error={argsRefused ? describeError(i18n, update.error).message : null}
-      >
-        <textarea
-          ref={argsField}
-          className="field-input resize-y font-mono text-sm"
-          rows={2}
-          spellCheck={false}
-          autoComplete="off"
-          value={javaArgs}
-          onChange={(e) => edit(setJavaArgs)(e.target.value)}
-        />
-      </Field>
+      </div>
       {update.isError && !argsRefused && <ErrorCard error={update.error} />}
       <SaveBar>
         <p role="status" className="text-sm text-ink-dim">{update.isSuccess ? t('common.saved') : t('instanceSettings.applyNote')}</p>
@@ -247,7 +264,7 @@ export function InstanceSettings({ id, focus }: { id: string; focus?: InstanceSe
   const appInfo = useAppInfo();
   const instance = listing.data?.instances.find((i) => i.id === id);
   return (
-    <ScreenFrame title={t('instanceSettings.title')} subtitle={instance?.name} onBack={() => navigate({ name: 'home', id })}>
+    <ScreenFrame title={t('instanceSettings.title')} subtitle={instance?.name} wide onBack={() => navigate({ name: 'home', id })}>
       {instance && appInfo.data ? (
         <Form key={instance.id} instance={instance} systemMb={appInfo.data.systemMemoryMb} focus={focus} />
       ) : listing.isPending || appInfo.isPending ? (
