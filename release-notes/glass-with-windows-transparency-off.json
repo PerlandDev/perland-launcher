@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Glass now works even with Windows' transparency effects turned off.",
-  "es": "Cristal ahora funciona aunque tengas desactivados los efectos de transparencia de Windows."
+  "es": "Cristal ahora funciona aunque tengas desactivados los efectos de transparencia de Windows.",
+  "ca": "Vidre ara funciona encara que tinguis desactivats els efectes de transparència de Windows.",
+  "fr": "Verre fonctionne désormais même avec les effets de transparence de Windows désactivés.",
+  "de": "Glas funktioniert jetzt auch, wenn die Transparenzeffekte von Windows ausgeschaltet sind.",
+  "ru": "Стекло теперь работает, даже если эффекты прозрачности Windows отключены.",
+  "pt": "Vidro agora funciona mesmo com os efeitos de transparência do Windows desativados.",
+  "it": "Vetro ora funziona anche con gli effetti di trasparenza di Windows disattivati."
 }

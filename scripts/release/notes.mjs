@@ -3,6 +3,8 @@
 import { CALVER } from './lib.mjs';
 
 export const KINDS = ['new', 'improved', 'fixed'];
+/** Every language the launcher speaks (ui/src/i18n). A note is written in each, so What's new never falls back to English. */
+export const LANGS = ['en', 'es', 'ca', 'fr', 'de', 'ru', 'pt', 'it'];
 /** The longest a note may be in each language, in characters as a player reads them. */
 export const MAX_CHARS = 140;
 /** The base versions the launcher carries notes for. */
@@ -40,16 +42,18 @@ export function parseNote(fileName, text) {
   } catch (error) {
     fail(`not JSON (${error.message})`);
   }
-  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) fail('must be an object with kind, en and es');
-  const extra = Object.keys(raw).filter((key) => !['kind', 'en', 'es'].includes(key));
-  if (extra.length > 0) fail(`unknown key ${extra.join(', ')} (a note has only kind, en and es)`);
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) fail(`must be an object with kind, ${LANGS.join(', ')}`);
+  const extra = Object.keys(raw).filter((key) => key !== 'kind' && !LANGS.includes(key));
+  if (extra.length > 0) fail(`unknown key ${extra.join(', ')} (a note has only kind, ${LANGS.join(', ')})`);
   if (!KINDS.includes(raw.kind)) fail(`kind must be one of ${KINDS.join(', ')}`);
-  for (const lang of ['en', 'es']) {
+  for (const lang of LANGS) {
     const problem = textProblem(raw[lang]);
     if (problem) fail(`${lang} ${problem}`);
   }
-  return { id: slug[1], kind: raw.kind, en: raw.en, es: raw.es };
+  return { id: slug[1], kind: raw.kind, ...texts(raw) };
 }
+
+const texts = (note) => Object.fromEntries(LANGS.map((lang) => [lang, note[lang]]));
 
 const VERSION = /^(\d{4})\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;
 
@@ -110,7 +114,7 @@ export function buildNotes({ releases, current, cap = MAX_GROUPS }) {
     const version = since.get(note.id);
     const base = version === null ? null : baseOf(version);
     if (!byBase.has(base)) byBase.set(base, []);
-    byBase.get(base).push({ id: note.id, kind: note.kind, since: version, en: note.en, es: note.es });
+    byBase.get(base).push({ id: note.id, kind: note.kind, since: version, ...texts(note) });
   }
   const dateOf = (base) => (base === null ? current.date : all.findLast((r) => baseOf(r.version) === base).date);
   const groups = [...byBase.entries()]

@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "Before a server's modpack installs, the launcher now shows who runs it and where its mods come from, and asks if you trust it.",
-  "es": "Antes de instalar el modpack de un servidor, el launcher te dice quién lo administra y de dónde vienen sus mods, y espera tu respuesta."
+  "es": "Antes de instalar el modpack de un servidor, el launcher te dice quién lo administra y de dónde vienen sus mods, y espera tu respuesta.",
+  "ca": "Abans d'instal·lar el modpack d'un servidor, el launcher et diu qui l'administra i d'on venen els mods, i et pregunta si hi confies.",
+  "fr": "Avant d'installer le modpack d'un serveur, le launcher montre qui le gère et d'où viennent ses mods, et te demande ton accord.",
+  "de": "Vor dem Installieren eines Server-Modpacks zeigt der Launcher, wer ihn betreibt und woher die Mods kommen, und fragt, ob du vertraust.",
+  "ru": "Перед установкой модпака сервера лаунчер показывает, кто им управляет и откуда моды, и спрашивает, доверяете ли вы ему.",
+  "pt": "Antes de instalar o modpack de um servidor, o launcher mostra quem o administra e de onde vêm os mods, e pergunta se você confia.",
+  "it": "Prima di installare il modpack di un server, il launcher mostra chi lo gestisce e da dove vengono i mod, e chiede se ti fidi."
 }

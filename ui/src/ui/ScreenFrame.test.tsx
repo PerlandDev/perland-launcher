@@ -108,3 +108,10 @@ it('can carry a row under the title, its actions ending just inside that row', (
   expect(block).toHaveClass('w-fit');
   expect(block).toContainElement(screen.getByRole('button', { name: 'Browse modpacks' }));
 });
+
+it('wraps a long title onto a second line instead of cutting it short', () => {
+  render(<ScreenFrame title="Usar un nuevo enlace de invitación">{null}</ScreenFrame>);
+  const title = screen.getByRole('heading', { level: 1, name: 'Usar un nuevo enlace de invitación' });
+  expect(title).not.toHaveClass('truncate');
+  expect(title).toHaveClass('screen-title');
+});

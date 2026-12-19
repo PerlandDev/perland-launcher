@@ -1064,25 +1064,35 @@
     width: 18rem;
     max-width: 100%;
   }
-  /* Settings and Instance settings (2026-12-19): cards by subject, like the Profile. In a narrow page they stack in one
-     51rem column, as the screen used to read; once the page is 60rem wide they stand in two columns that each keep their
-     own order, so a long card never leaves a hole beside it. */
-  div:has(> .settings-board) {
-    container: settings / inline-size;
-  }
-  .settings-board {
+  /* Settings and Instance settings (2026-12-19): one column of cards under an index of links (SettingsStack), as wide
+     as reads well and centred. Every field fills its card, rows of keys share the card's width out (.key-fill), so no
+     card is left with empty room beside its fields, and a new option only lengthens its own card. */
+  .settings-stack {
     display: grid;
     gap: 1.5rem;
-    max-width: 51rem;
+    width: 100%;
+    max-width: 60rem;
     margin-inline: auto;
   }
-  .settings-col {
-    display: grid;
-    align-content: start;
-    gap: 1.5rem;
+  /* The title row narrows to the column, so the back key and the title start where the cards do. */
+  [data-frame='wide']:has(.settings-stack) > .screen-head {
+    max-width: 65rem !important;
+  }
+  /* Two keys or more share the row evenly; a name too long for its share goes onto a second line inside its key. */
+  .key-fill:has(> :nth-child(2)) {
+    /* Over the row's own flex utility, which a narrower page or a single key keeps. */
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .key-fill:has(> :nth-child(2)) > :is(.seg, .btn) {
+    justify-content: center;
     min-width: 0;
+    padding-block: 0.5rem;
+    text-align: center;
   }
   .settings-card {
+    position: relative;
     display: grid;
     align-content: start;
     gap: 1.5rem;
@@ -1091,6 +1101,34 @@
     background: var(--color-panel);
     border-radius: var(--radius-panel);
     corner-shape: notch;
+  }
+  /* Link to a server (2026-12-19): the invite link in a card, then the server and its notes beside what joining installs
+     once the page has room for two (60rem), one under the other below that. */
+  div:has(> .join-page) {
+    container: join / inline-size;
+  }
+  .join-page {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 51rem;
+    margin-inline: auto;
+  }
+  .join-board,
+  .join-side {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    min-width: 0;
+  }
+  /* Beside what joining installs, the page takes the wide frame's whole column, as its title does (JoinServer). */
+  .join-page:has(.join-board[data-pair]) {
+    max-width: none;
+  }
+  @container join (width >= 60rem) {
+    .join-board[data-pair] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
   }
   /* New instance (2026-12-19): the source keys over the form in its card, in the 51rem column. */
   .new-instance {
@@ -1108,31 +1146,6 @@
   .source-seg {
     gap: 0.5rem;
     min-width: 0;
-  }
-  /* Settings' foot (About): across every column, its three parts side by side once they fit, stacked otherwise. */
-  .settings-footer {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.25rem 2.5rem;
-  }
-  .settings-footer > :nth-child(2) {
-    flex: 1 1 22rem;
-  }
-  .settings-jumps {
-    width: 100%;
-    max-width: 51rem;
-    margin-inline: auto;
-  }
-  @container settings (width >= 60rem) {
-    .settings-board {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      max-width: none;
-    }
-    .settings-jumps {
-      display: none;
-    }
   }
   /* A choice that can't be made here (one graphics card): the keys stay readable but don't take a press. */
   .seg:has(input:disabled) {

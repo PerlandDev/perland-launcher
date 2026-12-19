@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "Your name in the top bar now opens your profile: your skin, accounts and latest medals in one place, and the top bar names every section.",
-  "es": "Tu nombre en la barra de arriba abre tu perfil: tu skin, tus cuentas y tus últimas medallas, y la barra ahora nombra cada sección."
+  "es": "Tu nombre en la barra de arriba abre tu perfil: tu skin, tus cuentas y tus últimas medallas, y la barra ahora nombra cada sección.",
+  "ca": "El teu nom a la barra de dalt obre el perfil: la skin, els comptes i les últimes medalles, i la barra ara anomena cada secció.",
+  "fr": "Ton nom dans la barre du haut ouvre ton profil : ta skin, tes comptes et tes dernières médailles, et la barre nomme chaque section.",
+  "de": "Dein Name oben in der Leiste öffnet dein Profil: Skin, Konten und neueste Medaillen, und die Leiste nennt jetzt jeden Bereich.",
+  "ru": "Ваше имя на верхней панели открывает профиль: скин, аккаунты и последние медали, а панель теперь подписывает каждый раздел.",
+  "pt": "Seu nome na barra de cima abre seu perfil: skin, contas e últimas medalhas, e a barra agora nomeia cada seção.",
+  "it": "Il tuo nome nella barra in alto apre il profilo: skin, account e ultime medaglie, e la barra ora dà un nome a ogni sezione."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Skins shows that your skin is loading instead of an empty stage, and the wardrobe no longer says it's empty while it loads.",
-  "es": "Skins ahora avisa que tu skin está cargando en vez de mostrar un escenario vacío, y el guardarropa ya no dice que está vacío mientras carga."
+  "es": "Skins ahora avisa que tu skin está cargando en vez de mostrar un escenario vacío, y el guardarropa ya no dice que está vacío mientras carga.",
+  "ca": "Skins avisa que la teva skin s'està carregant en lloc de mostrar un escenari buit, i l'armari ja no diu que és buit mentre carrega.",
+  "fr": "Skins montre que ta skin charge au lieu d'une scène vide, et la garde-robe ne dit plus qu'elle est vide pendant le chargement.",
+  "de": "Skins zeigt jetzt, dass dein Skin lädt, statt einer leeren Bühne, und der Kleiderschrank meldet beim Laden nicht mehr, er sei leer.",
+  "ru": "Скины показывают, что ваш скин загружается, вместо пустой сцены, а гардероб больше не пишет при загрузке, что он пуст.",
+  "pt": "Skins mostra que sua skin está carregando em vez de um palco vazio, e o guarda-roupa não diz mais que está vazio enquanto carrega.",
+  "it": "Skin mostra che la tua skin sta caricando invece di un palco vuoto, e il guardaroba non dice più di essere vuoto mentre carica."
 }

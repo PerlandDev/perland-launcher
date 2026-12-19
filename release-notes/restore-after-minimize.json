@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Restoring the launcher after minimizing it no longer shows the screen jumping in size.",
-  "es": "Al restaurar el launcher después de minimizarlo, la pantalla ya no da un salto de tamaño."
+  "es": "Al restaurar el launcher después de minimizarlo, la pantalla ya no da un salto de tamaño.",
+  "ca": "En restaurar el launcher després de minimitzar-lo, la pantalla ja no fa un salt de mida.",
+  "fr": "Restaurer le launcher après l'avoir réduit ne fait plus sauter la taille de l'écran.",
+  "de": "Wenn du den Launcher nach dem Minimieren wiederherstellst, springt die Größe nicht mehr.",
+  "ru": "После сворачивания и разворачивания лаунчера интерфейс больше не скачет в размере.",
+  "pt": "Ao restaurar o launcher depois de minimizá-lo, a tela não dá mais um salto de tamanho.",
+  "it": "Ripristinando il launcher dopo averlo ridotto a icona, lo schermo non cambia più dimensione di scatto."
 }

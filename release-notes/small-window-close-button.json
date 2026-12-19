@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "In a small window with instance names shown, Mods & more no longer pushes the close button out of sight.",
-  "es": "En una ventana pequeña con los nombres de instancias visibles, Mods y más ya no esconde el botón de cerrar."
+  "es": "En una ventana pequeña con los nombres de instancias visibles, Mods y más ya no esconde el botón de cerrar.",
+  "ca": "En una finestra petita amb els noms d'instàncies visibles, Mods i més ja no amaga el botó de tancar.",
+  "fr": "Dans une petite fenêtre avec les noms d'instances affichés, Mods et plus ne pousse plus le bouton fermer hors de vue.",
+  "de": "In einem kleinen Fenster mit sichtbaren Instanznamen schiebt Mods & mehr den Schließen-Knopf nicht mehr aus dem Blick.",
+  "ru": "В маленьком окне с видимыми названиями сборок Моды и другое больше не прячет кнопку закрытия.",
+  "pt": "Numa janela pequena com os nomes das instâncias visíveis, Mods e mais não esconde mais o botão de fechar.",
+  "it": "In una finestra piccola con i nomi delle istanze visibili, Mod e altro non nasconde più il pulsante di chiusura."
 }

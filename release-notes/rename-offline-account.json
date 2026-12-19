@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "You can now change an offline account's name: open your Profile and choose Change name in its menu.",
-  "es": "Ahora puedes cambiar el nombre de una cuenta sin conexión: abre tu Perfil y elige Cambiar nombre en su menú."
+  "es": "Ahora puedes cambiar el nombre de una cuenta sin conexión: abre tu Perfil y elige Cambiar nombre en su menú.",
+  "ca": "Ara pots canviar el nom d'un compte sense connexió: obre el teu perfil i tria Canvia el nom al seu menú.",
+  "fr": "Tu peux maintenant changer le nom d'un compte hors ligne : ouvre ton profil et choisis Changer le nom dans son menu.",
+  "de": "Du kannst jetzt den Namen eines Offline-Kontos ändern: öffne dein Profil und wähl Namen ändern in seinem Menü.",
+  "ru": "Теперь можно сменить имя офлайн-аккаунта: откройте профиль и выберите Изменить имя в его меню.",
+  "pt": "Agora você pode mudar o nome de uma conta offline: abra seu perfil e escolha Mudar nome no menu dela.",
+  "it": "Ora puoi cambiare il nome di un account offline: apri il profilo e scegli Cambia nome nel suo menu."
 }

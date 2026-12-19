@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "Press Ctrl+K or the search key in the title bar to jump to any place, instance screen or setting by typing its name.",
-  "es": "Presiona Ctrl+K o la lupa de la barra de título y escribe para ir a cualquier lugar, pantalla de instancia o ajuste."
+  "es": "Presiona Ctrl+K o la lupa de la barra de título y escribe para ir a cualquier lugar, pantalla de instancia o ajuste.",
+  "ca": "Prem Ctrl+K o la lupa de la barra de títol i escriu per anar a qualsevol lloc, pantalla d'instància o ajust.",
+  "fr": "Appuie sur Ctrl+K ou la loupe de la barre de titre et tape pour aller à un endroit, un écran d'instance ou un réglage.",
+  "de": "Drück Strg+K oder die Lupe in der Titelleiste und tipp, um zu jedem Ort, Instanz-Bildschirm oder jeder Einstellung zu springen.",
+  "ru": "Нажмите Ctrl+K или лупу в заголовке и печатайте, чтобы перейти к любому разделу, экрану сборки или настройке.",
+  "pt": "Pressione Ctrl+K ou a lupa da barra de título e digite para ir a qualquer lugar, tela de instância ou ajuste.",
+  "it": "Premi Ctrl+K o la lente nella barra del titolo e scrivi per andare a qualsiasi posto, schermata d'istanza o impostazione."
 }

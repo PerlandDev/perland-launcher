@@ -109,7 +109,7 @@ export function LauncherUpdates({
       </h2>
       <fieldset className="grid gap-1.5" aria-describedby={hintId}>
         <legend className="mb-1.5 text-sm font-semibold">{t('settings.updates.channel')}</legend>
-        <div className="flex flex-wrap gap-2">
+        <div className="key-fill flex flex-wrap gap-2">
           {(['stable', 'beta'] as const).map((value) => (
             <label key={value} className="seg" data-checked={channel === value ? '' : undefined}>
               <input

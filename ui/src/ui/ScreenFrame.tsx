@@ -71,16 +71,17 @@ export function ScreenFrame({
         />
       )}
       <div className="min-w-0">
-        <h1 className="truncate font-display text-[2rem] leading-none">{title}</h1>
+        {/* A long title (Usar un nuevo enlace de invitación) wraps onto a second line in a narrow window, never cut short. */}
+        <h1 className="screen-title text-balance break-words font-display text-[2rem] leading-[1.1]">{title}</h1>
         {subtitle && <p className="mt-2 text-ink-dim">{subtitle}</p>}
       </div>
     </div>
   );
   return (
-    <section className="flex h-full flex-col">
+    <section className="flex h-full flex-col" data-frame={wide ? 'wide' : 'narrow'}>
       {/* The header spans the same column as the content (plus its padding), so actions line up with it. Both are
           centred, so a large window shares its room evenly on both sides instead of leaving it all on the right. */}
-      <header className={`mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[56rem]'} ${actionsBelow ? 'flex-col items-start' : 'flex-wrap items-end justify-between'} gap-6 px-10 pt-9 pb-6`}>
+      <header className={`screen-head mx-auto flex w-full ${wide ? 'max-w-[97rem]' : 'max-w-[56rem]'} ${actionsBelow ? 'flex-col items-start' : 'flex-wrap items-end justify-between'} gap-6 px-10 pt-9 pb-6`}>
         {head ? (
           // `relative`: visually hidden radios in the row (`.sr-only` is absolute) stay in it, as in the scroller (#121).
           <div className="relative grid w-fit max-w-full gap-6">

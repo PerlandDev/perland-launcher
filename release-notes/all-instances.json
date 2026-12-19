@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "When your instances outgrow the rail, it keeps your pinned and recent ones, and All instances shows every one to search and pin.",
-  "es": "Cuando tus instancias no caben en la barra, muestra fijas y recientes, y Todas las instancias te deja buscarlas y fijarlas."
+  "es": "Cuando tus instancias no caben en la barra, muestra fijas y recientes, y Todas las instancias te deja buscarlas y fijarlas.",
+  "ca": "Quan les instàncies no caben a la barra, mostra les fixades i les recents, i Totes les instàncies et deixa cercar-les i fixar-les.",
+  "fr": "Quand tes instances ne tiennent plus dans la barre, elle garde épinglées et récentes, et Toutes les instances les montre toutes.",
+  "de": "Passen deine Instanzen nicht mehr in die Leiste, bleiben angeheftete und letzte dort, und Alle Instanzen zeigt alle zum Suchen.",
+  "ru": "Если сборки не помещаются на панели, там остаются закреплённые и недавние, а Все сборки показывает все для поиска и закрепления.",
+  "pt": "Quando suas instâncias não cabem na barra, ela mostra as fixadas e recentes, e Todas as instâncias deixa buscar e fixar qualquer uma.",
+  "it": "Quando le istanze non stanno più nella barra, restano quelle fissate e recenti, e Tutte le istanze le mostra da cercare e fissare."
 }

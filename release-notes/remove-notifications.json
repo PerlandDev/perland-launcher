@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "You can now remove a notification from the bell with its ×, and it won't come back.",
-  "es": "Ahora puedes quitar una notificación de la campanita con su ×, y no vuelve a salir."
+  "es": "Ahora puedes quitar una notificación de la campanita con su ×, y no vuelve a salir.",
+  "ca": "Ara pots treure una notificació de la campana amb la seva ×, i no torna a sortir.",
+  "fr": "Tu peux maintenant retirer une notification de la cloche avec son ×, et elle ne revient pas.",
+  "de": "Du kannst jetzt eine Benachrichtigung in der Glocke mit ihrem × entfernen, und sie kommt nicht wieder.",
+  "ru": "Теперь уведомление в колокольчике можно убрать крестиком ×, и оно больше не появится.",
+  "pt": "Agora você pode remover uma notificação do sino com o ×, e ela não volta.",
+  "it": "Ora puoi togliere una notifica dalla campanella con la sua ×, e non torna più."
 }

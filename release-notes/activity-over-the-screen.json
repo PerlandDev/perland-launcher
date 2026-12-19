@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Activity now opens over the screen: drag it taller, go full screen, and Play moves into its bar so it's always there.",
-  "es": "Actividad ahora se abre sobre la pantalla: arrástrala más alta, ponla en pantalla completa, y Jugar pasa a su barra para que siempre esté."
+  "es": "Actividad ahora se abre sobre la pantalla: arrástrala más alta, ponla en pantalla completa, y Jugar pasa a su barra para que siempre esté.",
+  "ca": "Activitat ara s'obre sobre la pantalla: estira-la, posa-la a pantalla completa, i Juga passa a la seva barra perquè sempre hi sigui.",
+  "fr": "Activité s'ouvre désormais par-dessus l'écran : agrandis-la, passe en plein écran, et Jouer rejoint sa barre pour rester là.",
+  "de": "Aktivität öffnet sich jetzt über dem Bildschirm: zieh sie größer, schalte auf Vollbild, und Spielen sitzt immer in ihrer Leiste.",
+  "ru": "Активность теперь открывается поверх экрана: растяните её или откройте на весь экран, а кнопка Играть всегда на её панели.",
+  "pt": "Atividade agora abre sobre a tela: arraste para aumentar, use tela cheia, e Jogar fica na barra dela para estar sempre à mão.",
+  "it": "Attività ora si apre sopra lo schermo: trascinala più in alto, mettila a schermo intero, e Gioca passa nella sua barra, sempre a portata."
 }

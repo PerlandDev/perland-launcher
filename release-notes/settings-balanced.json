@@ -1,0 +1,11 @@
+{
+  "kind": "improved",
+  "en": "Settings and Instance settings now read in one column with an index on top, and rows of keys fill their card at any window size.",
+  "es": "Configuración y Configuración de la instancia van en una columna con un índice arriba, y sus botones llenan la tarjeta en cualquier ventana.",
+  "ca": "Configuració i Configuració de la instància van en una columna amb un índex a dalt, i els botons omplen la targeta en qualsevol finestra.",
+  "fr": "Paramètres et Paramètres de l'instance tiennent sur une colonne avec un sommaire en haut, et leurs boutons remplissent la carte.",
+  "de": "Einstellungen und Instanz-Einstellungen stehen jetzt in einer Spalte mit Inhaltsliste oben, und ihre Knöpfe füllen die Karte.",
+  "ru": "Настройки и Настройки сборки теперь в одну колонку с оглавлением сверху, а кнопки заполняют карточку при любом размере окна.",
+  "pt": "Configurações e Configurações da instância agora ficam numa coluna com um índice no topo, e os botões preenchem o cartão em qualquer janela.",
+  "it": "Impostazioni e Impostazioni dell’istanza ora stanno in una colonna con un indice in alto, e i pulsanti riempiono la scheda in ogni finestra."
+}

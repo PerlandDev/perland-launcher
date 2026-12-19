@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Manage server link no longer underlines everything in it.",
-  "es": "Gestionar enlace de servidor ya no subraya todo lo que hay dentro."
+  "es": "Gestionar enlace de servidor ya no subraya todo lo que hay dentro.",
+  "ca": "Gestiona l'enllaç del servidor ja no subratlla tot el que hi ha a dins.",
+  "fr": "Gérer le lien au serveur ne souligne plus tout son contenu.",
+  "de": "Server-Verknüpfung verwalten unterstreicht nicht mehr alles darin.",
+  "ru": "В окне Привязка к серверу больше не подчёркивается весь текст.",
+  "pt": "Gerenciar vínculo com o servidor não sublinha mais tudo o que há nele.",
+  "it": "Gestisci collegamento al server non sottolinea più tutto il contenuto."
 }

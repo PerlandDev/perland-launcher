@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Every screen now fits any window size and resolution: it stays centred and grows with the window.",
-  "es": "Cada pantalla ahora se adapta a cualquier tamaño de ventana y resolución: queda centrada y crece con ella."
+  "es": "Cada pantalla ahora se adapta a cualquier tamaño de ventana y resolución: queda centrada y crece con ella.",
+  "ca": "Cada pantalla ara s'adapta a qualsevol mida de finestra i resolució: queda centrada i creix amb la finestra.",
+  "fr": "Chaque écran s'adapte à toute taille de fenêtre et résolution : il reste centré et grandit avec la fenêtre.",
+  "de": "Jeder Bildschirm passt jetzt in jede Fenstergröße und Auflösung: Er bleibt mittig und wächst mit dem Fenster.",
+  "ru": "Каждый экран теперь подстраивается под любой размер окна и разрешение: остаётся по центру и растёт вместе с окном.",
+  "pt": "Cada tela agora se adapta a qualquer tamanho de janela e resolução: fica centralizada e cresce com ela.",
+  "it": "Ogni schermata ora si adatta a qualsiasi dimensione e risoluzione: resta centrata e cresce con la finestra."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "The launcher now speaks Catalan, French, German, Italian, Portuguese and Russian: pick yours in Settings.",
-  "es": "El launcher ahora está en catalán, francés, alemán, italiano, portugués y ruso: elige el tuyo en Configuración."
+  "es": "El launcher ahora está en catalán, francés, alemán, italiano, portugués y ruso: elige el tuyo en Configuración.",
+  "ca": "El launcher ara parla català, francès, alemany, italià, portuguès i rus: tria el teu idioma a Configuració.",
+  "fr": "Le launcher parle désormais catalan, français, allemand, italien, portugais et russe : choisis ta langue dans Paramètres.",
+  "de": "Der Launcher spricht jetzt Katalanisch, Französisch, Deutsch, Italienisch, Portugiesisch und Russisch: wähl sie in Einstellungen.",
+  "ru": "Лаунчер теперь говорит на каталанском, французском, немецком, итальянском, португальском и русском: выберите язык в Настройках.",
+  "pt": "O launcher agora fala catalão, francês, alemão, italiano, português e russo: escolha o seu em Configurações.",
+  "it": "Il launcher ora parla catalano, francese, tedesco, italiano, portoghese e russo: scegli la tua lingua in Impostazioni."
 }

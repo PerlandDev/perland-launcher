@@ -45,6 +45,31 @@ it("follows the launcher's language", async () => {
   await act(() => i18n.changeLanguage('en'));
 });
 
+it('reads every note in the launcher’s language, Catalan, French and the rest included', async () => {
+  const fr: NoteGroup = {
+    base: '2026.12.7',
+    date: '2026-12-18',
+    notes: [
+      { id: 'g', kind: 'new', since: '2026.12.7', en: 'Glass.', es: 'Cristal.', ca: 'Vidre.', fr: 'Verre.', de: 'Glas.', ru: 'Стекло.', pt: 'Vidro.', it: 'Vetro.' },
+      // A note written before a language came stays readable, in English.
+      { id: 'h', kind: 'fixed', since: '2026.12.7', en: 'Older note.', es: 'Nota vieja.' },
+    ],
+  };
+  renderWithProviders(<WhatsNewDialog open groups={[fr]} all={null} onClose={() => {}} />);
+  for (const [lang, text] of [
+    ['ca', 'Vidre.'],
+    ['fr', 'Verre.'],
+    ['de', 'Glas.'],
+    ['ru', 'Стекло.'],
+    ['pt', 'Vidro.'],
+    ['it', 'Vetro.'],
+  ]) {
+    await act(() => i18n.changeLanguage(lang));
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([text, 'Older note.']);
+  }
+  await act(() => i18n.changeLanguage('en'));
+});
+
 it('offers All updates only when there is more to show, and shows it', async () => {
   const { user, rerender } = renderWithProviders(<WhatsNewDialog open groups={[newest]} all={[newest]} onClose={() => {}} />);
   expect(screen.queryByRole('button', { name: 'All updates' })).not.toBeInTheDocument();

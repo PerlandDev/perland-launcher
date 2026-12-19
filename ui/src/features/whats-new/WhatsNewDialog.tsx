@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { detectLang } from '../../i18n';
 import type { NoteGroup, ReleaseNote } from '../../ipc/schema';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
@@ -20,7 +21,7 @@ export function WhatsNewDialog({ open, groups, all, onClose }: { open: boolean; 
   };
   const more = all !== null && count(all) > count(groups);
   const shown = everything && all !== null ? all : groups;
-  const spanish = i18n.language.startsWith('es');
+  const lang = detectLang(i18n.language);
   const day = new Intl.DateTimeFormat(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' });
   return (
     <Dialog
@@ -54,7 +55,7 @@ export function WhatsNewDialog({ open, groups, all, onClose }: { open: boolean; 
                       .filter((note) => note.kind === kind)
                       .map((note) => (
                         // Plain text: never parsed as HTML or Markdown.
-                        <li key={note.id}>{spanish ? note.es : note.en}</li>
+                        <li key={note.id}>{note[lang] ?? note.en}</li>
                       ))}
                   </ul>
                 </div>

@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "In All instances, a card's ⋯ menu opens in full beside it instead of squeezing the card.",
-  "es": "En Todas las instancias, el menú ⋯ de una tarjeta se abre entero a su lado en vez de aplastar la tarjeta."
+  "es": "En Todas las instancias, el menú ⋯ de una tarjeta se abre entero a su lado en vez de aplastar la tarjeta.",
+  "ca": "A Totes les instàncies, el menú ⋯ d'una targeta s'obre sencer al seu costat en lloc d'aixafar la targeta.",
+  "fr": "Dans Toutes les instances, le menu ⋯ d'une carte s'ouvre en entier à côté au lieu d'écraser la carte.",
+  "de": "In Alle Instanzen öffnet sich das ⋯-Menü einer Karte vollständig daneben, statt die Karte zu quetschen.",
+  "ru": "В разделе Все сборки меню ⋯ карточки теперь открывается целиком рядом с ней и не сжимает карточку.",
+  "pt": "Em Todas as instâncias, o menu ⋯ de um cartão abre inteiro ao lado dele em vez de espremer o cartão.",
+  "it": "In Tutte le istanze, il menu ⋯ di una scheda si apre intero accanto a lei invece di schiacciarla."
 }

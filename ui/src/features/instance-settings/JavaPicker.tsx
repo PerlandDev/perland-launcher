@@ -1,4 +1,6 @@
 import { open } from '@tauri-apps/plugin-dialog';
+import { ChevronLeft, ChevronRight } from 'pixelarticons/react';
+import { useState, type ReactNode } from 'react';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { useTranslation } from 'react-i18next';
 import type { JavaFound } from '../../ipc/schema';
@@ -6,6 +8,7 @@ import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { ExternalLink, WarningDiamond } from '../../ui/Icon';
 import { Toggle } from '../../ui/Toggle';
+import { JAVA_PAGE, pageCount, pageOf } from './javaPages';
 import type { JavaChoice } from './useJavaChoice';
 
 function JavaOption({ java, checked, onPick }: { java: JavaFound; checked: boolean; onPick: () => void }) {
@@ -41,6 +44,32 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
   const unlisted = path !== null && overview.isSuccess && !installs.some((j) => j.path === path);
   // Adoptium's Temurin is the suggested alternative to Automatic, offered when none here fits.
   const suggestTemurin = overview.isSuccess && required !== null && !installs.some((j) => j.recommended && j.fit === 'matches');
+  // The list, three to a page (javaPages): a browsed Java first, then the ones found here.
+  const rows: { key: string; checked: boolean; node: ReactNode }[] = [
+    ...(unlisted
+      ? [
+          {
+            key: `browsed:${path}`,
+            checked: true,
+            node: chosen ? (
+              <JavaOption java={chosen} checked onPick={() => {}} />
+            ) : (
+              <p className="selectable truncate font-mono text-sm text-ink-dim">{path}</p>
+            ),
+          },
+        ]
+      : []),
+    ...installs.map((java) => ({
+      key: java.path,
+      checked: java.path === path,
+      node: <JavaOption java={java} checked={java.path === path} onPick={() => choice.choose(java.path)} />,
+    })),
+  ];
+  const pages = pageCount(rows.length);
+  // It opens on the chosen Java's page, and again whenever another is chosen; the arrows turn it from there.
+  const [turned, setTurned] = useState<{ path: string | null; page: number } | null>(null);
+  const page = Math.min(turned && turned.path === path ? turned.page : pageOf(rows.findIndex((row) => row.checked)), pages - 1);
+  const turn = (to: number) => setTurned({ path, page: to });
 
   const browse = async () => {
     try {
@@ -57,7 +86,7 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
       <legend id="java-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 font-semibold">
         {t('instanceSettings.java')}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="key-fill flex flex-wrap gap-2">
         {(['auto', 'custom'] as const).map((mode) => (
           <label key={mode} className="seg" data-checked={choice.mode === mode ? '' : undefined}>
             <input type="radio" name="java" className="sr-only" checked={choice.mode === mode} onChange={() => choice.setMode(mode)} />
@@ -76,16 +105,37 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
           {overview.isSuccess && installs.length === 0 && !unlisted && <p className="text-sm text-ink-dim">{t('instanceSettings.javaNoneFound')}</p>}
           {overview.isError && <ErrorCard error={overview.error} />}
           {(installs.length > 0 || unlisted) && (
-            <div role="radiogroup" aria-label={t('instanceSettings.javaOnComputer')} className="grid gap-3 pb-1">
-              {unlisted &&
-                (chosen ? (
-                  <JavaOption java={chosen} checked onPick={() => {}} />
-                ) : (
-                  <p className="selectable truncate font-mono text-sm text-ink-dim">{path}</p>
+            <div className="grid gap-3">
+              <div role="radiogroup" aria-label={t('instanceSettings.javaOnComputer')} className="grid gap-3 pb-1">
+                {rows.slice(page * JAVA_PAGE, (page + 1) * JAVA_PAGE).map((row) => (
+                  <div key={row.key} className="contents">
+                    {row.node}
+                  </div>
                 ))}
-              {installs.map((java) => (
-                <JavaOption key={java.path} java={java} checked={java.path === path} onPick={() => choice.choose(java.path)} />
-              ))}
+              </div>
+              {pages > 1 && (
+                <nav aria-label={t('instanceSettings.javaPages')} className="flex items-center gap-2">
+                  <Button
+                    size="icon"
+                    icon={<ChevronLeft />}
+                    aria-label={t('instanceSettings.javaPagePrev')}
+                    title={t('instanceSettings.javaPagePrev')}
+                    disabled={page === 0}
+                    onClick={() => turn(page - 1)}
+                  />
+                  <span role="status" className="tabular text-sm text-ink-dim">
+                    {t('instanceSettings.javaPage', { page: page + 1, pages })}
+                  </span>
+                  <Button
+                    size="icon"
+                    icon={<ChevronRight />}
+                    aria-label={t('instanceSettings.javaPageNext')}
+                    title={t('instanceSettings.javaPageNext')}
+                    disabled={page === pages - 1}
+                    onClick={() => turn(page + 1)}
+                  />
+                </nav>
+              )}
             </div>
           )}
           <div>

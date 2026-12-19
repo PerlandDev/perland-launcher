@@ -589,13 +589,20 @@ export const settings = z.strictObject({
   /** The instances the rail keeps once it holds too many to show them all, in the rail's order; null until the player pins or unpins one. */
   pinnedInstances: z.array(z.string()).nullable(),
 });
-/** One release note (release-notes/<id>.json) with the version it first shipped in; null while unreleased. */
+/** One release note (release-notes/<id>.json) with the version it first shipped in; null while unreleased.
+ *  Every note has each of the launcher's languages; only `en` and `es` are certain, as older builds' notes had just those. */
 export const releaseNote = z.strictObject({
   id: z.string(),
   kind: z.enum(['new', 'improved', 'fixed']),
   since: z.string().nullable(),
   en: z.string(),
   es: z.string(),
+  ca: z.string().optional(),
+  fr: z.string().optional(),
+  de: z.string().optional(),
+  ru: z.string().optional(),
+  pt: z.string().optional(),
+  it: z.string().optional(),
 });
 /** A base version's notes and its release day (`YYYY-MM-DD`); a null base is the next update. */
 export const noteGroup = z.strictObject({ base: z.string().nullable(), date: z.string(), notes: z.array(releaseNote) });

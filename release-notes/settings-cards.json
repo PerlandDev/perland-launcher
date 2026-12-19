@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Settings and Instance settings now sit in cards that fill wide windows, and the data folder shows in full.",
-  "es": "Configuración y Configuración de la instancia ahora van en tarjetas que llenan las ventanas anchas, y la carpeta de datos se ve entera."
+  "es": "Configuración y Configuración de la instancia ahora van en tarjetas que llenan las ventanas anchas, y la carpeta de datos se ve entera.",
+  "ca": "Configuració i Configuració de la instància ara van en targetes que omplen les finestres amples, i la carpeta de dades es veu sencera.",
+  "fr": "Paramètres et Paramètres de l'instance sont en cartes qui remplissent les grandes fenêtres, et le dossier de données se voit en entier.",
+  "de": "Einstellungen und Instanz-Einstellungen liegen jetzt in Karten, die breite Fenster füllen, und der Datenordner ist ganz zu sehen.",
+  "ru": "Настройки и Настройки сборки теперь в карточках, которые заполняют широкие окна, а папка данных видна целиком.",
+  "pt": "Configurações e Configurações da instância agora ficam em cartões que preenchem janelas largas, e a pasta de dados aparece inteira.",
+  "it": "Impostazioni e Impostazioni dell’istanza ora sono in schede che riempiono le finestre larghe, e la cartella dati si vede intera."
 }

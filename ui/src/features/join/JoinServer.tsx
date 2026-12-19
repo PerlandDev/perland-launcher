@@ -170,9 +170,12 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
   const title = relinkFor ? t('join.relinkTitle') : linkFor ? t('join.linkTitle') : t('join.title');
 
   return (
-    <ScreenFrame title={title} onBack={leave}>
-      <div className="grid max-w-3xl gap-6">
+    <ScreenFrame title={title} onBack={leave} wide={Boolean(data && prompt)}>
+      {/* Like Settings: the link in a card on top; once a server is on screen, it and its notes on one side and what
+          joining installs on the other, side by side when the page is wide enough (app.css, .join-page). */}
+      <div className="join-page">
         {asking && (
+          <section className="settings-card join-link" aria-label={t('join.linkLabel')}>
           <form onSubmit={check} noValidate className="flex flex-wrap items-end gap-3">
             {/* The field takes what room there is, up to 28rem; in a narrow window the check key wraps under it. */}
             <div className="min-w-0 max-w-[28rem] flex-[1_1_18rem]">
@@ -193,8 +196,7 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
               {t('join.check')}
             </Button>
           </form>
-        )}
-        {asking && (relinkFor || linkFor) && suggestions.length > 0 && (
+        {(relinkFor || linkFor) && suggestions.length > 0 && (
           <div className="grid gap-2">
             <h2 id="link-suggestions" className="text-sm font-semibold">
               {t('join.suggestions')}
@@ -216,6 +218,8 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
             </ul>
           </div>
         )}
+          </section>
+        )}
         {resolve.isError && <ErrorCard error={resolve.error} />}
         {link && !valid && <ErrorCard error={notAnInvite} />}
         {preview.isError && (
@@ -230,8 +234,11 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
             }
           />
         )}
-        {data && <ServerCard preview={data} />}
-        {data?.whitelisted && <InviteOnly />}
+        {data && (
+          <div className="join-board" data-pair={prompt ? '' : undefined}>
+            <div className="join-side">
+        <ServerCard preview={data} />
+        {data.whitelisted && <InviteOnly />}
         {mismatch && (
           <p role="alert" className="flex items-start gap-2 font-semibold">
             <WarningDiamond className="mt-0.5 h-5 w-5 flex-none text-coral" aria-hidden />
@@ -246,15 +253,18 @@ export function JoinServer({ invite, relinkFor, linkFor }: { invite: string; rel
               : t('join.linkVersionVanilla', { version: gameMove.version })}
           </p>
         )}
-        {data && linkFor && <p>{t('join.linkNote')}</p>}
-        {data && prompt && (
-          <section className="panel grid gap-5 p-5" aria-labelledby="trust-heading">
+        {linkFor && <p>{t('join.linkNote')}</p>}
+            </div>
+        {prompt && (
+          <section className="settings-card" aria-labelledby="trust-heading">
             <h2 id="trust-heading" className="text-lg font-bold">
               {t('trust.title', { name: prompt.name })}
             </h2>
             <TrustFacts prompt={prompt} />
             <AutoUpdateSwitch checked={autoUpdate} onChange={setAutoChoice} />
           </section>
+        )}
+          </div>
         )}
         {data && trust.isError && <ErrorCard error={trust.error} />}
         {add.isError && <ErrorCard error={add.error} />}

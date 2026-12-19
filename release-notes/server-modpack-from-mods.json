@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "You can now change your own server's modpack from Mods: add or remove mods, then choose Apply to server.",
-  "es": "Ahora puedes cambiar el modpack de tu servidor desde Mods: agrega o quita mods y elige Aplicar al servidor."
+  "es": "Ahora puedes cambiar el modpack de tu servidor desde Mods: agrega o quita mods y elige Aplicar al servidor.",
+  "ca": "Ara pots canviar el modpack del teu servidor des de Mods: afegeix o treu mods i tria Aplica al servidor.",
+  "fr": "Tu peux changer le modpack de ton serveur depuis Mods : ajoute ou retire des mods, puis choisis Appliquer au serveur.",
+  "de": "Du kannst das Modpack deines Servers jetzt in Mods ändern: Mods hinzufügen oder entfernen, dann Auf Server anwenden wählen.",
+  "ru": "Теперь модпак своего сервера можно менять в Модах: добавьте или удалите моды и выберите Применить на сервере.",
+  "pt": "Agora você pode mudar o modpack do seu servidor em Mods: adicione ou remova mods e escolha Aplicar no servidor.",
+  "it": "Ora puoi cambiare il modpack del tuo server da Mod: aggiungi o togli mod, poi scegli Applica al server."
 }

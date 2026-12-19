@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "The Shaders tab now tells you when an instance is missing Iris or Oculus, and adds it in one click.",
-  "es": "La pestaña Shaders ahora te avisa si a una instancia le falta Iris u Oculus, y lo agrega con un clic."
+  "es": "La pestaña Shaders ahora te avisa si a una instancia le falta Iris u Oculus, y lo agrega con un clic.",
+  "ca": "La pestanya Shaders ara t'avisa si a una instància li falta Iris o Oculus, i l'afegeix amb un clic.",
+  "fr": "L'onglet Shaders te prévient quand une instance n'a pas Iris ou Oculus, et l'ajoute en un clic.",
+  "de": "Der Tab Shader sagt dir jetzt, wenn einer Instanz Iris oder Oculus fehlt, und fügt es mit einem Klick hinzu.",
+  "ru": "Вкладка Шейдеры теперь сообщает, если в сборке нет Iris или Oculus, и добавляет его в один клик.",
+  "pt": "A aba Shaders agora avisa quando falta Iris ou Oculus numa instância, e adiciona com um clique.",
+  "it": "La scheda Shader ora ti avvisa se a un'istanza manca Iris o Oculus, e lo aggiunge con un clic."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Settings now points to Personalize and to your last instance's own memory, and Personalize points back to the language.",
-  "es": "Configuración ahora te lleva a Personalización y a la memoria de tu última instancia, y Personalización te regresa al idioma."
+  "es": "Configuración ahora te lleva a Personalización y a la memoria de tu última instancia, y Personalización te regresa al idioma.",
+  "ca": "Configuració ara et porta a Personalització i a la memòria de la teva última instància, i Personalització et torna a l'idioma.",
+  "fr": "Paramètres mène désormais à Personnaliser et à la mémoire de ta dernière instance, et Personnaliser ramène à la langue.",
+  "de": "Einstellungen führt jetzt zu Anpassen und zum Speicher deiner letzten Instanz, und Anpassen führt zurück zur Sprache.",
+  "ru": "Настройки теперь ведут в Оформление и к памяти вашей последней сборки, а Оформление ведёт обратно к языку.",
+  "pt": "Configurações agora leva a Personalizar e à memória da sua última instância, e Personalizar leva de volta ao idioma.",
+  "it": "Impostazioni ora porta a Personalizza e alla memoria della tua ultima istanza, e Personalizza riporta alla lingua."
 }

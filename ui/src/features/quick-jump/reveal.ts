@@ -9,6 +9,8 @@ const LABELS = 'label, legend, h1, h2, h3, p, span, button, [aria-label]';
 /** The first element in `root` labelled `text`: by its own words, or by its accessible label. */
 function labelled(root: ParentNode, text: string): HTMLElement | null {
   for (const el of root.querySelectorAll<HTMLElement>(LABELS)) {
+    // A page's index of links names its parts too; the part itself is what Go to is after.
+    if (el.closest('[data-jump-index]')) continue;
     if (el.getAttribute('aria-label') === text || el.textContent?.trim() === text) return el;
   }
   return null;
