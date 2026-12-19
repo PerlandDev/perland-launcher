@@ -116,6 +116,56 @@ it('checks a Java the player browses to and judges it against the version', asyn
   expect(await screen.findByRole('alert')).toHaveTextContent('Java 21 is newer');
 });
 
+describe('Javas on this computer, three to a page', () => {
+  const javas = () => within(screen.getByRole('radiogroup', { name: 'Java on this computer' })).getAllByRole('radio');
+
+  it('shows no pages for three Javas', async () => {
+    const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
+    await chooseCustomJava(user);
+    expect(await screen.findByRole('radio', { name: /Oracle 1\.8\.0_421/ })).toBeInTheDocument();
+    expect(javas()).toHaveLength(3);
+    expect(screen.queryByRole('navigation', { name: 'Java pages' })).not.toBeInTheDocument();
+  });
+
+  it('moves the fourth to the next page, and back', async () => {
+    const { user, backend } = renderApp(<InstanceSettings id="asalith-fields" />);
+    const handle = backend.handle;
+    vi.spyOn(backend, 'handle').mockImplementation((cmd, args) => (cmd === 'plugin:dialog|open' ? Promise.resolve('D:/jdks/jdk-21/bin/javaw.exe') : handle(cmd, args)));
+    await chooseCustomJava(user);
+    await user.click(screen.getByRole('button', { name: 'Browse…' }));
+    expect(await screen.findByRole('radio', { name: /D:\/jdks/ })).toBeChecked();
+    const pages = within(screen.getByRole('navigation', { name: 'Java pages' }));
+    expect(pages.getByText('Page 1 of 2')).toBeInTheDocument();
+    expect(javas()).toHaveLength(3);
+    expect(pages.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+    await user.click(pages.getByRole('button', { name: 'Next page' }));
+    expect(pages.getByText('Page 2 of 2')).toBeInTheDocument();
+    expect(javas()).toHaveLength(1);
+    expect(screen.getByRole('radio', { name: /Oracle 1\.8\.0_421/ })).toBeInTheDocument();
+    expect(pages.getByRole('button', { name: 'Next page' })).toBeDisabled();
+    await user.click(pages.getByRole('button', { name: 'Previous page' }));
+    expect(pages.getByText('Page 1 of 2')).toBeInTheDocument();
+    // The chosen Java stays chosen whatever page is on view.
+    expect(screen.getByRole('radio', { name: /D:\/jdks/ })).toBeChecked();
+  });
+
+  it('opens on the page of the Java the instance uses', async () => {
+    const { backend } = renderApp(<InstanceSettings id="asalith-fields" />);
+    backend.state.listing.instances[0]!.java.path = 'D:/jdks/jdk-21/bin/javaw.exe';
+    const handle = backend.handle;
+    const more = (n: number) => ({ path: `E:/java${n}/bin/javaw.exe`, major: 11, version: `11.0.${n}`, vendor: 'Zulu', fit: 'too_old', recommended: false });
+    vi.spyOn(backend, 'handle').mockImplementation(async (cmd, args) => {
+      const answer = await handle(cmd, args);
+      if (cmd !== 'java_overview') return answer;
+      const overview = answer as { installs: unknown[] };
+      // Six found here, the chosen one last: the second page.
+      return { ...overview, installs: [...overview.installs, more(1), more(2), { ...more(3), path: 'D:/jdks/jdk-21/bin/javaw.exe', major: 21, version: '21.0.4', vendor: 'Mine' }] };
+    });
+    expect(await screen.findByRole('radio', { name: /Mine 21\.0\.4/ })).toBeChecked();
+    expect(within(screen.getByRole('navigation', { name: 'Java pages' })).getByText('Page 2 of 2')).toBeInTheDocument();
+  });
+});
+
 it('shows why a browsed Java failed its check and will not save it', async () => {
   const { user, backend } = renderApp(<InstanceSettings id="asalith-fields" />);
   const handle = backend.handle;
@@ -303,19 +353,13 @@ it('shows a refused argument under the field', async () => {
   expect(field).not.toHaveAttribute('aria-invalid');
 });
 
-it('keeps the game window in the Game card, and Performance in the right column with Game and Mods & packs on the left', async () => {
+it('keeps the game window in the Game card, and the cards in one column in reading order', async () => {
   renderApp(<InstanceSettings id="asalith-fields" />);
   await screen.findByRole('slider', { name: 'Memory' });
   const card = (name: string) => screen.getByRole('heading', { name, level: 2 }).closest('.settings-card') as HTMLElement;
   expect(within(card('Game')).getByRole('group', { name: 'Game window' })).toBeInTheDocument();
-  expect(card('Game').dataset.column).toBe('1');
-  expect(card('Mods & packs').dataset.column).toBe('1');
-  expect(card('Performance').dataset.column).toBe('2');
-  // A card with no pin fills whichever side is shorter.
-  expect(card('Server').dataset.column).toBeUndefined();
-  // One column reads top to bottom: Game, Mods & packs, Performance, Server.
-  const board = card('Game').parentElement!;
-  expect([...board.children].map((c) => c.querySelector('h2')?.textContent)).toEqual(['Game', 'Mods & packs', 'Performance', 'Server']);
+  const order = [...document.querySelectorAll('.settings-stack .settings-card h2')].map((h) => h.textContent);
+  expect(order).toEqual(['Game', 'Mods & packs', 'Performance', 'Server']);
 });
 
 it('opens the game window as before until the player picks a size', async () => {

@@ -14,7 +14,7 @@ export interface Jump {
 export function JumpLinks({ jumps }: { jumps: Jump[] }) {
   const { t } = useTranslation();
   return (
-    <nav aria-label={t('instanceSettings.jumpLabel')} className="-mb-4">
+    <nav aria-label={t('instanceSettings.jumpLabel')} className="-mb-4" data-jump-index>
       <ul className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
         {jumps.map((jump, index) => (
           <Fragment key={jump.key}>

@@ -64,7 +64,7 @@ export function VersionFields({
       {withLoader && (
         <fieldset className="grid gap-3">
           <legend className="mb-1.5 text-sm font-semibold">{t('newInstance.loader')}</legend>
-          <div className="seg-line flex flex-wrap gap-2">
+          <div className="key-fill flex flex-wrap gap-2">
             {LOADERS.map((kind) => (
               <label key={kind} className="seg" data-checked={choice.loader === kind ? '' : undefined}>
                 <input type="radio" name="loader" className="sr-only" value={kind} checked={choice.loader === kind} onChange={() => choice.setLoader(kind)} />
