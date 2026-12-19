@@ -1,6 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { MedalsView } from '../../ipc/schema';
+import { resetBellDismissed } from '../../state/bellDismissed';
 import { markBellSeen, resetBellSeen } from '../../state/bellSeen';
 import { qk } from '../../state/queries';
 import { beginContentInstall } from '../../state/contentProgress';
@@ -18,6 +19,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   resetBellSeen();
+  resetBellDismissed();
 });
 
 it('lights the bell while something is new and puts it out when opened', async () => {
@@ -68,6 +70,25 @@ it('opens the medals from a medal row', async () => {
   await user.click(row);
   expect(routeSnapshot()).toEqual({ name: 'achievements' });
   expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
+});
+
+it('closes a row for good with its own key, and keeps the others', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-10T12:00:00Z'));
+  const { user, unmount } = renderApp(<NotificationBell />);
+  await user.click(await bell());
+  const rows = await within(panel()).findAllByRole('button', { name: /^You earned / });
+  const name = rows[0]!.textContent!;
+  const closes = within(panel()).getAllByRole('button', { name: /^Remove this notification/ });
+  expect(closes).toHaveLength(rows.length);
+  await user.click(closes[0]!);
+  expect(within(panel()).getAllByRole('button', { name: /^You earned / })).toHaveLength(rows.length - 1);
+  // Gone after a restart too.
+  unmount();
+  renderApp(<NotificationBell />);
+  await user.click(await bell());
+  await within(panel()).findAllByRole('button', { name: /^You earned / });
+  expect(within(panel()).queryByText(name)).toBeNull();
 });
 
 it('closes on Escape and gives focus back to the bell', async () => {
@@ -164,6 +185,9 @@ it('closes when the keyboard leaves it', async () => {
   );
   await user.click(await bell());
   expect(await within(panel()).findByRole('button', { name: 'Restart now' })).toHaveFocus();
+  // The row's own close key, then out of the panel.
+  await user.tab();
+  expect(within(panel()).getByRole('button', { name: 'Remove this notification' })).toHaveFocus();
   await user.tab();
   expect(screen.getByRole('button', { name: 'Next key' })).toHaveFocus();
   expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();

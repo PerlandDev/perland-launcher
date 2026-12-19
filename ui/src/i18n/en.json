@@ -36,6 +36,7 @@
     "noAccount": "Add account"
   },
   "notifications": {
+    "dismiss": "Remove this notification",
     "open": "Notifications",
     "title": "Notifications",
     "empty": "Nothing new",
@@ -607,6 +608,9 @@
     "shadersNeedLoader": "Shaders need a mod loader: Fabric, Quilt, Forge or NeoForge."
   },
   "accounts": {
+    "rename": "Change name",
+    "renameTitle": "Change the name of {{name}}",
+    "renameHint": "On servers you join with this name. Your skins stay with this account.",
     "title": "Accounts",
     "inUse": "In use",
     "use": "Use",
@@ -685,6 +689,11 @@
     "memory": "Memory for new instances",
     "memoryEach": "Each instance can have its own amount.",
     "memoryFor": "Change it for {{name}}",
+    "appearance": "Appearance",
+    "groups": {
+      "general": "General",
+      "performance": "Performance"
+    },
     "personalizeHint": "Themes, colours, the font, icons and transitions are in Personalize.",
     "personalizeLink": "Personalize",
     "minimize": "Minimize while playing",
@@ -1620,6 +1629,7 @@
     "team_server_too_big": { "message": "Your team's plan has no room for a server this size." },
     "server_name_taken": { "message": "Your team already has a server with that name." },
     "invalid_team_server": { "message": "The server couldn't be created with these choices." },
+    "offline_name_taken": { "message": "You already have an account with this name." },
     "offline_name_invalid": { "message": "Player names must be 3–16 letters, numbers or underscores." },
     "accounts_damaged": { "message": "Your accounts file is damaged.", "fix": "Remove accounts.json from the data folder and add your accounts again." },
     "offline_locked": { "message": "Offline accounts are only available in development builds.", "fix": "Sign in with Microsoft to play." },

@@ -201,6 +201,18 @@ pub async fn account_add_offline(core: CoreState<'_>, name: String) -> Res<Accou
 }
 
 #[tauri::command]
+pub async fn account_rename_offline(
+    core: CoreState<'_>,
+    uuid: String,
+    name: String,
+) -> Res<AccountsFile> {
+    logged(
+        "account_rename_offline",
+        core.account_rename_offline(&uuid, &name).await,
+    )
+}
+
+#[tauri::command]
 pub async fn account_set_active(core: CoreState<'_>, uuid: String) -> Res<AccountsFile> {
     logged("account_set_active", core.account_set_active(&uuid).await)
 }

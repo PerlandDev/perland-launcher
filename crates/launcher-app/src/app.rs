@@ -781,6 +781,16 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         Ok(visible(file, self.config.build))
     }
 
+    /// A new player name for an offline account; it stays the same account (its skins stay with it).
+    pub async fn account_rename_offline(&self, uuid: &str, name: &str) -> Result<AccountsFile> {
+        let store = self.accounts.lock().await;
+        let file = store.rename_offline(uuid, name).await?;
+        self.config
+            .telemetry
+            .add_names(crate::telemetry::account_names(&file));
+        Ok(visible(file, self.config.build))
+    }
+
     /// Only an account the player may see can become active (never an offline one outside
     /// dev builds).
     pub async fn account_set_active(&self, uuid: &str) -> Result<AccountsFile> {

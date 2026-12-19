@@ -1260,6 +1260,16 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
       state.accounts.active = uuid;
       return state.accounts;
     }
+    case 'account_rename_offline': {
+      const name = String(args.name);
+      if (!/^\w{3,16}$/.test(name)) fail('auth', 'offline_name_invalid', 'bad name');
+      if (state.accounts.accounts.some((a) => a.uuid !== args.uuid && a.username.toLowerCase() === name.toLowerCase()))
+        fail('auth', 'offline_name_taken', 'name taken');
+      const account = state.accounts.accounts.find((a) => a.uuid === args.uuid && a.provider === 'offline');
+      if (!account) fail('auth', 'no_account', 'no offline account');
+      state.accounts.accounts = state.accounts.accounts.map((a) => (a.uuid === args.uuid ? { ...a, username: name } : a));
+      return state.accounts;
+    }
     case 'account_set_active':
       state.accounts.active = String(args.uuid);
       return state.accounts;

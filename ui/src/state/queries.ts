@@ -841,6 +841,11 @@ export function useAccountMutations(opts: Opts = {}) {
   };
   return {
     addOffline: useMutation({ mutationFn: commands.accountAddOffline, onSuccess, onError: failed }),
+    renameOffline: useMutation({
+      mutationFn: ({ uuid, name }: { uuid: string; name: string }) => commands.accountRenameOffline(uuid, name),
+      onSuccess,
+      onError: failed,
+    }),
     setActive: useMutation({ mutationFn: commands.accountSetActive, onSuccess, onError: failed }),
     remove: useMutation({ mutationFn: commands.accountRemove, onSuccess, onError: failed }),
   };

@@ -1,5 +1,6 @@
 [
   "offline_name_invalid",
+  "offline_name_taken",
   "accounts_damaged",
   "offline_locked",
   "no_account",

@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { markBellSeen, useBellSeen } from '../../state/bellSeen';
 import { navigate } from '../../state/route';
 import { useUpdateBusy } from '../../state/updateBusy';
-import { Bell, Megaphone } from '../../ui/Icon';
+import { Bell, Close, Megaphone } from '../../ui/Icon';
 import { MedalBadge } from '../medals/MedalBadge';
 import { day, tierName } from '../medals/words';
 import { lineLabel, modpackSummary } from '../news/newsRules';
 import { NewsDialog } from '../news/NewsDialog';
-import { hasNew, seenUntil, type BellItem } from './bellRules';
+import { bellKey, hasNew, seenUntil, type BellItem } from './bellRules';
+import { dismissBellRow } from '../../state/bellDismissed';
 import { RestartNow } from './RestartNow';
 import { useBellFeed } from './useBellFeed';
 
@@ -119,7 +120,7 @@ export function NotificationBell() {
           ) : (
             <ul className="bell-list">
               {items.map((item) => (
-                <li key={item.kind === 'update' ? 'update' : item.kind === 'news' ? `news:${item.invite}` : `medal:${item.medal.id}`}>
+                <li key={item.kind === 'update' ? 'update' : item.kind === 'news' ? `news:${item.invite}` : `medal:${item.medal.id}`} className="bell-item">
                   {item.kind === 'update' ? (
                     <UpdateRow version={item.version} />
                   ) : item.kind === 'news' ? (
@@ -127,6 +128,19 @@ export function NotificationBell() {
                   ) : (
                     <MedalRow item={item} onOpen={openMedals} />
                   )}
+                  {/* Closes the row for good; a newer post, tier or update is a new row and comes back. */}
+                  <button
+                    type="button"
+                    className="bell-dismiss"
+                    aria-label={t('notifications.dismiss')}
+                    title={t('notifications.dismiss')}
+                    onClick={() => {
+                      dismissBellRow(bellKey(item));
+                      panel.current?.focus();
+                    }}
+                  >
+                    <Close aria-hidden />
+                  </button>
                 </li>
               ))}
             </ul>

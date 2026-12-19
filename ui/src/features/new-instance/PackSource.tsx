@@ -58,7 +58,7 @@ export function PackLinkForm({ initial }: { initial?: string }) {
   };
   // noValidate: a bad link gets the launcher's pack_link_invalid message, not the webview's tooltip.
   return (
-    <form onSubmit={submit} noValidate className="grid max-w-2xl gap-6">
+    <form onSubmit={submit} noValidate className="grid gap-6">
       <Field label={t('newInstance.linkLabel')} hint={host ? t('newInstance.linkFrom', { host }) : t('newInstance.linkHint')}>
         <input
           className="field-input"
@@ -110,7 +110,7 @@ export function PackFileForm({ initial }: { initial?: string }) {
     add.mutate({ kind: 'file', path }, { onSuccess: (instance) => navigate({ name: 'home', id: instance.id }) });
   };
   return (
-    <form onSubmit={submit} className="grid max-w-2xl gap-6">
+    <form onSubmit={submit} className="grid gap-6">
       <div className="flex items-center gap-4">
         <Button onClick={() => void pick()}>{t('newInstance.filePick')}</Button>
         {/* A chosen file is a path (mono); before that it's a sentence (body face). */}

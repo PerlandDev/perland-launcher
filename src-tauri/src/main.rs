@@ -36,6 +36,12 @@ pub type Updates = launcher_app::updates::Updates<updater::TauriUpdateSource, Ho
 const CLOSE_REQUESTED: &str = "launcher://close-requested";
 
 fn main() {
+    // Before WebKitGTK starts: with some graphics drivers its DMABUF renderer leaves the window blank.
+    #[cfg(target_os = "linux")]
+    for (name, value) in launcher_core::webview::linux_env(|name| std::env::var_os(name).is_some())
+    {
+        std::env::set_var(name, value);
+    }
     launcher_core::logging::init(&LauncherDirs::new(data_root()));
     tauri::Builder::default()
         // Must be first: a second launch focuses the running launcher instead.
@@ -173,6 +179,7 @@ fn main() {
             commands::catalog_loaders,
             commands::accounts_list,
             commands::account_add_offline,
+            commands::account_rename_offline,
             commands::account_set_active,
             commands::account_remove,
             commands::account_sign_in_microsoft,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MedalView, NewsPostView, ServerNews } from '../../ipc/schema';
 import { isNew, latestLine } from '../news/newsRules';
-import { BELL_WINDOW_MS, bellItems, hasNew, type NewsSource } from './bellRules';
+import { BELL_WINDOW_MS, bellItems, bellKey, hasNew, withoutDismissed, type NewsSource } from './bellRules';
 
 const now = new Date('2026-12-06T12:00:00Z');
 const DAY = 24 * 60 * 60 * 1000;
@@ -129,5 +129,26 @@ describe('hasNew', () => {
     expect(hasNew(items, { at: at - 1, update: null })).toBe(true);
     expect(hasNew(items, { at, update: null })).toBe(false);
     expect(hasNew([], { at: 0, update: null })).toBe(false);
+  });
+});
+
+describe('dismissing a row', () => {
+  it('names each row by what it is, so a newer post or tier comes back', () => {
+    expect(bellKey({ kind: 'update', version: '1.2.0' })).toBe('update:1.2.0');
+    const news = bellItems({ update: undefined, news: [source('inv', 'Survival', page([post('p1', ago(1))]))], medals: [], now })[0]!;
+    expect(bellKey(news)).toBe('news:inv:p1');
+    const earned = bellItems({ update: undefined, news: [], medals: [medal('first-game', ago(1))], now })[0]!;
+    expect(bellKey(earned)).toBe('medal:first-game:1');
+  });
+
+  it('leaves out the rows the player closed and keeps the rest', () => {
+    const items = bellItems({
+      update: undefined,
+      news: [source('inv', 'Survival', page([post('p1', ago(1))]))],
+      medals: [medal('first-game', ago(2))],
+      now,
+    });
+    expect(withoutDismissed(items, new Set(['medal:first-game:1'])).map((i) => i.kind)).toEqual(['news']);
+    expect(withoutDismissed(items, new Set())).toHaveLength(2);
   });
 });

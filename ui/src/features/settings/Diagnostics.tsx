@@ -32,10 +32,10 @@ export function Diagnostics() {
     });
   };
   return (
-    <section className="grid gap-4" aria-labelledby="diagnostics-heading">
-      <h2 id="diagnostics-heading" className="text-lg font-bold">
+    <section className="grid gap-3 border-t border-line pt-5" aria-labelledby="diagnostics-heading">
+      <h3 id="diagnostics-heading" className="font-bold">
         {t('settings.diagnostics.title')}
-      </h2>
+      </h3>
       <p className="text-sm text-ink-dim">
         {t('settings.diagnostics.body')}
       </p>

@@ -38,6 +38,7 @@
     "noAccount": "Afegeix un compte"
   },
   "notifications": {
+    "dismiss": "Treu aquesta notificació",
     "open": "Notificacions",
     "title": "Notificacions",
     "empty": "Res de nou",
@@ -613,6 +614,9 @@
     "shadersNeedLoader": "Els shaders necessiten un loader de mods: Fabric, Quilt, Forge o NeoForge."
   },
   "accounts": {
+    "rename": "Canvia el nom",
+    "renameTitle": "Canvia el nom de {{name}}",
+    "renameHint": "Als servidors hi entraràs amb aquest nom. Les teves skins es queden en aquest compte.",
     "title": "Comptes",
     "inUse": "En ús",
     "use": "Fes-lo servir",
@@ -697,6 +701,11 @@
     "memory": "Memòria per a instàncies noves",
     "memoryEach": "Cada instància pot tenir la seva pròpia quantitat.",
     "memoryFor": "Canvia-la per a {{name}}",
+    "appearance": "Aparença",
+    "groups": {
+      "general": "General",
+      "performance": "Rendiment"
+    },
     "personalizeHint": "Els temes, els colors, la lletra, les icones i les transicions són a Personalització.",
     "personalizeLink": "Personalització",
     "minimize": "Minimitza mentre jugues",
@@ -1684,6 +1693,7 @@
     "invalid_team_server": {
       "message": "No s'ha pogut crear el servidor amb aquestes opcions."
     },
+    "offline_name_taken": { "message": "Ja tens un compte amb aquest nom." },
     "offline_name_invalid": {
       "message": "Els noms de jugador han de tenir de 3 a 16 lletres, números o guions baixos."
     },

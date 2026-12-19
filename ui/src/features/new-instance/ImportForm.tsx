@@ -146,7 +146,7 @@ export function ImportForm() {
   }
   if (running) return <ImportRunning running={running} />;
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="grid max-w-2xl gap-8">
+    <form onSubmit={(e) => e.preventDefault()} className="grid gap-8">
       <PickRow path={null} note={t('import.hint')} busy={inspect.isPending} reading={inspect.isPending} onPick={() => void pick()} />
       {errors}
       {failure !== null && <ErrorCard error={failure} />}
@@ -159,7 +159,7 @@ export function ImportForm() {
 function ImportRunning({ running }: { running: RunningImport }) {
   const { t, i18n } = useTranslation();
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="grid max-w-2xl gap-8">
+    <form onSubmit={(e) => e.preventDefault()} className="grid gap-8">
       <PickRow
         path={running.path}
         note={t('import.size', { size: formatBytes(running.sizeBytes, i18n.language) })}
@@ -227,7 +227,7 @@ function ImportDetails({ preview, onPick, errors }: { preview: ImportPreview; on
   };
 
   return (
-    <form onSubmit={submit} className="grid max-w-2xl gap-8">
+    <form onSubmit={submit} className="grid gap-8">
       <PickRow
         path={preview.path}
         note={[t('import.size', { size: formatBytes(preview.sizeBytes, i18n.language) }), ...keptNotes(preview, t, i18n.language)].join(' ')}

@@ -12,7 +12,7 @@ export function ContentSection({ instance }: { instance: Instance }) {
   const { t } = useTranslation();
   const counts = useContentCounts(instance.id, instance);
   return (
-    <section className="grid gap-3" aria-labelledby="content-heading">
+    <section className="settings-card" aria-labelledby="content-heading">
       <h2 id="content-heading" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
         {t('mods.screenTitle')}
       </h2>
