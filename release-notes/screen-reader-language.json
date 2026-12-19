@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Screen readers now read the launcher in the language you chose, not always in English.",
-  "es": "Los lectores de pantalla ahora leen el launcher en el idioma que elegiste, no siempre en inglés."
+  "es": "Los lectores de pantalla ahora leen el launcher en el idioma que elegiste, no siempre en inglés.",
+  "ca": "Els lectors de pantalla ara llegeixen el launcher en l'idioma que has triat, no sempre en anglès.",
+  "fr": "Les lecteurs d'écran lisent désormais le launcher dans ta langue, et plus toujours en anglais.",
+  "de": "Screenreader lesen den Launcher jetzt in deiner gewählten Sprache vor, nicht immer auf Englisch.",
+  "ru": "Экранные дикторы теперь читают лаунчер на выбранном языке, а не всегда по-английски.",
+  "pt": "Leitores de tela agora leem o launcher no idioma que você escolheu, não sempre em inglês.",
+  "it": "I lettori di schermo ora leggono il launcher nella lingua che hai scelto, non sempre in inglese."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "Drop mods, resource packs, shader packs or a modpack anywhere on the launcher to add them.",
-  "es": "Suelta mods, paquetes de recursos, shaders o un modpack en cualquier parte del launcher para agregarlos."
+  "es": "Suelta mods, paquetes de recursos, shaders o un modpack en cualquier parte del launcher para agregarlos.",
+  "ca": "Deixa anar mods, paquets de recursos, shaders o un modpack a qualsevol lloc del launcher per afegir-los.",
+  "fr": "Dépose des mods, packs de ressources, shaders ou un modpack n'importe où sur le launcher pour les ajouter.",
+  "de": "Zieh Mods, Ressourcenpakete, Shader oder ein Modpack irgendwo auf den Launcher, um sie hinzuzufügen.",
+  "ru": "Перетащите моды, ресурспаки, шейдеры или модпак в любое место лаунчера, чтобы добавить их.",
+  "pt": "Solte mods, pacotes de recursos, shaders ou um modpack em qualquer lugar do launcher para adicioná-los.",
+  "it": "Trascina mod, pacchetti di risorse, shader o un modpack in qualsiasi punto del launcher per aggiungerli."
 }

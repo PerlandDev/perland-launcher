@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Mods with thousands of versions, such as Biomes O' Plenty, can be installed again instead of showing an error.",
-  "es": "Los mods con miles de versiones, como Biomes O' Plenty, ya se pueden instalar en vez de mostrar un error."
+  "es": "Los mods con miles de versiones, como Biomes O' Plenty, ya se pueden instalar en vez de mostrar un error.",
+  "ca": "Els mods amb milers de versions, com Biomes O' Plenty, es tornen a poder instal·lar en lloc de mostrar un error.",
+  "fr": "Les mods aux milliers de versions, comme Biomes O' Plenty, s'installent de nouveau au lieu d'afficher une erreur.",
+  "de": "Mods mit Tausenden Versionen wie Biomes O' Plenty lassen sich wieder installieren, statt einen Fehler zu zeigen.",
+  "ru": "Моды с тысячами версий, например Biomes O' Plenty, снова устанавливаются, а не выдают ошибку.",
+  "pt": "Mods com milhares de versões, como Biomes O' Plenty, voltam a ser instalados em vez de mostrar um erro.",
+  "it": "I mod con migliaia di versioni, come Biomes O' Plenty, si installano di nuovo invece di mostrare un errore."
 }

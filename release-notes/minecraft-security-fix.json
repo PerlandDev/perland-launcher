@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Playing Minecraft 1.20.5 to 1.21.11 is now safer: the launcher starts the game with a security fix those versions were missing.",
-  "es": "Jugar Minecraft 1.20.5 a 1.21.11 ahora es más seguro: el launcher inicia el juego con un arreglo de seguridad que les faltaba."
+  "es": "Jugar Minecraft 1.20.5 a 1.21.11 ahora es más seguro: el launcher inicia el juego con un arreglo de seguridad que les faltaba.",
+  "ca": "Jugar a Minecraft de la 1.20.5 a la 1.21.11 ara és més segur: el launcher inicia el joc amb una correcció de seguretat que els faltava.",
+  "fr": "Jouer à Minecraft 1.20.5 à 1.21.11 est plus sûr : le launcher lance le jeu avec un correctif de sécurité qui leur manquait.",
+  "de": "Minecraft 1.20.5 bis 1.21.11 ist jetzt sicherer: Der Launcher startet das Spiel mit einer Sicherheitskorrektur, die ihnen fehlte.",
+  "ru": "Играть в Minecraft 1.20.5–1.21.11 теперь безопаснее: лаунчер запускает игру с исправлением безопасности, которого им не хватало.",
+  "pt": "Jogar Minecraft 1.20.5 a 1.21.11 agora é mais seguro: o launcher inicia o jogo com uma correção de segurança que faltava.",
+  "it": "Giocare a Minecraft dalla 1.20.5 alla 1.21.11 ora è più sicuro: il launcher avvia il gioco con una correzione di sicurezza mancante."
 }

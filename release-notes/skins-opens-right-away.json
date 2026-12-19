@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Skins opens right away and says when it's still loading, and a screen that fails shows Try again instead of a blank window.",
-  "es": "Skins abre al instante y avisa si sigue cargando, y una pantalla que falla te deja volver a intentarlo en vez de quedar en blanco."
+  "es": "Skins abre al instante y avisa si sigue cargando, y una pantalla que falla te deja volver a intentarlo en vez de quedar en blanco.",
+  "ca": "Skins s'obre a l'instant i avisa si encara carrega, i una pantalla que falla et deixa tornar-ho a provar en lloc de quedar en blanc.",
+  "fr": "Skins s'ouvre tout de suite et dit quand il charge encore, et un écran en échec propose Réessayer au lieu d'une fenêtre vide.",
+  "de": "Skins öffnet sofort und sagt, wenn es noch lädt, und ein fehlerhafter Bildschirm zeigt Nochmal versuchen statt eines leeren Fensters.",
+  "ru": "Скины открываются сразу и показывают, что ещё загружаются, а экран с ошибкой предлагает Повторить вместо пустого окна.",
+  "pt": "Skins abre na hora e avisa quando ainda está carregando, e uma tela que falha mostra Tentar de novo em vez de uma janela vazia.",
+  "it": "Skin si apre subito e dice quando sta ancora caricando, e una schermata che fallisce mostra Riprova invece di una finestra vuota."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Importing an instance from another launcher now brings only its common performance Java arguments and leaves the others out.",
-  "es": "Al importar una instancia de otro launcher, solo se traen sus argumentos de Java de rendimiento más comunes; los demás se dejan fuera."
+  "es": "Al importar una instancia de otro launcher, solo se traen sus argumentos de Java de rendimiento más comunes; los demás se dejan fuera.",
+  "ca": "En importar una instància d'un altre launcher, només s'hi porten els arguments de Java de rendiment més comuns; la resta, no.",
+  "fr": "Importer une instance d'un autre launcher n'apporte plus que ses arguments Java de performance courants et laisse les autres.",
+  "de": "Beim Import einer Instanz aus einem anderen Launcher kommen nur die üblichen Java-Leistungsargumente mit, der Rest bleibt weg.",
+  "ru": "При импорте сборки из другого лаунчера переносятся только частые аргументы Java для производительности, остальные нет.",
+  "pt": "Ao importar uma instância de outro launcher, só vêm os argumentos Java de desempenho mais comuns; os outros ficam de fora.",
+  "it": "Importando un'istanza da un altro launcher arrivano solo i suoi argomenti Java di prestazioni più comuni; gli altri restano fuori."
 }

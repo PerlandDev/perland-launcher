@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "On Linux, the launcher's window no longer stays blank on some computers and virtual machines.",
-  "es": "En Linux, la ventana del launcher ya no se queda en blanco en algunas computadoras y máquinas virtuales."
+  "es": "En Linux, la ventana del launcher ya no se queda en blanco en algunas computadoras y máquinas virtuales.",
+  "ca": "A Linux, la finestra del launcher ja no es queda en blanc en alguns ordinadors i màquines virtuals.",
+  "fr": "Sous Linux, la fenêtre du launcher ne reste plus blanche sur certains ordinateurs et machines virtuelles.",
+  "de": "Unter Linux bleibt das Launcher-Fenster auf manchen Computern und virtuellen Maschinen nicht mehr leer.",
+  "ru": "В Linux окно лаунчера больше не остаётся пустым на некоторых компьютерах и виртуальных машинах.",
+  "pt": "No Linux, a janela do launcher não fica mais em branco em alguns computadores e máquinas virtuais.",
+  "it": "Su Linux, la finestra del launcher non resta più bianca su alcuni computer e macchine virtuali."
 }

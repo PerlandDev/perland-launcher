@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Pasting a server's address in Link to a server now tells you to paste its invite link instead.",
-  "es": "Si pegas la dirección de un servidor en Vincular a un servidor, ahora te dice que pegues su enlace de invitación."
+  "es": "Si pegas la dirección de un servidor en Vincular a un servidor, ahora te dice que pegues su enlace de invitación.",
+  "ca": "Si enganxes l'adreça d'un servidor a Vincula a un servidor, ara et diu que hi enganxis el seu enllaç d'invitació.",
+  "fr": "Coller l'adresse d'un serveur dans Lier à un serveur te dit maintenant de coller plutôt son lien d'invitation.",
+  "de": "Fügst du in Mit einem Server verknüpfen eine Serveradresse ein, wirst du jetzt gebeten, den Einladungslink einzufügen.",
+  "ru": "Если вставить адрес сервера в Привязать к серверу, лаунчер подскажет вставить ссылку-приглашение.",
+  "pt": "Colar o endereço de um servidor em Vincular a um servidor agora pede para colar o link de convite dele.",
+  "it": "Incollando l'indirizzo di un server in Collega a un server, ora ti dice di incollare il suo link d'invito."
 }

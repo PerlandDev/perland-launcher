@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { assignVersions, baseOf, buildNotes, compareVersions, MAX_GROUPS, parseNote, releaseBody, releaseVersions } from './notes.mjs';
+import { assignVersions, baseOf, buildNotes, compareVersions, LANGS, MAX_GROUPS, parseNote, releaseBody, releaseVersions } from './notes.mjs';
 
-const ok = '{"kind":"new","en":"A.","es":"B."}';
-const json = (note) => JSON.stringify({ kind: 'new', en: 'A.', es: 'B.', ...note });
+const texts = { en: 'A.', es: 'B.', ca: 'C.', fr: 'D.', de: 'E.', ru: 'F.', pt: 'G.', it: 'H.' };
+const ok = JSON.stringify({ kind: 'new', ...texts });
+const json = (note) => JSON.stringify({ kind: 'new', ...texts, ...note });
 
 test('a note parses, whatever its line endings', () => {
-  assert.deepEqual(parseNote('whats-new.json', `${ok}\r\n`), { id: 'whats-new', kind: 'new', en: 'A.', es: 'B.' });
-  assert.deepEqual(parseNote('a1-b2.json', '{\r\n  "kind": "fixed",\r\n  "en": "A.",\r\n  "es": "B."\r\n}\n').kind, 'fixed');
+  assert.deepEqual(parseNote('whats-new.json', `${ok}\r\n`), { id: 'whats-new', kind: 'new', ...texts });
+  assert.deepEqual(parseNote('a1-b2.json', JSON.stringify({ kind: 'fixed', ...texts }, null, 2).replaceAll('\n', '\r\n')).kind, 'fixed');
 });
 
 test('a bad slug is refused, and the error names the file', () => {
@@ -21,9 +22,14 @@ test('the kind is one of the three', () => {
   assert.throws(() => parseNote('a.json', json({ kind: 'big' })), /kind/);
 });
 
-test('both languages are needed, and nothing else', () => {
+test('every language the launcher speaks is needed, and nothing else', () => {
+  assert.deepEqual(LANGS, ['en', 'es', 'ca', 'fr', 'de', 'ru', 'pt', 'it']);
   assert.throws(() => parseNote('a.json', '{"kind":"new","en":"A."}'), /es/);
   assert.throws(() => parseNote('a.json', json({ es: '' })), /es/);
+  for (const lang of LANGS.slice(2)) {
+    const { [lang]: _, ...rest } = texts;
+    assert.throws(() => parseNote('a.json', JSON.stringify({ kind: 'new', ...rest })), new RegExp(`^Error: release-notes/a\\.json: ${lang} is missing`));
+  }
   assert.throws(() => parseNote('a.json', json({ pr: 1 })), /pr/);
   assert.throws(() => parseNote('a.json', '[]'), /release-notes\/a\.json: /);
   assert.throws(() => parseNote('a.json', '{nope'), /release-notes\/a\.json: /);
@@ -101,7 +107,7 @@ test('in a dev build, unreleased notes have no version', () => {
   assert.deepEqual(since([rel('2026.11.4', 'a')], { version: null, ids: ['a', 'b'] }), { a: '2026.11.4', b: null });
 });
 
-const note = (id, kind) => ({ id, kind, en: `${id} en`, es: `${id} es` });
+const note = (id, kind) => ({ id, kind, ...Object.fromEntries(['en', 'es', 'ca', 'fr', 'de', 'ru', 'pt', 'it'].map((lang) => [lang, `${id} ${lang}`])) });
 const history = [
   { version: '2026.11.4', date: '2026-11-10', ids: [] },
   { version: '2026.11.5-beta.1', date: '2026-11-11', ids: ['a'] },
@@ -120,7 +126,19 @@ test('the notes file lists every release and groups notes by base version', () =
       ['2026.11.5', '2026-11-12', ['b@2026.11.5', 'a@2026.11.5-beta.1']],
     ],
   );
-  assert.deepEqual(built.groups[0].notes[0], { id: 'c', kind: 'improved', since: '2026.11.6', en: 'c en', es: 'c es' });
+  assert.deepEqual(built.groups[0].notes[0], {
+    id: 'c',
+    kind: 'improved',
+    since: '2026.11.6',
+    en: 'c en',
+    es: 'c es',
+    ca: 'c ca',
+    fr: 'c fr',
+    de: 'c de',
+    ru: 'c ru',
+    pt: 'c pt',
+    it: 'c it',
+  });
 });
 
 test('a dev build puts unreleased notes under no version', () => {

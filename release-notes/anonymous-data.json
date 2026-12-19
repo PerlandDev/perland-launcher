@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "The launcher now sends anonymous error reports and usage counts; turn it off in Settings, under Privacy.",
-  "es": "El launcher ahora envía informes de errores y conteos de uso anónimos; desactívalo en Configuración, en Privacidad."
+  "es": "El launcher ahora envía informes de errores y conteos de uso anónimos; desactívalo en Configuración, en Privacidad.",
+  "ca": "El launcher ara envia informes d'errors i recomptes d'ús anònims; desactiva-ho a Configuració, a Privadesa.",
+  "fr": "Le launcher envoie désormais des rapports d'erreur et des chiffres d'usage anonymes ; désactive-les dans Paramètres, Confidentialité.",
+  "de": "Der Launcher sendet jetzt anonyme Fehlerberichte und Nutzungszahlen; schalte das in Einstellungen unter Datenschutz aus.",
+  "ru": "Лаунчер теперь отправляет анонимные отчёты об ошибках и статистику; отключить это можно в Настройках, в Конфиденциальности.",
+  "pt": "O launcher agora envia relatórios de erro e contagens de uso anônimos; desative em Configurações, em Privacidade.",
+  "it": "Il launcher ora invia segnalazioni di errore e conteggi d'uso anonimi; disattivali in Impostazioni, sotto Privacy."
 }

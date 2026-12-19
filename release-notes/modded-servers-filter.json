@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "In All instances, a server instance with mods now also shows under Modded.",
-  "es": "En Todas las instancias, una instancia de servidor con mods ahora también sale en Con mods."
+  "es": "En Todas las instancias, una instancia de servidor con mods ahora también sale en Con mods.",
+  "ca": "A Totes les instàncies, una instància de servidor amb mods ara també surt a Amb mods.",
+  "fr": "Dans Toutes les instances, une instance de serveur avec des mods apparaît aussi dans Avec mods.",
+  "de": "In Alle Instanzen erscheint eine Server-Instanz mit Mods jetzt auch unter Mit Mods.",
+  "ru": "В разделе Все сборки серверная сборка с модами теперь показывается и в фильтре С модами.",
+  "pt": "Em Todas as instâncias, uma instância de servidor com mods agora também aparece em Com mods.",
+  "it": "In Tutte le istanze, un'istanza server con mod ora compare anche in Con mod."
 }

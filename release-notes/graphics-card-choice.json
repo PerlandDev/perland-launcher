@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "On Windows and Linux, you can now choose which graphics card Minecraft uses: open Settings and look for Graphics card.",
-  "es": "En Windows y Linux, ya puedes elegir qué tarjeta gráfica usa Minecraft: abre Configuración y busca Tarjeta gráfica."
+  "es": "En Windows y Linux, ya puedes elegir qué tarjeta gráfica usa Minecraft: abre Configuración y busca Tarjeta gráfica.",
+  "ca": "A Windows i Linux, ara pots triar quina targeta gràfica fa servir Minecraft: obre Configuració i busca Targeta gràfica.",
+  "fr": "Sous Windows et Linux, tu peux choisir la carte graphique de Minecraft : ouvre Paramètres et cherche Carte graphique.",
+  "de": "Unter Windows und Linux wählst du jetzt die Grafikkarte für Minecraft: öffne Einstellungen und such Grafikkarte.",
+  "ru": "В Windows и Linux теперь можно выбрать видеокарту для Minecraft: откройте Настройки и найдите Видеокарта.",
+  "pt": "No Windows e no Linux, agora você escolhe qual placa de vídeo o Minecraft usa: abra Configurações e procure Placa de vídeo.",
+  "it": "Su Windows e Linux ora puoi scegliere quale scheda grafica usa Minecraft: apri Impostazioni e cerca Scheda grafica."
 }

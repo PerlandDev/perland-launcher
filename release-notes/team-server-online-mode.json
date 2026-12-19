@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "When you create a server on a team, you can turn off Online mode in Options so players without a Microsoft account can join.",
-  "es": "Al crear un servidor en un equipo, puedes apagar el Modo online en Opciones para que entren jugadores sin cuenta de Microsoft."
+  "es": "Al crear un servidor en un equipo, puedes apagar el Modo online en Opciones para que entren jugadores sin cuenta de Microsoft.",
+  "ca": "En crear un servidor en un equip, pots desactivar Mode en línia a Opcions perquè hi entrin jugadors sense compte de Microsoft.",
+  "fr": "En créant un serveur dans une équipe, tu peux couper Mode en ligne dans Options pour accueillir des joueurs sans compte Microsoft.",
+  "de": "Erstellst du einen Server in einem Team, kannst du Online-Modus in Optionen ausschalten, damit Spieler ohne Microsoft-Konto beitreten.",
+  "ru": "Создавая сервер в команде, можно выключить Онлайн-режим в Параметрах, чтобы заходили игроки без аккаунта Microsoft.",
+  "pt": "Ao criar um servidor numa equipe, você pode desligar Modo online em Opções para entrarem jogadores sem conta Microsoft.",
+  "it": "Creando un server in un team, puoi disattivare Modalità online in Opzioni per far entrare giocatori senza account Microsoft."
 }

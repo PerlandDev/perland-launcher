@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Instance settings now shows your mods, resource packs and shaders, and vanilla instances get a Choose a loader button where mods need one.",
-  "es": "Configuración de la instancia ahora muestra tus mods, paquetes de recursos y shaders, y en instancias vanilla hay un botón Elige un loader."
+  "es": "Configuración de la instancia ahora muestra tus mods, paquetes de recursos y shaders, y en instancias vanilla hay un botón Elige un loader.",
+  "ca": "Configuració de la instància ara mostra els teus mods, paquets de recursos i shaders, i les instàncies vanilla tenen Tria un loader.",
+  "fr": "Paramètres de l'instance montre tes mods, packs de ressources et shaders, et les instances vanilla ont un bouton Choisir un loader.",
+  "de": "Instanz-Einstellungen zeigt jetzt deine Mods, Ressourcenpakete und Shader, und Vanilla-Instanzen haben einen Knopf Loader wählen.",
+  "ru": "Настройки сборки теперь показывают моды, ресурспаки и шейдеры, а у ванильных сборок есть кнопка Выбрать загрузчик.",
+  "pt": "Configurações da instância agora mostra seus mods, pacotes de recursos e shaders, e instâncias vanilla têm Escolher um loader.",
+  "it": "Impostazioni dell’istanza ora mostra mod, pacchetti di risorse e shader, e le istanze vanilla hanno il pulsante Scegli un loader."
 }

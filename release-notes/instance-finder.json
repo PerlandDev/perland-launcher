@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "With many instances, a search box at the top of the list finds one by its name.",
-  "es": "Si tienes muchas instancias, un buscador arriba de la lista encuentra una por su nombre."
+  "es": "Si tienes muchas instancias, un buscador arriba de la lista encuentra una por su nombre.",
+  "ca": "Si tens moltes instàncies, un cercador a dalt de la llista en troba una pel nom.",
+  "fr": "Avec beaucoup d'instances, une barre de recherche en haut de la liste en trouve une par son nom.",
+  "de": "Bei vielen Instanzen findet ein Suchfeld oben in der Liste eine nach ihrem Namen.",
+  "ru": "Если сборок много, поиск вверху списка найдёт нужную по названию.",
+  "pt": "Com muitas instâncias, uma busca no topo da lista encontra uma pelo nome.",
+  "it": "Con tante istanze, una casella di ricerca in cima alla lista ne trova una per nome."
 }

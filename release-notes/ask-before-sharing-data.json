@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "The launcher now asks before sharing anonymous data, and sends nothing until you say yes; change it in Settings, under Privacy.",
-  "es": "El launcher ahora te pregunta antes de compartir datos anónimos y no envía nada hasta que digas que sí; cámbialo en Configuración."
+  "es": "El launcher ahora te pregunta antes de compartir datos anónimos y no envía nada hasta que digas que sí; cámbialo en Configuración.",
+  "ca": "El launcher ara et pregunta abans de compartir dades anònimes i no envia res fins que diguis que sí; canvia-ho a Configuració.",
+  "fr": "Le launcher demande désormais avant de partager des données anonymes et n'envoie rien sans ton accord ; change-le dans Paramètres.",
+  "de": "Der Launcher fragt jetzt, bevor er anonyme Daten teilt, und sendet nichts ohne dein Ja; ändern kannst du das in Einstellungen.",
+  "ru": "Лаунчер теперь спрашивает, прежде чем делиться анонимными данными, и ничего не шлёт без согласия; это меняется в Настройках.",
+  "pt": "O launcher agora pergunta antes de compartilhar dados anônimos e não envia nada até você aceitar; mude isso em Configurações.",
+  "it": "Il launcher ora chiede prima di condividere dati anonimi e non invia nulla finché non dici di sì; cambialo in Impostazioni."
 }

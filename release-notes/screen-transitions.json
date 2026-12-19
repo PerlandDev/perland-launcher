@@ -1,5 +1,11 @@
 {
   "kind": "new",
   "en": "Screens now glide in as you move around; choose Smooth, Arcade or Off in Settings, under Appearance.",
-  "es": "Las pantallas ahora aparecen con suavidad; elige Suaves, Arcade o Desactivadas en Configuración, en Apariencia."
+  "es": "Las pantallas ahora aparecen con suavidad; elige Suaves, Arcade o Desactivadas en Configuración, en Apariencia.",
+  "ca": "Les pantalles ara apareixen amb suavitat; tria Suaus, Arcade o Desactivades a Configuració, a Aparença.",
+  "fr": "Les écrans glissent désormais quand tu navigues ; choisis Fluides, Arcade ou Désactivées dans Paramètres, sous Apparence.",
+  "de": "Bildschirme gleiten jetzt beim Wechseln herein; wähl Weich, Arcade oder Aus in Einstellungen unter Aussehen.",
+  "ru": "Экраны теперь появляются плавно; выберите Плавные, Аркадные или Выкл. в Настройках, в разделе Внешний вид.",
+  "pt": "As telas agora deslizam ao navegar; escolha Suave, Arcade ou Desligadas em Configurações, em Aparência.",
+  "it": "Le schermate ora scorrono quando ti sposti; scegli Fluide, Arcade o Disattivate in Impostazioni, sotto Aspetto."
 }

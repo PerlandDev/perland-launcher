@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "New instance now shows its four ways to start with an icon each, in a tidy grid over the form.",
-  "es": "Nueva instancia ahora muestra sus cuatro formas de empezar con su icono, ordenadas en una cuadrícula sobre el formulario."
+  "es": "Nueva instancia ahora muestra sus cuatro formas de empezar con su icono, ordenadas en una cuadrícula sobre el formulario.",
+  "ca": "Nova instància ara mostra les seves quatre maneres de començar amb una icona cadascuna, en una quadrícula sobre el formulari.",
+  "fr": "Nouvelle instance montre ses quatre façons de commencer, chacune avec son icône, dans une grille au-dessus du formulaire.",
+  "de": "Neue Instanz zeigt ihre vier Startwege jetzt mit je einem Symbol in einem ordentlichen Raster über dem Formular.",
+  "ru": "Новая сборка теперь показывает четыре способа начать, каждый со своим значком, аккуратной сеткой над формой.",
+  "pt": "Nova instância agora mostra as quatro formas de começar, cada uma com seu ícone, numa grade organizada sobre o formulário.",
+  "it": "Nuova istanza ora mostra i quattro modi per iniziare, ognuno con la sua icona, in una griglia ordinata sopra il modulo."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Game libraries now download over a secure connection, and mod files are shared between instances only when they can be fully checked.",
-  "es": "Las librerías del juego ahora se descargan por conexión segura, y los mods solo se comparten entre instancias si se pueden verificar."
+  "es": "Las librerías del juego ahora se descargan por conexión segura, y los mods solo se comparten entre instancias si se pueden verificar.",
+  "ca": "Les llibreries del joc ara es baixen per connexió segura, i els mods només es comparteixen entre instàncies si es poden verificar.",
+  "fr": "Les bibliothèques du jeu se téléchargent en connexion sécurisée, et les mods ne sont partagés que s'ils sont vérifiables.",
+  "de": "Spielbibliotheken laden jetzt über eine sichere Verbindung, und Mods werden nur geteilt, wenn sie sich voll prüfen lassen.",
+  "ru": "Библиотеки игры теперь скачиваются по защищённому соединению, а моды делятся между сборками, только если их можно проверить.",
+  "pt": "As bibliotecas do jogo agora baixam por conexão segura, e os mods só são compartilhados entre instâncias se puderem ser verificados.",
+  "it": "Le librerie del gioco ora si scaricano con connessione sicura, e i mod si condividono tra istanze solo se verificabili del tutto."
 }

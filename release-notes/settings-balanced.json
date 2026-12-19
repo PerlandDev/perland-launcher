@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Settings and Instance settings now share their cards out between both columns, so neither is left with an empty gap.",
-  "es": "Configuración y Configuración de la instancia ahora reparten sus tarjetas entre las dos columnas, para que ninguna quede con un hueco vacío."
+  "es": "Configuración y Configuración de la instancia ahora reparten sus tarjetas entre las dos columnas, para que ninguna quede con un hueco vacío.",
+  "ca": "Configuració i Configuració de la instància ara reparteixen les targetes entre les dues columnes, perquè cap no quedi amb un forat.",
+  "fr": "Paramètres et Paramètres de l'instance répartissent leurs cartes sur les deux colonnes, sans laisser de vide dans l'une d'elles.",
+  "de": "Einstellungen und Instanz-Einstellungen verteilen ihre Karten jetzt auf beide Spalten, damit keine eine leere Lücke hat.",
+  "ru": "Настройки и Настройки сборки теперь распределяют карточки по двум колонкам, чтобы ни в одной не оставалось пустоты.",
+  "pt": "Configurações e Configurações da instância agora dividem os cartões entre as duas colunas, sem deixar buraco em nenhuma.",
+  "it": "Impostazioni e Impostazioni dell’istanza ora dividono le schede tra le due colonne, così nessuna resta con un vuoto."
 }

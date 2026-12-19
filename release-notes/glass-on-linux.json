@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "On Linux, Glass no longer leaves the top bar and the side bar half drawn.",
-  "es": "En Linux, Cristal ya no deja a medio dibujar la barra de arriba y la barra lateral."
+  "es": "En Linux, Cristal ya no deja a medio dibujar la barra de arriba y la barra lateral.",
+  "ca": "A Linux, Vidre ja no deixa a mig dibuixar la barra de dalt i la barra lateral.",
+  "fr": "Sous Linux, Verre ne laisse plus la barre du haut et la barre latérale à moitié dessinées.",
+  "de": "Unter Linux lässt Glas die obere Leiste und die Seitenleiste nicht mehr halb gezeichnet.",
+  "ru": "В Linux Стекло больше не оставляет верхнюю и боковую панели недорисованными.",
+  "pt": "No Linux, Vidro não deixa mais a barra de cima e a barra lateral desenhadas pela metade.",
+  "it": "Su Linux, Vetro non lascia più la barra in alto e quella laterale disegnate a metà."
 }

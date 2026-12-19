@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "Server cards now show the address to join from Minecraft in a tidy box, with a copy button at its end.",
-  "es": "Las tarjetas de servidor ahora muestran la dirección para entrar desde Minecraft en un recuadro, con un botón para copiarla."
+  "es": "Las tarjetas de servidor ahora muestran la dirección para entrar desde Minecraft en un recuadro, con un botón para copiarla.",
+  "ca": "Les targetes de servidor ara mostren l'adreça per entrar des de Minecraft en un requadre, amb un botó per copiar-la.",
+  "fr": "Les cartes de serveur montrent l'adresse à utiliser dans Minecraft dans un encadré, avec un bouton pour la copier.",
+  "de": "Server-Karten zeigen die Adresse für Minecraft jetzt in einem ordentlichen Feld, mit einem Kopieren-Knopf am Ende.",
+  "ru": "Карточки серверов теперь показывают адрес для входа из Minecraft в аккуратном поле с кнопкой копирования.",
+  "pt": "Os cartões de servidor agora mostram o endereço para entrar pelo Minecraft numa caixa, com um botão para copiar.",
+  "it": "Le schede server ora mostrano l'indirizzo per entrare da Minecraft in un riquadro, con un pulsante per copiarlo."
 }

@@ -1,5 +1,11 @@
 {
   "kind": "improved",
   "en": "A ready update now shows in the Activity bar, creating a server gets a wider window, and Settings drops Appearance.",
-  "es": "Una actualización lista ahora sale en la barra de Actividad, crear un servidor es más ancho y Configuración quita Apariencia."
+  "es": "Una actualización lista ahora sale en la barra de Actividad, crear un servidor es más ancho y Configuración quita Apariencia.",
+  "ca": "Una actualització a punt ara surt a la barra d'Activitat, crear un servidor té una finestra més ampla i Configuració treu Aparença.",
+  "fr": "Une mise à jour prête apparaît dans la barre Activité, créer un serveur a une fenêtre plus large, et Paramètres perd Apparence.",
+  "de": "Ein fertiges Update erscheint jetzt in der Aktivität-Leiste, Server erstellen hat ein breiteres Fenster, Einstellungen verliert Aussehen.",
+  "ru": "Готовое обновление теперь видно на панели Активность, окно создания сервера стало шире, а из Настроек убран Внешний вид.",
+  "pt": "Uma atualização pronta agora aparece na barra de Atividade, criar um servidor tem uma janela mais larga e Configurações perde Aparência.",
+  "it": "Un aggiornamento pronto ora compare nella barra Attività, creare un server ha una finestra più larga e Impostazioni perde Aspetto."
 }
