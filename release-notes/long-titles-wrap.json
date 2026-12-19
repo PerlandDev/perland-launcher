@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "In a small window, long screen titles such as Instance settings now wrap onto two lines instead of being cut short.",
+  "es": "En una ventana pequeña, los títulos largos como Configuración de la instancia ahora pasan a dos líneas en vez de cortarse.",
+  "ca": "En una finestra petita, els títols llargs com Configuració de la instància ara passen a dues línies en lloc de tallar-se.",
+  "fr": "Dans une petite fenêtre, les longs titres comme Paramètres de l'instance passent sur deux lignes au lieu d'être coupés.",
+  "de": "In einem kleinen Fenster brechen lange Titel wie Instanz-Einstellungen jetzt auf zwei Zeilen um, statt abgeschnitten zu werden.",
+  "ru": "В маленьком окне длинные заголовки, например Настройки сборки, теперь переносятся на две строки, а не обрезаются.",
+  "pt": "Numa janela pequena, títulos longos como Configurações da instância agora vão para duas linhas em vez de serem cortados.",
+  "it": "In una finestra piccola, i titoli lunghi come Impostazioni dell’istanza ora vanno su due righe invece di essere tagliati."
+}
