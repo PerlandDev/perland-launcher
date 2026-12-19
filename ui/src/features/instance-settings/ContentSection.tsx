@@ -17,7 +17,7 @@ export function ContentSection({ instance, column }: { instance: Instance; colum
       <h2 id="content-heading" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
         {t('mods.screenTitle')}
       </h2>
-      <div className="flex flex-wrap gap-3">
+      <div className="seg-line flex flex-wrap gap-3" data-stackable>
         {TABS.map((tab) => {
           const count = counts[tab];
           const Glyph = TAB_GLYPHS[tab];

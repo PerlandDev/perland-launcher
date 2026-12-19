@@ -169,7 +169,7 @@ export function Settings() {
             {/* Three choices, all on view: keys like every other choice here, not a list to open. */}
             <fieldset className="grid gap-1.5" disabled={graphics.status !== 'choose'} aria-describedby="graphics-hint">
               <legend className="mb-1.5 text-sm font-semibold">{t('settings.graphics.label')}</legend>
-              <div className="flex flex-wrap gap-2">
+              <div className="seg-line flex flex-wrap gap-2" data-stackable>
                 {graphicsOptions.map((option) => (
                   <label key={option.value} className="seg" data-checked={data.graphicsCard === option.value ? '' : undefined}>
                     <input

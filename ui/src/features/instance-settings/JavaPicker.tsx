@@ -57,7 +57,7 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
       <legend id="java-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 font-semibold">
         {t('instanceSettings.java')}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="seg-line flex flex-wrap gap-2" data-stackable>
         {(['auto', 'custom'] as const).map((mode) => (
           <label key={mode} className="seg" data-checked={choice.mode === mode ? '' : undefined}>
             <input type="radio" name="java" className="sr-only" checked={choice.mode === mode} onChange={() => choice.setMode(mode)} />

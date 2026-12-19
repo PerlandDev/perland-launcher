@@ -32,3 +32,13 @@ export function balance(
   }
   return { cards, end };
 }
+
+/**
+ * Whether a board `width` px wide goes to two columns: it needs `min` px (60rem by default), and each card's `needs`
+ * (the widest row of keys it holds, padding included) must fit in half the board, so no row of keys ever breaks in two.
+ */
+export function twoColumns(width: number, { gap, needs, min = 960 }: { gap: number; needs: number[]; min?: number }): boolean {
+  if (width < min) return false;
+  const column = (width - gap) / 2;
+  return needs.every((need) => need <= column);
+}

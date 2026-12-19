@@ -37,10 +37,10 @@ export function GameWindowFields({ draft, onChange }: { draft: WindowDraft; onCh
   return (
     <fieldset className="grid gap-3">
       {/* The settings' jump links land here. */}
-      <legend id="window-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 text-lg font-bold">
+      <legend id="window-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 text-sm font-semibold">
         {t('instanceSettings.window')}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="seg-line flex flex-wrap gap-2">
         {modes.map(([mode, label]) => (
           <label key={mode} className="seg" data-checked={draft.mode === mode ? '' : undefined}>
             <input type="radio" name="game-window" className="sr-only" checked={draft.mode === mode} onChange={() => onChange({ ...draft, mode })} />

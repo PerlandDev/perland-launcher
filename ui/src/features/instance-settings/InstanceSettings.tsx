@@ -152,8 +152,8 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
         )}
       {pack && !server && (
         <fieldset className="grid gap-3">
-          <legend className="mb-1.5 text-lg font-bold">{t('instanceSettings.updates')}</legend>
-          <div className="flex flex-wrap gap-2">
+          <legend className="mb-1.5 text-sm font-semibold">{t('instanceSettings.updates')}</legend>
+          <div className="seg-line flex flex-wrap gap-2">
             {(['auto', 'ask', 'pinned'] as const).map((value) => (
               <label key={value} className="seg" data-checked={policy === value ? '' : undefined}>
                 <input type="radio" name="updates" className="sr-only" checked={policy === value} onChange={() => edit(setPolicy)(value)} />
@@ -163,9 +163,7 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
           </div>
         </fieldset>
       )}
-        <div className="settings-card-part">
-          <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
-        </div>
+        <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
       </section>
       <ContentSection instance={instance} column={1} />
       <section className="settings-card" aria-labelledby="performance-heading" data-column="2">
@@ -198,7 +196,7 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
             {t('server.settingsTitle')}
           </h2>
           <p>{t('server.settingsHost', { host: inviteHost(inviteOf(instance) ?? '') ?? '' })}</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="seg-line flex flex-wrap gap-3" data-stackable>
             <Button icon={<Copy />} onClick={() => void copyText(inviteOf(instance) ?? '')}>
               {t('server.settingsCopyLink')}
             </Button>
@@ -229,7 +227,7 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
             {t('server.settingsTitle')}
           </h2>
           <p>{t('server.linkSettingsBody')}</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="seg-line flex flex-wrap gap-3" data-stackable>
             <Button
               disabled={running}
               aria-describedby={running ? 'link-running' : undefined}
