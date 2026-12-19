@@ -212,6 +212,19 @@ describe('Home', () => {
     expect(sent(calls, 'instance_rename')).toEqual([{ id: 'creative-flat', name: 'Flat World' }]);
   });
 
+  it('gives focus back to ⋯ when an instance dialog closes', async () => {
+    const { user } = renderApp(<Home id="creative-flat" />);
+    await screen.findByRole('heading', { name: 'Creative Flat' });
+    const more = screen.getByRole('button', { name: 'More options' });
+    for (const item of ['Rename', 'Delete']) {
+      await user.click(more);
+      await user.click(screen.getByRole('menuitem', { name: item }));
+      await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(more).toHaveFocus();
+    }
+  });
+
   it('follows a rename to the new folder id', async () => {
     const { user, calls } = renderApp(<App />);
     await screen.findByRole('navigation', { name: 'Instances' });

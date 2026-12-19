@@ -1128,7 +1128,10 @@ mod tests {
             .instance_create(NewInstance {
                 name: "Plain".into(),
                 minecraft: "1.20.1".into(),
-                loader: None,
+                loader: Some(launcher_core::instances::LoaderSpec {
+                    kind: launcher_core::meta::loaders::LoaderKind::Fabric,
+                    version: "0.16.14".into(),
+                }),
             })
             .await
             .unwrap();

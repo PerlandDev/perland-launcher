@@ -91,9 +91,15 @@ export function Menu({
     setPlace({ left, top });
   }, [open, anchor, place]);
 
+  // Focus goes in once the menu shows: a floating one is `visibility: hidden` until placed, and a browser won't
+  // focus inside it then, which left the arrows and Escape with whatever had focus before (the rail).
+  const shown = open && (!anchor || place !== null);
+  useEffect(() => {
+    if (shown) list.current?.querySelector<HTMLElement>(ENABLED_ITEM)?.focus();
+  }, [shown]);
+
   useEffect(() => {
     if (!open) return;
-    list.current?.querySelector<HTMLElement>(ENABLED_ITEM)?.focus();
     const onPointer = (event: PointerEvent) => {
       if (!list.current?.contains(event.target as Node) && !trigger.current?.contains(event.target as Node)) setOpen(false);
     };

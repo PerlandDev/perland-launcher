@@ -12,7 +12,7 @@ use launcher_core::{
 
 use crate::{
     app::AppCore,
-    dto::{DropAdded, DropResult, DropSkipReason, DropSkipped, DroppedFile},
+    dto::{DropAdded, DropResult, DropSkipReason, DropSkipped, DroppedFile, ModsAdded},
     events::Host,
     runner::Runner,
 };
@@ -92,6 +92,35 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             }
         }
         Ok(result)
+    }
+
+    /// Add mods: each jar in order, skipping one that is already there or comes with the pack,
+    /// and every one on a vanilla instance, which can't load them, as a drop does. One skip never
+    /// stops the rest. A failure that isn't about one file stops it; jars added before it stay.
+    pub async fn mods_add(&self, id: &str, paths: Vec<PathBuf>) -> Result<ModsAdded> {
+        let instance = self.instances.load(id).await?;
+        let modded = instance.game.loader.is_some();
+        let dir = self.instances.game_dir(id);
+        let mut skipped = Vec::new();
+        for path in &paths {
+            let name = name_of(path);
+            let outcome = if modded {
+                self.add_mod(id, &dir, path, &name).await?
+            } else {
+                Err(DropSkipReason::NeedsLoader)
+            };
+            if let Err(reason) = outcome {
+                skipped.push(DropSkipped {
+                    name,
+                    kind: DroppedKind::Mod,
+                    reason,
+                });
+            }
+        }
+        Ok(ModsAdded {
+            mods: mods::list(&dir).await?,
+            skipped,
+        })
     }
 
     /// `Ok(Err(reason))` for a file skipped; `Err` stops the drop.
@@ -338,5 +367,78 @@ mod tests {
         let jar = file(&tmp.path().join("a.jar"));
         let err = core.drop_add("ghost", vec![jar]).await.unwrap_err();
         assert_eq!(err.code, ErrorCode::InstanceNotFound);
+    }
+
+    fn names(mods: &[launcher_core::mods::LocalMod]) -> Vec<&str> {
+        mods.iter().map(|m| m.file_name.as_str()).collect()
+    }
+
+    #[tokio::test]
+    async fn add_mods_skips_a_jar_already_there_and_adds_the_rest() {
+        let (core, _, _, tmp) = core(BuildKind::Dev);
+        let id = instance(&core, "Fabric", true).await;
+        let game = core.instances.game_dir(&id);
+        std::fs::create_dir_all(game.join("mods")).unwrap();
+        std::fs::write(game.join("mods/sodium.jar"), b"old").unwrap();
+        let d = tmp.path();
+        let paths = vec![
+            file(&d.join("lithium.jar")),
+            file(&d.join("sodium.jar")),
+            file(&d.join("modmenu.jar")),
+        ];
+        let result = core.mods_add(&id, paths).await.unwrap();
+        assert_eq!(
+            names(&result.mods),
+            vec!["lithium.jar", "modmenu.jar", "sodium.jar"]
+        );
+        assert_eq!(
+            result.skipped,
+            vec![skipped(
+                "sodium.jar",
+                DroppedKind::Mod,
+                DropSkipReason::Exists
+            )]
+        );
+        assert_eq!(std::fs::read(game.join("mods/sodium.jar")).unwrap(), b"old");
+    }
+
+    #[tokio::test]
+    async fn add_mods_skips_the_packs_own_jars_like_a_drop() {
+        let (core, _, _, tmp) = core(BuildKind::Dev);
+        let id = instance(&core, "Pack", true).await;
+        crate::testing::managed_for(&["mods/Create.jar"])
+            .save(&core.instances.perland_dir(&id))
+            .await
+            .unwrap();
+        let d = tmp.path();
+        let paths = vec![file(&d.join("create.jar")), file(&d.join("extra.jar"))];
+        let result = core.mods_add(&id, paths).await.unwrap();
+        assert_eq!(names(&result.mods), vec!["extra.jar"]);
+        assert_eq!(
+            result.skipped,
+            vec![skipped(
+                "create.jar",
+                DroppedKind::Mod,
+                DropSkipReason::Managed
+            )]
+        );
+    }
+
+    #[tokio::test]
+    async fn add_mods_on_a_vanilla_instance_skips_every_jar_like_a_drop() {
+        let (core, _, _, tmp) = core(BuildKind::Dev);
+        let id = instance(&core, "Vanilla", false).await;
+        let jar = file(&tmp.path().join("sodium.jar"));
+        let result = core.mods_add(&id, vec![jar]).await.unwrap();
+        assert!(result.mods.is_empty());
+        assert_eq!(
+            result.skipped,
+            vec![skipped(
+                "sodium.jar",
+                DroppedKind::Mod,
+                DropSkipReason::NeedsLoader
+            )]
+        );
+        assert!(!core.instances.game_dir(&id).join("mods").exists());
     }
 }
