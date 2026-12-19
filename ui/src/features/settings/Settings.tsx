@@ -24,6 +24,7 @@ import { useSingleFlight } from '../../ui/useSingleFlight';
 import { Diagnostics } from './Diagnostics';
 import { LauncherUpdates } from './LauncherUpdates';
 import { useSettingsDraft } from './useSettingsDraft';
+import { BalancedBoard } from '../../ui/BalancedBoard';
 
 const SOURCE = 'https://github.com/PerlandDev/perland-launcher';
 const LICENSE = 'https://www.gnu.org/licenses/gpl-3.0.html';
@@ -92,9 +93,9 @@ export function Settings() {
         </p>
       }
     >
-      {/* Cards by subject, like the Profile: one column in a narrow window, two side by side once the page has room. */}
-      <div className="settings-board">
-        <div className="settings-col">
+      {/* Cards by subject, like the Profile: one column in a narrow window, two balanced by their heights once the page has
+          room (BalancedBoard). A new setting goes in the card it belongs to, or a new card in this list, in reading order. */}
+      <BalancedBoard>
           <section className="settings-card" aria-labelledby="general-heading">
             <h2 id="general-heading" className="text-lg font-bold">
               {t('settings.groups.general')}
@@ -187,8 +188,6 @@ export function Settings() {
               </p>
             </fieldset>
           </section>
-        </div>
-        <div className="settings-col">
           <LauncherUpdates appInfo={appInfo.data} choice={data.updateChannel} onChannel={(updateChannel) => edit({ updateChannel })} />
           <section className="settings-card" aria-labelledby="help-heading">
             <h2 id="help-heading" className="text-lg font-bold">
@@ -229,7 +228,7 @@ export function Settings() {
               />
             </div>
           </section>
-        </div>
+      </BalancedBoard>
         {/* About is the page's foot: across both columns, the name and version, then what it is and where it comes from. */}
         <section className="settings-card settings-footer" aria-labelledby="about-heading">
           <div className="flex items-center gap-4">
@@ -256,7 +255,6 @@ export function Settings() {
             </Button>
           </div>
         </section>
-      </div>
     </ScreenFrame>
   );
 }

@@ -1,0 +1,29 @@
+/** Where one card of a two-column board goes: its column (1 or 2), its first grid row and how many rows it spans. */
+export interface Placement {
+  column: 1 | 2;
+  start: number;
+  span: number;
+}
+
+/**
+ * Lays cards of these heights (px) into two columns on a grid of `unit`-px rows, each card in the column that is
+ * shorter so far (the left one on a tie), keeping their order within a column, with `gap` px under each. The shorter
+ * column's last card then stretches to where the longer one ends, so the board ends square. `end` is the first row
+ * after both columns.
+ */
+export function balance(heights: number[], { unit, gap }: { unit: number; gap: number }): { cards: Placement[]; end: number } {
+  const used: [number, number] = [0, 0];
+  const cards: Placement[] = heights.map((height) => {
+    const index = used[1] < used[0] ? 1 : 0;
+    const span = Math.max(1, Math.ceil((height + gap) / unit));
+    const card: Placement = { column: (index + 1) as 1 | 2, start: used[index] + 1, span };
+    used[index] += span;
+    return card;
+  });
+  const end = Math.max(used[0], used[1]) + 1;
+  for (const column of [1, 2] as const) {
+    const last = cards.filter((c) => c.column === column).at(-1);
+    if (last) last.span = end - last.start;
+  }
+  return { cards, end };
+}

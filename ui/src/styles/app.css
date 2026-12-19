@@ -1065,8 +1065,8 @@
     max-width: 100%;
   }
   /* Settings and Instance settings (2026-12-19): cards by subject, like the Profile. In a narrow page they stack in one
-     51rem column, as the screen used to read; once the page is 60rem wide they stand in two columns that each keep their
-     own order, so a long card never leaves a hole beside it. */
+     51rem column, as the screen used to read; once the page is 60rem wide they stand in two columns balanced by their
+     real heights (BalancedBoard), the shorter column's last card stretched so the board ends square. */
   div:has(> .settings-board) {
     container: settings / inline-size;
   }
@@ -1076,13 +1076,8 @@
     max-width: 51rem;
     margin-inline: auto;
   }
-  .settings-col {
-    display: grid;
-    align-content: start;
-    gap: 1.5rem;
-    min-width: 0;
-  }
   .settings-card {
+    position: relative;
     display: grid;
     align-content: start;
     gap: 1.5rem;
@@ -1109,10 +1104,11 @@
     gap: 0.5rem;
     min-width: 0;
   }
-  /* Settings' foot (About): across every column, its three parts side by side once they fit, stacked otherwise. */
+  /* Settings' foot (About): under the board and as wide as it, its three parts side by side once they fit, stacked otherwise. */
   .settings-footer {
-    grid-column: 1 / -1;
     display: flex;
+    max-width: 51rem;
+    margin: 1.5rem auto 0;
     flex-wrap: wrap;
     align-items: center;
     gap: 1.25rem 2.5rem;
@@ -1126,9 +1122,21 @@
     margin-inline: auto;
   }
   @container settings (width >= 60rem) {
+    /* Two columns on 4px rows: BalancedBoard gives each card its column and rows from its height, and the room under
+       it is its own margin, so a stretched card ends where the other column does. */
     .settings-board {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 4px;
+      row-gap: 0;
+      column-gap: 1.5rem;
       max-width: none;
+    }
+    .settings-board > * {
+      margin-bottom: 1.5rem;
+    }
+    .settings-footer {
+      max-width: none;
+      margin-top: 0;
     }
     .settings-jumps {
       display: none;

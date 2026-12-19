@@ -22,6 +22,7 @@ import { GameWindowFields } from './GameWindowFields';
 import { windowDraft, windowOf } from './gameWindow';
 import { JavaPicker } from './JavaPicker';
 import { JumpLinks, type Jump } from './JumpLinks';
+import { BalancedBoard } from '../../ui/BalancedBoard';
 import { reveal } from './reveal';
 import { ServerTrustFields } from './ServerTrustFields';
 import { useJavaChoice } from './useJavaChoice';
@@ -126,9 +127,9 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
       <div className="settings-jumps">
         <JumpLinks jumps={jumps} />
       </div>
-      {/* Cards by subject, like Settings: the game and what it carries on one side, how it runs on the other. */}
-      <div className="settings-board">
-      <div className="settings-col">
+      {/* Cards by subject, like Settings, balanced in two columns by their heights (BalancedBoard). A new option goes in
+          the card it belongs to, or a new card in this list, in reading order. */}
+      <BalancedBoard>
       <section className="settings-card" aria-labelledby="game-heading">
         <h2 id="game-heading" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
           {t('instanceSettings.game')}
@@ -163,8 +164,6 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
       )}
       </section>
       <ContentSection instance={instance} />
-      </div>
-      <div className="settings-col">
       <div className="settings-card">
         <GameWindowFields draft={windowEdit} onChange={edit(setWindowEdit)} />
       </div>
@@ -245,8 +244,7 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
           )}
         </section>
       )}
-      </div>
-      </div>
+      </BalancedBoard>
       {update.isError && !argsRefused && <ErrorCard error={update.error} />}
       <SaveBar>
         <p role="status" className="text-sm text-ink-dim">{update.isSuccess ? t('common.saved') : t('instanceSettings.applyNote')}</p>
