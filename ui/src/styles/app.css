@@ -5536,13 +5536,19 @@
   overflow: hidden;
   pointer-events: none;
 }
+/* The picture is blurred once, here, and every glass surface is plain tinted colour over it: blurring through the bars
+   (a backdrop filter) left them unpainted in WebKitGTK on Linux without a GPU, and costs more everywhere. It overshoots
+   the window so the blur never fades at the edges. */
+.glass-backdrop > * {
+  inset: -3rem;
+  filter: blur(22px);
+}
 /* The bars sit above the screen, so their menus (the bell, the account, a cabinet's ⋯) open over it: the screen's
    own blur would otherwise paint over them. */
 [data-backdrop] > header,
 [data-backdrop] .rail {
   position: relative;
   background: color-mix(in srgb, var(--color-ground) 82%, transparent);
-  backdrop-filter: blur(24px);
 }
 [data-backdrop] > header {
   z-index: 30;
@@ -5566,19 +5572,18 @@
 }
 [data-backdrop='screen'] main {
   background: color-mix(in srgb, var(--color-ground) 64%, transparent);
-  backdrop-filter: blur(20px) saturate(1.1);
 }
 [data-backdrop='screen'] main :is(.panel:not(.action-plate), .note-plate, .preview-strip):not(dialog, dialog *) {
   background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
 }
 /* Browse's action plate stays solid, so text scrolling under it never shows through; over glass it is ringed like
-   every card instead of wearing its ground collar, and the strip above it blurs rather than paints ground. */
+   every card instead of wearing its ground collar, and the strip above it is near-solid ground, so scrolled text
+   doesn't show over the plate. */
 [data-backdrop='screen'] main .action-plate {
   box-shadow: inset 0 0 0 1px var(--color-line);
 }
 [data-backdrop='screen'] main .action-plate::before {
-  background: transparent;
-  backdrop-filter: blur(20px);
+  background: color-mix(in srgb, var(--color-ground) 92%, transparent);
 }
 /* Over glass a card needs its edge: every panel and tile is ringed in the room's line, so it never floats as a loose
    block (the action plate keeps its ground collar, which is its edge). */
