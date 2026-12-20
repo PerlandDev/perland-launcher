@@ -361,6 +361,8 @@
     "checkFailed": "Não foi possível procurar atualizações"
   },
   "restore": {
+    "going": "Voltando…",
+    "goingLine": "Voltando {{name}} a como estava…",
     "menu": "Voltar a como estava…",
     "undoMenu": "Desfazer a volta…",
     "updateAgain": "Atualizar de novo",

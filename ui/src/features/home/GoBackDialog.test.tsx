@@ -90,4 +90,16 @@ describe('GoBackDialog', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Go back' }));
     await waitFor(() => expect(toastsSnapshot().some((t) => t.error)).toBe(true));
   });
+
+  it('says it is at work while the files go back, once that takes a moment, and keeps Cancel from leaving it half done', async () => {
+    let finish: () => void = () => {};
+    const { user, dialog } = renderDialog(point(), (cmd) => (cmd === 'restore_go_back' ? new Promise<null>((resolve) => (finish = () => resolve(null))) : null));
+    await user.click(within(dialog).getByRole('button', { name: 'Go back' }));
+    expect(within(dialog).getByRole('button', { name: 'Going back…' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Cancel' })).toBeDisabled();
+    // Nothing for the first moment, so a quick go back never flickers.
+    expect(within(dialog).queryByRole('status')).not.toBeInTheDocument();
+    expect(await within(dialog).findByRole('status')).toHaveTextContent('Putting Asalith Fields back as it was…');
+    finish();
+  });
 });

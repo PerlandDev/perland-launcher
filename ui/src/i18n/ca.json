@@ -361,6 +361,8 @@
     "checkFailed": "No s'han pogut buscar actualitzacions"
   },
   "restore": {
+    "going": "Tornant enrere…",
+    "goingLine": "Tornant {{name}} a com estava…",
     "menu": "Torna a com estava…",
     "undoMenu": "Desfés la tornada enrere…",
     "updateAgain": "Torna a actualitzar",

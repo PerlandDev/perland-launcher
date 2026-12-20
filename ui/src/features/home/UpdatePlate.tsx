@@ -36,7 +36,7 @@ export function UpdatePlate({ instance }: { instance: Instance }) {
             .finally(done),
       );
     return (
-      <div className="marquee-plate plate-row mb-3" data-lamp="info">
+      <div className="marquee-plate plate-row" data-lamp="info">
         <span role="status">
           {isServer(instance)
             ? t('restore.heldServer', { server: instance.server?.name || instance.name })
@@ -51,7 +51,7 @@ export function UpdatePlate({ instance }: { instance: Instance }) {
     const kept = synced.keptModified.length;
     const setAside = synced.setAside.length;
     return (
-      <div className="marquee-plate plate-row mb-3" data-lamp="ok">
+      <div className="marquee-plate plate-row" data-lamp="ok">
         <span role="status">
           {t('update.updatedTo', { version: synced.toVersion })}
           {kept > 0 && ` · ${t('update.kept', { count: kept })}`}
@@ -71,7 +71,7 @@ export function UpdatePlate({ instance }: { instance: Instance }) {
   if (isServer(instance)) {
     // Server instances always update when played: the plate only says so, with no Update button.
     return update ? (
-      <p className="marquee-plate plate-row mb-3" data-lamp="info" role="status">
+      <p className="marquee-plate plate-row" data-lamp="info" role="status">
         {t('server.updated')}
       </p>
     ) : null;
@@ -79,7 +79,7 @@ export function UpdatePlate({ instance }: { instance: Instance }) {
   if (update) {
     const counts = { added: update.added.length, updated: update.updated.length, removed: update.removed.length };
     return (
-      <div className="marquee-plate plate-row mb-3" data-lamp="info" role="status">
+      <div className="marquee-plate plate-row" data-lamp="info" role="status">
         <span className="font-semibold">
           {update.fromVersion
             ? t('update.title', { from: update.fromVersion, to: update.toVersion })
@@ -93,7 +93,7 @@ export function UpdatePlate({ instance }: { instance: Instance }) {
     );
   }
   if (status.data?.checkError) {
-    return <p className="marquee-plate mb-3 text-ink-dim">{t('update.checkFailed')}</p>;
+    return <p className="marquee-plate text-ink-dim">{t('update.checkFailed')}</p>;
   }
   return null;
 }

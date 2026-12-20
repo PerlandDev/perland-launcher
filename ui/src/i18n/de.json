@@ -361,6 +361,8 @@
     "checkFailed": "Konnte nicht nach Updates suchen"
   },
   "restore": {
+    "going": "Wird zurückgesetzt…",
+    "goingLine": "{{name}} wird auf den alten Stand zurückgesetzt…",
     "menu": "Zum alten Stand zurück…",
     "undoMenu": "Zurückgehen rückgängig machen…",
     "updateAgain": "Erneut aktualisieren",

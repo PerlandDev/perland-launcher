@@ -304,6 +304,17 @@ describe('Home', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('play'); // Play stays the lit one
   });
 
+  it("puts the pack's news in the top row, before the name, beside Change image", async () => {
+    renderApp(<Home id="sky-islands" />);
+    const news = (await screen.findByText('Update ready: 1.0.3 → 1.0.4')).closest('.home-news')!;
+    expect(news).not.toBeNull();
+    const top = news.parentElement!;
+    expect(within(top).getByRole('button', { name: 'Change image' })).toBeInTheDocument();
+    const name = screen.getByRole('heading', { level: 1, name: 'Sky Islands' });
+    expect(news.compareDocumentPosition(name) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(name.closest('.home-news')).toBeNull();
+  });
+
   it('says so quietly when it could not check', async () => {
     const { backend } = renderApp(<Home id="sky-islands" />);
     const handle = backend.handle;

@@ -361,6 +361,8 @@
     "checkFailed": "Impossible de rechercher les mises à jour"
   },
   "restore": {
+    "going": "Retour en arrière…",
+    "goingLine": "{{name}} revient comme avant…",
     "menu": "Revenir à l'état d'avant…",
     "undoMenu": "Annuler le retour en arrière…",
     "updateAgain": "Mettre à jour à nouveau",

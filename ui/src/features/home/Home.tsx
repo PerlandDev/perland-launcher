@@ -130,13 +130,18 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
       />
       {/* The two things a newcomer looks for first, out in the open at the top right, away from Play's corner.
           They stay raised, never lit, and the ⋯ menu keeps them too, so its list stays whole. */}
-      <div className="absolute top-6 right-10 flex gap-3">
-        <Button icon={actions.image.icon} disabled={actions.image.disabled} onClick={actions.image.onSelect}>
-          {t('image.title')}
-        </Button>
-        <Button icon={actions.settings.icon} onClick={actions.settings.onSelect}>
-          {actions.settings.label}
-        </Button>
+      {/* The top row (2026-12-20): the pack's update news at the top left, where it reads first and never crowds the name,
+          and the two keys at the top right. The news takes the room the keys leave and wraps inside it. */}
+      <div className="absolute inset-x-10 top-6 flex items-start gap-3">
+        <div className="home-news min-w-0 flex-1">{isPack(instance) && <UpdatePlate instance={instance} />}</div>
+        <div className="flex flex-none gap-3">
+          <Button icon={actions.image.icon} disabled={actions.image.disabled} onClick={actions.image.onSelect}>
+            {t('image.title')}
+          </Button>
+          <Button icon={actions.settings.icon} onClick={actions.settings.onSelect}>
+            {actions.settings.label}
+          </Button>
+        </div>
       </div>
       {/* Under 55rem (the wide rail at the 960 px minimum) the name takes its own row and the controls sit
           under it at the right, instead of squeezing the name into a column a few letters wide. The icon
@@ -145,12 +150,6 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
       <div
         className={`absolute inset-x-0 bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 px-10 pt-6 pb-12 ${icon ? '@max-[64rem]:grid-cols-1 @max-[64rem]:gap-y-5' : '@max-[55rem]:grid-cols-1 @max-[55rem]:gap-y-5'}`}
       >
-        {/* The plate sits above both columns, so it reads on one line instead of wrapping in the name's. */}
-        {isPack(instance) && (
-          <div className={`col-span-2 min-w-0 ${icon ? '@max-[64rem]:col-span-1' : '@max-[55rem]:col-span-1'}`}>
-            <UpdatePlate instance={instance} />
-          </div>
-        )}
         <div className="min-w-0">
           {/* Centred on the name: one line or several, at any size the window gives it, the plate stays balanced
               beside it. */}

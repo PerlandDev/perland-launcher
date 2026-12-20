@@ -359,6 +359,8 @@
     "checkFailed": "Couldn't check for updates"
   },
   "restore": {
+    "going": "Going back…",
+    "goingLine": "Putting {{name}} back as it was…",
     "menu": "Go back to how it was…",
     "undoMenu": "Undo going back…",
     "updateAgain": "Update again",

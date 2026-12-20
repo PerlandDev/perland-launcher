@@ -361,6 +361,8 @@
     "checkFailed": "Impossibile cercare aggiornamenti"
   },
   "restore": {
+    "going": "Torno indietro…",
+    "goingLine": "Riporto {{name}} com’era…",
     "menu": "Torna com’era…",
     "undoMenu": "Annulla il ritorno…",
     "updateAgain": "Aggiorna di nuovo",
