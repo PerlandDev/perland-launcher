@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { clearToasts, toastsSnapshot } from '../../state/toasts';
 import { renderWithProviders } from '../../test/render';
@@ -209,4 +209,21 @@ it('sends a draft the server moved away from to Perland', async () => {
   expect(screen.queryByRole('button', { name: 'Apply to server…' })).toBeNull();
   await user.click(screen.getByRole('button', { name: 'Open in Perland' }));
   expect(sent(calls, 'manage_open_panel')).toEqual([{ tenantId: 't-builders', stack: 'survival' }]);
+});
+
+it('says which row is at work when the Engine takes a moment, and only then', async () => {
+  const { user, backend } = renderApp(<Mods id={MOCK_SERVER_ID} />, owned);
+  // The Engine holds its answer until released.
+  const handle = backend.handle;
+  let release = () => {};
+  vi.spyOn(backend, 'handle').mockImplementation((cmd, args) =>
+    cmd === 'server_pack_remove' ? new Promise((resolve) => (release = () => resolve(handle(cmd, args)))) : handle(cmd, args),
+  );
+  await user.click(await screen.findByRole('button', { name: 'Remove Jade from the server' }));
+  // At once, nothing yet: an answer that comes quickly changes the row with no busy state between.
+  expect(screen.queryByRole('status', { name: 'Removing…' })).toBeNull();
+  expect(await screen.findByText('Removing…')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Remove Jade from the server' })).toBeNull();
+  await act(async () => release());
+  await waitFor(() => expect(screen.queryByText('Removing…')).toBeNull());
 });

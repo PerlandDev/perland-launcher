@@ -423,7 +423,7 @@ async fn a_project_page_has_its_owner_and_featured_gallery_first() {
     let server = MockServer::start().await;
     let mut p = project_json("AANobbMI", "sodium", "Sodium", "mod");
     p["gallery"] = json!([
-        { "url": "https://cdn.modrinth.com/a.png", "featured": false, "title": "A" },
+        { "url": "https://cdn.modrinth.com/a_350.webp", "raw_url": "https://cdn.modrinth.com/a.png", "featured": false, "title": "A" },
         { "url": "https://cdn.modrinth.com/b.png", "featured": true, "title": null }
     ]);
     serve_json(&server, "/v2/project/sodium", p).await;
@@ -439,6 +439,13 @@ async fn a_project_page_has_its_owner_and_featured_gallery_first() {
     let detail = project::project(&api(&server), "sodium").await.unwrap();
     assert_eq!(detail.author.as_deref(), Some("jellysquid"));
     assert_eq!(detail.gallery[0].url, "https://cdn.modrinth.com/b.png");
+    // The viewer shows the original; the strip keeps Modrinth's 350px thumbnail. No original, no `full`.
+    assert_eq!(detail.gallery[0].full, None);
+    assert_eq!(detail.gallery[1].url, "https://cdn.modrinth.com/a_350.webp");
+    assert_eq!(
+        detail.gallery[1].full.as_deref(),
+        Some("https://cdn.modrinth.com/a.png")
+    );
     assert_eq!(detail.categories, vec!["optimization".to_string()]);
     assert_eq!(detail.license.as_deref(), Some("GNU LGPL 3.0"));
     let json = serde_json::to_value(&detail).unwrap();

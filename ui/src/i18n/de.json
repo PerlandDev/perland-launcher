@@ -556,6 +556,8 @@
     "removeTitle": "{{name}} entfernen?",
     "removeBody": "Die Datei wird aus dem Mods-Ordner dieser Instanz gelöscht.",
     "removeConfirm": "Entfernen",
+    "removing": "{{name}} wird entfernt…",
+    "removingKey": "Wird entfernt…",
     "busy": "Die letzten Dateien werden noch hinzugefügt. Zieh diese gleich nochmal rein.",
     "skipped": "Übersprungen (keine .jar): {{names}}",
     "pickTitle": "Mods auswählen",
@@ -806,6 +808,8 @@
     }
   },
   "serverPack": {
+    "removing": "Wird entfernt…",
+    "undoing": "Wird rückgängig gemacht…",
     "plate": {
       "waiting_one": "{{count}} Änderung wartet auf {{server}}.",
       "waiting_other": "{{count}} Änderungen warten auf {{server}}.",
@@ -2509,6 +2513,8 @@
     "back": "Zurück zu den Ergebnissen",
     "serverToo": "Der Server braucht es auch",
     "gallery": "Galerie",
+    "galleryPrevious": "Vorheriges Bild",
+    "galleryNext": "Nächstes Bild",
     "galleryImage": "Bild {{n}} von {{total}}",
     "links": "Links",
     "source": "Quellcode",

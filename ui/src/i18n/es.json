@@ -550,6 +550,8 @@
     "removeTitle": "¿Quitar {{name}}?",
     "removeBody": "Se borra el archivo de la carpeta de mods de esta instancia.",
     "removeConfirm": "Quitar",
+    "removing": "Quitando {{name}}…",
+    "removingKey": "Quitando…",
     "busy": "Todavía se están agregando los archivos anteriores. Suéltalos de nuevo en un momento.",
     "skipped": "Omitidos (no son .jar): {{names}}",
     "pickTitle": "Elegir mods",
@@ -785,6 +787,8 @@
     }
   },
   "serverPack": {
+    "removing": "Quitando…",
+    "undoing": "Deshaciendo…",
     "plate": {
       "waiting_one": "{{count}} cambio espera para {{server}}.",
       "waiting_other": "{{count}} cambios esperan para {{server}}.",
@@ -1902,6 +1906,8 @@
     "back": "Volver a los resultados",
     "serverToo": "El servidor también lo necesita",
     "gallery": "Galería",
+    "galleryPrevious": "Imagen anterior",
+    "galleryNext": "Imagen siguiente",
     "galleryImage": "Imagen {{n}} de {{total}}",
     "links": "Enlaces",
     "source": "Código fuente",

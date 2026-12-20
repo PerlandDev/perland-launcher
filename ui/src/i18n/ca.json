@@ -556,6 +556,8 @@
     "removeTitle": "Vols treure {{name}}?",
     "removeBody": "El fitxer s'elimina de la carpeta de mods d'aquesta instància.",
     "removeConfirm": "Treu",
+    "removing": "Traient {{name}}…",
+    "removingKey": "Traient…",
     "busy": "Encara s'estan afegint els fitxers anteriors. Torna'ls a deixar anar d'aquí a un moment.",
     "skipped": "Omesos (no són .jar): {{names}}",
     "pickTitle": "Tria mods",
@@ -806,6 +808,8 @@
     }
   },
   "serverPack": {
+    "removing": "Traient…",
+    "undoing": "Desfent…",
     "plate": {
       "waiting_one": "Hi ha {{count}} canvi pendent per a {{server}}.",
       "waiting_other": "Hi ha {{count}} canvis pendents per a {{server}}.",
@@ -2512,6 +2516,8 @@
     "back": "Torna als resultats",
     "serverToo": "El servidor també el necessita",
     "gallery": "Galeria",
+    "galleryPrevious": "Imatge anterior",
+    "galleryNext": "Imatge següent",
     "galleryImage": "Imatge {{n}} de {{total}}",
     "links": "Enllaços",
     "source": "Codi font",

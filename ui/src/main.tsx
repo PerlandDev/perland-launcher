@@ -19,6 +19,9 @@ import "./styles/app.css";
 // The last look, before anything renders, so the window never opens in the wrong theme. The settings
 // confirm or correct it once they load (App).
 applyAppearance(readMirror());
+// Glass dialogs blur what lies behind them live where the webview paints that reliably: WebView2 on Windows. WebKitGTK
+// left blurred surfaces unpainted on Linux without a GPU, so there a dialog carries a still copy of the art instead.
+if (/Windows/.test(navigator.userAgent)) document.documentElement.dataset.liveBlur = "";
 // Past 1920 × 1080 the whole interface grows a little with the window, so a large screen never shows a small launcher.
 installUiScale();
 
@@ -51,6 +54,7 @@ async function bootstrap() {
       update: mockUpdateState(params.get("update")),
       manual: params.has("manual"),
       noUpdate: params.has("noUpdate"),
+      gallery: params.get("gallery") === "many" ? "many" : undefined,
       dataSharing: dataSharingParam.success ? dataSharingParam.data : undefined,
       link: params.get("link") ?? undefined,
       perland: perlandScenario(params.get("perland")),
