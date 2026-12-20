@@ -226,3 +226,13 @@ it('offers a fourth mode that imports from another launcher', async () => {
   expect(screen.queryByRole('button', { name: 'Create instance' })).not.toBeInTheDocument();
 });
 
+
+it('names each source by its key and describes it by what it does', async () => {
+  renderApp(<NewInstance />);
+  const version = await screen.findByRole('radio', { name: 'Pick a version' });
+  expect(version).toBeChecked();
+  expect(version).toHaveAccessibleDescription('Vanilla, or with a mod loader.');
+  expect(screen.getByRole('radio', { name: 'Paste a pack link' })).toHaveAccessibleDescription('From Modrinth, a server or a pack.toml.');
+  expect(screen.getByRole('radio', { name: 'Import a .mrpack file' })).toHaveAccessibleDescription('A modpack you already downloaded.');
+  expect(screen.getByRole('radio', { name: 'From another launcher' })).toHaveAccessibleDescription('Copy an instance from another launcher.');
+});

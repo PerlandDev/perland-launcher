@@ -424,6 +424,10 @@
     "resize": "Arrossega per fer Activitat més alta o més baixa"
   },
   "newInstance": {
+    "modeVersionHint": "Vanilla, o amb un loader de mods.",
+    "packLinkHint": "De Modrinth, d'un servidor o un pack.toml.",
+    "mrpackHint": "Un modpack que ja has descarregat.",
+    "modeImportHint": "Copia una instància d'un altre launcher.",
     "title": "Nova instància",
     "name": "Nom",
     "namePlaceholder": "Minecraft {{version}}",

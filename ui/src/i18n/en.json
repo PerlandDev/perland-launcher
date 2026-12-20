@@ -422,6 +422,10 @@
     "resize": "Drag to make Activity taller or shorter"
   },
   "newInstance": {
+    "modeVersionHint": "Vanilla, or with a mod loader.",
+    "packLinkHint": "From Modrinth, a server or a pack.toml.",
+    "mrpackHint": "A modpack you already downloaded.",
+    "modeImportHint": "Copy an instance from another launcher.",
     "title": "New instance",
     "name": "Name",
     "namePlaceholder": "Minecraft {{version}}",

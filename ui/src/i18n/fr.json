@@ -424,6 +424,10 @@
     "resize": "Fais glisser pour agrandir ou réduire Activité"
   },
   "newInstance": {
+    "modeVersionHint": "Vanilla, ou avec un loader de mods.",
+    "packLinkHint": "Depuis Modrinth, un serveur ou un pack.toml.",
+    "mrpackHint": "Un modpack que tu as déjà téléchargé.",
+    "modeImportHint": "Copie une instance depuis un autre launcher.",
     "title": "Nouvelle instance",
     "name": "Nom",
     "namePlaceholder": "Minecraft {{version}}",

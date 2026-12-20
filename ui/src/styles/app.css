@@ -1208,22 +1208,162 @@
       align-items: start;
     }
   }
-  /* New instance (2026-12-19): the source keys over the form in its card, in the 51rem column. */
-  .new-instance {
-    display: grid;
-    gap: 1.5rem;
-    max-width: 51rem;
-    margin-inline: auto;
+  /* New instance (2026-12-20): one cabinet, not loose blocks. The four sources and the form share one panel (the
+     settings card, so Glass tints and rings it like every card), split by a seam. Narrow, the sources are four keys
+     across its top, each a glyph in its slot over its name; from 56rem of page they stand in a column at its left, each
+     with a line saying what it does, and stay in view while the form scrolls. */
+  div:has(> .new-instance) {
+    container: new-instance / inline-size;
   }
-  /* Two by two, every key the same width, so none is left alone on a row and none breaks its name. */
+  [data-frame='wide']:has(.new-instance) > .screen-head {
+    max-width: 79rem !important;
+  }
+  .new-instance {
+    gap: 0;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding: 0;
+  }
+  .source-list {
+    min-width: 0;
+    padding: 1.25rem 1.25rem 1.75rem;
+  }
+  .new-instance-body {
+    min-width: 0;
+    padding: 1.5rem;
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
   .source-keys {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 0.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
   }
+  /* Narrow, a key is its glyph in a recessed slot over its name, the lamp in its corner once chosen. */
   .source-seg {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
     gap: 0.5rem;
     min-width: 0;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .source-seg[data-checked]::before {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  .source-slot {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-ground);
+    border-radius: var(--radius-step);
+    corner-shape: notch;
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+    color: var(--color-ink-dim);
+  }
+  .source-seg[data-checked] .source-slot {
+    background: var(--color-panel);
+    color: var(--color-ink);
+  }
+  .source-text {
+    display: grid;
+    min-width: 0;
+  }
+  .source-hint {
+    display: none;
+  }
+  /* A short window lays each key's slot beside its name, so the form's Create still shows at 960 × 600 (the wide
+     column below lays them so at any height). */
+  @media (height < 760px) {
+    .source-seg {
+      flex-direction: row;
+      justify-content: start;
+      padding: 0.5rem 0.625rem 0.5rem 0.5rem;
+      text-align: left;
+    }
+    .source-seg[data-checked]::before {
+      top: 0.375rem;
+      left: auto;
+      right: 0.375rem;
+    }
+    .source-slot {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+  @container new-instance (width >= 56rem) {
+    .new-instance {
+      grid-template-columns: 24rem minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .source-list {
+      align-self: start;
+      position: sticky;
+      top: 0;
+      padding: 1.5rem 1.5rem 2rem;
+    }
+    .new-instance-body {
+      padding: 1.5rem 1.75rem;
+      box-shadow: -1px 0 0 var(--color-line);
+    }
+    .source-keys {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.875rem;
+    }
+    .source-seg {
+      flex-direction: row;
+      justify-content: start;
+      gap: 0.875rem;
+      padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+      text-align: left;
+    }
+    .source-seg[data-checked]::before {
+      top: 0.625rem;
+      left: auto;
+      right: 0.625rem;
+    }
+    .source-slot {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .source-hint {
+      display: block;
+      margin-top: 0.125rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--color-ink-dim);
+    }
+  }
+  /* The name and the Minecraft version share the form's first row, so Create stays in view at the 600px minimum. */
+  .new-version-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 1.25rem;
+  }
+  .new-version-form > :not(:first-child, .contents),
+  .new-version-form > .contents > :not(:first-child) {
+    grid-column: 1 / -1;
+  }
+  @media (height < 760px) {
+    .new-instance {
+      gap: 1rem;
+    }
+    .new-instance-body {
+      padding-block: 1.25rem;
+    }
+    .source-list {
+      padding-block: 1rem 1.5rem;
+    }
+    .new-version-form {
+      row-gap: 1.25rem;
+    }
   }
   /* A choice that can't be made here (one graphics card): the keys stay readable but don't take a press. */
   .seg:has(input:disabled) {
