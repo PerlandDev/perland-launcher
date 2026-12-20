@@ -4764,6 +4764,8 @@
     display: flex;
     flex-direction: column;
     width: min(36rem, calc(100vw - 4rem));
+    /* Shorter than other dialogs (owner's choice, 2026-12-20): a reading's worth of notes; the list scrolls for more. */
+    max-height: min(40rem, calc(100dvh - 4rem));
     overflow: hidden;
   }
   .dialog[open]:has(.whats-new-list) > div:has(> .whats-new-list) {
