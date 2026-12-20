@@ -1,6 +1,9 @@
 {
   "app": { "name": "Perland Launcher" },
   "common": {
+    "pagePrev": "Previous page",
+    "pageNext": "Next page",
+    "page": "Page {{page}} of {{pages}}",
     "askOnDiscord": "Ask on Discord",
     "cancel": "Cancel",
     "close": "Close",
@@ -484,9 +487,6 @@
     "javaUsesAutoUnknown": "Automatic (Mojang's official Java, managed by Perland)",
     "javaOnComputer": "Java on this computer",
     "javaPages": "Java pages",
-    "javaPagePrev": "Previous page",
-    "javaPageNext": "Next page",
-    "javaPage": "Page {{page}} of {{pages}}",
     "javaSearching": "Looking for Java on this computer…",
     "javaNoneFound": "We didn't find Java on this computer. Use Browse… to pick one.",
     "javaBrowse": "Browse…",
@@ -612,6 +612,7 @@
     "shadersNeedLoader": "Shaders need a mod loader: Fabric, Quilt, Forge or NeoForge."
   },
   "accounts": {
+    "pages": "Account pages",
     "rename": "Change name",
     "renameTitle": "Change the name of {{name}}",
     "renameHint": "On servers you join with this name. Your skins stay with this account.",

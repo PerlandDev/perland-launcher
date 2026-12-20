@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "With instance names shown, the All instances key in the side bar no longer cuts its name short.",
+  "es": "Con los nombres de instancias visibles, Todas las instancias en la barra lateral ya no corta su nombre.",
+  "ca": "Amb els noms d'instàncies visibles, Totes les instàncies a la barra lateral ja no talla el seu nom.",
+  "fr": "Avec les noms d'instances affichés, Toutes les instances dans la barre latérale ne coupe plus son nom.",
+  "de": "Bei sichtbaren Instanznamen schneidet Alle Instanzen in der Seitenleiste seinen Namen nicht mehr ab.",
+  "ru": "При видимых названиях сборок кнопка Все сборки на боковой панели больше не обрезает своё название.",
+  "pt": "Com os nomes das instâncias visíveis, Todas as instâncias na barra lateral não corta mais o nome.",
+  "it": "Con i nomi delle istanze visibili, Tutte le istanze nella barra laterale non taglia più il suo nome."
+}

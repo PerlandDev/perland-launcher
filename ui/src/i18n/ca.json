@@ -3,6 +3,9 @@
     "name": "Perland Launcher"
   },
   "common": {
+    "pagePrev": "Pàgina anterior",
+    "pageNext": "Pàgina següent",
+    "page": "Pàgina {{page}} de {{pages}}",
     "askOnDiscord": "Pregunta a Discord",
     "cancel": "Cancel·la",
     "close": "Tanca",
@@ -486,9 +489,6 @@
     "javaUsesAutoUnknown": "Automàtic (el Java oficial de Mojang, gestionat per Perland)",
     "javaOnComputer": "Java en aquest ordinador",
     "javaPages": "Pàgines de Java",
-    "javaPagePrev": "Pàgina anterior",
-    "javaPageNext": "Pàgina següent",
-    "javaPage": "Pàgina {{page}} de {{pages}}",
     "javaSearching": "S'està buscant Java en aquest ordinador…",
     "javaNoneFound": "No hem trobat Java en aquest ordinador. Fes servir Examina… per triar-ne un.",
     "javaBrowse": "Examina…",
@@ -618,6 +618,7 @@
     "shadersNeedLoader": "Els shaders necessiten un loader de mods: Fabric, Quilt, Forge o NeoForge."
   },
   "accounts": {
+    "pages": "Pàgines de comptes",
     "rename": "Canvia el nom",
     "renameTitle": "Canvia el nom de {{name}}",
     "renameHint": "Als servidors hi entraràs amb aquest nom. Les teves skins es queden en aquest compte.",

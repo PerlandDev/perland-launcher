@@ -8,6 +8,8 @@ import { Dialog } from '../../ui/Dialog';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Check, Pencil, Plus, Shirt, Trash } from '../../ui/Icon';
 import { Menu } from '../../ui/Menu';
+import { Pager } from '../../ui/Pager';
+import { usePage } from '../../ui/usePage';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { AccountAvatar } from '../accounts/AccountAvatar';
 import { MinecraftLink } from '../accounts/MinecraftLink';
@@ -24,6 +26,9 @@ const ADD_KEY = '.profile [data-add-account]';
  *  account under it, then every Minecraft account as a row (its
  *  face, its name over its kind in words, the lime In use or a raised Use, and a menu with Edit skin, Change name for an offline account, and Remove), then Add
  *  an account as the list's last row, which opens its dialog. `say` speaks a change to screen readers; `add` opens the dialog on arrival. */
+/** Accounts four to a page, so a player with many keeps the card the size of the others. */
+const ACCOUNTS_PAGE = 4;
+
 export function AccountsPanel({ say, add = false }: { say: (text: string) => void; add?: boolean }) {
   const { t } = useTranslation();
   const accounts = useAccounts();
@@ -39,6 +44,9 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
   const focusOn = useFocusOn(removing !== null || renaming !== null || adding);
 
   const list = accounts.data?.accounts ?? [];
+  // It opens on the page of the account in use, and follows it when another is put in use.
+  const active = accounts.data?.active ?? null;
+  const { page, pages, turn, start, end } = usePage({ count: list.length, size: ACCOUNTS_PAGE, chosen: list.findIndex((a) => a.uuid === active), key: active });
   const sayActive = (file: AccountsFile) => {
     const name = file.accounts.find((a) => a.uuid === file.active)?.username;
     say(name ? t('accounts.nowUsing', { name }) : '');
@@ -120,7 +128,7 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
         />
         {/* The Perland account's link to a Minecraft account: only signed in, with the Engine's stats on. */}
         <MinecraftLink />
-        {list.map((account) => {
+        {list.slice(start, end).map((account) => {
           const inUse = account.uuid === accounts.data?.active;
           return (
             <li key={account.uuid} className="profile-account" data-row={account.uuid} data-in-use={inUse ? '' : undefined}>
@@ -167,6 +175,7 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
           );
         })}
       </ul>
+      <Pager label={t('accounts.pages')} page={page} pages={pages} onTurn={turn} />
       {/* The list's last row, on the rows' own grid: an empty socket where a face goes, then the words. */}
       <button type="button" className="profile-add" data-add-account onClick={() => setAdding(true)}>
         <span className="profile-add-slot" aria-hidden>
