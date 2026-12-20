@@ -51,6 +51,7 @@ async function bootstrap() {
       update: mockUpdateState(params.get("update")),
       manual: params.has("manual"),
       noUpdate: params.has("noUpdate"),
+      gallery: params.get("gallery") === "many" ? "many" : undefined,
       dataSharing: dataSharingParam.success ? dataSharingParam.data : undefined,
       link: params.get("link") ?? undefined,
       perland: perlandScenario(params.get("perland")),

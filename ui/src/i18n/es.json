@@ -1897,6 +1897,8 @@
     "back": "Volver a los resultados",
     "serverToo": "El servidor también lo necesita",
     "gallery": "Galería",
+    "galleryPrevious": "Imagen anterior",
+    "galleryNext": "Imagen siguiente",
     "galleryImage": "Imagen {{n}} de {{total}}",
     "links": "Enlaces",
     "source": "Código fuente",

@@ -100,8 +100,8 @@ it('keeps the footnote label out of sight', async () => {
 
 it('names a gallery image without a title by its place in the set', async () => {
   const gallery = [
-    { url: 'https://cdn.modrinth.com/data/x/a.png', title: '', featured: true },
-    { url: 'https://cdn.modrinth.com/data/x/b.png', title: 'Named', featured: false },
+    { url: 'https://cdn.modrinth.com/data/x/a.png', full: null, title: '', featured: true },
+    { url: 'https://cdn.modrinth.com/data/x/b.png', full: null, title: 'Named', featured: false },
   ];
   renderDetail({ ...(projectFx as ProjectDetail), gallery });
   expect(await screen.findByRole('button', { name: 'Image 1 of 2' })).toBeInTheDocument();

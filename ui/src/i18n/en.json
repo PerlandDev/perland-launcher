@@ -1897,6 +1897,8 @@
     "back": "Back to results",
     "serverToo": "The server needs it too",
     "gallery": "Gallery",
+    "galleryPrevious": "Previous image",
+    "galleryNext": "Next image",
     "galleryImage": "Image {{n}} of {{total}}",
     "links": "Links",
     "source": "Source code",

@@ -59,7 +59,11 @@ pub struct ApiLicense {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct ApiGallery {
+    /// Modrinth's thumbnail (350px wide when it made one).
     pub url: String,
+    /// The picture as uploaded, which the viewer shows.
+    #[serde(default)]
+    pub raw_url: Option<String>,
     #[serde(default)]
     pub featured: bool,
     #[serde(default)]

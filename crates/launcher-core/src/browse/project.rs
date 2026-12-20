@@ -30,7 +30,10 @@ fn side(s: &str) -> SideSupport {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GalleryImage {
+    /// The thumbnail the strip shows.
     pub url: String,
+    /// The original, for the viewer; `None` when Modrinth gives none or it is the thumbnail itself.
+    pub full: Option<String>,
     pub title: Option<String>,
     pub featured: bool,
 }
@@ -87,6 +90,7 @@ pub async fn project(api: &Api, id: &str) -> Result<ProjectDetail> {
         .gallery
         .into_iter()
         .map(|g| GalleryImage {
+            full: g.raw_url.filter(|raw| *raw != g.url),
             url: g.url,
             title: g.title,
             featured: g.featured,

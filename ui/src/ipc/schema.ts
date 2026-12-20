@@ -999,7 +999,7 @@ export const searchHit = z.strictObject({
 });
 export const searchPage = z.strictObject({ hits: z.array(searchHit), total: z.number().int(), offset: z.number().int() });
 export const sideSupport = z.enum(['required', 'optional', 'unsupported', 'unknown']);
-export const galleryImage = z.strictObject({ url: z.string(), title: z.string().nullable(), featured: z.boolean() });
+export const galleryImage = z.strictObject({ url: z.string(), full: z.string().nullable(), title: z.string().nullable(), featured: z.boolean() });
 export const projectDetail = z.strictObject({
   projectId: z.string(),
   slug: z.string(),
