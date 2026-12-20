@@ -54,3 +54,28 @@ it('presses the last key at the very end, where the last part may never reach th
   act(() => void fireEvent.scroll(scroller));
   expect(keys().getByRole('button', { name: 'About' })).toHaveAttribute('aria-current', 'location');
 });
+
+it('keeps the key that was pressed marked, even when its part cannot reach the top (the page ends first)', () => {
+  const { scroller, place } = page([0, 700, 1400]);
+  act(() => void fireEvent.scroll(scroller));
+  fireEvent.click(keys().getByRole('button', { name: 'Performance' }));
+  // The page scrolled as far as it goes: Performance sits low and About, the last part, is in view at the very end.
+  place(0, -1400);
+  place(1, 300);
+  place(2, 500);
+  scroller.scrollTop = 1400;
+  act(() => void fireEvent.scroll(scroller));
+  expect(keys().getByRole('button', { name: 'Performance' })).toHaveAttribute('aria-current', 'location');
+  expect(keys().getByRole('button', { name: 'About' })).not.toHaveAttribute('aria-current');
+});
+
+it('follows the page again once the player scrolls it themselves', () => {
+  const { scroller, place } = page([0, 700, 1400]);
+  fireEvent.click(keys().getByRole('button', { name: 'Performance' }));
+  place(0, -1400);
+  place(1, -700);
+  place(2, 40);
+  fireEvent.wheel(scroller);
+  act(() => void fireEvent.scroll(scroller));
+  expect(keys().getByRole('button', { name: 'About' })).toHaveAttribute('aria-current', 'location');
+});
