@@ -454,6 +454,10 @@
     "resize": "Перетащите, чтобы сделать «Активность» выше или ниже"
   },
   "newInstance": {
+    "modeVersionHint": "Ванильная или с загрузчиком модов.",
+    "packLinkHint": "С Modrinth, с сервера или pack.toml.",
+    "mrpackHint": "Модпак, который вы уже скачали.",
+    "modeImportHint": "Скопируйте сборку из другого лаунчера.",
     "title": "Новая сборка",
     "name": "Название",
     "namePlaceholder": "Minecraft {{version}}",

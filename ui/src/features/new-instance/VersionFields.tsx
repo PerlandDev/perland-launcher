@@ -50,8 +50,11 @@ export function VersionFields({
   choice,
   withLoader = true,
   error,
+  className = 'grid gap-6',
 }: {
   choice: VersionChoice;
+  /** The wrapper's classes; New instance lays the fields straight into its own form grid. */
+  className?: string;
   withLoader?: boolean;
   /** A refusal of the Minecraft version, under its select. */
   error?: string | null;
@@ -59,7 +62,7 @@ export function VersionFields({
   const { t } = useTranslation();
   const retry = (onClick: () => void) => <Button onClick={onClick}>{t('common.retry')}</Button>;
   return (
-    <div className="grid gap-6">
+    <div className={className}>
       <MinecraftVersionField choice={choice} error={error} />
       {withLoader && (
         <fieldset className="grid gap-3">
