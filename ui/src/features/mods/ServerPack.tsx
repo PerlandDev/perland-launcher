@@ -5,6 +5,8 @@ import { isLauncherError } from '../../ipc/errors';
 import { commands } from '../../ipc/commands';
 import { useServerPack, useServerPackMutations } from '../../state/queries';
 import { Button } from '../../ui/Button';
+import { Meter } from '../../ui/Meter';
+import { useShownAfter } from '../../ui/useShownAfter';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { Trash, Undo } from '../../ui/Icon';
 import { useSingleFlight } from '../../ui/useSingleFlight';
@@ -77,6 +79,19 @@ export function ServerPackSections({
   const flow = useInstallFlow({ onError: fail });
   const state = packState(view);
   const busy = remove.isPending || undo.isPending || catchUp.isPending;
+  // Which row the Engine is answering for, so that row says it is at work while the others wait.
+  const [working, setWorking] = useState<string | null>(null);
+  // Only once the Engine has taken a moment: an answer that comes at once changes the row with no busy state between.
+  const slow = useShownAfter(busy && working !== null);
+  const workingRow = (key: string, label: string) =>
+    working === key && slow ? (
+      <span className="row-busy" role="status">
+        <span className="row-busy-meter">
+          <Meter value={0} label={label} scan channel decorative />
+        </span>
+        <span className="text-sm font-semibold">{label}</span>
+      </span>
+    ) : null;
   // The Engine takes no write on a draft that follows a branch the server left: it is finished in Perland.
   const writable = state !== 'stale';
   const others = view.others[0];
@@ -180,17 +195,22 @@ export function ServerPackSections({
                     {t('serverPack.keepLocal')}
                   </Button>
                 )}
-                {writable && undoable(change) && (
+                {writable && undoable(change) && (workingRow(change.paths.join('|'), t('serverPack.undoing')) ?? (
                   <Button
                     variant="ghost"
                     icon={<Undo />}
                     aria-label={t('serverPack.undoLabel', { name: change.name })}
                     disabled={busy}
-                    onClick={() => act((done) => undo.mutate(change.paths, { onError: fail, onSettled: done }))}
+                    onClick={() =>
+                      act((done) => {
+                        setWorking(change.paths.join('|'));
+                        undo.mutate(change.paths, { onError: fail, onSettled: done });
+                      })
+                    }
                   >
                     {t('serverPack.undo')}
                   </Button>
-                )}
+                ))}
               </li>
             ))}
           </ul>
@@ -218,16 +238,21 @@ export function ServerPackSections({
                       .join(' · ')}
                   </p>
                 </div>
-                {writable && mod.removable ? (
+                {writable && mod.removable ? (workingRow(mod.file, t('serverPack.removing')) ?? (
                   <Button
                     variant="ghost"
                     size="icon"
                     aria-label={t('serverPack.remove', { name: mod.name })}
                     disabled={busy}
                     icon={<Trash />}
-                    onClick={() => act((done) => remove.mutate(mod.file, { onError: fail, onSettled: done }))}
+                    onClick={() =>
+                      act((done) => {
+                        setWorking(mod.file);
+                        remove.mutate(mod.file, { onError: fail, onSettled: done });
+                      })
+                    }
                   />
-                ) : (
+                )) : (
                   <span className="w-9 flex-none" aria-hidden />
                 )}
               </li>

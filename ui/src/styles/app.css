@@ -3999,6 +3999,19 @@
     min-width: 7rem;
     justify-content: center;
   }
+  /* A row the Engine is answering for (a server pack's Remove or Undo): the scanning meter in small beside its word, in
+     the key's place, so the player sees which row is at work. */
+  .row-busy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    color: var(--color-ink-dim);
+  }
+  .row-busy-meter {
+    width: 5rem;
+  }
   /* A step under way in a dialog (BusyLine): the scanning meter over its line, as Skins loads. */
   .busy-line {
     display: grid;

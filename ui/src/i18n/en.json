@@ -782,6 +782,8 @@
     }
   },
   "serverPack": {
+    "removing": "Removing…",
+    "undoing": "Undoing…",
     "plate": {
       "waiting_one": "{{count}} change is waiting for {{server}}.",
       "waiting_other": "{{count}} changes are waiting for {{server}}.",
