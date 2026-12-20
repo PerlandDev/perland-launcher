@@ -6081,6 +6081,24 @@
   inset: 0;
   background: color-mix(in srgb, var(--color-panel) 82%, transparent);
 }
+/* On Windows (`data-live-blur`, WebView2) the glass is real: the dialog blurs whatever lies behind it as it moves (Home's
+   drifting hills, a screen), at the rail's 82% tint and 22px, the same blur as the window's art; the page's words come
+   through too blurred to read. The still copy is not drawn there. */
+:root[data-glass][data-live-blur] .dialog {
+  background: color-mix(in srgb, var(--color-panel) 82%, transparent);
+  backdrop-filter: blur(22px);
+}
+:root[data-live-blur] .dialog-glass {
+  display: none;
+}
+/* The dialog's scrim is lighter over Glass, so the art reaches the glass as it reaches the rail: the blur and the tint
+   already keep the page behind from competing with the dialog. */
+:root[data-glass][data-live-blur] .dialog::backdrop {
+  background: color-mix(in srgb, color-mix(in srgb, var(--color-ground, #181410), black 50%) 35%, transparent);
+}
+:root[data-live-blur] .dialog:has(> .dialog-glass) {
+  contain: none;
+}
 /* Over glass a card needs its edge: every panel and tile is ringed in the room's line, so it never floats as a loose
    block (the action plate keeps its ground collar, which is its edge). */
 [data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected]), .medal-server, .settings-card):not(dialog, dialog *) {
