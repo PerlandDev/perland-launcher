@@ -1,6 +1,6 @@
 import type { i18n as I18n } from 'i18next';
 import { useQueryClient } from '@tanstack/react-query';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { commands } from '../../ipc/commands';
 import { describeError } from '../../ipc/errors';
@@ -9,16 +9,38 @@ import { qk, useUpdate } from '../../state/queries';
 import { pushError } from '../../state/toasts';
 import { useUpdateBusy } from '../../state/updateBusy';
 import { Button } from '../../ui/Button';
-import { Reload } from '../../ui/Icon';
+import { ArrowUp, Check, Clock, Download, Lock, Reload, WarningDiamond } from '../../ui/Icon';
+import type { ComponentType, SVGProps } from 'react';
 import { Meter } from '../../ui/Meter';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { releaseNotesData } from '../whats-new/notes';
 import { WhatsNewDialog } from '../whats-new/WhatsNewDialog';
 
-/** The plate's blue lamp is lit while an update is on its way (checking, downloading, ready).
- *  Up to date gets no lamp: on this screen lime marks only the chosen channel. */
-const lampOf = (state: UpdateState) =>
-  state.state === 'checking' || state.state === 'downloading' || state.state === 'ready' ? 'info' : 'none';
+/** The readout's glyph for each state. Blue while an update is on its way (checking, downloading, ready), coral when it
+ *  failed; on this screen lime marks only the chosen channel. */
+const GLYPH: Record<UpdateState['state'], ComponentType<SVGProps<SVGSVGElement>>> = {
+  off: Lock,
+  idle: Clock,
+  checking: Reload,
+  downloading: Download,
+  ready: ArrowUp,
+  up_to_date: Check,
+  failed: WarningDiamond,
+};
+
+/** The launcher's readout: the state's glyph in its slot, the state in words, and what to do about it at its end. */
+function Readout({ state, children, actions }: { state: UpdateState; children: ReactNode; actions?: ReactNode }) {
+  const Glyph = GLYPH[state.state];
+  return (
+    <div className="update-readout" data-state={state.state}>
+      <span className="update-slot" aria-hidden>
+        <Glyph className="h-6 w-6" />
+      </span>
+      <div className="grid min-w-0 flex-1 gap-1">{children}</div>
+      {actions && <div className="update-actions">{actions}</div>}
+    </div>
+  );
+}
 
 /** The state in words, and the way forward when there is one. The percent is not here: it ticks,
  *  and this is the live region, so a screen reader hears each state once rather than every percent. */
@@ -84,7 +106,10 @@ export function LauncherUpdates({
         <h2 id="updates-heading" className="text-lg font-bold">
           {t('settings.updates.title')}
         </h2>
-        <p className="text-sm text-ink-dim">{t('settings.updates.off')}</p>
+        <Readout state={{ state: 'off' }}>
+          <p className="font-semibold">{t('settings.updates.off')}</p>
+          <p className="text-sm text-ink-dim">{t('settings.updates.current', { version: appInfo.version })}</p>
+        </Readout>
         <div>
           <WhatsNew />
         </div>
@@ -102,14 +127,67 @@ export function LauncherUpdates({
   const percent = state.state === 'downloading' ? state.percent : null;
   const hintId = `${ids}-hint`;
   const busyId = `${ids}-busy`;
+  const channelId = `${ids}-channel`;
   return (
     <section className="settings-card" aria-labelledby="updates-heading">
       <h2 id="updates-heading" className="text-lg font-bold">
         {t('settings.updates.title')}
       </h2>
-      <fieldset className="grid gap-1.5" aria-describedby={hintId}>
-        <legend className="mb-1.5 text-sm font-semibold">{t('settings.updates.channel')}</legend>
-        <div className="key-fill flex flex-wrap gap-2">
+      <Readout
+        state={state}
+        actions={
+          <>
+            {ready && (
+              <Button
+                disabled={busy}
+                aria-describedby={busy ? busyId : undefined}
+                onClick={() => run(() => commands.updateRestart())}
+              >
+                {t('settings.updates.restart')}
+              </Button>
+            )}
+            <Button
+              icon={<Reload />}
+              disabled={working}
+              onClick={() => run(async () => queryClient.setQueryData(qk.update, await commands.updateCheck()))}
+            >
+              {t('settings.updates.check')}
+            </Button>
+          </>
+        }
+      >
+        <p role="status" className="font-semibold">
+          {line}
+        </p>
+        {fix && <p className="text-sm text-ink-dim">{fix}</p>}
+        {state.state !== 'up_to_date' && <p className="text-sm text-ink-dim">{t('settings.updates.current', { version: appInfo.version })}</p>}
+        {percent != null && (
+          <div className="mt-1 flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <Meter value={percent / 100} label={t('settings.updates.downloading')} />
+            </div>
+            <span className="tabular text-sm font-semibold" aria-hidden>
+              {t('settings.updates.percent', { percent })}
+            </span>
+          </div>
+        )}
+        {ready && busy && (
+          <p id={busyId} className="text-sm text-ink-dim">
+            {t('settings.updates.busy')}
+          </p>
+        )}
+      </Readout>
+      {/* The channel is a smaller choice than the state: its name and what it means, then two keys at their own width. */}
+      <fieldset className="update-channel" aria-labelledby={channelId} aria-describedby={hintId}>
+        <div className="grid min-w-0 gap-0.5">
+          <span id={channelId} className="text-sm font-semibold">
+            {t('settings.updates.channel')}
+          </span>
+          <p id={hintId} className="text-sm text-ink-dim">
+            {hint}
+          </p>
+        </div>
+        <div className="flex gap-2">
           {(['stable', 'beta'] as const).map((value) => (
             <label key={value} className="seg" data-checked={channel === value ? '' : undefined}>
               <input
@@ -123,52 +201,9 @@ export function LauncherUpdates({
             </label>
           ))}
         </div>
-        {/* 0.25rem below the segments' 4px travel, so the hint never touches a pressed segment. */}
-        <p id={hintId} className="mt-1 text-sm text-ink-dim">
-          {hint}
-        </p>
       </fieldset>
-      <div className="note-plate" data-lamp={lampOf(state)}>
-        <div className="grid min-w-0 flex-1 gap-2">
-          <p role="status" className={state.state === 'idle' ? 'text-ink-dim' : undefined}>
-            {line}
-          </p>
-          {fix && <p className="text-sm text-ink-dim">{fix}</p>}
-          {percent != null && (
-            <div className="flex items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <Meter value={percent / 100} label={t('settings.updates.downloading')} />
-              </div>
-              <span className="tabular text-sm font-semibold" aria-hidden>
-                {t('settings.updates.percent', { percent })}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {ready && (
-          <Button
-            disabled={busy}
-            aria-describedby={busy ? busyId : undefined}
-            onClick={() => run(() => commands.updateRestart())}
-          >
-            {t('settings.updates.restart')}
-          </Button>
-        )}
-        <Button
-          icon={<Reload />}
-          disabled={working}
-          onClick={() => run(async () => queryClient.setQueryData(qk.update, await commands.updateCheck()))}
-        >
-          {t('settings.updates.check')}
-        </Button>
+      <div>
         <WhatsNew />
-        {ready && busy && (
-          <p id={busyId} className="text-sm text-ink-dim">
-            {t('settings.updates.busy')}
-          </p>
-        )}
       </div>
     </section>
   );

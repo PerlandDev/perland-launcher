@@ -374,3 +374,9 @@ it('offers the pointers in Spanish', async () => {
   expect(screen.getByText(/Cada instancia puede tener su propia cantidad\./)).toBeInTheDocument();
   expect(await screen.findByRole('button', { name: 'Cámbiala para Asalith Fields' })).toBeInTheDocument();
 });
+
+it("indexes its parts by short names, Updates for the launcher's updates", async () => {
+  renderApp(<Settings />);
+  const index = within(await screen.findByRole('navigation', { name: 'On this page' }));
+  expect(index.getAllByRole('button').map((b) => b.textContent)).toEqual(['General', 'Performance', 'Updates', 'Help', 'Privacy', 'About']);
+});

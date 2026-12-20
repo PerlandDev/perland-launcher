@@ -751,7 +751,8 @@
     "appearance": "Внешний вид",
     "groups": {
       "general": "Общие",
-      "performance": "Производительность"
+      "performance": "Производительность",
+      "updates": "Обновления"
     },
     "personalizeHint": "Темы, цвета, шрифт, значки и переходы — в разделе «Оформление».",
     "personalizeLink": "Оформление",
@@ -798,6 +799,7 @@
     "source": "Исходный код",
     "notOfficial": "Не является официальным продуктом Minecraft. Не одобрено Mojang или Microsoft и не связано с ними.",
     "updates": {
+      "current": "У вас версия {{version}}.",
       "title": "Обновления лаунчера",
       "channel": "Канал обновлений",
       "stable": "Стабильный",

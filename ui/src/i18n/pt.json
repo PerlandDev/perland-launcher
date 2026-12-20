@@ -709,7 +709,8 @@
     "appearance": "Aparência",
     "groups": {
       "general": "Geral",
-      "performance": "Desempenho"
+      "performance": "Desempenho",
+      "updates": "Atualizações"
     },
     "personalizeHint": "Temas, cores, fonte, ícones e transições ficam em Personalizar.",
     "personalizeLink": "Personalizar",
@@ -756,6 +757,7 @@
     "source": "Código-fonte",
     "notOfficial": "Não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou Microsoft nem associado a elas.",
     "updates": {
+      "current": "Você tem a versão {{version}}.",
       "title": "Atualizações do launcher",
       "channel": "Canal de atualização",
       "stable": "Estável",

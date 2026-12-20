@@ -43,9 +43,11 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
   const removeOnce = useSingleFlight();
   const focusOn = useFocusOn(removing !== null || renaming !== null || adding);
 
-  const list = accounts.data?.accounts ?? [];
-  // It opens on the page of the account in use, and follows it when another is put in use.
+  // The account in use leads the list, right under the Perland account, so it is always on the first page; the others
+  // keep their order after it.
   const active = accounts.data?.active ?? null;
+  const all = accounts.data?.accounts ?? [];
+  const list = [...all.filter((a) => a.uuid === active), ...all.filter((a) => a.uuid !== active)];
   const { page, pages, turn, start, end } = usePage({ count: list.length, size: ACCOUNTS_PAGE, chosen: list.findIndex((a) => a.uuid === active), key: active });
   const sayActive = (file: AccountsFile) => {
     const name = file.accounts.find((a) => a.uuid === file.active)?.username;

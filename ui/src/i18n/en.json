@@ -697,7 +697,8 @@
     "appearance": "Appearance",
     "groups": {
       "general": "General",
-      "performance": "Performance"
+      "performance": "Performance",
+      "updates": "Updates"
     },
     "personalizeHint": "Themes, colours, the font, icons and transitions are in Personalize.",
     "personalizeLink": "Personalize",
@@ -735,6 +736,7 @@
     "source": "Source code",
     "notOfficial": "Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.",
     "updates": {
+      "current": "You have version {{version}}.",
       "title": "Launcher updates",
       "channel": "Update channel",
       "stable": "Stable",
