@@ -357,7 +357,10 @@
     "kept_other": "Deine Version von {{count}} Dateien behalten",
     "setAside_one": "{{count}} alte Mod nach mods-before-link verschoben",
     "setAside_other": "{{count}} alte Mods nach mods-before-link verschoben",
-    "updatedTo": "Auf {{version}} aktualisiert",
+    "updatedTo": "Modpack auf {{version}} aktualisiert",
+    "installed": "Modpack installiert: {{version}}",
+    "packTitle": "Neue Modpack-Version: {{from}} → {{to}}",
+    "packTitleNew": "Neue Modpack-Version: {{to}}",
     "checkFailed": "Konnte nicht nach Updates suchen"
   },
   "restore": {
@@ -374,7 +377,7 @@
     "confirm": "Zurücksetzen",
     "done": "{{name}} ist wieder auf dem alten Stand.",
     "heldServer": "Du bist zu den früheren Mods zurückgegangen. {{server}} nutzt neuere, daher klappt das Beitreten vielleicht nicht.",
-    "held": "Updates sind pausiert, weil du zurückgegangen bist.",
+    "held": "Die Modpack-Updates sind pausiert, weil du zurückgegangen bist.",
     "change": {
       "packUpdate": "auf {{to}} aktualisiert",
       "installed": "{{name}} installiert",

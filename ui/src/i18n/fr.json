@@ -357,7 +357,10 @@
     "kept_other": "Ta version de {{count}} fichiers a été gardée",
     "setAside_one": "{{count}} ancien mod déplacé dans mods-before-link",
     "setAside_other": "{{count}} anciens mods déplacés dans mods-before-link",
-    "updatedTo": "Mis à jour en {{version}}",
+    "updatedTo": "Modpack mis à jour en {{version}}",
+    "installed": "Modpack installé : {{version}}",
+    "packTitle": "Nouvelle version du modpack : {{from}} → {{to}}",
+    "packTitleNew": "Nouvelle version du modpack : {{to}}",
     "checkFailed": "Impossible de rechercher les mises à jour"
   },
   "restore": {
@@ -374,7 +377,7 @@
     "confirm": "Revenir en arrière",
     "done": "{{name}} est revenue comme avant.",
     "heldServer": "Tu es revenu aux anciens mods. {{server}} utilise des versions plus récentes, donc tu ne pourras peut-être pas le rejoindre.",
-    "held": "Les mises à jour sont en pause parce que tu es revenu en arrière.",
+    "held": "Les mises à jour du modpack sont en pause parce que tu es revenu en arrière.",
     "change": {
       "packUpdate": "mis à jour en {{to}}",
       "installed": "installé {{name}}",

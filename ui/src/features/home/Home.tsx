@@ -33,7 +33,7 @@ import { ManualDownloads } from './ManualDownloads';
 import { HeroPreview } from './heroPreview';
 import { pick } from './pick';
 import { UpdateDialog } from './UpdateDialog';
-import { UpdatePlate } from './UpdatePlate';
+import { PackUpdateOffer, UpdatePlate } from './UpdatePlate';
 
 /** The picture's side inside the icon plate (4.5rem less its 0.375rem frame), in px. */
 const PLATE_ART = 60;
@@ -130,11 +130,8 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
       />
       {/* The two things a newcomer looks for first, out in the open at the top right, away from Play's corner.
           They stay raised, never lit, and the ⋯ menu keeps them too, so its list stays whole. */}
-      {/* The top row (2026-12-20): the pack's update news at the top left, where it reads first and never crowds the name,
-          and the two keys at the top right. The news takes the room the keys leave and wraps inside it. */}
       <div className="absolute inset-x-10 top-6 flex items-start gap-3">
-        <div className="home-news min-w-0 flex-1">{isPack(instance) && <UpdatePlate instance={instance} />}</div>
-        <div className="flex flex-none gap-3">
+        <div className="ml-auto flex flex-none gap-3">
           <Button icon={actions.image.icon} disabled={actions.image.disabled} onClick={actions.image.onSelect}>
             {t('image.title')}
           </Button>
@@ -165,6 +162,14 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
           <p className="marquee-plate mt-3">
             {played ? `${versionLine(t, instance)} · ${t('home.played', { time: played })}` : versionLine(t, instance)}
           </p>
+          {/* Everything about the pack's version in one place, under the version line like a server's rows (owner's
+              choice, 2026-12-20): what just happened (with Go back), the pause after going back, and the update on offer. */}
+          {isPack(instance) && (
+            <div className="mt-3 grid justify-items-start gap-2 empty:hidden">
+              <UpdatePlate instance={instance} />
+              <PackUpdateOffer instance={instance} />
+            </div>
+          )}
           {isServer(instance) && <ServerPanel instance={instance} />}
         </div>
         <div className={`flex items-end gap-3 ${icon ? '@max-[64rem]:justify-self-end' : '@max-[55rem]:justify-self-end'}`}>

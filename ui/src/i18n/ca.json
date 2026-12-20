@@ -357,7 +357,10 @@
     "kept_other": "Hem mantingut la teva versió de {{count}} fitxers",
     "setAside_one": "Hem mogut {{count}} mod antic a mods-before-link",
     "setAside_other": "Hem mogut {{count}} mods antics a mods-before-link",
-    "updatedTo": "Actualitzat a la {{version}}",
+    "updatedTo": "Modpack actualitzat a la {{version}}",
+    "installed": "Modpack instal·lat: {{version}}",
+    "packTitle": "Nova versió del modpack: {{from}} → {{to}}",
+    "packTitleNew": "Nova versió del modpack: {{to}}",
     "checkFailed": "No s'han pogut buscar actualitzacions"
   },
   "restore": {
@@ -374,7 +377,7 @@
     "confirm": "Torna enrere",
     "done": "{{name}} ha tornat a com estava.",
     "heldServer": "Has tornat als mods anteriors. {{server}} en fa servir uns de més nous, així que potser no hi podràs entrar.",
-    "held": "Les actualitzacions estan en pausa perquè has tornat enrere.",
+    "held": "Les actualitzacions del modpack estan en pausa perquè has tornat enrere.",
     "change": {
       "packUpdate": "actualitzat a {{to}}",
       "installed": "instal·lat {{name}}",

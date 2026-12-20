@@ -297,22 +297,38 @@ describe('Home', () => {
 
   it('offers the update between plays and runs it on Update', async () => {
     const { user, calls } = renderApp(<Home id="sky-islands" />);
-    expect(await screen.findByText('Update ready: 1.0.3 → 1.0.4')).toBeInTheDocument();
+    expect(await screen.findByText('New modpack version: 1.0.3 → 1.0.4')).toBeInTheDocument();
     expect(screen.getByText('+3 added · 2 updated · 1 removed')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Update' }));
+    const update = screen.getByRole('button', { name: 'Update' });
+    expect(update).toHaveClass('btn-ghost'); // a quiet key, like Go back
+    await user.click(update);
     expect(sent(calls, 'pack_update')).toEqual([{ id: 'sky-islands' }]);
     expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('play'); // Play stays the lit one
   });
 
-  it("puts the pack's news in the top row, before the name, beside Change image", async () => {
+  it("keeps everything about the pack's version under the version line, named as the modpack's", async () => {
     renderApp(<Home id="sky-islands" />);
-    const news = (await screen.findByText('Update ready: 1.0.3 → 1.0.4')).closest('.home-news')!;
-    expect(news).not.toBeNull();
-    const top = news.parentElement!;
-    expect(within(top).getByRole('button', { name: 'Change image' })).toBeInTheDocument();
-    const name = screen.getByRole('heading', { level: 1, name: 'Sky Islands' });
-    expect(news.compareDocumentPosition(name) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(name.closest('.home-news')).toBeNull();
+    const offer = (await screen.findByText('New modpack version: 1.0.3 → 1.0.4')).closest('.pack-row')!;
+    const version = screen.getByText('Minecraft 1.20.1 · Forge 47.4.22');
+    expect(version.compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Nothing of the pack's up in the top row with Change image.
+    const top = screen.getByRole('button', { name: 'Change image' }).parentElement!.parentElement!;
+    expect(top.querySelector('.pack-row')).toBeNull();
+  });
+
+  it('keeps the update on offer in sight beside the news of the last sync', async () => {
+    renderApp(<Home id="sky-islands" />);
+    await screen.findByText('New modpack version: 1.0.3 → 1.0.4');
+    act(() =>
+      runStore.apply({
+        type: 'run_state', instance: 'sky-islands', state: 'idle', update: null,
+        exit: exitOf({ synced: { fromVersion: null, toVersion: '1.0.3', added: 12, updated: 0, removed: 0, keptModified: [], setAside: [] } }),
+      }),
+    );
+    // A first install says so, never "updated", and the newer version stays on offer under it.
+    expect(screen.getByText('Modpack installed: 1.0.3')).toBeInTheDocument();
+    expect(screen.queryByText(/updated to/)).toBeNull();
+    expect(screen.getByText('New modpack version: 1.0.3 → 1.0.4')).toBeInTheDocument();
   });
 
   it('says so quietly when it could not check', async () => {
@@ -335,7 +351,7 @@ describe('Home', () => {
         exit: exitOf({ updateOnly: true, synced: { fromVersion: '1.0.3', toVersion: '1.0.4', added: 3, updated: 2, removed: 1, keptModified: ['options.txt', 'config/a.toml'], setAside: [] } }),
       }),
     );
-    expect(screen.getByText('Updated to 1.0.4 · Kept your version of 2 files')).toBeInTheDocument();
+    expect(screen.getByText('Modpack updated to 1.0.4 · Kept your version of 2 files')).toBeInTheDocument();
   });
 
   it("says where a linked instance's old mods went after its first Play", async () => {
@@ -347,7 +363,7 @@ describe('Home', () => {
         exit: exitOf({ synced: { fromVersion: null, toVersion: '1.0.4', added: 142, updated: 0, removed: 0, keptModified: [], setAside: ['mods/a.jar', 'mods/b.jar'] } }),
       }),
     );
-    expect(screen.getByText('Updated to 1.0.4 · Moved 2 old mods to mods-before-link')).toBeInTheDocument();
+    expect(screen.getByText('Modpack installed: 1.0.4 · Moved 2 old mods to mods-before-link')).toBeInTheDocument();
   });
 
   it('never asks a vanilla instance about updates', async () => {
@@ -358,7 +374,7 @@ describe('Home', () => {
 
   it('checks for updates from the menu', async () => {
     const { user, calls } = renderApp(<Home id="sky-islands" />);
-    await screen.findByText('Update ready: 1.0.3 → 1.0.4');
+    await screen.findByText('New modpack version: 1.0.3 → 1.0.4');
     await user.click(screen.getByRole('button', { name: 'More options' }));
     await user.click(screen.getByRole('menuitem', { name: 'Check for updates' }));
     await vi.waitFor(() => expect(sent(calls, 'pack_status').length).toBe(2));
@@ -441,9 +457,9 @@ describe('going back to how it was', () => {
       i.id === 'sky-islands' ? { ...i, updateHold: { since: 1, version: '1.0.3' } } : i,
     );
     renderWithProviders(<Home id="sky-islands" />, { ipc: (cmd, args) => backend.handle(cmd, args) });
-    expect(await screen.findByText('Updates are paused because you went back.')).toBeInTheDocument();
-    expect(screen.queryByText(/Update ready/)).toBeNull();
-    expect(screen.getByRole('button', { name: 'Update again' })).toBeInTheDocument();
+    expect(await screen.findByText("The modpack's updates are paused because you went back.")).toBeInTheDocument();
+    expect(screen.queryByText(/New modpack version/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Update again' })).toHaveClass('btn-ghost');
   });
 
   it('adds a quiet Go back to the plate after a sync with a point', async () => {
@@ -455,7 +471,7 @@ describe('going back to how it was', () => {
         exit: exitOf({ updateOnly: true, synced: { fromVersion: '1.0.2', toVersion: '1.0.3', added: 2, updated: 1, removed: 1, keptModified: [], setAside: [] } }),
       }),
     );
-    expect(screen.getByText('Updated to 1.0.3')).toBeInTheDocument();
+    expect(screen.getByText('Modpack updated to 1.0.3')).toBeInTheDocument();
     const goBack = await screen.findByRole('button', { name: 'Go back' });
     expect(goBack).toHaveClass('btn-ghost'); // never a second lit or raised key
     await user.click(goBack);
@@ -473,7 +489,7 @@ describe('going back to how it was', () => {
         exit: exitOf({ updateOnly: true, synced: { fromVersion: '1.0.3', toVersion: '1.0.4', added: 3, updated: 2, removed: 1, keptModified: [], setAside: [] } }),
       }),
     );
-    expect(screen.getByText('Updated to 1.0.4')).toBeInTheDocument();
+    expect(screen.getByText('Modpack updated to 1.0.4')).toBeInTheDocument();
     await act(async () => {});
     expect(screen.queryByRole('button', { name: 'Go back' })).toBeNull();
   });

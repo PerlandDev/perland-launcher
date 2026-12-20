@@ -355,7 +355,10 @@
     "kept_other": "Kept your version of {{count}} files",
     "setAside_one": "Moved {{count}} old mod to mods-before-link",
     "setAside_other": "Moved {{count}} old mods to mods-before-link",
-    "updatedTo": "Updated to {{version}}",
+    "updatedTo": "Modpack updated to {{version}}",
+    "installed": "Modpack installed: {{version}}",
+    "packTitle": "New modpack version: {{from}} → {{to}}",
+    "packTitleNew": "New modpack version: {{to}}",
     "checkFailed": "Couldn't check for updates"
   },
   "restore": {
@@ -372,7 +375,7 @@
     "confirm": "Go back",
     "done": "{{name}} is back to how it was.",
     "heldServer": "You went back to the earlier mods. {{server}} uses newer ones, so joining may not work.",
-    "held": "Updates are paused because you went back.",
+    "held": "The modpack's updates are paused because you went back.",
     "change": {
       "packUpdate": "updated to {{to}}",
       "installed": "installed {{name}}",

@@ -387,7 +387,10 @@
     "setAside_few": "Перенесли {{count}} старых мода в mods-before-link",
     "setAside_many": "Перенесли {{count}} старых модов в mods-before-link",
     "setAside_other": "Перенесли {{count}} старого мода в mods-before-link",
-    "updatedTo": "Обновлено до {{version}}",
+    "updatedTo": "Модпак обновлён до {{version}}",
+    "installed": "Модпак установлен: {{version}}",
+    "packTitle": "Новая версия модпака: {{from}} → {{to}}",
+    "packTitleNew": "Новая версия модпака: {{to}}",
     "checkFailed": "Не удалось проверить обновления"
   },
   "restore": {
@@ -404,7 +407,7 @@
     "confirm": "Вернуть",
     "done": "{{name}}: всё как было.",
     "heldServer": "Вы вернулись к прежним модам. На {{server}} стоят более новые, поэтому войти может не получиться.",
-    "held": "Обновления на паузе, потому что вы вернулись назад.",
+    "held": "Обновления модпака на паузе, потому что вы вернулись назад.",
     "change": {
       "packUpdate": "обновление до {{to}}",
       "installed": "установка {{name}}",
