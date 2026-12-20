@@ -421,6 +421,10 @@
     "resize": "Ziehen, um Aktivität höher oder niedriger zu machen"
   },
   "newInstance": {
+    "modeVersionHint": "Vanilla oder mit einem Mod-Loader.",
+    "packLinkHint": "Von Modrinth, einem Server oder einer pack.toml.",
+    "mrpackHint": "Ein Modpack, das du schon heruntergeladen hast.",
+    "modeImportHint": "Kopiere eine Instanz aus einem anderen Launcher.",
     "title": "Neue Instanz",
     "name": "Name",
     "namePlaceholder": "Minecraft {{version}}",

@@ -421,6 +421,10 @@
     "resize": "Trascina per rendere Attività più alta o più bassa"
   },
   "newInstance": {
+    "modeVersionHint": "Vanilla, o con un loader di mod.",
+    "packLinkHint": "Da Modrinth, da un server o un pack.toml.",
+    "mrpackHint": "Un modpack che hai già scaricato.",
+    "modeImportHint": "Copia un'istanza da un altro launcher.",
     "title": "Nuova istanza",
     "name": "Nome",
     "namePlaceholder": "Minecraft {{version}}",
