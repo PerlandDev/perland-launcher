@@ -3999,6 +3999,12 @@
     min-width: 7rem;
     justify-content: center;
   }
+  /* A step under way in a dialog (BusyLine): the scanning meter over its line, as Skins loads. */
+  .busy-line {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 20rem;
+  }
   /* Nothing here yet: the slot the rows will fill, drawn as a flat seam ring. */
   .empty-slot {
     padding: 1.25rem;

@@ -1,0 +1,14 @@
+import { Meter } from './Meter';
+
+/** A step under way in a dialog (removing a mod, a pack): Play's checking meter, one blue block sweeping its channel, over
+ *  one plain line saying what is happening, as Skins says it is loading. It is the dialog's live region. */
+export function BusyLine({ label }: { label: string }) {
+  return (
+    <div className="busy-line" aria-busy="true">
+      <Meter value={0} label={label} scan channel decorative />
+      <p role="status" className="text-sm font-semibold text-ink">
+        {label}
+      </p>
+    </div>
+  );
+}

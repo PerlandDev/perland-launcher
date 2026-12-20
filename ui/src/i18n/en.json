@@ -545,6 +545,8 @@
     "removeTitle": "Remove {{name}}?",
     "removeBody": "The file is deleted from this instance's mods folder.",
     "removeConfirm": "Remove",
+    "removing": "Removing {{name}}…",
+    "removingKey": "Removing…",
     "busy": "Still adding the last files. Drop these again in a moment.",
     "skipped": "Skipped (not a .jar): {{names}}",
     "pickTitle": "Choose mods",

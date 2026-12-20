@@ -7,6 +7,7 @@ import { qk, useContentFiles, useContentRemove, useInstances, useShaderSupport }
 import { navigate, type ModsTab } from '../../state/route';
 import { useRun } from '../../state/runStore';
 import { Button } from '../../ui/Button';
+import { BusyLine } from '../../ui/BusyLine';
 import { Dialog } from '../../ui/Dialog';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { formatBytes } from '../../ui/format';
@@ -187,14 +188,21 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
           title={t('packs.removeTitle', { name: displayName(removing) })}
           actions={
             <>
-              <Button onClick={closeRemove}>{t('common.cancel')}</Button>
+              <Button onClick={closeRemove} disabled={remove.isPending}>
+                {t('common.cancel')}
+              </Button>
               <Button variant="danger" disabled={remove.isPending} onClick={() => confirmRemove(removing)}>
-                {t('mods.removeConfirm')}
+                {remove.isPending ? t('mods.removingKey') : t('mods.removeConfirm')}
               </Button>
             </>
           }
         >
           {t('packs.removeBody')}
+          {remove.isPending && (
+            <div className="mt-4">
+              <BusyLine label={t('mods.removing', { name: displayName(removing) })} />
+            </div>
+          )}
         </Dialog>
       )}
     </ScreenFrame>

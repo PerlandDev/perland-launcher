@@ -1719,6 +1719,8 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
       return editMods(state, String(args.id), (list) => [...list, ...added].sort((a, b) => a.fileName.localeCompare(b.fileName)));
     }
     case 'mod_remove':
+      // `?slowRemove`: removing takes a while, as it can on a slow disk, so the dialog's busy state shows.
+      if (typeof location !== 'undefined' && location.search.includes('slowRemove')) await new Promise((r) => setTimeout(r, 3000));
       return editMods(state, String(args.id), (list) => list.filter((m) => m.fileName !== args.file));
     case 'drop_inspect':
       return (args.paths as string[]).map((path) => ({ path, name: baseName(path), kind: mockDropKind(path) }));
