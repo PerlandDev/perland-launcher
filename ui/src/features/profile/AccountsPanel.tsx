@@ -176,6 +176,18 @@ export function AccountsPanel({ say, add = false }: { say: (text: string) => voi
             </li>
           );
         })}
+        {/* With more than one page, a shorter last page keeps the room of a full one, so turning pages never resizes the
+            card, nor the medals card that fills its row beside it. The slots are empty and hidden from assistive tech. */}
+        {pages > 1 &&
+          Array.from({ length: ACCOUNTS_PAGE - list.slice(start, end).length }, (_, i) => (
+            <li key={`slot-${i}`} className="profile-account profile-account-slot" aria-hidden>
+              <span className="h-8 w-8 flex-none" />
+              <div className="profile-who">
+                <p className="font-bold">&nbsp;</p>
+                <p className="text-sm">&nbsp;</p>
+              </div>
+            </li>
+          ))}
       </ul>
       <Pager label={t('accounts.pages')} page={page} pages={pages} onTurn={turn} />
       {/* The list's last row, on the rows' own grid: an empty socket where a face goes, then the words. */}
