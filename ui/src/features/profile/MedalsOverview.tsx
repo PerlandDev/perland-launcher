@@ -9,6 +9,7 @@ import { Meter } from '../../ui/Meter';
 import { MedalBadge } from '../medals/MedalBadge';
 import { amount, day, stateLine, tierName } from '../medals/words';
 import { fillRows } from './fillRows';
+import { watchFill } from './watchFill';
 
 /** How many of each the overview always shows: enough to say what is happening. More follow while the card has room
  *  (fillRows), so it ends level with the column beside it, and never grows past it. */
@@ -34,7 +35,7 @@ function nextUp(list: MedalView[]): MedalView[] {
 
 /** Shows the rows past the first few (`data-more`) while the card holds them: the card keeps at least the height of
  *  what it always shows, and its content never sizes its row (app.css, `.profile-medals-card`), so it fills the row the
- *  column beside it sets. Again whenever the card changes size. */
+ *  column beside it sets. Again whenever the card changes size or the column beside it changes its rows (watchFill). */
 function useFill(key: string) {
   const card = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -51,10 +52,7 @@ function useFill(key: string) {
       show(fillRows({ available: lists.map((rows) => rows.length), fits: (shown) => (show(shown), el.scrollHeight <= el.clientHeight) }));
     };
     fill();
-    const observer = new ResizeObserver(() => fill());
-    observer.observe(el);
-    if (el.parentElement) observer.observe(el.parentElement);
-    return () => observer.disconnect();
+    return watchFill(el, fill);
   }, [key]);
   return card;
 }
