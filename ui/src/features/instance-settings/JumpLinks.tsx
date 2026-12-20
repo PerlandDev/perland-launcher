@@ -41,6 +41,9 @@ export function JumpLinks({ jumps }: { jumps: Jump[] }) {
   const { t } = useTranslation();
   const nav = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(jumps[0]?.key);
+  // A pressed key stays marked until the player scrolls the page themselves: its part may never reach the top (the page
+  // ends first, as for Privacy) or lands mid-page (Memory's slider), and the key they pressed must not look unpressed.
+  const held = useRef<string | null>(null);
   const keys = jumps.map((jump) => `${jump.key}:${jump.target}`).join('|');
   useEffect(() => {
     const root = nav.current?.closest('[data-jump-root]');
@@ -49,6 +52,7 @@ export function JumpLinks({ jumps }: { jumps: Jump[] }) {
     // The part in view is the last whose start has reached the top of the scroller (6rem in); at the very end, the last
     // part, which may never reach the top.
     const update = () => {
+      if (held.current) return;
       const line = scroller.getBoundingClientRect().top + 96;
       let at = jumps[0]?.key;
       for (const jump of jumps) {
@@ -59,8 +63,19 @@ export function JumpLinks({ jumps }: { jumps: Jump[] }) {
       setCurrent(at);
     };
     update();
+    // What the player does to scroll: the wheel, a finger, the scroll bar, the keyboard.
+    const release = () => {
+      held.current = null;
+    };
+    const SCROLLERS = ['wheel', 'touchmove', 'pointerdown', 'keydown'] as const;
     scroller.addEventListener('scroll', update, { passive: true });
-    return () => scroller.removeEventListener('scroll', update);
+    for (const name of SCROLLERS) scroller.addEventListener(name, release, { passive: true });
+    window.addEventListener('keydown', release);
+    return () => {
+      scroller.removeEventListener('scroll', update);
+      for (const name of SCROLLERS) scroller.removeEventListener(name, release);
+      window.removeEventListener('keydown', release);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `keys` stands for the jumps
   }, [keys]);
   return (
@@ -75,7 +90,11 @@ export function JumpLinks({ jumps }: { jumps: Jump[] }) {
                 className="seg jump-key"
                 aria-current={current === jump.key ? 'location' : undefined}
                 // Looked up within the page the links belong to, so a target is whatever is there at the click.
-                onClick={(event) => reveal(event.currentTarget.closest('[data-jump-root]')?.querySelector(jump.target) ?? null, jump.block)}
+                onClick={(event) => {
+                  held.current = jump.key;
+                  setCurrent(jump.key);
+                  reveal(event.currentTarget.closest('[data-jump-root]')?.querySelector(jump.target) ?? null, jump.block);
+                }}
               >
                 {Glyph && (
                   <span className="jump-slot" aria-hidden>

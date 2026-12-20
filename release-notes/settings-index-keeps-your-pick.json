@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "In Settings and Instance settings, pressing Privacy or Memory in the index now marks the key you pressed.",
+  "es": "En Configuración y Configuración de la instancia, al pulsar Privacidad o Memoria en el índice ya se marca esa tecla.",
+  "ca": "A Configuració i Configuració de la instància, en prémer Privadesa o Memòria a l'índex ara es marca aquesta tecla.",
+  "fr": "Dans Paramètres et Paramètres de l'instance, appuyer sur Confidentialité ou Mémoire dans l'index marque bien cette touche.",
+  "de": "In Einstellungen und Instanz-Einstellungen wird beim Drücken von Datenschutz oder Speicher im Index jetzt diese Taste markiert.",
+  "ru": "В «Настройках» и «Настройках сборки» кнопки «Конфиденциальность» и «Память» в оглавлении теперь отмечаются при нажатии.",
+  "pt": "Em Configurações e Configurações da instância, tocar em Privacidade ou Memória no índice agora marca essa tecla.",
+  "it": "In Impostazioni e Impostazioni dell’istanza, premere Privacy o Memoria nell'indice ora segna quel tasto."
+}
