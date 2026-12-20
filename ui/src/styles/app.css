@@ -5179,6 +5179,10 @@
   .profile-medal-rows {
     align-content: start;
   }
+  /* A page's empty slot (a shorter last page of accounts): a row's height, drawn as nothing. */
+  .profile-account-slot {
+    visibility: hidden;
+  }
   /* A card stretched to its row keeps its parts at the top. */
   .profile-setup > * {
     height: 100%;

@@ -128,6 +128,21 @@ describe('accounts four to a page', () => {
     expect(within(panel()).getByRole('button', { name: 'Add an account' })).toBeInTheDocument();
   });
 
+  it('keeps the room of a full page on a shorter last one, so turning pages never resizes the card', async () => {
+    const { user, backend } = renderApp(<Profile />);
+    seed(backend, 5);
+    await row('Steve');
+    const rows = () => panel().querySelectorAll('.profile-accounts > li.profile-account');
+    const slots = () => panel().querySelectorAll('.profile-account-slot');
+    expect(rows()).toHaveLength(4);
+    expect(slots()).toHaveLength(0);
+    await user.click(within(screen.getByRole('navigation', { name: 'Account pages' })).getByRole('button', { name: 'Next page' }));
+    expect(names()).toEqual(['Player3', 'Player4', 'Player5']);
+    expect(rows()).toHaveLength(4);
+    expect(slots()).toHaveLength(1);
+    expect(slots()[0]).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('moves an account put in use from a later page to the top of the first, the others keeping their order', async () => {
     const { user, backend } = renderApp(<Profile />);
     seed(backend, 5);
