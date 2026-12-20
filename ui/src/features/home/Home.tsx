@@ -33,7 +33,7 @@ import { ManualDownloads } from './ManualDownloads';
 import { HeroPreview } from './heroPreview';
 import { pick } from './pick';
 import { UpdateDialog } from './UpdateDialog';
-import { UpdatePlate } from './UpdatePlate';
+import { PackUpdateOffer, UpdatePlate } from './UpdatePlate';
 
 /** The picture's side inside the icon plate (4.5rem less its 0.375rem frame), in px. */
 const PLATE_ART = 60;
@@ -130,13 +130,15 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
       />
       {/* The two things a newcomer looks for first, out in the open at the top right, away from Play's corner.
           They stay raised, never lit, and the ⋯ menu keeps them too, so its list stays whole. */}
-      <div className="absolute top-6 right-10 flex gap-3">
-        <Button icon={actions.image.icon} disabled={actions.image.disabled} onClick={actions.image.onSelect}>
-          {t('image.title')}
-        </Button>
-        <Button icon={actions.settings.icon} onClick={actions.settings.onSelect}>
-          {actions.settings.label}
-        </Button>
+      <div className="absolute inset-x-10 top-6 flex items-start gap-3">
+        <div className="ml-auto flex flex-none gap-3">
+          <Button icon={actions.image.icon} disabled={actions.image.disabled} onClick={actions.image.onSelect}>
+            {t('image.title')}
+          </Button>
+          <Button icon={actions.settings.icon} onClick={actions.settings.onSelect}>
+            {actions.settings.label}
+          </Button>
+        </div>
       </div>
       {/* Under 55rem (the wide rail at the 960 px minimum) the name takes its own row and the controls sit
           under it at the right, instead of squeezing the name into a column a few letters wide. The icon
@@ -145,12 +147,6 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
       <div
         className={`absolute inset-x-0 bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-4 px-10 pt-6 pb-12 ${icon ? '@max-[64rem]:grid-cols-1 @max-[64rem]:gap-y-5' : '@max-[55rem]:grid-cols-1 @max-[55rem]:gap-y-5'}`}
       >
-        {/* The plate sits above both columns, so it reads on one line instead of wrapping in the name's. */}
-        {isPack(instance) && (
-          <div className={`col-span-2 min-w-0 ${icon ? '@max-[64rem]:col-span-1' : '@max-[55rem]:col-span-1'}`}>
-            <UpdatePlate instance={instance} />
-          </div>
-        )}
         <div className="min-w-0">
           {/* Centred on the name: one line or several, at any size the window gives it, the plate stays balanced
               beside it. */}
@@ -166,6 +162,14 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
           <p className="marquee-plate mt-3">
             {played ? `${versionLine(t, instance)} · ${t('home.played', { time: played })}` : versionLine(t, instance)}
           </p>
+          {/* Everything about the pack's version in one place, under the version line like a server's rows (owner's
+              choice, 2026-12-20): what just happened (with Go back), the pause after going back, and the update on offer. */}
+          {isPack(instance) && (
+            <div className="mt-3 grid justify-items-start gap-2 empty:hidden">
+              <UpdatePlate instance={instance} />
+              <PackUpdateOffer instance={instance} />
+            </div>
+          )}
           {isServer(instance) && <ServerPanel instance={instance} />}
         </div>
         <div className={`flex items-end gap-3 ${icon ? '@max-[64rem]:justify-self-end' : '@max-[55rem]:justify-self-end'}`}>

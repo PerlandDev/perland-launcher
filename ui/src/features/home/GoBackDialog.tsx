@@ -7,6 +7,7 @@ import { qk } from '../../state/queries';
 import { runStore } from '../../state/runStore';
 import { pushError, pushNotice } from '../../state/toasts';
 import { Button } from '../../ui/Button';
+import { BusyLine } from '../../ui/BusyLine';
 import { Dialog } from '../../ui/Dialog';
 import { formatBytes } from '../../ui/format';
 import { WarningDiamond } from '../../ui/Icon';
@@ -68,7 +69,9 @@ export function GoBackDialog({
       title={t('restore.title', { name: instance.name })}
       actions={
         <>
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
+          <Button onClick={onClose} disabled={goBack.isPending}>
+            {t('common.cancel')}
+          </Button>
           <Button
             variant="primary"
             aria-disabled={goBack.isPending || undefined}
@@ -76,13 +79,15 @@ export function GoBackDialog({
               if (!goBack.isPending) goBack.mutate();
             }}
           >
-            {t('restore.confirm')}
+            {goBack.isPending ? t('restore.going') : t('restore.confirm')}
           </Button>
         </>
       }
     >
       <div className="grid max-w-prose gap-3 pt-1">
         {list && <p className="text-ink">{t('restore.undoes', { list })}</p>}
+        {/* Putting the files back takes a while for a big pack: the dialog says it is at work, as Skins does. */}
+        {goBack.isPending && <BusyLine label={t('restore.goingLine', { name: instance.name })} />}
         <p>{t('restore.safe')}</p>
         {point.sizeBytes >= MIN_SIZE && (
           <p className="tabular text-sm">{t('restore.size', { size: formatBytes(point.sizeBytes, i18n.language) })}</p>

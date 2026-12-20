@@ -546,11 +546,27 @@
     max-width: 100%;
     padding: 0.375rem 0.75rem;
   }
-  .plate-row[data-lamp]::before {
+  .plate-row[data-lamp]:not(:has(> [role='status']))::before {
     content: '';
     flex: none;
     width: 0.5rem;
     height: 0.5rem;
+    background: var(--lamp);
+  }
+  /* With its words in their own span (and a key beside them), the lamp leads the words' first line, so a sentence that
+     wraps keeps the lamp beside it instead of leaving it alone on a line above. The words take the room the key
+     leaves; the key moves under them only when they can't keep 12rem. */
+  .plate-row[data-lamp] > [role='status'] {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .plate-row[data-lamp] > [role='status']::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.75rem;
+    vertical-align: 0.08em;
     background: var(--lamp);
   }
   .plate-row[data-lamp='info'] {
@@ -583,6 +599,21 @@
   .plate-row .btn-ghost svg {
     width: 1rem;
     height: 1rem;
+  }
+  /* The pack's version rows under the version line (the news, the pause, the update on offer), each led by the pack's
+     pixel package (the Mods & packs key's) in its lamp's colour, so every one reads as the modpack's. */
+  .pack-row > svg {
+    align-self: flex-start;
+    margin-top: 0.1875rem;
+    color: var(--color-blue);
+  }
+  .pack-row[data-tone='ok'] > svg {
+    color: var(--color-lime);
+  }
+  /* The words take the room the key leaves (the key keeps beside them), wrapping inside it. */
+  .pack-row-words {
+    flex: 1 1 12rem;
+    min-width: 0;
   }
   /* The one lit button. */
   .play {
@@ -3966,6 +3997,12 @@
   .update-channel > .flex > .seg {
     min-width: 7rem;
     justify-content: center;
+  }
+  /* A step under way in a dialog (BusyLine): the scanning meter over its line, as Skins loads. */
+  .busy-line {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 20rem;
   }
   /* Nothing here yet: the slot the rows will fill, drawn as a flat seam ring. */
   .empty-slot {

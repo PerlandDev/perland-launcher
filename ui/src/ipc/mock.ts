@@ -1337,6 +1337,8 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
     case 'restore_point':
       return state.restorePoints.get(String(args.id)) ?? null;
     case 'restore_go_back': {
+      // `?slowRemove`: putting a big pack back takes a while, so the dialog's busy state shows.
+      if (typeof location !== 'undefined' && location.search.includes('slowRemove')) await new Promise((r) => setTimeout(r, 3000));
       const target = find(args.id) ?? fail('disk', 'instance_not_found', 'gone');
       if (state.runs.has(target.id)) fail('game', 'instance_busy', 'in use', { id: target.id });
       const point = state.restorePoints.get(target.id) ?? fail('disk', 'restore_point_gone', 'There is nothing to go back to.');
