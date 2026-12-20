@@ -1,5 +1,5 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import i18n from '../../i18n';
 import { MOCK_MICROSOFT_ACCOUNT, MOCK_SKIN_FACE } from '../../ipc/mock';
 import { routeSnapshot } from '../../state/route';
@@ -94,6 +94,39 @@ it('offers Change name only for offline accounts', async () => {
   const { user } = renderApp(<Profile />, { microsoft: 'signedIn' });
   await user.click(await screen.findByRole('button', { name: `More for ${MOCK_MICROSOFT_ACCOUNT.username}` }));
   expect(screen.queryByRole('menuitem', { name: 'Change name' })).toBeNull();
+});
+
+describe('accounts four to a page', () => {
+  const names = () => within(panel()).getAllByRole('listitem').map((li) => li.querySelector('.profile-who .font-bold')?.textContent ?? null).filter(Boolean);
+  const seed = (backend: ReturnType<typeof renderApp>['backend'], count: number) => {
+    const extra = Array.from({ length: count }, (_, i) => ({ provider: 'offline' as const, username: `Player${i + 1}`, uuid: `00000000-0000-3000-8000-00000000000${i}` }));
+    backend.state.accounts.accounts = [...backend.state.accounts.accounts, ...extra];
+    return extra;
+  };
+
+  it('shows no pages for four accounts or fewer', async () => {
+    const { backend } = renderApp(<Profile />);
+    seed(backend, 2);
+    expect(await row('Player2')).toBeInTheDocument();
+    expect(names()).toEqual(['Steve', 'Alex_Builds', 'Player1', 'Player2']);
+    expect(screen.queryByRole('navigation', { name: 'Account pages' })).not.toBeInTheDocument();
+  });
+
+  it('opens on the page of the account in use, turns, and keeps Add an account on every page', async () => {
+    const { user, backend } = renderApp(<Profile />);
+    const extra = seed(backend, 5);
+    backend.state.accounts.active = extra[4]!.uuid;
+    expect(within(await row('Player5')).getByText('In use')).toBeInTheDocument();
+    const pages = within(screen.getByRole('navigation', { name: 'Account pages' }));
+    expect(pages.getByText('Page 2 of 2')).toBeInTheDocument();
+    expect(names()).toEqual(['Player3', 'Player4', 'Player5']);
+    expect(within(panel()).getByRole('button', { name: 'Add an account' })).toBeInTheDocument();
+    expect(pages.getByRole('button', { name: 'Next page' })).toBeDisabled();
+    await user.click(pages.getByRole('button', { name: 'Previous page' }));
+    expect(pages.getByText('Page 1 of 2')).toBeInTheDocument();
+    expect(names()).toEqual(['Steve', 'Alex_Builds', 'Player1', 'Player2']);
+    expect(within(panel()).getByRole('button', { name: 'Add an account' })).toBeInTheDocument();
+  });
 });
 
 it('closes the list with Add an account as its last row, after every account', async () => {

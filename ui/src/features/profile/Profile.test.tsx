@@ -68,6 +68,25 @@ it('shows how many medals are earned, the latest ones and what is next, and open
   expect(routeSnapshot()).toEqual({ name: 'achievements' });
 });
 
+it('fills Medals with more medals while its card has room, and never grows past the other column', async () => {
+  // jsdom lays nothing out: the Medals card says it is 400px tall, and its content 100px plus 50px a row on view.
+  const card = (el: Element) => el.classList.contains('profile-medals-card');
+  const rows = (el: Element) => el.querySelectorAll('li:not([hidden])').length;
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
+    return card(this) ? 400 : 0;
+  });
+  vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
+    return card(this) ? 100 + 50 * rows(this) : 0;
+  });
+  renderApp(<Profile />, { playtime: { 'asalith-fields': 12 * 3600 } });
+  const medals = (await screen.findByRole('heading', { name: 'Medals', level: 2 })).closest('section')!;
+  await within(medals).findByRole('list', { name: 'Latest' });
+  // Three latest and two next always (350px, which the card keeps as its least height); room for one more, latest first.
+  await waitFor(() => expect(within(within(medals).getByRole('list', { name: 'Latest' })).getAllByRole('listitem')).toHaveLength(4));
+  expect(within(within(medals).getByRole('list', { name: 'Next up' })).getAllByRole('listitem')).toHaveLength(2);
+  expect((medals as HTMLElement).style.minHeight).toBe('350px');
+});
+
 it('counts the Minecraft achievements on Perland servers once the accounts are linked', async () => {
   renderApp(<Profile />, { perland: 'linked', microsoft: 'signedIn' });
   expect(await screen.findByText('22 Minecraft achievements on 3 Perland servers')).toBeInTheDocument();
@@ -89,7 +108,9 @@ it('says so when no medal is earned yet, and still opens Medals and achievements
   await act(() => qc.invalidateQueries({ queryKey: ['medals'] }));
   expect(await within(medals).findByText('No medals yet. Your first one comes with your first game.')).toBeInTheDocument();
   expect(within(medals).getByText('0 of 24 medals')).toBeInTheDocument();
-  expect(within(medals).queryByRole('list')).toBeNull();
+  expect(within(medals).queryByRole('list', { name: 'Latest' })).toBeNull();
+  // Nothing earned yet, what to go for still shows: the medals still to earn.
+  expect(within(within(medals).getByRole('list', { name: 'Next up' })).getAllByRole('listitem').length).toBeGreaterThan(0);
   expect(within(medals).getByRole('button', { name: 'Medals and achievements' })).toBeInTheDocument();
 });
 

@@ -3,6 +3,9 @@
     "name": "Perland Launcher"
   },
   "common": {
+    "pagePrev": "Предыдущая страница",
+    "pageNext": "Следующая страница",
+    "page": "Страница {{page}} из {{pages}}",
     "askOnDiscord": "Спросить в Discord",
     "cancel": "Отмена",
     "close": "Закрыть",
@@ -516,9 +519,6 @@
     "javaUsesAutoUnknown": "Автоматически (официальная Java от Mojang, управляет Perland)",
     "javaOnComputer": "Java на этом компьютере",
     "javaPages": "Страницы Java",
-    "javaPagePrev": "Предыдущая страница",
-    "javaPageNext": "Следующая страница",
-    "javaPage": "Страница {{page}} из {{pages}}",
     "javaSearching": "Ищем Java на компьютере…",
     "javaNoneFound": "Java на компьютере не найдена. Нажмите «Обзор…», чтобы выбрать.",
     "javaBrowse": "Обзор…",
@@ -660,6 +660,7 @@
     "shadersNeedLoader": "Шейдерам нужен загрузчик: Fabric, Quilt, Forge или NeoForge."
   },
   "accounts": {
+    "pages": "Страницы аккаунтов",
     "rename": "Изменить имя",
     "renameTitle": "Изменить имя {{name}}",
     "renameHint": "На серверы ты будешь заходить с этим именем. Твои скины останутся в этом аккаунте.",

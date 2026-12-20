@@ -1,6 +1,5 @@
 import { open } from '@tauri-apps/plugin-dialog';
-import { ChevronLeft, ChevronRight } from 'pixelarticons/react';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { useTranslation } from 'react-i18next';
 import type { JavaFound } from '../../ipc/schema';
@@ -8,7 +7,9 @@ import { Button } from '../../ui/Button';
 import { ErrorCard } from '../../ui/ErrorCard';
 import { ExternalLink, WarningDiamond } from '../../ui/Icon';
 import { Toggle } from '../../ui/Toggle';
-import { JAVA_PAGE, pageCount, pageOf } from './javaPages';
+import { Pager } from '../../ui/Pager';
+import { usePage } from '../../ui/usePage';
+import { JAVA_PAGE } from './javaPages';
 import type { JavaChoice } from './useJavaChoice';
 
 function JavaOption({ java, checked, onPick }: { java: JavaFound; checked: boolean; onPick: () => void }) {
@@ -65,11 +66,8 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
       node: <JavaOption java={java} checked={java.path === path} onPick={() => choice.choose(java.path)} />,
     })),
   ];
-  const pages = pageCount(rows.length);
-  // It opens on the chosen Java's page, and again whenever another is chosen; the arrows turn it from there.
-  const [turned, setTurned] = useState<{ path: string | null; page: number } | null>(null);
-  const page = Math.min(turned && turned.path === path ? turned.page : pageOf(rows.findIndex((row) => row.checked)), pages - 1);
-  const turn = (to: number) => setTurned({ path, page: to });
+  // It opens on the chosen Java's page, and again whenever another is chosen.
+  const { page, pages, turn, start, end } = usePage({ count: rows.length, size: JAVA_PAGE, chosen: rows.findIndex((row) => row.checked), key: path });
 
   const browse = async () => {
     try {
@@ -107,35 +105,13 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
           {(installs.length > 0 || unlisted) && (
             <div className="grid gap-3">
               <div role="radiogroup" aria-label={t('instanceSettings.javaOnComputer')} className="grid gap-3 pb-1">
-                {rows.slice(page * JAVA_PAGE, (page + 1) * JAVA_PAGE).map((row) => (
+                {rows.slice(start, end).map((row) => (
                   <div key={row.key} className="contents">
                     {row.node}
                   </div>
                 ))}
               </div>
-              {pages > 1 && (
-                <nav aria-label={t('instanceSettings.javaPages')} className="flex items-center gap-2">
-                  <Button
-                    size="icon"
-                    icon={<ChevronLeft />}
-                    aria-label={t('instanceSettings.javaPagePrev')}
-                    title={t('instanceSettings.javaPagePrev')}
-                    disabled={page === 0}
-                    onClick={() => turn(page - 1)}
-                  />
-                  <span role="status" className="tabular text-sm text-ink-dim">
-                    {t('instanceSettings.javaPage', { page: page + 1, pages })}
-                  </span>
-                  <Button
-                    size="icon"
-                    icon={<ChevronRight />}
-                    aria-label={t('instanceSettings.javaPageNext')}
-                    title={t('instanceSettings.javaPageNext')}
-                    disabled={page === pages - 1}
-                    onClick={() => turn(page + 1)}
-                  />
-                </nav>
-              )}
+              <Pager label={t('instanceSettings.javaPages')} page={page} pages={pages} onTurn={turn} />
             </div>
           )}
           <div>
