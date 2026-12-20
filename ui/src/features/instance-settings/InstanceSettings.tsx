@@ -265,14 +265,18 @@ function Form({ instance, systemMb, focus }: { instance: Instance; systemMb: num
               ]
             : []),
         ]}
+        footer={
+          <>
+          {update.isError && !argsRefused && <ErrorCard error={update.error} />}
+          <SaveBar>
+            <p role="status" className="text-sm text-ink-dim">{update.isSuccess ? t('common.saved') : t('instanceSettings.applyNote')}</p>
+            <Button variant="primary" size="lg" disabled={!ready || !changed || update.isPending} onClick={save}>
+              {update.isPending ? t('common.saving') : t('common.save')}
+            </Button>
+          </SaveBar>
+          </>
+        }
       />
-      {update.isError && !argsRefused && <ErrorCard error={update.error} />}
-      <SaveBar>
-        <p role="status" className="text-sm text-ink-dim">{update.isSuccess ? t('common.saved') : t('instanceSettings.applyNote')}</p>
-        <Button variant="primary" size="lg" disabled={!ready || !changed || update.isPending} onClick={save}>
-          {update.isPending ? t('common.saving') : t('common.save')}
-        </Button>
-      </SaveBar>
     </div>
   );
 }

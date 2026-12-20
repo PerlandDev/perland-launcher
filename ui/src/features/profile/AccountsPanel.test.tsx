@@ -112,20 +112,32 @@ describe('accounts four to a page', () => {
     expect(screen.queryByRole('navigation', { name: 'Account pages' })).not.toBeInTheDocument();
   });
 
-  it('opens on the page of the account in use, turns, and keeps Add an account on every page', async () => {
+  it('puts the account in use first, so it is on the first page, and keeps Add an account on every page', async () => {
     const { user, backend } = renderApp(<Profile />);
     const extra = seed(backend, 5);
     backend.state.accounts.active = extra[4]!.uuid;
     expect(within(await row('Player5')).getByText('In use')).toBeInTheDocument();
     const pages = within(screen.getByRole('navigation', { name: 'Account pages' }));
-    expect(pages.getByText('Page 2 of 2')).toBeInTheDocument();
-    expect(names()).toEqual(['Player3', 'Player4', 'Player5']);
-    expect(within(panel()).getByRole('button', { name: 'Add an account' })).toBeInTheDocument();
-    expect(pages.getByRole('button', { name: 'Next page' })).toBeDisabled();
-    await user.click(pages.getByRole('button', { name: 'Previous page' }));
     expect(pages.getByText('Page 1 of 2')).toBeInTheDocument();
-    expect(names()).toEqual(['Steve', 'Alex_Builds', 'Player1', 'Player2']);
+    expect(names()).toEqual(['Player5', 'Steve', 'Alex_Builds', 'Player1']);
     expect(within(panel()).getByRole('button', { name: 'Add an account' })).toBeInTheDocument();
+    expect(pages.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+    await user.click(pages.getByRole('button', { name: 'Next page' }));
+    expect(pages.getByText('Page 2 of 2')).toBeInTheDocument();
+    expect(names()).toEqual(['Player2', 'Player3', 'Player4']);
+    expect(within(panel()).getByRole('button', { name: 'Add an account' })).toBeInTheDocument();
+  });
+
+  it('moves an account put in use from a later page to the top of the first, the others keeping their order', async () => {
+    const { user, backend } = renderApp(<Profile />);
+    seed(backend, 5);
+    await row('Steve');
+    const pages = within(screen.getByRole('navigation', { name: 'Account pages' }));
+    await user.click(pages.getByRole('button', { name: 'Next page' }));
+    await user.click(within(await row('Player4')).getByRole('button', { name: 'Use' }));
+    expect(within(await row('Player4')).getByText('In use')).toBeInTheDocument();
+    expect(pages.getByText('Page 1 of 2')).toBeInTheDocument();
+    expect(names()).toEqual(['Player4', 'Steve', 'Alex_Builds', 'Player1']);
   });
 });
 

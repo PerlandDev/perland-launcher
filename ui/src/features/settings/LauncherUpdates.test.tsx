@@ -103,3 +103,22 @@ it.each([
   await user.click(within(dialog).getByRole('button', { name: 'Got it' }));
   expect(screen.queryByRole('dialog', { name: "What's new" })).not.toBeInTheDocument();
 });
+
+it('shows the state in a readout, with its glyph, Check now at its end and the version you have', async () => {
+  const { qc } = renderApp(<Settings />, { beta: true, offlineLocked: true, update: { state: 'up_to_date' } });
+  const status = await screen.findByText(/Up to date · 0\.1\.0/);
+  const readout = status.closest('.update-readout')!;
+  expect(readout).toHaveAttribute('data-state', 'up_to_date');
+  expect(readout.querySelector('.update-slot svg')).toBeInTheDocument();
+  expect(within(readout as HTMLElement).getByRole('button', { name: 'Check now' })).toBeInTheDocument();
+  // Up to date already names the version; every other state says which one you have.
+  expect(screen.queryByText('You have version 0.1.0.')).not.toBeInTheDocument();
+  act(() => qc.setQueryData(qk.update, { state: 'downloading', percent: 40 }));
+  expect(await screen.findByText('You have version 0.1.0.')).toBeInTheDocument();
+  expect(readout).toHaveAttribute('data-state', 'downloading');
+});
+
+it('says which version you have when updates are off', async () => {
+  renderApp(<Settings />);
+  expect(await screen.findByText('You have version 0.1.0.')).toBeInTheDocument();
+});

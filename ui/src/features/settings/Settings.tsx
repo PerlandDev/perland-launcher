@@ -203,7 +203,7 @@ export function Settings() {
           },
           {
             id: 'updates',
-            label: t('settings.updates.title'),
+            label: t('settings.groups.updates'),
             content: (
                 <LauncherUpdates appInfo={appInfo.data} choice={data.updateChannel} onChannel={(updateChannel) => edit({ updateChannel })} />
             ),

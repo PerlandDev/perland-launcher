@@ -713,7 +713,8 @@
     "appearance": "Aussehen",
     "groups": {
       "general": "Allgemein",
-      "performance": "Leistung"
+      "performance": "Leistung",
+      "updates": "Updates"
     },
     "personalizeHint": "Designs, Farben, Schrift, Symbole und Übergänge findest du unter „Anpassen“.",
     "personalizeLink": "Anpassen",
@@ -760,6 +761,7 @@
     "source": "Quellcode",
     "notOfficial": "Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.",
     "updates": {
+      "current": "Du hast Version {{version}}.",
       "title": "Launcher-Updates",
       "channel": "Update-Kanal",
       "stable": "Stabil",

@@ -13,16 +13,19 @@ export interface SettingsSection {
  * own card: nothing has to be balanced again. `jumps` replaces the index's one link a section when a page wants finer
  * ones (Instance settings' Memory and Java); each section is reached by its wrapper otherwise.
  */
-export function SettingsStack({ sections, jumps }: { sections: SettingsSection[]; jumps?: Jump[] }) {
+export function SettingsStack({ sections, jumps, footer }: { sections: SettingsSection[]; jumps?: Jump[]; footer?: ReactNode }) {
   const links = jumps ?? sections.map((section) => ({ key: section.id, label: section.label, target: `[data-section="${section.id}"]` }));
   return (
     <div className="settings-stack" data-jump-root>
       <JumpLinks jumps={links} />
-      {sections.map((section) => (
-        <div key={section.id} data-section={section.id} className="grid scroll-mt-6">
-          {section.content}
-        </div>
-      ))}
+      <div className="settings-cards">
+        {sections.map((section) => (
+          <div key={section.id} data-section={section.id} className="grid scroll-mt-6">
+            {section.content}
+          </div>
+        ))}
+        {footer}
+      </div>
     </div>
   );
 }

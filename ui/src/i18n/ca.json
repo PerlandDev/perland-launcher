@@ -713,7 +713,8 @@
     "appearance": "Aparença",
     "groups": {
       "general": "General",
-      "performance": "Rendiment"
+      "performance": "Rendiment",
+      "updates": "Actualitzacions"
     },
     "personalizeHint": "Els temes, els colors, la lletra, les icones i les transicions són a Personalització.",
     "personalizeLink": "Personalització",
@@ -760,6 +761,7 @@
     "source": "Codi font",
     "notOfficial": "No és un producte oficial de Minecraft. No està aprovat per Mojang ni per Microsoft, ni hi està associat.",
     "updates": {
+      "current": "Tens la versió {{version}}.",
       "title": "Actualitzacions del launcher",
       "channel": "Canal d'actualitzacions",
       "stable": "Estable",
