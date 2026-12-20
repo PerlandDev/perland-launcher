@@ -100,10 +100,43 @@ it('keeps the footnote label out of sight', async () => {
 
 it('names a gallery image without a title by its place in the set', async () => {
   const gallery = [
-    { url: 'https://cdn.modrinth.com/data/x/a.png', title: '', featured: true },
-    { url: 'https://cdn.modrinth.com/data/x/b.png', title: 'Named', featured: false },
+    { url: 'https://cdn.modrinth.com/data/x/a.png', full: null, title: '', featured: true },
+    { url: 'https://cdn.modrinth.com/data/x/b.png', full: null, title: 'Named', featured: false },
   ];
   renderDetail({ ...(projectFx as ProjectDetail), gallery });
   expect(await screen.findByRole('button', { name: 'Image 1 of 2' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Named' })).toBeInTheDocument();
+});
+
+it('turns the gallery with the keys beside the picture and the arrow keys, showing the original', async () => {
+  const gallery = [
+    { url: 'https://cdn.modrinth.com/data/x/a_350.webp', full: 'https://cdn.modrinth.com/data/x/a.png', title: 'First', featured: true },
+    { url: 'https://cdn.modrinth.com/data/x/b_350.webp', full: null, title: 'Second', featured: false },
+    { url: 'https://cdn.modrinth.com/data/x/c_350.webp', full: null, title: 'Third', featured: false },
+  ];
+  const asked: string[] = [];
+  const { user } = renderWithProviders(<Browse route={route} />, {
+    ipc: (cmd, args) => {
+      if (cmd === 'browse_project') return { ...(projectFx as ProjectDetail), gallery };
+      if (cmd === 'browse_image') {
+        asked.push(String((args as { url: string }).url));
+        return 'data:image/png;base64,AAAA';
+      }
+      if (cmd === 'browse_versions' || cmd === 'browse_installed') return [];
+      if (cmd === 'instances_list') return { instances: [], damaged: [] };
+      return null;
+    },
+  });
+  await user.click(await screen.findByRole('button', { name: 'First' }));
+  const dialog = await screen.findByRole('dialog', { name: 'First' });
+  await waitFor(() => expect(asked).toContain('https://cdn.modrinth.com/data/x/a.png'));
+  expect(within(dialog).getByText('Image 1 of 3')).toBeInTheDocument();
+  expect(within(dialog).getByRole('button', { name: 'Previous image' })).toBeDisabled();
+  await user.click(within(dialog).getByRole('button', { name: 'Next image' }));
+  expect(screen.getByRole('dialog', { name: 'Second' })).toBeInTheDocument();
+  await user.keyboard('{ArrowRight}');
+  expect(screen.getByRole('dialog', { name: 'Third' })).toBeInTheDocument();
+  expect(within(dialog).getByRole('button', { name: 'Next image' })).toBeDisabled();
+  await user.keyboard('{ArrowLeft}');
+  expect(within(dialog).getByText('Image 2 of 3')).toBeInTheDocument();
 });

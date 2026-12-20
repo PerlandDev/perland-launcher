@@ -556,6 +556,8 @@
     "removeTitle": "Retirer {{name}} ?",
     "removeBody": "Le fichier est supprimé du dossier mods de cette instance.",
     "removeConfirm": "Retirer",
+    "removing": "Suppression de {{name}}…",
+    "removingKey": "Suppression…",
     "busy": "Les derniers fichiers sont encore en cours d'ajout. Redépose ceux-ci dans un instant.",
     "skipped": "Ignorés (pas des .jar) : {{names}}",
     "pickTitle": "Choisir des mods",
@@ -806,6 +808,8 @@
     }
   },
   "serverPack": {
+    "removing": "Suppression…",
+    "undoing": "Annulation…",
     "plate": {
       "waiting_one": "{{count}} changement attend pour {{server}}.",
       "waiting_other": "{{count}} changements attendent pour {{server}}.",
@@ -2512,6 +2516,8 @@
     "back": "Retour aux résultats",
     "serverToo": "Le serveur en a besoin aussi",
     "gallery": "Galerie",
+    "galleryPrevious": "Image précédente",
+    "galleryNext": "Image suivante",
     "galleryImage": "Image {{n}} sur {{total}}",
     "links": "Liens",
     "source": "Code source",

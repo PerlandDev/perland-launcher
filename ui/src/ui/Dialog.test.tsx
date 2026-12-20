@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { Dialog } from './Dialog';
+import { DialogGlass } from './dialogGlass';
 
 it('puts a back key before the title when the dialog has a step to go back to', async () => {
   const onBack = vi.fn();
@@ -34,4 +35,21 @@ it('stays dismissible by default: Escape and a native close both call onClose', 
   expect(onClose).toHaveBeenCalledTimes(1);
   act(() => (dialog as HTMLDialogElement).close());
   expect(onClose).toHaveBeenCalledTimes(2);
+});
+
+it('lays the glass the shell gives behind its panel, and nothing without it', () => {
+  const { rerender } = render(
+    <DialogGlass.Provider value={<span data-testid="glass" />}>
+      <Dialog open onClose={() => {}} title="Glass">
+        Body
+      </Dialog>
+    </DialogGlass.Provider>,
+  );
+  expect(within(screen.getByRole('dialog')).getByTestId('glass')).toBeInTheDocument();
+  rerender(
+    <Dialog open onClose={() => {}} title="Glass">
+      Body
+    </Dialog>,
+  );
+  expect(screen.queryByTestId('glass')).toBeNull();
 });

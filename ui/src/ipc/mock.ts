@@ -127,6 +127,8 @@ export interface MockOptions {
   manual?: boolean;
   /** The pack has no update on offer. */
   noUpdate?: boolean;
+  /** `?gallery=many`: every project page has six gallery images of different sizes, each with a 350px thumbnail. */
+  gallery?: 'many';
   /** A pending perland:// or pack link, handed over once by deep_link_take. */
   link?: string;
   /** Seeds the `survival` Perland server and picks how its invite answers. */
@@ -331,6 +333,63 @@ function moveId(state: MockState, from: string, to: string) {
     state.content.delete(key);
     state.content.set(`${to}:${key.slice(from.length + 1)}`, files);
   }
+}
+
+/** `?gallery=many`: six pictures of different sizes (a wide screenshot, a small one, a tall one…). Each `url` is the
+ *  350px thumbnail Modrinth serves and `full` the original, both drawn here at their size. */
+let galleryMany = false;
+const GALLERY_SIZES: [number, number, string | null][] = [
+  [1920, 1080, 'Sunrise behind a hill'],
+  [2560, 1440, 'Title screen'],
+  [480, 270, 'Mod menu'],
+  [1280, 720, null],
+  [1080, 1350, 'A tall tower'],
+  [1600, 900, 'FPS in high render distance'],
+];
+const MOCK_GALLERY = GALLERY_SIZES.map(([w, h, title], i) => ({
+  url: `https://cdn.modrinth.com/data/mock/images/shot-${i}-${w}x${h}_350.webp`,
+  full: `https://cdn.modrinth.com/data/mock/images/shot-${i}-${w}x${h}.png`,
+  title,
+  featured: i === 0,
+}));
+/** A landscape drawn at the picture's own size, its size written on it, so the viewer's scaling shows. In the browser it
+ *  is a PNG, pixels like a real screenshot, so a picture blown up blurs as it would; tests (no canvas) get an SVG. */
+function galleryPicture(url: string): string | null {
+  const m = /shot-(\d)-(\d+)x(\d+)(_350)?/.exec(url);
+  if (!m) return null;
+  const [i, w, h] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const [tw, th] = m[4] ? [350, Math.round((350 * h) / w)] : [w, h];
+  const hues = ['#3b6fb0', '#b0603b', '#3bb07a', '#7a3bb0', '#b03b6f', '#b0a03b'];
+  const sky = hues[i % hues.length]!;
+  const cell = Math.max(8, Math.round(w / 60));
+  const tops = Array.from({ length: Math.ceil(w / cell) }, (_, x) => {
+    const top = Math.round(h * 0.55 + Math.sin(x / 4 + i) * h * 0.08);
+    return top - (top % cell);
+  });
+  const canvas = typeof document === 'undefined' ? null : document.createElement('canvas');
+  const ctx = canvas?.getContext?.('2d') ?? null;
+  if (canvas && ctx) {
+    canvas.width = tw;
+    canvas.height = th;
+    ctx.scale(tw / w, th / h);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#ffe9a8';
+    ctx.beginPath();
+    ctx.arc(w * 0.7, h * 0.35, h * 0.09, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2f4a2a';
+    tops.forEach((top, x) => ctx.fillRect(x * cell, top, cell, h));
+    ctx.fillStyle = '#fff';
+    ctx.font = `700 ${Math.round(h / 12)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(`${w} x ${h}`, w / 2, h * 0.85);
+    return canvas.toDataURL('image/png');
+  }
+  const hills = tops.map((top, x) => `<rect x="${x * cell}" y="${top}" width="${cell}" height="${h}" fill="#2f4a2a"/>`).join('');
+  return svg(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${sky}"/>${hills}</svg>`,
+  );
 }
 
 // A tiny Modrinth for the browser build and the tests. Icons are one inline SVG.
@@ -1549,12 +1608,12 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
     case 'browse_project': {
       const project = findProject(args.id as string);
       if (!project) fail('pack', 'content_not_found', "That project wasn't found");
-      return project.detail;
+      return galleryMany ? { ...project.detail, gallery: MOCK_GALLERY } : project.detail;
     }
     case 'browse_versions':
       return findProject(args.project as string)?.versions ?? [];
     case 'browse_image':
-      return MOCK_ICON;
+      return galleryPicture(args.url as string) ?? MOCK_ICON;
     case 'browse_installed':
       return [...(state.browse.installed.get(args.id as string) ?? [])].sort();
     case 'browse_plan':
@@ -1662,6 +1721,8 @@ async function handle(state: MockState, cmd: string, args: Record<string, unknow
       return editMods(state, String(args.id), (list) => [...list, ...added].sort((a, b) => a.fileName.localeCompare(b.fileName)));
     }
     case 'mod_remove':
+      // `?slowRemove`: removing takes a while, as it can on a slow disk, so the dialog's busy state shows.
+      if (typeof location !== 'undefined' && location.search.includes('slowRemove')) await new Promise((r) => setTimeout(r, 3000));
       return editMods(state, String(args.id), (list) => list.filter((m) => m.fileName !== args.file));
     case 'drop_inspect':
       return (args.paths as string[]).map((path) => ({ path, name: baseName(path), kind: mockDropKind(path) }));
@@ -1867,6 +1928,7 @@ export function stopMockRuns() {
 }
 
 export function createMockBackend(options: MockOptions = {}) {
+  galleryMany = options.gallery === 'many';
   const state = seed(options);
   backends.add(state);
   return {

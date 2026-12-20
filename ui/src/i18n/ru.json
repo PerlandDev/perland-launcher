@@ -588,6 +588,8 @@
     "removeTitle": "Удалить {{name}}?",
     "removeBody": "Файл будет удалён из папки модов этой сборки.",
     "removeConfirm": "Удалить",
+    "removing": "Удаляем {{name}}…",
+    "removingKey": "Удаляем…",
     "busy": "Ещё добавляем прошлые файлы. Перетащите эти чуть позже.",
     "skipped": "Пропущено (не .jar): {{names}}",
     "pickTitle": "Выберите моды",
@@ -848,6 +850,8 @@
     }
   },
   "serverPack": {
+    "removing": "Удаляем…",
+    "undoing": "Отменяем…",
     "plate": {
       "waiting_one": "{{count}} изменение ждёт отправки на {{server}}.",
       "waiting_few": "{{count}} изменения ждут отправки на {{server}}.",
@@ -2619,6 +2623,8 @@
     "back": "К результатам",
     "serverToo": "Нужен и на сервере",
     "gallery": "Галерея",
+    "galleryPrevious": "Предыдущее изображение",
+    "galleryNext": "Следующее изображение",
     "galleryImage": "Картинка {{n}} из {{total}}",
     "links": "Ссылки",
     "source": "Исходный код",

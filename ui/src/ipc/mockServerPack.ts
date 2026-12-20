@@ -128,6 +128,8 @@ export async function handleServerPack(
       return view;
     }
     case 'server_pack_remove': {
+      // `?slowRemove`: the Engine takes a while to answer, as it can, so the row's busy state shows.
+      if (typeof location !== 'undefined' && location.search.includes('slowRemove')) await new Promise((r) => setTimeout(r, 3000));
       const file = String(args.file ?? '');
       const target = view.onServer.find((m) => m.file === file);
       if (!target) fail('pack', 'pack_mod_refused', "This mod can't be added to the server's modpack.");
@@ -136,6 +138,7 @@ export async function handleServerPack(
       return view;
     }
     case 'server_pack_undo': {
+      if (typeof location !== 'undefined' && location.search.includes('slowRemove')) await new Promise((r) => setTimeout(r, 3000));
       const paths = new Set((args.paths as string[] | undefined) ?? []);
       const gone = view.waiting.filter((w) => w.paths.some((p) => paths.has(p))).map((w) => w.name);
       view.waiting = view.waiting.filter(

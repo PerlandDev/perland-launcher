@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import { Button } from './Button';
 import { ChevronDown } from './Icon';
+import { DialogGlass } from './dialogGlass';
 
 /** A native modal <dialog>: focus is trapped, Escape closes, focus returns to the opener. */
 export function Dialog({
@@ -34,6 +35,7 @@ export function Dialog({
   actions?: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const glass = useContext(DialogGlass);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -67,6 +69,7 @@ export function Dialog({
     >
       {open && (
         <>
+          {glass}
           {back ? (
             // The key sits in the padding's edge, so its glyph lines up with the body's text, as on a screen.
             <div className="-ml-2 flex items-center gap-2">

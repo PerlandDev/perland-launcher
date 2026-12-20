@@ -3678,10 +3678,41 @@
     height: 7.5rem;
     width: auto;
   }
+  /* The viewer (2026-12-20): the dialog fits the picture, not the other way round. The picture is drawn at its own
+     size, scaled down and never up, so a small one stays sharp; a big one stops at the viewer's cap, so the launcher
+     always shows around it. The dialog is as wide as the picture plus the keys on either side, from 30rem (room for the
+     title, the count and Close) to 64rem or the window less 2rem a side, and at most 75% of the window tall. */
+  .gallery-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .gallery-stage:not(:has(.gallery-turn)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The picture's frame: a ground mat 0.5rem deep with notched corners, ringed in the room's line over a dark inset,
+     like a screen set in the cabinet. */
+  .gallery-frame {
+    display: block;
+    justify-self: center;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.5rem;
+    background: var(--color-ground);
+    border-radius: var(--radius-panel);
+    corner-shape: notch;
+    box-shadow:
+      inset 0 2px 0 rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px var(--color-line);
+  }
   .gallery-full {
     display: block;
+    width: auto;
+    height: auto;
     max-width: 100%;
-    max-height: calc(100dvh - 15rem);
+    /* 75% of the window, less the title, the keys under it and the padding. */
+    max-height: calc(75dvh - 10.5rem);
     margin-inline: auto;
     border-radius: var(--radius-step);
     corner-shape: notch;
@@ -3691,12 +3722,13 @@
     background: var(--color-ground);
   }
   .gallery-full.gallery-empty {
-    width: 100%;
+    width: min(40rem, 100%);
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
-  /* The lightbox needs more room than a question does. */
-  .dialog:has(.gallery-full) {
-    width: min(64rem, calc(100vw - 4rem));
+  .dialog:has(.gallery-stage) {
+    width: fit-content;
+    min-width: min(30rem, calc(100vw - 4rem));
+    max-width: min(64rem, calc(100vw - 4rem));
   }
 
   /* The install confirm: what gets added reads as a manifest, one line per item between seam rules. */
@@ -3997,6 +4029,19 @@
   .update-channel > .flex > .seg {
     min-width: 7rem;
     justify-content: center;
+  }
+  /* A row the Engine is answering for (a server pack's Remove or Undo): the scanning meter in small beside its word, in
+     the key's place, so the player sees which row is at work. */
+  .row-busy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    color: var(--color-ink-dim);
+  }
+  .row-busy-meter {
+    width: 5rem;
   }
   /* A step under way in a dialog (BusyLine): the scanning meter over its line, as Skins loads. */
   .busy-line {
@@ -4764,6 +4809,8 @@
     display: flex;
     flex-direction: column;
     width: min(36rem, calc(100vw - 4rem));
+    /* Shorter than other dialogs (owner's choice, 2026-12-20): a reading's worth of notes; the list scrolls for more. */
+    max-height: min(40rem, calc(100dvh - 4rem));
     overflow: hidden;
   }
   .dialog[open]:has(.whats-new-list) > div:has(> .whats-new-list) {
@@ -6063,6 +6110,50 @@
 }
 [data-backdrop='screen'] main .action-plate::before {
   background: color-mix(in srgb, var(--color-ground) 92%, transparent);
+}
+/* Over Glass every dialog is glass too (2026-12-20, owner's choice): it carries the instance's art in its own frame
+   (`.dialog-glass`, the window's blurred art again), tinted with the panel at the rail's 82%, so the art shows through
+   it as it does through the rail and the page's words never do. `contain: paint` makes the dialog the frame of that
+   fixed layer, so it stays put while a long dialog scrolls and never spills past its notched corners. Its fields, wells
+   and keys stay solid, and its step stays solid dirt. Off with Glass, the layer is not drawn. */
+.dialog:has(> .dialog-glass) {
+  contain: paint;
+  isolation: isolate;
+}
+.dialog-glass {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dialog-glass > * {
+  inset: -3rem;
+  filter: blur(22px);
+}
+.dialog-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-panel) 82%, transparent);
+}
+/* On Windows (`data-live-blur`, WebView2) the glass is real: the dialog blurs whatever lies behind it as it moves (Home's
+   drifting hills, a screen), at the rail's 82% tint and 22px, the same blur as the window's art; the page's words come
+   through too blurred to read. The still copy is not drawn there. */
+:root[data-glass][data-live-blur] .dialog {
+  background: color-mix(in srgb, var(--color-panel) 82%, transparent);
+  backdrop-filter: blur(22px);
+}
+:root[data-live-blur] .dialog-glass {
+  display: none;
+}
+/* The dialog's scrim is lighter over Glass, so the art reaches the glass as it reaches the rail: the blur and the tint
+   already keep the page behind from competing with the dialog. */
+:root[data-glass][data-live-blur] .dialog::backdrop {
+  background: color-mix(in srgb, color-mix(in srgb, var(--color-ground, #181410), black 50%) 35%, transparent);
+}
+:root[data-live-blur] .dialog:has(> .dialog-glass) {
+  contain: none;
 }
 /* Over glass a card needs its edge: every panel and tile is ringed in the room's line, so it never floats as a loose
    block (the action plate keeps its ground collar, which is its edge). */

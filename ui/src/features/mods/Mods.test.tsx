@@ -172,6 +172,20 @@ it('sends one remove for a double click and closes the dialog when it is done', 
   expect(screen.queryByText(sodium)).not.toBeInTheDocument();
 });
 
+it('says the remove is at work when it takes a moment, with Cancel off until it ends', async () => {
+  const { user, backend } = renderApp(<Mods id="asalith-fields" />);
+  const remove = intercept(backend, 'mod_remove');
+  remove.mode = 'hold';
+  await user.click(await screen.findByRole('button', { name: `Remove ${sodium}` }));
+  const dialog = screen.getByRole('dialog');
+  await user.click(within(dialog).getByRole('button', { name: 'Remove' }));
+  expect(within(dialog).getByRole('button', { name: 'Removing…' })).toBeDisabled();
+  expect(within(dialog).getByRole('button', { name: 'Cancel' })).toBeDisabled();
+  expect(await within(dialog).findByText(`Removing ${sodium}…`)).toBeInTheDocument();
+  await act(async () => remove.release());
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+});
+
 it('keeps the dialog open and shows why a remove failed inside it', async () => {
   const { user, backend } = renderApp(<Mods id="asalith-fields" />);
   intercept(backend, 'mod_remove').mode = 'fail';

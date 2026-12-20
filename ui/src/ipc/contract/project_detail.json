@@ -21,6 +21,7 @@
   "gallery": [
     {
       "url": "https://cdn.modrinth.com/data/AANobbMI/images/shot.png",
+      "full": "https://cdn.modrinth.com/data/AANobbMI/images/shot-raw.png",
       "title": "Before and after",
       "featured": true
     }

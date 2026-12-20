@@ -10,7 +10,10 @@ it('shows Glass once the player turns it on, even when the system asks for less 
 
 it('blurs the picture behind the window itself instead of blurring through the bars, which Linux draws wrong', () => {
   // backdrop-filter leaves the title bar and the rail unpainted in WebKitGTK without a GPU (a virtual machine): the
-  // backdrop is blurred once, and the bars and the screen are plain tinted colour over it.
-  expect(css).not.toMatch(/backdrop-filter/);
+  // backdrop is blurred once, and the bars and the screen are plain tinted colour over it. Only a dialog blurs live, and
+  // only where the webview paints it reliably (WebView2 on Windows, `data-live-blur`).
+  const rules = [...css.matchAll(/([^{}]*)\{[^{}]*backdrop-filter/g)].map((m) => (m[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '').trim());
+  expect(rules.length).toBeGreaterThan(0);
+  for (const selector of rules) expect(selector).toMatch(/^:root\[data-glass\]\[data-live-blur\]/);
   expect(css).toMatch(/\.glass-backdrop > \*\s*\{[^}]*filter:\s*blur\(/);
 });

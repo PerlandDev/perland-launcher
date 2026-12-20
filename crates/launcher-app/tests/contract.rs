@@ -769,6 +769,7 @@ fn sample_project() -> ProjectDetail {
         wiki_url: None,
         gallery: vec![GalleryImage {
             url: "https://cdn.modrinth.com/data/AANobbMI/images/shot.png".into(),
+            full: Some("https://cdn.modrinth.com/data/AANobbMI/images/shot-raw.png".into()),
             title: Some("Before and after".into()),
             featured: true,
         }],

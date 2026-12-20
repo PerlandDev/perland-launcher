@@ -1,9 +1,10 @@
-import { useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useContext, useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Instance } from '../../ipc/schema';
 import { useInstances, useSettings } from '../../state/queries';
 import { instanceOf, navigate, useRoute } from '../../state/route';
 import { useActiveIds } from '../../state/runStore';
+import { DialogGlass } from '../../ui/dialogGlass';
 import { ArrowDown, ArrowUp, ChevronRight, Search } from '../../ui/Icon';
 import { useInstanceActions } from '../home/InstanceMenu';
 import { pickId } from '../home/pick';
@@ -43,6 +44,7 @@ function grouped(entries: Entry[]): { id: string; label: string; entries: Entry[
  *  keys move, Enter opens, Escape closes and gives the keyboard back. */
 export function QuickJump() {
   const { t } = useTranslation();
+  const glass = useContext(DialogGlass);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [at, setAt] = useState(0);
@@ -170,6 +172,7 @@ export function QuickJump() {
           if (event.target === event.currentTarget) close(true);
         }}
       >
+        {open && glass}
         {open && (
           <div className="qj-panel">
             <div className="qj-field">

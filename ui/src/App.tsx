@@ -12,6 +12,7 @@ import { HeroCopy, Home } from './features/home/Home';
 import { HeroPreview } from './features/home/heroPreview';
 import { AllInstances } from './features/instances/AllInstances';
 import { GlassBackdrop } from './features/glass/GlassBackdrop';
+import { DialogGlass } from './ui/dialogGlass';
 import { InstanceSettings } from './features/instance-settings/InstanceSettings';
 import { JoinServer } from './features/join/JoinServer';
 import { ManageScreen } from './features/manage/ManageScreen';
@@ -131,6 +132,8 @@ function Shell() {
   return (
     // The rail's menu opens Change image too, so its background preview can draw Home's header from anywhere.
     <HeroPreview.Provider value={heroCopy}>
+      {/* Over Glass every dialog is glass over the same art too (`DialogGlass`, read by `Dialog`). */}
+      <DialogGlass.Provider value={backdrop ? <GlassBackdrop instance={route.name === 'home' ? route.id : null} variant="dialog" moving={route.name === 'home'} /> : null}>
       {/* Glass (Personalize): the instance's art lies behind the window and the title bar and rail are tinted glass over
           it, on every screen. On Home the middle is the art itself; elsewhere the screen is glass over it too. */}
       {backdrop && <GlassBackdrop instance={route.name === 'home' ? route.id : null} />}
@@ -164,6 +167,7 @@ function Shell() {
         </div>
       </div>
       <QuickJump />
+      </DialogGlass.Provider>
     </HeroPreview.Provider>
   );
 }

@@ -1,0 +1,11 @@
+{
+  "kind": "improved",
+  "en": "Removing a mod, a pack or a server pack's mod now shows it's working when it takes a moment, instead of seeming stuck.",
+  "es": "Quitar un mod, un pack o un mod del pack del servidor ahora muestra que está trabajando si tarda, en vez de parecer atascado.",
+  "ca": "Treure un mod, un pack o un mod del pack del servidor ara mostra que treballa si triga, en lloc de semblar encallat.",
+  "fr": "Retirer un mod, un pack ou un mod du pack du serveur montre maintenant que ça travaille si c'est long, au lieu de sembler bloqué.",
+  "de": "Beim Entfernen eines Mods, Packs oder Server-Mods siehst du jetzt, dass es arbeitet, wenn es dauert, statt dass es hängt.",
+  "ru": "Удаление мода, пака или мода из пака сервера теперь показывает работу, если это занимает время, а не выглядит зависшим.",
+  "pt": "Remover um mod, um pack ou um mod do pack do servidor agora mostra que está trabalhando se demorar, em vez de parecer travado.",
+  "it": "Rimuovere una mod, un pack o una mod del pack del server ora mostra che sta lavorando se ci vuole un po', invece di sembrare bloccato."
+}
