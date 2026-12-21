@@ -322,7 +322,7 @@ export function TeamServerForm({
       {ready && (
         <Field label={t('freeServer.pick.name')} hint={t('teamServer.nameHint')} error={errors.name} alert>
           <input
-            className="field-input text-ink"
+            className="field-input field-short text-ink"
             value={name}
             maxLength={32}
             spellCheck={false}

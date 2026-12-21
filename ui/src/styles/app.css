@@ -4497,6 +4497,29 @@
   .dialog[open]:has(.server-form:not([hidden])) {
     width: min(46rem, calc(100vw - 4rem));
   }
+  /* Make a server and Play with friends (2026-12-21): one size whatever Where is, so choosing a team never widens the
+     dialog or moves it; wide enough for three places in a row, and no taller than it needs. Only the body scrolls. */
+  .dialog[open]:has(.server-sheet) {
+    width: min(38rem, calc(100vw - 4rem));
+    max-height: min(44rem, calc(100dvh - 4rem));
+  }
+  /* A field that holds a short value (a server's name, a seed) is as wide as what fits in it, not the whole dialog. */
+  .field-short {
+    max-width: 24rem;
+  }
+  /* Keys that share their rows out evenly: three to a row, two for two or four, so none is ever left alone on a row.
+     A name too long for its share is cut inside its key. */
+  .key-rows {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .key-rows:is(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .key-rows > .seg {
+    justify-content: center;
+    min-width: 0;
+  }
 
   /* Share: only the body scrolls, so Save file stays in view at 960 × 600; the choices sit a little tighter than file rows. */
   .dialog[open]:has(.share-sheet) {
