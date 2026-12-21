@@ -533,6 +533,10 @@ impl<R: Runner, H: Host> AppCore<R, H> {
         }
         let Some((bytes, ext)) = upload else {
             self.instances.save(&instance).await?;
+            if instance.art == ArtMode::Auto {
+                // Art saved by an older launcher may be a thumbnail; the pack's is asked again.
+                self.runner.refresh_pack_art(instance.clone()).await;
+            }
             // The saved choice is what counts; a leftover file is only unused.
             remove_custom(&custom, CUSTOM_STEM).await;
             return Ok(instance);
@@ -1341,6 +1345,23 @@ mod tests {
         let set = core.instance_art_set(&id, ArtChoice::Pack).await.unwrap();
         assert_eq!(set.art, ArtMode::Auto);
         assert!(core.instance_art(&id).await.unwrap().banner.is_some());
+    }
+
+    #[tokio::test]
+    async fn choosing_the_packs_background_downloads_its_art_again() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        let id = pack_instance(&core, "Sky", None).await.id;
+        core.instance_art_set(
+            &id,
+            ArtChoice::Generated {
+                seed: "dunes".into(),
+            },
+        )
+        .await
+        .unwrap();
+        assert!(runner.art_refreshes.lock().unwrap().is_empty());
+        core.instance_art_set(&id, ArtChoice::Pack).await.unwrap();
+        assert_eq!(*runner.art_refreshes.lock().unwrap(), vec![id]);
     }
 
     #[tokio::test]

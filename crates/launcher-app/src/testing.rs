@@ -611,6 +611,8 @@ pub(crate) struct FakeRunner {
     pub started_worlds: Mutex<Vec<Option<String>>>,
     /// What `check_update` reports per instance id (none: up to date).
     pub update_checks: Mutex<HashMap<String, UpdateCheck>>,
+    /// The instances whose pack art was asked for again.
+    pub art_refreshes: Mutex<Vec<String>>,
     /// What `server_ping` answers (default: nobody), and each address it was asked.
     pub ping_answer: Mutex<Ping>,
     pub pings: Mutex<Vec<ServerAddress>>,
@@ -676,6 +678,7 @@ impl FakeRunner {
             started_joins: Mutex::new(Vec::new()),
             started_worlds: Mutex::new(Vec::new()),
             update_checks: Mutex::new(HashMap::new()),
+            art_refreshes: Mutex::new(Vec::new()),
             ping_answer: Mutex::new(Ping::NoAnswer),
             pings: Mutex::new(Vec::new()),
             knock_answer: Mutex::new(Ok(Knock::Woken)),
@@ -858,6 +861,11 @@ impl Runner for FakeRunner {
             .cloned()
             .unwrap_or(Ok(None));
         Box::pin(async move { answer })
+    }
+
+    fn refresh_pack_art(&self, instance: Instance) -> BoxFuture<()> {
+        self.art_refreshes.lock().unwrap().push(instance.id);
+        Box::pin(async {})
     }
 
     fn check_update(&self, instance: Instance) -> BoxFuture<UpdateCheck> {

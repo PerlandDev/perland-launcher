@@ -55,6 +55,7 @@ pub fn parse_sidecar(text: &str, pack_url: &str) -> PackAbout {
         art: PackArt {
             icon: art(raw.art.icon),
             banner: art(raw.art.banner),
+            banner_fallback: None,
         },
         policy,
     }
