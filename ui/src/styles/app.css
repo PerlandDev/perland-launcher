@@ -188,7 +188,8 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 15px;
-    line-height: 1.5;
+    --lh: 1.5;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     overflow: hidden;
     user-select: none;
     -webkit-font-smoothing: antialiased;
@@ -273,6 +274,7 @@
     padding: 0.0625rem 0.3125rem;
     font-family: var(--font-mono);
     font-size: 13px;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     background: var(--color-ground);
     border-radius: 3px;
     corner-shape: notch;
@@ -284,6 +286,7 @@
     gap: 0.25rem;
     padding: 0.125rem 0.5rem;
     font-size: 0.75rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     color: var(--color-ink-dim);
     background: var(--color-raised);
@@ -305,7 +308,8 @@
     padding: 0 1rem;
     font-weight: 650;
     font-size: 0.9375rem;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     white-space: nowrap;
     color: var(--face-ink);
     background: var(--face);
@@ -383,6 +387,7 @@
     min-height: 3rem;
     padding: 0 1.5rem;
     font-size: 1rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .btn-icon {
     min-height: 2.25rem;
@@ -400,6 +405,7 @@
      (`data-fit="floor"`, a long name with no spaces) may a word break. */
   .marquee-name {
     font-size: calc(clamp(2.5rem, 5.2cqi, 5.5rem) * var(--name-fit, 1));
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     overflow-wrap: normal;
     word-break: normal;
     hyphens: manual;
@@ -482,7 +488,8 @@
     display: grid;
     gap: 0.5rem;
     font-size: 0.875rem;
-    line-height: 1.43;
+    --lh: 1.43;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .signin-steps li {
     display: flex;
@@ -637,7 +644,8 @@
       inset 0 3px 0 var(--lit);
     font-family: var(--font-display);
     font-size: 2rem;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     letter-spacing: 0.02em;
     text-align: center;
     cursor: pointer;
@@ -673,6 +681,7 @@
     padding-inline: 1rem;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     letter-spacing: 0;
     text-align: left;
@@ -915,7 +924,8 @@
     gap: 0.5rem;
     padding: 0.5rem 0.5rem 0.625rem;
     font-weight: 650;
-    line-height: 1.2;
+    --lh: 1.2;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     background: var(--color-raised);
     border-radius: var(--radius-step);
     corner-shape: notch;
@@ -1071,6 +1081,7 @@
     flex: none;
     padding-inline: 0.375rem;
     font-size: 0.75rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 700;
     color: var(--color-ground);
     background: var(--color-lime);
@@ -1129,6 +1140,7 @@
     max-width: 100%;
     padding: 0 0.75rem 0 0.375rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   /* A name longer than its key (another language, a narrow column) is cut short inside it, never pushed past its edge. */
   .jump-key > .truncate {
@@ -1181,6 +1193,7 @@
       min-height: 2.75rem;
       padding: 0 0.875rem 0 0.5rem;
       font-size: 0.9375rem;
+      line-height: round(down, calc(var(--lh) * 1em), 1px);
     }
     .jump-slot {
       width: 2rem;
@@ -1278,7 +1291,8 @@
     min-width: 0;
     padding: 0.75rem 0.5rem;
     text-align: center;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .source-seg[data-checked]::before {
     position: absolute;
@@ -1368,6 +1382,7 @@
       display: block;
       margin-top: 0.125rem;
       font-size: 0.875rem;
+      line-height: round(down, calc(var(--lh) * 1em), 1px);
       font-weight: 400;
       color: var(--color-ink-dim);
     }
@@ -1664,7 +1679,8 @@
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 650;
-    line-height: 1.2;
+    --lh: 1.2;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     text-align: start;
     color: var(--color-ink);
     background: var(--color-raised);
@@ -1728,7 +1744,8 @@
     color: var(--color-ink-dim);
     font-size: 0.8125rem;
     font-weight: 400;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     /* Its copy is tied with no-break spaces, so at half the dialog it breaks only between the kinds
        and what suits the slot, never mid-list. */
   }
@@ -1835,7 +1852,8 @@
     color: var(--color-ink);
     font-size: 1.0625rem;
     font-weight: 700;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
 
   /* Adjust the background: Home's header, scaled into a recessed well that fills the dialog, then the zoom and
@@ -1905,6 +1923,7 @@
   }
   .banner-control-label {
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
   }
   .banner-zoom {
@@ -1921,6 +1940,7 @@
     text-align: right;
     color: var(--color-ink-dim);
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   /* Its label and its segments sit in the grid's two columns. */
   .banner-edges-row {
@@ -2099,6 +2119,7 @@
     border: 0;
     font: inherit;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     cursor: pointer;
   }
   .tb-btn svg {
@@ -2169,12 +2190,14 @@
   .bell-title {
     padding: 0.375rem 0.625rem 0.5rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     color: var(--color-ink-dim);
   }
   .bell-empty {
     padding: 0.25rem 0.625rem 0.625rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .bell-list {
@@ -2257,6 +2280,7 @@
   .bell-head {
     overflow: hidden;
     font-size: 0.9375rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2265,6 +2289,7 @@
     display: -webkit-box;
     overflow: hidden;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -2312,7 +2337,8 @@
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 650;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -2456,6 +2482,7 @@
     overflow: hidden;
     padding: 0.25rem 0.625rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -2487,18 +2514,21 @@
     gap: 0.25rem;
     padding: 0.375rem 1rem;
     font-size: 1.25rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .activity-play .play[data-state='queued'],
   .activity-play .play[data-state='preparing'] {
     width: 16rem;
     padding-block: 0.375rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .activity-play .play .meter {
     display: none;
   }
   .activity-play .play-sub {
     font-size: 0.75rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   /* The window's foot, where the Activity bar was: Activity at the left and Discord at the right, each
      a small key on a laminate plate so the art behind never decides its contrast. Never lit. */
@@ -2511,6 +2541,7 @@
     padding: 0 0.625rem;
     font: inherit;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     color: var(--color-ink-dim);
     background: color-mix(in oklab, var(--color-ground), transparent 12%);
@@ -2626,6 +2657,7 @@
     outline: 0;
     font: inherit;
     font-size: 0.9375rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .rail-find-field input::placeholder {
     color: var(--color-ink-dim);
@@ -2653,7 +2685,8 @@
     padding-inline: 0.75rem;
     color: var(--color-ink-dim);
     font-size: 0.8125rem;
-    line-height: 1.375;
+    --lh: 1.375;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     text-align: center;
   }
   .rail[data-wide] .rail-none {
@@ -2754,7 +2787,8 @@
     background: none;
     font-size: 0.75rem;
     font-weight: 650;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-ink-dim);
@@ -2794,7 +2828,8 @@
   .rail-all-count {
     font-size: 0.75rem;
     font-weight: 650;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .rail-all[aria-current='page'] {
     color: var(--color-ink);
@@ -2830,7 +2865,8 @@
     flex: 1;
     min-width: 0;
     padding-block: 0.375rem;
-    line-height: 1.2;
+    --lh: 1.2;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     text-wrap: balance;
     overflow-wrap: anywhere;
     text-align: left;
@@ -2936,12 +2972,14 @@
   .rail-name {
     font-weight: 650;
     font-size: 0.9375rem;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .rail-word {
     color: var(--color-ink-dim);
     font-size: 0.8125rem;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-variant-numeric: tabular-nums;
   }
   /* Every icon sits on a ground tile of the chosen shape, so a picture with clear corners (a round logo) still
@@ -3151,6 +3189,7 @@
     min-height: 2rem;
     padding: 0.25rem 0.75rem 0.25rem 0.625rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--color-ink);
@@ -3265,6 +3304,7 @@
     max-width: 100%;
     min-height: 2rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-variant-numeric: tabular-nums;
   }
   .stats-plate.marquee-plate {
@@ -3429,7 +3469,8 @@
     font: inherit;
     font-size: 0.875rem;
     font-weight: 650;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     white-space: nowrap;
     color: var(--color-ink);
     background: var(--color-raised);
@@ -3572,7 +3613,8 @@
     min-height: 2.5rem;
     padding: 0.5rem 0.875rem;
     font-weight: 650;
-    line-height: 1.3;
+    --lh: 1.3;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink);
     background: var(--color-ground);
     border-radius: var(--radius-step);
@@ -3587,6 +3629,7 @@
     align-items: center;
     gap: 1rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .browse-end::before,
@@ -3642,6 +3685,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     color: var(--color-blue-ink);
   }
@@ -3760,20 +3804,25 @@
   .markdown :where(h2, h3, h4, h5, h6) {
     margin: 1.75rem 0 0.5rem;
     font-weight: 700;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink);
   }
   .markdown h2 {
     font-size: 1.375rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .markdown h3 {
     font-size: 1.125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .markdown h4 {
     font-size: 1rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .markdown :where(h5, h6) {
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .markdown :where(ul, ol) {
@@ -3802,6 +3851,7 @@
     padding: 0.0625rem 0.3125rem;
     font-family: var(--font-mono);
     font-size: 13px;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     background: var(--color-ground);
     border-radius: 3px;
     corner-shape: notch;
@@ -3848,6 +3898,7 @@
   }
   .markdown th {
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     background: var(--color-panel);
   }
@@ -3887,6 +3938,7 @@
     display: inline-block;
     padding: 0 0.4375rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     border-radius: 3px;
     corner-shape: notch;
@@ -4101,13 +4153,15 @@
   .drop-title {
     font-size: 1.25rem;
     font-weight: 700;
-    line-height: 1.3;
+    --lh: 1.3;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     text-wrap: balance;
   }
   .drop-file {
     max-width: 100%;
     font-family: var(--font-mono);
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     overflow-wrap: anywhere;
   }
@@ -4123,6 +4177,7 @@
     display: flex;
     gap: 0.625rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .drop-note::before {
@@ -4139,6 +4194,7 @@
     margin-top: 0.5rem;
     padding-top: 0.75rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     box-shadow: 0 -1px 0 var(--color-line);
   }
@@ -4162,7 +4218,8 @@
     min-height: 2rem;
     padding-left: 0.75rem;
     font-size: 0.875rem;
-    line-height: 1;
+    --lh: 1;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     white-space: nowrap;
     background: var(--color-raised);
     border-radius: var(--radius-step);
@@ -4270,7 +4327,8 @@
     font-family: var(--font-display);
     font-size: calc(1.25rem * var(--name-fit, 1));
     font-weight: 400;
-    line-height: 1.15;
+    --lh: 1.15;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     overflow-wrap: normal;
   }
   .server-tile-name[data-fit='floor'] {
@@ -4284,6 +4342,7 @@
   }
   .server-tile-facts .invite-only {
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .server-tile-facts .invite-only > svg {
     margin-top: 0.0625rem;
@@ -4295,6 +4354,7 @@
     align-items: flex-start;
     gap: 0.5rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
   }
   .server-tile-note > svg {
@@ -4319,6 +4379,7 @@
     margin-top: auto;
     font-family: var(--font-display);
     font-size: 1.125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 400;
     letter-spacing: 0.02em;
   }
@@ -4337,12 +4398,14 @@
   .server-tile-second {
     font-family: var(--font-display);
     font-size: 1.125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 400;
     letter-spacing: 0.02em;
   }
   .server-tile-second[aria-disabled='true'] {
     font-family: var(--font-sans);
     font-size: 1rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     letter-spacing: 0;
   }
@@ -4350,6 +4413,7 @@
   .server-tile-play[aria-disabled='true'] {
     font-family: var(--font-sans);
     font-size: 1rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     letter-spacing: 0;
   }
@@ -4412,6 +4476,7 @@
     margin: -0.375rem -0.5rem;
     padding: 0 0.5rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     text-align: left;
     color: var(--color-ink);
     background: transparent;
@@ -4552,7 +4617,8 @@
   .news-post-title {
     font-size: 1rem;
     font-weight: 700;
-    line-height: 1.3;
+    --lh: 1.3;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     overflow-wrap: anywhere;
   }
   .news-post-when {
@@ -4562,6 +4628,7 @@
     gap: 0.25rem 0.375rem;
     margin-top: 0.125rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     font-variant-numeric: tabular-nums;
   }
@@ -4607,6 +4674,7 @@
     gap: 0.25rem 0.75rem;
     margin-top: 0.5rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .news-mods > div {
     display: contents;
@@ -4652,6 +4720,7 @@
     overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink);
     user-select: text;
   }
@@ -4710,6 +4779,7 @@
   }
   .medal-tag {
     font-size: 0.6875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     padding: 0.0625rem 0.375rem;
     border: 1px solid var(--color-line);
@@ -4839,7 +4909,8 @@
   .whats-new-version-title {
     font-size: 1rem;
     font-weight: 700;
-    line-height: 1.3;
+    --lh: 1.3;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-variant-numeric: tabular-nums;
   }
   .whats-new-kind {
@@ -4853,7 +4924,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     /* The notes' own line box (15px at 1.5), so the label sits on the first note's line. */
-    line-height: 1.40625rem;
+    line-height: 1.375rem;
     color: var(--color-ink-dim);
   }
   .whats-new-notes {
@@ -4908,6 +4979,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.25rem 1rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .achievements-items > li {
     display: flex;
@@ -5017,6 +5089,7 @@
   .manage-link {
     justify-self: start;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     text-align: left;
     color: var(--color-blue-ink);
@@ -5083,6 +5156,7 @@
     align-items: center;
     gap: 0.5rem 0.75rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     color: var(--color-blue-ink);
   }
@@ -5241,7 +5315,8 @@
   .profile-title {
     font-size: 1.125rem;
     font-weight: 700;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   /* The stage: the fitting room's recessed well, the figure standing on its floor. */
   .profile-stage {
@@ -5426,6 +5501,7 @@
     gap: 0.25rem;
     color: var(--color-lime);
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     white-space: nowrap;
   }
@@ -5438,6 +5514,7 @@
   .profile-subtitle {
     color: var(--color-ink-dim);
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 700;
   }
   .profile-medal-rows {
@@ -5853,12 +5930,14 @@
   .inst-section > h2 {
     font-size: 1.125rem;
     font-weight: 700;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .inst-hint {
     max-width: 44rem;
     margin-top: 0.25rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .inst-grid {
@@ -5896,6 +5975,7 @@
     max-width: calc(100% - 1rem);
     padding: 0.25rem 0.5rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     white-space: nowrap;
     overflow: hidden;
@@ -5940,7 +6020,8 @@
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 400;
-    line-height: 1.25;
+    --lh: 1.25;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .inst-tile-name > button,
   .inst-row-open {
@@ -5976,6 +6057,7 @@
   .inst-play {
     font-family: var(--font-display);
     font-size: 1rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 400;
     letter-spacing: 0.02em;
   }
@@ -6008,6 +6090,7 @@
     padding: 0.5rem 0.5rem;
     border-bottom: 1px solid var(--color-line);
     font-size: 0.9375rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .inst-row:not(.inst-head):hover {
     background: var(--color-panel);
@@ -6015,6 +6098,7 @@
   .inst-head {
     min-height: 2.25rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     color: var(--color-ink-dim);
   }
@@ -6032,6 +6116,7 @@
     align-items: center;
     gap: 0.375rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .inst-row-actions {
@@ -6044,6 +6129,7 @@
     min-height: 2.25rem;
     padding-inline: 0.875rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
 }
 

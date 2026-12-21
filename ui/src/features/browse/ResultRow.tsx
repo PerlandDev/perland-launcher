@@ -27,7 +27,7 @@ export function ResultRow({
         <ProjectIcon seed={hit.projectId} url={hit.iconUrl} />
         <span className="browse-row-text">
           <span className="browse-row-head">
-            <span className="font-display text-lg leading-tight">{hit.title}</span>
+            <span className="font-display text-lg leading-[22px]">{hit.title}</span>
             {hit.author && <span className="text-sm text-ink-dim">{t('browse.by', { author: hit.author })}</span>}
           </span>
           <span className="line-clamp-2 text-ink-dim">{hit.summary}</span>

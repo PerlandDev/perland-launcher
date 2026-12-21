@@ -117,6 +117,7 @@
   min-height: 2.25rem;
   padding: 0 0.875rem;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
 }
 .stage-well {
   position: relative;
@@ -185,6 +186,7 @@
   max-width: 17rem;
   padding: 0.625rem 0.875rem;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   color: var(--color-ink-dim);
   text-wrap: pretty;
   background: color-mix(in oklab, var(--color-ground) 88%, transparent);
@@ -209,11 +211,13 @@
 .parts-title {
   justify-self: start;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 700;
 }
 .parts-name {
   justify-self: stretch;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   white-space: nowrap;
 }
 /* A column's switch: flat until hovered, the eye shut and the label dim while its layer is hidden everywhere. */
@@ -228,6 +232,7 @@
   min-height: 2rem;
   padding: 0 0.25rem;
   font-size: 0.75rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 650;
   color: var(--color-ink);
   border-radius: var(--radius-step);
@@ -263,6 +268,7 @@
 .opacity-value {
   justify-self: end;
   font-size: 0.9375rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
 }
 .check {
   width: 1rem;
@@ -459,7 +465,8 @@
   left: 0.4375rem;
   font-size: 0.75rem;
   font-weight: 650;
-  line-height: 1;
+  --lh: 1;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   color: var(--color-ink-dim);
 }
 .hotbar-label {
@@ -468,7 +475,8 @@
   overflow: hidden;
   font-size: 0.75rem;
   font-weight: 650;
-  line-height: 1;
+  --lh: 1;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -553,6 +561,7 @@
 }
 .create-heading {
   font-size: 0.8125rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -623,7 +632,8 @@
   overflow: hidden;
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.25;
+  --lh: 1.25;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -708,6 +718,7 @@
 .area-name {
   padding-top: 0.25rem;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 600;
 }
 /* The area's quick colours, under its picker: small swatches that wrap. The padding keeps the outline of the one in
@@ -801,6 +812,7 @@
   min-height: 2rem;
   padding: 0 0.125rem 0 0.625rem;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 600;
   background: var(--color-raised);
   border-radius: 3px;
@@ -880,6 +892,7 @@
   flex: none;
   padding: 0.125rem 0.375rem;
   font-size: 0.75rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 700;
   color: var(--color-ink);
   border-radius: 3px;
@@ -899,6 +912,7 @@
   max-width: calc(100% - 4rem);
   padding: 0.3125rem 0.625rem 0.3125rem 0.3125rem;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   font-weight: 600;
   pointer-events: none;
   background: color-mix(in oklab, var(--color-ground) 92%, transparent);
@@ -943,6 +957,7 @@
   display: grid;
   min-width: 0;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   text-wrap: pretty;
 }
 .stage-preview .preview-short {
@@ -1017,6 +1032,7 @@
     max-width: none;
     padding: 0.5rem 0.75rem;
     font-size: 0.8125rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
 }
 @media (width < 1200px) {
@@ -1055,6 +1071,7 @@
     min-height: 2.25rem;
     padding: 0 0.625rem;
     font-size: 0.875rem;
+    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .create-actions {
     bottom: -0.75rem;
@@ -1096,6 +1113,7 @@
 .paint-covered {
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
+  line-height: round(down, calc(var(--lh) * 1em), 1px);
   color: var(--color-ink);
   text-wrap: pretty;
   border-radius: var(--radius-step);

@@ -72,7 +72,7 @@ export function ScreenFrame({
       )}
       <div className="min-w-0">
         {/* A long title (Usar un nuevo enlace de invitación) wraps onto a second line in a narrow window, never cut short. */}
-        <h1 className="screen-title text-balance break-words font-display text-[2rem] leading-[1.1]">{title}</h1>
+        <h1 className="screen-title text-balance break-words font-display text-[2rem] leading-[35px]">{title}</h1>
         {subtitle && <p className="mt-2 text-ink-dim">{subtitle}</p>}
       </div>
     </div>

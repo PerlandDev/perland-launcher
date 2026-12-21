@@ -116,7 +116,7 @@ function PublicServers() {
 
   return (
     <section className="grid gap-4" aria-labelledby="public-servers">
-      <h2 id={PUBLIC_HEADING} tabIndex={-1} className="text-[1.125rem] leading-tight font-bold">
+      <h2 id={PUBLIC_HEADING} tabIndex={-1} className="text-[1.125rem] leading-[22px] font-bold">
         {t('servers.public')}
       </h2>
       {!closed && <ServerFilters filters={filters} facets={facets} onChange={update} />}

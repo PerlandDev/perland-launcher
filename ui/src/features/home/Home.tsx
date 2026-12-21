@@ -154,7 +154,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
             {icon && <IconPlate src={icon} shape={iconShape} />}
             {/* Sized in app.css: words stay whole, and one too wide for the row shrinks the type. It fills
                 the row so useNameFit can read the room it has from its own width. */}
-            <h1 ref={nameRef} id="instance-name" className="marquee-name min-w-0 flex-1 font-display leading-[0.95]">
+            <h1 ref={nameRef} id="instance-name" className="marquee-name min-w-0 flex-1 font-display leading-[round(down,0.95em,1px)]">
               {instance.name}
             </h1>
           </div>
