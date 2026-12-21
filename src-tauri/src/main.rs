@@ -120,7 +120,12 @@ fn main() {
             updates.set_telemetry(telemetry);
             app.manage(updates.clone());
             tauri::async_runtime::spawn(async move {
-                updates.start(launcher_app::updates::START_DELAY).await;
+                updates
+                    .run(
+                        launcher_app::updates::START_DELAY,
+                        launcher_app::updates::RECHECK_EVERY,
+                    )
+                    .await;
             });
             // Installers register the scheme (NSIS, the .deb); a dev run or an AppImage registers
             // itself (per user, no admin).
