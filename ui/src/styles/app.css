@@ -6412,3 +6412,11 @@
 [data-backdrop='screen'] main :is(.panel:not(.action-plate), .server-tile, .inst-tile, .note-plate, .content-icon, .wardrobe-item:not([data-selected]), .medal-server, .settings-card):not(dialog, dialog *) {
   box-shadow: inset 0 0 0 1px var(--color-line);
 }
+
+/* Small segments (Change image's Background tabs and Edges, the skin studio's keys). Outside any layer, as they were in
+   skins.css, so they still outrank every `.seg` rule; here, so they don't wait for the skin studio to load. */
+.seg-sm {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+}

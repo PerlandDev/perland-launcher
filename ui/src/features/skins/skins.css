@@ -113,11 +113,6 @@
   gap: 0.625rem 0.75rem;
   padding-bottom: 4px;
 }
-.seg-sm {
-  min-height: 2.25rem;
-  padding: 0 0.875rem;
-  font-size: 0.875rem;
-}
 .stage-well {
   position: relative;
   min-height: 0;
