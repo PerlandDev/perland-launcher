@@ -4,6 +4,7 @@ import type { Instance } from '../../ipc/schema';
 import { routeSnapshot } from '../../state/route';
 import { runStore } from '../../state/runStore';
 import { renderApp, sent } from '../../test/backend';
+import { openTab } from '../../test/tabs';
 import { InstanceSettings } from './InstanceSettings';
 
 it('keeps the current loader and its version, even when the list no longer offers it', async () => {
@@ -27,6 +28,7 @@ it('shows a Forge instance on Forge and saves its game unchanged', async () => {
 
 /** Change the name, so Save turns on and the rest of the form goes out as it was. */
 async function touchName(user: ReturnType<typeof renderApp>['user']) {
+  await openTab('Game');
   await user.type(await screen.findByRole('textbox', { name: 'Name' }), '!');
 }
 
@@ -41,6 +43,7 @@ it('keeps Save off until something changes, and off again once it is undone or s
   // Back to what is saved: nothing to save.
   await user.type(name, '{Backspace}');
   expect(save).toBeDisabled();
+  await openTab('Memory');
   fireEvent.change(screen.getByRole('slider', { name: 'Memory' }), { target: { value: '2048' } });
   expect(save).toBeEnabled();
   await user.click(save);
@@ -52,7 +55,7 @@ it('keeps Save off until something changes, and off again once it is undone or s
 const failure = { category: 'game', code: 'java_test_failed', message: 'nope', fix: null, detail: null, params: {} };
 
 async function chooseCustomJava(user: ReturnType<typeof renderApp>['user']) {
-  await screen.findByRole('slider', { name: 'Memory' });
+  await openTab('Java');
   await user.click(screen.getByRole('radio', { name: 'A Java installation I choose' }));
 }
 
@@ -61,12 +64,14 @@ const TEMURIN_21 = 'C:/Program Files/Eclipse Adoptium/jdk-21.0.4.7-hotspot/bin/j
 
 it('says which Java Automatic uses for this Minecraft version', async () => {
   renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Java');
   expect(await screen.findByRole('radio', { name: 'Automatic (recommended)' })).toBeChecked();
   expect(await screen.findByText("Java 17 · Automatic (Mojang's official Java, managed by Perland)")).toBeInTheDocument();
 });
 
 it('saves memory and a Java found on this computer', async () => {
   const { user, calls } = renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Memory');
   const slider = await screen.findByRole('slider', { name: 'Memory' });
   fireEvent.change(slider, { target: { value: '10240' } });
   expect(screen.getByText('10 GB')).toBeInTheDocument();
@@ -161,6 +166,7 @@ describe('Javas on this computer, three to a page', () => {
       // Six found here, the chosen one last: the second page.
       return { ...overview, installs: [...overview.installs, more(1), more(2), { ...more(3), path: 'D:/jdks/jdk-21/bin/javaw.exe', major: 21, version: '21.0.4', vendor: 'Mine' }] };
     });
+    await openTab('Java');
     expect(await screen.findByRole('radio', { name: /Mine 21\.0\.4/ })).toBeChecked();
     expect(within(screen.getByRole('navigation', { name: 'Java pages' })).getByText('Page 2 of 2')).toBeInTheDocument();
   });
@@ -179,6 +185,7 @@ it('shows why a browsed Java failed its check and will not save it', async () =>
 it('keeps a stored Java chosen and saves it unchanged without asking again', async () => {
   const { user, calls, backend } = renderApp(<InstanceSettings id="asalith-fields" />);
   backend.state.listing.instances[0]!.java.path = TEMURIN_21;
+  await openTab('Java');
   expect(await screen.findByRole('radio', { name: /Eclipse Temurin 21\.0\.4/ })).toBeChecked();
   expect(screen.getByRole('switch', { name: 'Use this Java anyway' })).toBeChecked();
   await touchName(user);
@@ -233,6 +240,7 @@ it('clears "Saved" and a failed save as soon as the form changes again', async (
   vi.spyOn(backend, 'handle').mockImplementation((cmd, args) => (cmd === 'instance_update' ? Promise.reject(failure) : handle(cmd, args)));
   await user.click(screen.getByRole('button', { name: 'Save' }));
   expect(await screen.findByRole('alert')).toBeInTheDocument();
+  await openTab('Memory');
   fireEvent.change(screen.getByRole('slider', { name: 'Memory' }), { target: { value: '2048' } });
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
@@ -274,6 +282,7 @@ it('shows a server section and no Updates control for a server instance', async 
   const { user } = renderApp(<InstanceSettings id="survival" />, { server: 'online' });
   expect(await screen.findByText('Invite from play.example.com')).toBeInTheDocument();
   expect(screen.queryByRole('radio', { name: 'Automatic' })).not.toBeInTheDocument();
+  await openTab('Server');
   await user.click(screen.getByRole('button', { name: 'Copy link' }));
   expect(await navigator.clipboard.readText()).toBe(`https://play.example.com/${'A'.repeat(43)}`);
   await user.click(screen.getByRole('button', { name: 'Use a new link' }));
@@ -283,6 +292,7 @@ it('shows a server section and no Updates control for a server instance', async 
 it('keeps a running server on its link, and says why', async () => {
   renderApp(<InstanceSettings id="survival" />, { server: 'online' });
   await screen.findByText('Invite from play.example.com');
+  await openTab('Server');
   act(() => runStore.apply({ type: 'run_state', instance: 'survival', state: 'syncing', exit: null, update: null }));
   const button = screen.getByRole('button', { name: 'Use a new link' });
   expect(button).toBeDisabled();
@@ -295,13 +305,15 @@ it('keeps a running server on its link, and says why', async () => {
 it('keeps the Server section off pack instances', async () => {
   renderApp(<InstanceSettings id="sky-islands" />);
   await screen.findByRole('radio', { name: 'Automatic' });
-  expect(screen.queryByRole('heading', { name: 'Server' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('tab', { name: 'Server' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Server', hidden: true })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Link to a server' })).not.toBeInTheDocument();
 });
 
 it('offers a plain instance a link to a server, except while it runs', async () => {
   const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
-  expect(await screen.findByRole('heading', { name: 'Server' })).toBeInTheDocument();
+  await openTab('Server');
+  expect(screen.getByRole('heading', { name: 'Server' })).toBeVisible();
   expect(screen.getByText('Link this instance to a Perland server and it updates with the server.')).toBeInTheDocument();
   act(() => runStore.apply({ type: 'run_state', instance: 'asalith-fields', state: 'running', exit: null, update: null }));
   const button = screen.getByRole('button', { name: 'Link to a server' });
@@ -314,6 +326,7 @@ it('offers a plain instance a link to a server, except while it runs', async () 
 
 it('saves the Java arguments as typed', async () => {
   const { user, calls } = renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Java');
   const field = await screen.findByRole('textbox', { name: 'Java arguments' });
   expect(field).toHaveValue('');
   await user.click(field);
@@ -327,6 +340,7 @@ it('saves the Java arguments as typed', async () => {
 it('shows a stored Java arguments value and saves it unchanged', async () => {
   const { user, calls, backend } = renderApp(<InstanceSettings id="asalith-fields" />);
   backend.state.listing.instances[0]!.java.args = '-XX:+UseZGC -Dname="two words"';
+  await openTab('Java');
   const field = await screen.findByRole('textbox', { name: 'Java arguments' });
   expect(field).toHaveValue('-XX:+UseZGC -Dname="two words"');
   await touchName(user);
@@ -335,35 +349,42 @@ it('shows a stored Java arguments value and saves it unchanged', async () => {
   expect(saved.instance.java.args).toBe('-XX:+UseZGC -Dname="two words"');
 });
 
-it('shows a refused argument under the field', async () => {
+it('shows a refused argument under the field, opening Java to show it', async () => {
   const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Java');
   const field = await screen.findByRole('textbox', { name: 'Java arguments' });
   await user.click(field);
   await user.paste('-Xmx4G');
+  // Saved from another part: the refusal brings the player back to the field.
+  await openTab('Game');
   await user.click(screen.getByRole('button', { name: 'Save' }));
   const message = 'Memory is set with the slider, not in the Java arguments.';
   expect(await screen.findByText(message)).toBeInTheDocument();
   expect(field).toHaveAttribute('aria-invalid', 'true');
   expect(field).toHaveAccessibleDescription(message);
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  // Focus moves to the field, so the message isn't left off-screen behind the sticky Save bar.
+  // Java opens and the field takes the focus, so the message is never left out of sight.
+  expect(screen.getByRole('tab', { name: 'Java' })).toHaveAttribute('aria-selected', 'true');
+  expect(field).toBeVisible();
   expect(field).toHaveFocus();
   await user.clear(field);
   expect(screen.queryByText(message)).not.toBeInTheDocument();
   expect(field).not.toHaveAttribute('aria-invalid');
 });
 
-it('keeps the game window in the Game card, and the cards in one column in reading order', async () => {
+it('gives the game window a part of its own, and holds the instance and Save in the side plate', async () => {
   renderApp(<InstanceSettings id="asalith-fields" />);
-  await screen.findByRole('slider', { name: 'Memory' });
-  const card = (name: string) => screen.getByRole('heading', { name, level: 2 }).closest('.settings-card') as HTMLElement;
-  expect(within(card('Game')).getByRole('group', { name: 'Game window' })).toBeInTheDocument();
-  const order = [...document.querySelectorAll('.settings-stack .settings-card h2')].map((h) => h.textContent);
-  expect(order).toEqual(['Game', 'Mods & packs', 'Performance', 'Server']);
+  await openTab('Game window');
+  expect(within(screen.getByRole('tabpanel', { name: 'Game window' })).getByRole('group', { name: 'Game window' })).toBeVisible();
+  const plate = within(screen.getByRole('complementary'));
+  expect(plate.getByText('Asalith Fields')).toBeInTheDocument();
+  expect(plate.getByText('Minecraft 1.20.1 · Fabric 0.16.14')).toBeInTheDocument();
+  expect(plate.getByRole('button', { name: 'Save' })).toBeDisabled();
 });
 
 it('opens the game window as before until the player picks a size', async () => {
   const { user, calls } = renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Game window');
   expect(await screen.findByRole('radio', { name: "Game's default" })).toBeChecked();
   expect(screen.queryByRole('spinbutton', { name: 'Width' })).not.toBeInTheDocument();
   await touchName(user);
@@ -374,6 +395,7 @@ it('opens the game window as before until the player picks a size', async () => 
 
 it('saves a window size, starting from 1280 × 720', async () => {
   const { user, calls } = renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Game window');
   await user.click(await screen.findByRole('radio', { name: 'Custom size' }));
   const width = screen.getByRole('spinbutton', { name: 'Width' });
   const height = screen.getByRole('spinbutton', { name: 'Height' });
@@ -390,6 +412,7 @@ it('saves a window size, starting from 1280 × 720', async () => {
 
 it('shows a saved size and saves full screen', async () => {
   const { user, calls } = renderApp(<InstanceSettings id="creative-flat" />);
+  await openTab('Game window');
   expect(await screen.findByRole('radio', { name: 'Custom size' })).toBeChecked();
   expect(screen.getByRole('spinbutton', { name: 'Width' })).toHaveValue(1920);
   await user.click(screen.getByRole('radio', { name: 'Full screen' }));
@@ -401,6 +424,7 @@ it('shows a saved size and saves full screen', async () => {
 
 it('holds Save while the size is out of range, and says the limits', async () => {
   const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
+  await openTab('Game window');
   await user.click(await screen.findByRole('radio', { name: 'Custom size' }));
   const width = screen.getByRole('spinbutton', { name: 'Width' });
   await user.clear(width);
@@ -431,6 +455,7 @@ describe('arriving with a focus', () => {
   it('lands on Mods & packs', async () => {
     renderApp(<InstanceSettings id="asalith-fields" focus="content" />);
     const heading = await screen.findByRole('heading', { name: 'Mods & packs' });
+    expect(screen.getByRole('tab', { name: 'Mods & packs' })).toHaveAttribute('aria-selected', 'true');
     await waitFor(() => expect(heading).toHaveFocus());
   });
 
@@ -444,6 +469,7 @@ describe('arriving with a focus', () => {
 describe('Mods & packs section', () => {
   it('counts what the instance has and opens each tab', async () => {
     const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
+    await openTab('Mods & packs');
     const section = (await screen.findByRole('heading', { name: 'Mods & packs' })).closest('section')!;
     expect(await within(section).findByRole('button', { name: 'Mods 3' })).toBeInTheDocument();
     expect(await within(section).findByRole('button', { name: 'Resource packs 2' })).toBeInTheDocument();
@@ -456,6 +482,7 @@ describe('Mods & packs section', () => {
 
   it("leads each key with its tab's own glyph", async () => {
     renderApp(<InstanceSettings id="asalith-fields" />);
+    await openTab('Mods & packs');
     const section = (await screen.findByRole('heading', { name: 'Mods & packs' })).closest('section')!;
     for (const name of ['Mods 3', 'Resource packs 2', 'Shaders 1']) {
       const key = await within(section).findByRole('button', { name });
@@ -470,12 +497,14 @@ describe('Mods & packs section', () => {
 
   it('opens the Shaders tab', async () => {
     const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
+    await openTab('Mods & packs');
     await user.click(await screen.findByRole('button', { name: 'Shaders 1' }));
     expect(routeSnapshot()).toEqual({ name: 'mods', id: 'asalith-fields', tab: 'shader' });
   });
 
   it("counts a pack's own mods with the player's", async () => {
     renderApp(<InstanceSettings id="sky-islands" />);
+    await openTab('Mods & packs');
     expect(await screen.findByRole('button', { name: 'Mods 4' })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: 'Resource packs 1' })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: 'Shaders 0' })).toBeInTheDocument();
@@ -485,12 +514,14 @@ describe('Mods & packs section', () => {
     const { backend } = renderApp(<InstanceSettings id="asalith-fields" />);
     const handle = backend.handle;
     vi.spyOn(backend, 'handle').mockImplementation((cmd, args) => (cmd === 'mods_list' ? new Promise(() => {}) : handle(cmd, args)));
+    await openTab('Mods & packs');
     expect(await screen.findByRole('button', { name: 'Resource packs 2' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Mods' })).toBeInTheDocument();
   });
 
   it('says on vanilla what works without a loader', async () => {
     renderApp(<InstanceSettings id="creative-flat" />);
+    await openTab('Mods & packs');
     expect(await screen.findByText('Resource packs work on any instance. Mods and shaders need a loader.')).toBeInTheDocument();
   });
 });
@@ -512,27 +543,24 @@ describe('loader hint', () => {
   });
 });
 
-describe('jump links', () => {
-  const jumps = () => within(screen.getByRole('navigation', { name: 'On this page' }));
+describe('tabs', () => {
+  const tabs = () => within(screen.getByRole('tablist', { name: 'Instance settings' }));
 
-  it('lists the sections this instance has and moves to each', async () => {
+  it('names the parts this instance has and opens each', async () => {
     const { user } = renderApp(<InstanceSettings id="asalith-fields" />);
-    await screen.findByRole('slider', { name: 'Memory' });
-    expect(jumps().getAllByRole('button').map((b) => b.textContent)).toEqual(['Game', 'Game window', 'Mods & packs', 'Memory', 'Java', 'Server']);
-    await user.click(jumps().getByRole('button', { name: 'Java' }));
-    expect(screen.getByRole('group', { name: 'Java' }).querySelector('legend')).toHaveFocus();
-    await user.click(jumps().getByRole('button', { name: 'Memory' }));
-    expect(screen.getByRole('slider', { name: 'Memory' })).toHaveFocus();
-    await user.click(jumps().getByRole('button', { name: 'Game window' }));
-    expect(screen.getByRole('group', { name: 'Game window' }).querySelector('legend')).toHaveFocus();
-    await user.click(jumps().getByRole('button', { name: 'Server' }));
-    expect(screen.getByRole('heading', { name: 'Server' })).toHaveFocus();
+    await screen.findByRole('textbox', { name: 'Name' });
+    expect(tabs().getAllByRole('tab').map((b) => b.textContent)).toEqual(['Game', 'Game window', 'Mods & packs', 'Memory', 'Java', 'Server']);
+    await user.click(tabs().getByRole('tab', { name: 'Java' }));
+    expect(screen.getByRole('group', { name: 'Java' })).toBeVisible();
+    await user.click(tabs().getByRole('tab', { name: 'Memory' }));
+    expect(screen.getByRole('slider', { name: 'Memory' })).toBeVisible();
+    expect(screen.queryByRole('textbox', { name: 'Name' })).toBeNull();
   });
 
   it('leaves out Server on a pack that is not a server', async () => {
     renderApp(<InstanceSettings id="sky-islands" />);
-    await screen.findByRole('slider', { name: 'Memory' });
-    expect(jumps().queryByRole('button', { name: 'Server' })).not.toBeInTheDocument();
-    expect(jumps().getByRole('button', { name: 'Game' })).toBeInTheDocument();
+    await screen.findByRole('radio', { name: 'Automatic' });
+    expect(tabs().queryByRole('tab', { name: 'Server' })).not.toBeInTheDocument();
+    expect(tabs().getByRole('tab', { name: 'Game' })).toBeInTheDocument();
   });
 });

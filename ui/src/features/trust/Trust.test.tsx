@@ -6,6 +6,7 @@ import type { PackStatus, PackUpdate } from '../../ipc/schema';
 import { runStore } from '../../state/runStore';
 import { routeSnapshot } from '../../state/route';
 import { toastsSnapshot } from '../../state/toasts';
+import { openTab } from '../../test/tabs';
 import { renderApp, sent } from '../../test/backend';
 import { renderWithProviders } from '../../test/render';
 import { ChangeSummary } from '../home/ChangeSummary';
@@ -186,6 +187,7 @@ describe('the update summary', () => {
 describe('the trust setting', () => {
   it('a trusted server can be taken back, and the pack can ask before updating', async () => {
     const { user, calls } = renderApp(<InstanceSettings id="survival" />, { server: 'online' });
+    await openTab('Server');
     expect(await screen.findByText('You trust this server, so its modpack installs on this computer.')).toBeInTheDocument();
     const auto = screen.getByRole('switch', { name: "Update this server's pack automatically" });
     expect(auto).toBeChecked();

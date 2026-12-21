@@ -102,10 +102,7 @@ export function LauncherUpdates({
 
   if (appInfo.build === 'dev') {
     return (
-      <section className="settings-card" aria-labelledby="updates-heading">
-        <h2 id="updates-heading" className="text-lg font-bold">
-          {t('settings.updates.title')}
-        </h2>
+      <>
         <Readout state={{ state: 'off' }}>
           <p className="font-semibold">{t('settings.updates.off')}</p>
           <p className="text-sm text-ink-dim">{t('settings.updates.current', { version: appInfo.version })}</p>
@@ -113,7 +110,7 @@ export function LauncherUpdates({
         <div>
           <WhatsNew />
         </div>
-      </section>
+      </>
     );
   }
   const channel: Channel = choice ?? (appInfo.build === 'beta' ? 'beta' : 'stable');
@@ -129,10 +126,7 @@ export function LauncherUpdates({
   const busyId = `${ids}-busy`;
   const channelId = `${ids}-channel`;
   return (
-    <section className="settings-card" aria-labelledby="updates-heading">
-      <h2 id="updates-heading" className="text-lg font-bold">
-        {t('settings.updates.title')}
-      </h2>
+    <>
       <Readout
         state={state}
         actions={
@@ -205,6 +199,6 @@ export function LauncherUpdates({
       <div>
         <WhatsNew />
       </div>
-    </section>
+    </>
   );
 }

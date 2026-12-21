@@ -155,7 +155,8 @@ export function buildEntries({ t, instances, current, running, ownTheme }: Sourc
       { key: 'graphics', label: t('settings.graphics.label'), icon: SettingsCog },
       { key: 'minimize', label: t('settings.minimize'), icon: Minus },
       { key: 'dataFolder', label: t('settings.dataFolder'), icon: Folder },
-      { key: 'updates', label: t('settings.updates.title'), icon: Download },
+      // Its part is titled by the tab's short name.
+      { key: 'updates', label: t('settings.updates.title'), icon: Download, find: t('settings.groups.updates') },
       { key: 'diagnostics', label: t('settings.diagnostics.title'), icon: Terminal },
       { key: 'privacy', label: t('settings.privacy.title'), icon: Shield },
       // The About panel is headed by the launcher's name.

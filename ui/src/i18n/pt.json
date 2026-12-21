@@ -527,10 +527,18 @@
     "updatesAsk": "Perguntar",
     "updatesPinned": "Não atualizar",
     "gameFromPack": "O pack escolhe a versão do Minecraft e o loader.",
-    "jumpLabel": "Nesta página",
     "contentMoreModded": "Abra uma aba para encontrar mais, ou dê uma olhada em Mods e mais.",
     "contentVanilla": "Pacotes de recursos funcionam em qualquer instância. Mods e shaders precisam de um loader.",
-    "loaderHint": "Mods e shaders precisam de um loader. O Fabric funciona com a maioria."
+    "loaderHint": "Mods e shaders precisam de um loader. O Fabric funciona com a maioria.",
+    "hints": {
+      "game": "Nome, versão do Minecraft e loader de mods.",
+      "gamePack": "Nome, versão e como o modpack se atualiza.",
+      "window": "Como o Minecraft abre quando você joga.",
+      "content": "O que esta instância tem instalado.",
+      "memory": "Quanta memória esta instância usa.",
+      "java": "Com qual Java ela abre, e seus argumentos.",
+      "server": "O servidor da Perland com o qual ela se mantém em dia."
+    }
   },
   "damaged": {
     "title": "“{{id}}” não pode ser aberta",
@@ -805,6 +813,14 @@
       "share": "Compartilhar dados anônimos",
       "shareHint": "Relatórios de erro e contagens de uso nos ajudam a corrigir problemas mais rápido. Eles nunca dizem quem você é.",
       "whatIsSent": "O que é enviado"
+    },
+    "hints": {
+      "general": "Idioma, aparência e pasta de dados.",
+      "performance": "Memória e placa de vídeo para as suas novas instâncias.",
+      "updates": "A sua versão do launcher e as novidades.",
+      "help": "Travou? Aqui você encontra ajuda.",
+      "privacy": "Quais dados você compartilha com a Perland.",
+      "about": "Versão, licença e código-fonte."
     }
   },
   "serverPack": {
@@ -1713,7 +1729,9 @@
     "invalid_team_server": {
       "message": "Não foi possível criar o servidor com essas escolhas."
     },
-    "offline_name_taken": { "message": "Você já tem uma conta com esse nome." },
+    "offline_name_taken": {
+      "message": "Você já tem uma conta com esse nome."
+    },
     "offline_name_invalid": {
       "message": "Nomes de jogador precisam ter de 3 a 16 letras, números ou sublinhados."
     },
