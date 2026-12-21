@@ -136,7 +136,7 @@ function Shell() {
       <DialogGlass.Provider value={backdrop ? <GlassBackdrop instance={route.name === 'home' ? route.id : null} variant="dialog" moving={route.name === 'home'} /> : null}>
       {/* Glass (Personalize): the instance's art lies behind the window and the title bar and rail are tinted glass over
           it, on every screen. On Home the middle is the art itself; elsewhere the screen is glass over it too. */}
-      {backdrop && <GlassBackdrop instance={route.name === 'home' ? route.id : null} />}
+      {backdrop && <GlassBackdrop instance={route.name === 'home' ? route.id : null} home={route.name === 'home'} />}
       <div className="grid h-full grid-rows-[2.75rem_1fr]" data-backdrop={backdrop}>
         <TitleBar />
         <div className={`grid min-h-0 ${wide ? 'grid-cols-[15rem_minmax(0,1fr)]' : 'grid-cols-[4.5rem_minmax(0,1fr)]'}`}>
