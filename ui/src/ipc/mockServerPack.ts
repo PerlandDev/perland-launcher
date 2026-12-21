@@ -1,5 +1,6 @@
 import type { ServerPackApplied, ServerPackChange, ServerPackMod, ServerPackView } from './schema';
 import { fail } from './mockFree';
+import { LONG_MOD_NAMES } from './mockLongLists';
 
 /** The answer `handleServerPack` gives a command it doesn't handle. */
 export const NOT_SERVER_PACK = Symbol('not a server-pack command');
@@ -83,6 +84,13 @@ function seeded(tenantId: string, stack: string, scenario: ServerPackScenario): 
 export function seedServerPack(state: ServerPackState, id: string, tenantId: string, stack: string, scenario: ServerPackScenario) {
   if (scenario === 'none') return;
   state.set(id, seeded(tenantId, stack, scenario));
+}
+
+/** `?longLists`: the server runs every long-list mod too. */
+export function lengthenServerPack(state: ServerPackState, id: string) {
+  const pack = state.get(id);
+  if (!pack || !pack.view.editable) return;
+  pack.view.onServer = [...pack.view.onServer, ...LONG_MOD_NAMES.map((name, i) => mod(name, `1.${i}.0`))].sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** A server just made from instance `id` (Play this with friends): owned, nothing waiting, running what the instance had. */

@@ -575,7 +575,28 @@
     "fromPack": "Pack",
     "optionalNote": "Le mod facoltative cambiano la prossima volta che giochi.",
     "noAdditions": "Le mod che aggiungi compaiono qui. Gli aggiornamenti non le toccano mai.",
-    "packEmpty": "Le mod di questo pack compaiono dopo la prima partita."
+    "packEmpty": "Le mod di questo pack compaiono dopo la prima partita.",
+    "filter": {
+      "label": "Filtra questo elenco",
+      "clear": "Cancella il filtro",
+      "none": "Niente qui corrisponde a «{{query}}».",
+      "placeholder": {
+        "mod_one": "Filtra {{count}} mod",
+        "mod_other": "Filtra questi {{count}} mod",
+        "resource_pack_one": "Filtra {{count}} pacchetto di risorse",
+        "resource_pack_other": "Filtra questi {{count}} pacchetti di risorse",
+        "shader_one": "Filtra {{count}} shader",
+        "shader_other": "Filtra questi {{count}} shader"
+      },
+      "shown": {
+        "mod_one": "{{shown}} di {{count}} mod",
+        "mod_other": "{{shown}} di {{count}} mod",
+        "resource_pack_one": "{{shown}} di {{count}} pacchetto di risorse",
+        "resource_pack_other": "{{shown}} di {{count}} pacchetti di risorse",
+        "shader_one": "{{shown}} di {{count}} shader",
+        "shader_other": "{{shown}} di {{count}} shader"
+      }
+    }
   },
   "drop": {
     "toAdd": "Rilascia per aggiungere {{what}}",

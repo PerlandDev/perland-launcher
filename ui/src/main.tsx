@@ -70,6 +70,7 @@ async function bootstrap() {
       railExpanded: params.has("railExpanded"),
       // A static demo build sets VITE_MOCK_MANY, so the link opens on a player with many instances.
       many: params.has("many") || import.meta.env.VITE_MOCK_MANY === "1",
+      longLists: params.has("longLists"),
       iconShape: params.get("iconShape") === "round" ? "round" : undefined,
       theme: themeParam.success ? themeParam.data : undefined,
       font: fontParam.success ? fontParam.data : undefined,

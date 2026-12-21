@@ -18,6 +18,8 @@ import { ScreenFrame } from '../../ui/ScreenFrame';
 import { Toggle } from '../../ui/Toggle';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { ContentTabs } from './ContentTabs';
+import { matcher, showsFilter } from './filterMatch';
+import { ListFilter } from './ListFilter';
 import { ModIcon } from './ModIcon';
 import { PackList } from './PackList';
 import { ServerPackReadFailed, ServerPackSections } from './ServerPack';
@@ -32,7 +34,8 @@ type Notice = { kind: 'busy' } | { kind: 'skipped'; names: string[] };
 
 /** Mods & packs: a tab each for mods, resource packs and shaders. No tab means Mods. */
 export function Mods({ id, tab }: { id: string; tab?: ModsTab }) {
-  return tab === 'resource_pack' || tab === 'shader' ? <PackList id={id} kind={tab} /> : <ModList id={id} />;
+  // Keyed by tab, so each tab starts with an empty filter.
+  return tab === 'resource_pack' || tab === 'shader' ? <PackList key={tab} id={id} kind={tab} /> : <ModList id={id} />;
 }
 
 function ModList({ id }: { id: string }) {
@@ -68,6 +71,7 @@ function ModList({ id }: { id: string }) {
   const toggleOnce = useSingleFlight();
   const removeOnce = useSingleFlight();
   const addMods = add.mutate;
+  const [query, setQuery] = useState('');
 
   const submit = useCallback(
     (paths: string[]) => {
@@ -133,17 +137,31 @@ function ModList({ id }: { id: string }) {
   const confirmRemove = (mod: LocalMod) =>
     removeOnce((done) => remove.mutate(mod.fileName, { onSuccess: closeRemove, onSettled: done }));
 
-  const list = (listing.isPending ? undefined : pack ? contents.data?.additions : mods.data) ?? [];
+  const own = (listing.isPending ? undefined : pack ? contents.data?.additions : mods.data) ?? [];
+  const managed = contents.data?.managed ?? [];
+  // Every row this tab can show: the player's jars, and the server's mods or else the pack's.
+  const total = own.length + (ownPack ? ownPack.onServer.length : managed.length);
+  const filtering = showsFilter(total) && query.trim() !== '';
+  const matches = matcher(filtering ? query : '');
+  const list = own.filter((mod) => matches(displayName(mod.fileName)));
+  const packShown = managed.filter((mod) => matches(mod.name, mod.path));
+  const serverShown = ownPack ? ownPack.onServer.filter((mod) => matches(mod.name, mod.filename)) : [];
+  const shown = list.length + (ownPack ? serverShown.length : packShown.length);
+  const nothingMatches = filtering && shown === 0 && !ownPack?.waiting.some((change) => matches(change.name, change.file));
   // A name normally keys its row, so a toggle (which renames the file) keeps focus. A .jar and its
   // .jar.disabled twin share a name, so those fall back to the file name.
   const nameCount = new Map<string, number>();
-  for (const mod of list) nameCount.set(displayName(mod.fileName), (nameCount.get(displayName(mod.fileName)) ?? 0) + 1);
+  for (const mod of own) nameCount.set(displayName(mod.fileName), (nameCount.get(displayName(mod.fileName)) ?? 0) + 1);
   return (
     <ScreenFrame
       title={t('mods.screenTitle')}
       wide
       actionsBelow
-      subtitle={instance ? `${instance.name} · ${t('mods.count', { count: list.length + (ownPack ? ownPack.onServer.length : (contents.data?.managed.length ?? 0)) })}` : undefined}
+      subtitle={
+        instance
+          ? `${instance.name} · ${filtering ? t('mods.filter.shown.mod', { shown, count: total }) : t('mods.count', { count: total })}`
+          : undefined
+      }
       onBack={() => navigate({ name: 'home', id })}
       actions={
         <>
@@ -162,7 +180,9 @@ function ModList({ id }: { id: string }) {
       }
     >
       <div className="grid gap-4">
-        <ContentTabs id={id} active="mod" />
+        <ContentTabs id={id} active="mod">
+          {showsFilter(total) && <ListFilter kind="mod" total={total} value={query} onChange={setQuery} />}
+        </ContentTabs>
         {instance && !pack && !instance.game.loader && (
           <div className="note-plate">
             <p className="min-w-0 flex-1">{t('mods.vanillaNote')}</p>
@@ -195,18 +215,19 @@ function ModList({ id }: { id: string }) {
             }
           />
         )}
+        {nothingMatches && <p className="empty-slot">{t('mods.filter.none', { query: query.trim() })}</p>}
         {instance?.server && <ServerPackReadFailed id={id} server={instance.server.name} />}
         {serverPack.data && instance?.server && (
-          <ServerPackSections id={id} view={serverPack.data} server={instance.server.name} status={instance.server.lastStatus} />
+          <ServerPackSections id={id} view={serverPack.data} server={instance.server.name} status={instance.server.lastStatus} query={filtering ? query : ''} />
         )}
-        {pack && contents.isSuccess && !ownPack && (
+        {pack && contents.isSuccess && !ownPack && !(filtering && packShown.length === 0) && (
           <section className="content-section" aria-labelledby="pack-mods">
             <h2 id="pack-mods" className="text-lg font-bold">{t('mods.fromPackTitle')}</h2>
-            {contents.data.managed.length === 0 ? (
+            {packShown.length === 0 ? (
               <p className="empty-slot">{t('mods.packEmpty')}</p>
             ) : (
               <ul>
-                {contents.data.managed.map((mod) => (
+                {packShown.map((mod) => (
                   <li key={mod.path} className="content-row">
                     <ModIcon id={id} file={packJar(mod.path)} off={mod.optional ? !mod.optional.enabled : false} />
                     <div className="min-w-0 flex-1">
@@ -231,10 +252,12 @@ function ModList({ id }: { id: string }) {
                 ))}
               </ul>
             )}
-            {contents.data.managed.some((m) => m.optional) && <p className="text-sm text-ink-dim">{t('mods.optionalNote')}</p>}
+            {packShown.some((m) => m.optional) && <p className="text-sm text-ink-dim">{t('mods.optionalNote')}</p>}
           </section>
         )}
-        {/* The player's own jars: their own section on a pack, so the pack's heading doesn't claim them. */}
+        {/* The player's own jars: their own section on a pack, so the pack's heading doesn't claim them. A filter that
+            leaves none of them hides the section, heading and all. */}
+        {!(filtering && list.length === 0) && (
         <section className="content-section" aria-labelledby={(pack && contents.isSuccess) || ownPack ? 'pack-additions' : undefined}>
           {((pack && contents.isSuccess) || ownPack) && (
             <h2 id="pack-additions" className="text-lg font-bold">
@@ -278,6 +301,7 @@ function ModList({ id }: { id: string }) {
             })}
           </ul>
         </section>
+        )}
       </div>
       {removing && (
         <Dialog

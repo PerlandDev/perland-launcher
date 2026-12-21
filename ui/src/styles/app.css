@@ -4022,6 +4022,23 @@
   .content-section + .content-section {
     margin-top: 1.5rem;
   }
+  /* A long tab's filter shares the tabs' row, at its end. When the row has no room (a narrow window, the wide rail) the
+     field wraps to a line of its own under the tabs, starting where they start. */
+  .content-tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .list-filter {
+    flex: 0 1 18rem;
+    min-width: 14rem;
+  }
+  /* A longer language's placeholder ("Diese 34 Ressourcenpakete filtern") ends in an ellipsis rather than a cut glyph. */
+  .list-filter .field-input {
+    text-overflow: ellipsis;
+  }
   .content-row {
     display: flex;
     align-items: center;

@@ -13,6 +13,7 @@ import { useSingleFlight } from '../../ui/useSingleFlight';
 import { InstallDialog } from '../browse/InstallDialog';
 import { useInstallFlow } from '../browse/useInstallFlow';
 import { ApplyDialog } from './ApplyDialog';
+import { matcher } from './filterMatch';
 import { ModIcon } from './ModIcon';
 import { onServerRows, packState, removable, undoable } from './serverPackRules';
 
@@ -63,11 +64,14 @@ export function ServerPackSections({
   view,
   server,
   status,
+  query = '',
 }: {
   id: string;
   view: ServerPackView;
   server: string;
   status: ServerStatus | null;
+  /** The Mods tab's filter: only rows whose names hold it show, and a section left with none goes. */
+  query?: string;
 }) {
   const { t } = useTranslation();
   const [failure, setFailure] = useState<{ error: unknown } | null>(null);
@@ -122,7 +126,10 @@ export function ServerPackSections({
     );
   }
 
-  const rows = onServerRows(view);
+  const matches = matcher(query);
+  const filtering = query.trim() !== '';
+  const rows = onServerRows(view).filter((mod) => matches(mod.name, mod.filename));
+  const waiting = view.waiting.filter((change) => matches(change.name, change.file));
   return (
     <>
       <div className="note-plate" data-lamp={state === 'clean' ? 'none' : undefined} role="status">
@@ -169,13 +176,13 @@ export function ServerPackSections({
         )}
       </div>
       {failure && <PackErrorCard error={failure.error} view={view} />}
-      {view.waiting.length > 0 && (
+      {waiting.length > 0 && (
         <section className="content-section" aria-labelledby="server-waiting">
           <h2 id="server-waiting" className="text-lg font-bold">
             {t('serverPack.waitingTitle')}
           </h2>
           <ul>
-            {view.waiting.map((change) => (
+            {waiting.map((change) => (
               <li key={`${change.op}:${change.file}`} className="content-row">
                 <ModIcon id={id} file={null} off={change.op === 'remove'} />
                 <div className="min-w-0 flex-1">
@@ -216,6 +223,7 @@ export function ServerPackSections({
           </ul>
         </section>
       )}
+      {!(filtering && rows.length === 0) && (
       <section className="content-section" aria-labelledby="server-mods">
         <h2 id="server-mods" className="text-lg font-bold">
           {t('serverPack.onServerTitle')}
@@ -260,6 +268,7 @@ export function ServerPackSections({
           </ul>
         )}
       </section>
+      )}
       {applying && <ApplyDialog id={id} view={view} server={server} status={status} onClose={() => setApplying(false)} />}
       {flow.confirming && (
         <InstallDialog view={flow.confirming} busy={flow.busy} onConfirm={() => void flow.install(flow.confirming!)} onClose={flow.cancel} />

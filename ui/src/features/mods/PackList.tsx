@@ -15,6 +15,8 @@ import { Folder, Gear, Package, Search, Trash } from '../../ui/Icon';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { useSingleFlight } from '../../ui/useSingleFlight';
 import { ContentTabs } from './ContentTabs';
+import { matcher, showsFilter } from './filterMatch';
+import { ListFilter } from './ListFilter';
 import { ShaderModNote } from './ShaderModNote';
 
 export type PackKind = Exclude<ModsTab, 'mod'>;
@@ -36,6 +38,7 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
   const [opening, setOpening] = useState(false);
   const [failure, setFailure] = useState<{ error: unknown } | null>(null);
   const removeOnce = useSingleFlight();
+  const [query, setQuery] = useState('');
   const queryClient = useQueryClient();
   const refetch = files.refetch;
 
@@ -79,8 +82,11 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
   // Without its shader mod the game has no Shader Packs menu either, so the note takes the hint's place.
   const noShaderMod = kind === 'shader' && shaders.data?.installed === false && shaders.data.wanted !== null;
   const list = files.data ?? [];
-  const managed = list.filter((f) => f.managed);
-  const yours = list.filter((f) => !f.managed);
+  const filtering = showsFilter(list.length) && query.trim() !== '';
+  const matches = matcher(filtering ? query : '');
+  const shown = list.filter((f) => matches(displayName(f), f.fileName));
+  const managed = shown.filter((f) => f.managed);
+  const yours = shown.filter((f) => !f.managed);
   const loading = listing.isPending || files.isPending;
 
   const row = (file: ContentFile) => (
@@ -113,7 +119,7 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
       title={t('mods.screenTitle')}
       wide
       actionsBelow
-      subtitle={instance?.name}
+      subtitle={instance && filtering ? `${instance.name} · ${t(`mods.filter.shown.${kind}`, { shown: shown.length, count: list.length })}` : instance?.name}
       onBack={() => navigate({ name: 'home', id })}
       actions={
         <>
@@ -129,7 +135,9 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
       }
     >
       <div className="grid gap-4">
-        <ContentTabs id={id} active={kind} />
+        <ContentTabs id={id} active={kind}>
+          {showsFilter(list.length) && <ListFilter kind={kind} total={list.length} value={query} onChange={setQuery} />}
+        </ContentTabs>
         {needsLoader && (
           <div className="note-plate">
             <p className="min-w-0 flex-1">{t('packs.shadersNeedLoader')}</p>
@@ -178,6 +186,7 @@ export function PackList({ id, kind }: { id: string; kind: PackKind }) {
             {/* The empty line only when the folder holds nothing at all, not under a pack's own files,
                 and not on vanilla shaders, where the loader note already says why and there is no Find. */}
             {list.length === 0 && !needsLoader && <p className="empty-slot">{t(`packs.empty.${kind}`)}</p>}
+            {filtering && shown.length === 0 && <p className="empty-slot">{t('mods.filter.none', { query: query.trim() })}</p>}
           </>
         )}
       </div>
