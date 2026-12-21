@@ -219,6 +219,73 @@
     scrollbar-width: thin;
     scrollbar-color: var(--color-line) transparent;
   }
+  /* WebKitGTK (the Linux window, picked out by the notched corners it can't draw) honours neither property: set,
+     they leave GTK's own scrollbar, an outline floating over the content. So there they go back to auto and the
+     launcher draws WebView2's thin scrollbar itself, to the pixel: a 10px channel that takes its room, a 6px thumb in
+     the room's line with 3px round ends, 20% lighter under the pointer, and a small stepped arrow at each end. */
+  @supports not (corner-shape: notch) {
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+      background: transparent;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--color-line);
+      background-clip: padding-box;
+      border: 0 solid transparent;
+    }
+    ::-webkit-scrollbar-thumb:vertical {
+      border-inline-width: 2px;
+      border-radius: 5px / 3px;
+    }
+    ::-webkit-scrollbar-thumb:horizontal {
+      border-block-width: 2px;
+      border-radius: 3px / 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, var(--color-line), white 20%);
+    }
+    ::-webkit-scrollbar-button:start:increment,
+    ::-webkit-scrollbar-button:end:decrement {
+      display: none;
+    }
+    ::-webkit-scrollbar-button:start:decrement,
+    ::-webkit-scrollbar-button:end:increment {
+      display: block;
+      background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line));
+      background-repeat: no-repeat;
+    }
+    ::-webkit-scrollbar-button:vertical {
+      height: 12px;
+    }
+    ::-webkit-scrollbar-button:horizontal {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-button:vertical:start:decrement {
+      background-size: 2px 1px, 4px 1px, 6px 1px;
+      background-position: 4px 4px, 3px 5px, 2px 6px;
+    }
+    ::-webkit-scrollbar-button:vertical:end:increment {
+      background-size: 6px 1px, 4px 1px, 2px 1px;
+      background-position: 2px 5px, 3px 6px, 4px 7px;
+    }
+    ::-webkit-scrollbar-button:horizontal:start:decrement {
+      background-size: 1px 2px, 1px 4px, 1px 6px;
+      background-position: 3px 4px, 4px 3px, 5px 2px;
+    }
+    ::-webkit-scrollbar-button:horizontal:end:increment {
+      background-size: 1px 6px, 1px 4px, 1px 2px;
+      background-position: 6px 2px, 7px 3px, 8px 4px;
+    }
+  }
   a {
     color: var(--color-blue-ink);
     text-underline-offset: 3px;
@@ -437,6 +504,7 @@
     background: var(--color-ground);
     border-radius: 6px;
     corner-shape: notch;
+    /* notch-fallback: manual (app.notch.manual.css): two steps, the lower one showing past the upper's corners. */
     box-shadow:
       inset 0 0 0 1px var(--color-line),
       0 4px 0 var(--color-dirt),
@@ -3145,12 +3213,20 @@
     padding: 2px;
     border-radius: 2px;
     corner-shape: notch;
-    background:
-      linear-gradient(var(--flat), var(--flat)) 0 100% / 10px 2px no-repeat content-box,
-      linear-gradient(var(--b1), var(--b1)) 0 100% / 2px 4px no-repeat content-box,
-      linear-gradient(var(--b2), var(--b2)) 4px 100% / 2px 7px no-repeat content-box,
-      linear-gradient(var(--b3), var(--b3)) 8px 100% / 2px 10px no-repeat content-box,
-      var(--color-ground);
+    /* Longhands, so the WebKitGTK notch fallback can lay its strips over them (notchFallback.ts). The last, empty
+       layer keeps the ground colour out to the border box. */
+    background-color: var(--color-ground);
+    background-image:
+      linear-gradient(var(--flat), var(--flat)),
+      linear-gradient(var(--b1), var(--b1)),
+      linear-gradient(var(--b2), var(--b2)),
+      linear-gradient(var(--b3), var(--b3)),
+      none;
+    background-position: 0 100%, 0 100%, 4px 100%, 8px 100%, 0% 0%;
+    background-size: 10px 2px, 2px 4px, 2px 7px, 2px 10px, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-origin: content-box, content-box, content-box, content-box, padding-box;
+    background-clip: content-box, content-box, content-box, content-box, border-box;
   }
   .rail-server[data-status='online'] {
     --b1: var(--color-ink);

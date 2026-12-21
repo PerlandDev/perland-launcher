@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { componentSources, sourceSheets } from './sheets';
 
-/** Every stylesheet the UI ships, by its path. */
-const SHEETS = import.meta.glob<string>('../**/*.css', { query: '?raw', import: 'default', eager: true });
+const SHEETS = sourceSheets();
 /** Every component, for the line heights set with Tailwind classes. */
-const COMPONENTS = import.meta.glob<string>(['../**/*.tsx', '!../**/*.test.tsx'], { query: '?raw', import: 'default', eager: true });
+const COMPONENTS = componentSources();
 
 // WebKitGTK (the Linux window) lays every line out at a whole pixel, rounding its line height down; WebView2 keeps the
 // fraction. So 15px text at 1.5 is 22px on Linux and 22.5px on Windows, and every screen drifts half a pixel per line.
@@ -41,8 +41,8 @@ describe('line heights', () => {
   });
 
   it('reads every stylesheet', () => {
-    expect(Object.keys(SHEETS)).toContain('./app.css');
-    expect(Object.keys(SHEETS).length).toBeGreaterThan(1);
+    expect(Object.keys(SHEETS)).toEqual(expect.arrayContaining(['styles/app.css', 'features/quick-jump/quickJump.css']));
+    expect(Object.values(SHEETS).every((css) => css.length > 0)).toBe(true);
   });
 
   it('are whole pixels everywhere', () => {
