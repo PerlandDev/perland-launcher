@@ -7,15 +7,13 @@ import { TAB_GLYPHS } from '../mods/tabGlyphs';
 
 const TABS: ModsTab[] = ['mod', 'resource_pack', 'shader'];
 
-/** Instance settings' way into Mods & packs: a key per tab with what it holds, then where more comes from. */
+/** Instance settings' way into Mods & packs, as rows of its part: a key per tab with what it holds, then where more
+ *  comes from. */
 export function ContentSection({ instance }: { instance: Instance }) {
   const { t } = useTranslation();
   const counts = useContentCounts(instance.id, instance);
   return (
-    <section className="settings-card" aria-labelledby="content-heading">
-      <h2 id="content-heading" tabIndex={-1} className="scroll-mt-6 justify-self-start text-lg font-bold">
-        {t('mods.screenTitle')}
-      </h2>
+    <>
       <div className="key-fill flex flex-wrap gap-3">
         {TABS.map((tab) => {
           const count = counts[tab];
@@ -37,6 +35,6 @@ export function ContentSection({ instance }: { instance: Instance }) {
       <p className="text-sm text-ink-dim">
         {instance.game.loader ? t('instanceSettings.contentMoreModded') : t('instanceSettings.contentVanilla')}
       </p>
-    </section>
+    </>
   );
 }

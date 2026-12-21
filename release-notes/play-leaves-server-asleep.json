@@ -1,0 +1,11 @@
+{
+  "kind": "improved",
+  "en": "Play on a server's instance no longer starts the server while it sleeps; Continue on the server still wakes it.",
+  "es": "Jugar en la instancia de un servidor ya no enciende el servidor si está dormido; Continuar en el servidor sí lo despierta.",
+  "ca": "Juga a la instància d'un servidor ja no engega el servidor si està adormit; Continua al servidor sí que el desperta.",
+  "fr": "Jouer sur l'instance d'un serveur ne démarre plus le serveur s'il dort ; Continuer sur le serveur le réveille toujours.",
+  "de": "Spielen in der Instanz eines Servers startet den schlafenden Server nicht mehr; Weiter auf dem Server weckt ihn weiterhin.",
+  "ru": "«Играть» в сборке сервера больше не запускает спящий сервер; «Продолжить» на сервере по-прежнему будит его.",
+  "pt": "Jogar na instância de um servidor não liga mais o servidor se ele estiver dormindo; Continuar no servidor ainda o acorda.",
+  "it": "Gioca sull'istanza di un server non avvia più il server se dorme; Continua sul server lo sveglia ancora."
+}

@@ -28,7 +28,11 @@ pub struct Project {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct GalleryImage {
+    /// A thumbnail (350 px wide), fine for a card but blurry as a background.
     pub url: String,
+    /// The picture as uploaded.
+    #[serde(default)]
+    pub raw_url: Option<String>,
     #[serde(default)]
     pub featured: bool,
 }
@@ -182,12 +186,33 @@ fn mrpack_file(v: &Version) -> Result<&VersionFile> {
         .ok_or_else(|| unsupported("a Modrinth version without a .mrpack file"))
 }
 
-fn banner(gallery: &[GalleryImage]) -> Option<String> {
-    gallery
+/// The featured picture (else the first) at full size, and its thumbnail in case that fails.
+fn banner(gallery: &[GalleryImage]) -> (Option<String>, Option<String>) {
+    let Some(g) = gallery
         .iter()
         .find(|g| g.featured)
         .or_else(|| gallery.first())
-        .map(|g| g.url.clone())
+    else {
+        return (None, None);
+    };
+    match &g.raw_url {
+        Some(raw) => (Some(raw.clone()), Some(g.url.clone())),
+        None => (Some(g.url.clone()), None),
+    }
+}
+
+fn pack_art(project: &Project) -> PackArt {
+    let (banner, banner_fallback) = banner(&project.gallery);
+    PackArt {
+        icon: project.icon_url.clone(),
+        banner,
+        banner_fallback,
+    }
+}
+
+/// The project's art as it is now, without its pack: "Change image…" asks for it again.
+pub async fn art(src: &Sources, project_id: &str) -> Result<PackArt> {
+    Ok(pack_art(&project(src, project_id).await?))
 }
 
 pub async fn resolve(src: &Sources, project_id: &str, version_id: &str) -> Result<DesiredState> {
@@ -237,11 +262,8 @@ pub async fn resolve(src: &Sources, project_id: &str, version_id: &str) -> Resul
     desired.name = project.title.trim().chars().take(64).collect();
     desired.pack_version = version.version_number;
     desired.about = PackAbout {
+        art: pack_art(&project),
         description: project.description,
-        art: PackArt {
-            icon: project.icon_url,
-            banner: banner(&project.gallery),
-        },
         policy: None,
     };
     Ok(desired)
@@ -344,6 +366,29 @@ mod tests {
             date_published: date.into(),
             files: vec![],
         }
+    }
+
+    fn image(url: &str, raw: Option<&str>, featured: bool) -> GalleryImage {
+        GalleryImage {
+            url: url.into(),
+            raw_url: raw.map(Into::into),
+            featured,
+        }
+    }
+
+    #[test]
+    fn the_banner_is_the_full_size_picture_with_the_thumbnail_as_fallback() {
+        let gallery = [
+            image("a_350.webp", Some("a.png"), false),
+            image("b_350.webp", Some("b.jpeg"), true),
+        ];
+        assert_eq!(
+            banner(&gallery),
+            (Some("b.jpeg".into()), Some("b_350.webp".into()))
+        );
+        let thumbnail_only = [image("c_350.webp", None, false)];
+        assert_eq!(banner(&thumbnail_only), (Some("c_350.webp".into()), None));
+        assert_eq!(banner(&[]), (None, None));
     }
 
     #[test]

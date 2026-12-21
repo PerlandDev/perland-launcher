@@ -1095,96 +1095,199 @@
     width: 18rem;
     max-width: 100%;
   }
-  /* Settings and Instance settings (2026-12-20): one column of cards beside an index of keys, a key per part with its
-     glyph in a slot, the part in view pressed. Every field fills its card, rows of keys share the card's width out
-     (.key-fill), and a new option only lengthens its own card. Narrow, the index is a row of small keys over the cards;
-     from 64rem of page it is a sticky column at the cards' left, so every part stays a click away. */
-  div:has(> .settings-stack) {
+  /* Settings and Instance settings (2026-12-21), in the language of Mods & more: a row of keys, one per part, the chosen
+     one lit, then one part at a time on the ground, not in a card: its title, a line on what it holds, and its options
+     as open rows split by seams, each named on the left with its control on the right. One plate stands beside the
+     parts on a wide page (the instance and its Save, or what About says). Nothing grows past its measure: the parts
+     stop at 46rem and the plate at 19rem. Narrow, the keys share rows of three and the plate goes over the parts. */
+  [data-frame='wide']:has(.settings-tabs) > .screen-head {
+    max-width: 72rem !important;
+  }
+  div:has(> .settings-tabs) {
     container: settings / inline-size;
   }
-  .settings-stack {
+  .settings-tabs {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.75rem;
     width: 100%;
+    max-width: 72rem;
     margin-inline: auto;
   }
-  .settings-cards {
-    display: grid;
-    gap: 1.5rem;
-    min-width: 0;
-  }
-  /* The title row narrows to the column, so the back key and the title start where the index does. */
-  [data-frame='wide']:has(.settings-stack) > .screen-head {
-    max-width: 83rem !important;
-  }
-  .jump-keys {
+  .settings-tablist {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  .jump-key {
+  .settings-tablist > .seg {
     gap: 0.5rem;
     min-width: 0;
-    min-height: 2.25rem;
-    max-width: 100%;
-    padding: 0 0.75rem 0 0.375rem;
-    font-size: 0.875rem;
+    white-space: nowrap;
   }
-  /* A name longer than its key (another language, a narrow column) is cut short inside it, never pushed past its edge. */
-  .jump-key > .truncate {
-    min-width: 0;
-  }
-  .jump-slot {
+  .settings-body {
     display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.625rem;
-    height: 1.625rem;
-    background: var(--color-ground);
-    border-radius: var(--radius-step);
-    corner-shape: notch;
-    box-shadow:
-      inset 0 2px 0 rgb(0 0 0 / 0.45),
-      inset 0 0 0 1px var(--color-line);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .settings-panels {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    max-width: 46rem;
+  }
+  .settings-panel {
+    container: panel / inline-size;
+    display: grid;
+    align-content: start;
+  }
+  .settings-panel[hidden] {
+    display: none;
+  }
+  .settings-panel-head {
+    display: grid;
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+  }
+  .settings-panel-head > h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+  .settings-panel-head > p {
     color: var(--color-ink-dim);
   }
-  /* The part in view: the key sits pressed in its slot, as a chosen key does, but with no lamp, since a place on the
-     page is not a choice. */
-  .jump-key[aria-current] {
-    translate: 0 4px;
-    background: var(--color-ground);
+  /* Each option a row on a seam. A fieldset's seam is its row's own top edge, drawn by the row before it, since a
+     legend would cut a fieldset's border. */
+  .settings-panel > :not(.settings-panel-head, fieldset) {
+    padding-block: 1.125rem;
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+  .settings-panel > fieldset {
+    padding-block: 1.125rem;
+  }
+  .settings-panel > :has(+ fieldset) {
     box-shadow:
-      inset 0 2px 0 rgb(0 0 0 / 0.45),
-      inset 0 0 0 1px var(--color-line);
+      0 -1px 0 var(--color-line),
+      0 1px 0 var(--color-line);
   }
-  .jump-key[aria-current] .jump-slot {
-    background: var(--color-panel);
-    color: var(--color-ink);
+  .settings-panel > .settings-panel-head:has(+ fieldset) {
+    box-shadow: 0 1px 0 var(--color-line);
   }
-  @container settings (width >= 64rem) {
-    .settings-stack {
-      grid-template-columns: 15rem minmax(0, 1fr);
-      align-items: start;
-      column-gap: 2rem;
-      max-width: 78rem;
+  /* A line that leads into the keys under it reads with them, on one seam. */
+  .settings-panel > p:has(+ .key-fill) {
+    padding-bottom: 0.25rem;
+  }
+  .settings-panel > p + .key-fill {
+    box-shadow: none;
+    padding-top: 0.5rem;
+  }
+  /* And a note on what the keys above it do reads with them too. */
+  .settings-panel > .key-fill:has(+ p) {
+    padding-bottom: 0.5rem;
+  }
+  .settings-panel > .key-fill + p {
+    box-shadow: none;
+    padding-top: 0;
+  }
+  /* A field with a short control (a list, a name) sits on one line with its label, the control in a 17rem column at
+     the right; a longer note goes under both. */
+  @container panel (width >= 30rem) {
+    .settings-panel .field:has(> :is(select, input:not([type='checkbox'], [type='radio']))) {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      align-items: center;
+      column-gap: 1.5rem;
     }
-    .jump-nav {
-      position: sticky;
-      top: 0;
+    .settings-panel .field:has(> :is(select, input:not([type='checkbox'], [type='radio']))) > :not(label, select, input) {
+      grid-column: 1 / -1;
     }
-    .jump-keys {
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .jump-key {
-      width: 100%;
-      min-height: 2.75rem;
-      padding: 0 0.875rem 0 0.5rem;
+    .settings-panel .field > label {
       font-size: 0.9375rem;
     }
-    .jump-slot {
-      width: 2rem;
-      height: 2rem;
+  }
+  /* Keys that open somewhere (Mods, Discord, a licence) keep their own width; only a choice shares the row out. */
+  .settings-panel .key-fill:has(> .btn) {
+    display: flex !important;
+    flex-wrap: wrap;
+  }
+  .settings-panel .key-fill:has(> .btn) > .btn {
+    flex: none;
+  }
+  .settings-aside {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .settings-aside .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  /* Its keys stand one under the other, each the plate's width. */
+  .settings-aside .key-fill,
+  .settings-aside .key-fill:has(> :nth-child(2)) {
+    display: grid !important;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-aside hr {
+    height: 1px;
+    margin: 0;
+    background: var(--color-line);
+    border: 0;
+  }
+  /* Who or what the page is about: its picture and name, a line under it. */
+  .settings-id {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+  }
+  .settings-id > :first-child {
+    flex: none;
+  }
+  .settings-id-name {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+  .settings-id-line {
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  @container settings (width >= 62rem) {
+    .settings-body[data-plate] {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      column-gap: 3.5rem;
+    }
+  }
+  /* Narrow: the keys share rows of three, so none is hidden or left alone, and the plate is a strip over the parts. */
+  @container settings (width < 62rem) {
+    .settings-tablist {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .settings-tablist > .seg {
+      justify-content: center;
+    }
+    .settings-panels {
+      max-width: none;
+    }
+    .settings-aside {
+      order: -1;
+      position: static;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 0.875rem 1rem;
+    }
+    .settings-aside > :not(.settings-id, .settings-aside-act) {
+      display: none;
+    }
+    .settings-aside .btn {
+      width: auto;
+    }
+  }
+  @container settings (width < 34rem) {
+    .settings-tablist {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   /* Two keys or more share the row evenly; a name too long for its share goes onto a second line inside its key. */
@@ -2363,7 +2466,8 @@
      `main` in full screen. Its top edge is a hard dirt-deep lip, like a cabinet's lid. */
   .activity-drawer {
     position: absolute;
-    inset-inline: 0;
+    /* Inside the screen's frame (its 4px band and 2px line), so the lip never runs over the frame into the rail. */
+    inset-inline: 6px 0;
     bottom: 0;
     z-index: 20;
     display: flex;
@@ -2375,7 +2479,7 @@
     box-shadow: 0 -4px 0 var(--color-dirt-deep);
   }
   .activity-drawer[data-full] {
-    top: 0;
+    top: 6px;
     height: auto;
     max-height: none;
     box-shadow: none;
@@ -3717,6 +3821,18 @@
     border-radius: var(--radius-step);
     corner-shape: notch;
   }
+  /* While the original loads: the sizer takes the original's room, the thumbnail fills it. */
+  .gallery-standin {
+    position: relative;
+    display: block;
+  }
+  .gallery-standin > .gallery-full:not(.gallery-sizer) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
   .gallery-empty {
     aspect-ratio: 16 / 9;
     background: var(--color-ground);
@@ -4484,6 +4600,29 @@
      than it has; at 960 wide it keeps a 2rem margin on each side. */
   .dialog[open]:has(.server-form:not([hidden])) {
     width: min(46rem, calc(100vw - 4rem));
+  }
+  /* Make a server and Play with friends (2026-12-21): one size whatever Where is, so choosing a team never widens the
+     dialog or moves it; wide enough for three places in a row, and no taller than it needs. Only the body scrolls. */
+  .dialog[open]:has(.server-sheet) {
+    width: min(38rem, calc(100vw - 4rem));
+    max-height: min(44rem, calc(100dvh - 4rem));
+  }
+  /* A field that holds a short value (a server's name, a seed) is as wide as what fits in it, not the whole dialog. */
+  .field-short {
+    max-width: 24rem;
+  }
+  /* Keys that share their rows out evenly: three to a row, two for two or four, so none is ever left alone on a row.
+     A name too long for its share is cut inside its key. */
+  .key-rows {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .key-rows:is(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .key-rows > .seg {
+    justify-content: center;
+    min-width: 0;
   }
 
   /* Share: only the body scrolls, so Save file stays in view at 960 × 600; the choices sit a little tighter than file rows. */
@@ -6065,6 +6204,12 @@
 .glass-backdrop > * {
   inset: -3rem;
   filter: blur(22px);
+}
+/* On Home, Home's own picture painted where Home draws it (FollowHome): the canvas takes the same box as any glass art. */
+.glass-backdrop > canvas.glass-follow {
+  position: absolute;
+  width: calc(100% + 6rem);
+  height: calc(100% + 6rem);
 }
 /* The bars sit above the screen, so their menus (the bell, the account, a cabinet's ⋯) open over it: the screen's
    own blur would otherwise paint over them. */

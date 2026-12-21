@@ -352,6 +352,15 @@ impl Syncer {
         Ok((instance, desired))
     }
 
+    /// Download the pack's art again where its source can give it without the pack, so art
+    /// saved before (a thumbnail, from older launchers) is replaced. Never fails.
+    pub async fn refresh_art(&self, store: &InstanceStore, instance: &Instance) {
+        if let Some(art) = self.sources.art(&instance.source).await {
+            let dir = store.perland_dir(&instance.id).join("art");
+            art::fetch(&self.sources.http, &art, &dir).await;
+        }
+    }
+
     /// The pack version installed in `id` (`pack.json`), if it was ever synced.
     pub async fn installed(&self, store: &InstanceStore, id: &str) -> Option<DesiredState> {
         load_pack(&store.perland_dir(id)).await

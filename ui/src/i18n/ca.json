@@ -527,10 +527,18 @@
     "updatesAsk": "Pregunta-m'ho",
     "updatesPinned": "No actualitzis",
     "gameFromPack": "El pack tria la versió de Minecraft i el loader.",
-    "jumpLabel": "En aquesta pàgina",
     "contentMoreModded": "Obre una pestanya per trobar-ne més, o fes una ullada a Mods i més.",
     "contentVanilla": "Els paquets de recursos funcionen en qualsevol instància. Els mods i els shaders necessiten un loader.",
-    "loaderHint": "Els mods i els shaders necessiten un loader. Fabric funciona amb la majoria."
+    "loaderHint": "Els mods i els shaders necessiten un loader. Fabric funciona amb la majoria.",
+    "hints": {
+      "game": "Nom, versió de Minecraft i loader de mods.",
+      "gamePack": "Nom, versió i com s'actualitza el modpack.",
+      "window": "Com s'obre Minecraft quan jugues.",
+      "content": "El que té instal·lat aquesta instància.",
+      "memory": "Quanta memòria fa servir aquesta instància.",
+      "java": "Amb quin Java s'obre i els seus arguments.",
+      "server": "El servidor de Perland amb què es manté al dia."
+    }
   },
   "damaged": {
     "title": "No es pot obrir «{{id}}»",
@@ -805,6 +813,14 @@
       "share": "Comparteix dades anònimes",
       "shareHint": "Els informes d'errors i els recomptes d'ús ens ajuden a arreglar problemes abans. No diuen mai qui ets.",
       "whatIsSent": "Què s'envia"
+    },
+    "hints": {
+      "general": "Idioma, aparença i carpeta de dades.",
+      "performance": "Memòria i targeta gràfica per a les instàncies noves.",
+      "updates": "La teva versió del launcher i les novetats.",
+      "help": "Si t'has encallat, aquí tens ajuda.",
+      "privacy": "Quines dades comparteixes amb Perland.",
+      "about": "Versió, llicència i codi font."
     }
   },
   "serverPack": {
@@ -1713,7 +1729,9 @@
     "invalid_team_server": {
       "message": "No s'ha pogut crear el servidor amb aquestes opcions."
     },
-    "offline_name_taken": { "message": "Ja tens un compte amb aquest nom." },
+    "offline_name_taken": {
+      "message": "Ja tens un compte amb aquest nom."
+    },
     "offline_name_invalid": {
       "message": "Els noms de jugador han de tenir de 3 a 16 lletres, números o guions baixos."
     },

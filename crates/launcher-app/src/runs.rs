@@ -930,11 +930,9 @@ impl<R: Runner, H: Host> AppCore<R, H> {
                 };
                 return self.finish(&id, info, sink, batcher, Some(lock)).await;
             }
-        } else if let (Destination::Title, Some(address)) = (&args.destination, &address) {
-            if last_status == Some(ServerStatus::Sleeping) {
-                self.wake_in_background(&id, address.clone(), name);
-            }
         }
+        // A plain Play opens the title screen and leaves a sleeping server asleep: only Continue on
+        // the server, which joins it, wakes it (2026-12-21).
         // The session was checked when the run was queued; the run may have waited since.
         let session = match self
             .session_at_start(&args.account, args.session, args.checked_at)
@@ -1189,23 +1187,6 @@ impl<R: Runner, H: Host> AppCore<R, H> {
                 true
             }
         }
-    }
-
-    /// A plain Play of a sleeping server: wake it on the side, so it's starting by the time the
-    /// player picks it in the Multiplayer list. Nothing waits for it, and a failure is only
-    /// logged: the player hasn't asked to join yet.
-    fn wake_in_background(&self, id: &str, address: ServerAddress, name: String) {
-        let ping = self.runner.server_ping(address.clone());
-        let runner = Arc::clone(&self.runner);
-        let id = id.to_string();
-        tokio::spawn(async move {
-            if ping.await != Ping::Waker {
-                return;
-            }
-            if let Err(error) = runner.server_knock(address, name).await {
-                tracing::info!(instance = id.as_str(), %error, "couldn't wake the server");
-            }
-        });
     }
 
     /// Add the time since `started` to the instance's playtime. A failed write loses only this
@@ -2790,22 +2771,22 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn plain_play_of_a_sleeping_server_knocks_without_waiting() {
+    async fn plain_play_of_a_sleeping_server_leaves_it_asleep() {
+        // Play opens the game's title screen; only Continue on the server wakes it (2026-12-21).
         let (core, runner, host, _t) = ready(true).await;
         let id = server_with(&core, &runner, ServerStatus::Sleeping).await;
         *runner.ping_answer.lock().unwrap() = Ping::Waker;
-        // The knock never returns: the game must not wait for it.
-        runner.hold_knock.store(true, Ordering::SeqCst);
         core.play(&id).await.unwrap();
         runner.open_gate(1);
         host.wait_for(&id, Running).await;
-        notified(&runner.knocked).await;
-        assert_eq!(*runner.knocks.lock().unwrap(), steve_knock());
+        tokio::time::sleep(Duration::from_millis(50)).await;
+        assert!(runner.pings.lock().unwrap().is_empty());
+        assert!(runner.knocks.lock().unwrap().is_empty());
+        assert!(runner.waits.lock().unwrap().is_empty());
         assert_eq!(
             host.states(&id),
             vec![Checking, Queued, Syncing, Preparing, Running]
         );
-        assert!(runner.waits.lock().unwrap().is_empty());
         assert_eq!(*runner.started_joins.lock().unwrap(), vec![None]);
         core.stop(&id).unwrap();
         host.wait_for(&id, Idle).await;

@@ -36,8 +36,8 @@ export function GameWindowFields({ draft, onChange }: { draft: WindowDraft; onCh
   );
   return (
     <fieldset className="grid gap-3">
-      {/* The settings' jump links land here. */}
-      <legend id="window-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 text-sm font-semibold">
+      {/* Its part's title says the same, so the legend is for a screen reader alone. */}
+      <legend className="sr-only">
         {t('instanceSettings.window')}
       </legend>
       <div className="key-fill flex flex-wrap gap-2">

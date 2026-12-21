@@ -80,8 +80,8 @@ export function JavaPicker({ choice }: { choice: JavaChoice }) {
 
   return (
     <fieldset className="grid gap-3">
-      {/* The settings' jump links land here. */}
-      <legend id="java-heading" tabIndex={-1} className="mb-1.5 scroll-mt-6 font-semibold">
+      {/* Its part's title says the same, so the legend is for a screen reader alone. */}
+      <legend className="sr-only">
         {t('instanceSettings.java')}
       </legend>
       <div className="key-fill flex flex-wrap gap-2">

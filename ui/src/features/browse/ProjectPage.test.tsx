@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import projectFx from '../../ipc/contract/project_detail.json';
 import type { ProjectDetail } from '../../ipc/schema';
@@ -139,4 +139,43 @@ it('turns the gallery with the keys beside the picture and the arrow keys, showi
   expect(within(dialog).getByRole('button', { name: 'Next image' })).toBeDisabled();
   await user.keyboard('{ArrowLeft}');
   expect(within(dialog).getByText('Image 2 of 3')).toBeInTheDocument();
+});
+
+it('keeps the viewer at the original’s size while it loads, and fetches the neighbours ahead', async () => {
+  const gallery = [
+    { url: 'https://cdn.modrinth.com/data/x/a_350.webp', full: 'https://cdn.modrinth.com/data/x/a.png', title: 'First', featured: true },
+    { url: 'https://cdn.modrinth.com/data/x/b_350.webp', full: 'https://cdn.modrinth.com/data/x/b.png', title: 'Second', featured: false },
+  ];
+  const asked: string[] = [];
+  const { user } = renderWithProviders(<Browse route={route} />, {
+    ipc: (cmd, args) => {
+      if (cmd === 'browse_project') return { ...(projectFx as ProjectDetail), gallery };
+      if (cmd === 'browse_image') {
+        const url = String((args as { url: string }).url);
+        asked.push(url);
+        // The originals never arrive: the viewer has only the thumbnails.
+        return url.endsWith('.png') ? new Promise(() => {}) : `data:image/webp;base64,${btoa(url)}`;
+      }
+      if (cmd === 'browse_versions' || cmd === 'browse_installed') return [];
+      if (cmd === 'instances_list') return { instances: [], damaged: [] };
+      return null;
+    },
+  });
+  const open = await screen.findByRole('button', { name: 'First' });
+  const thumb = await waitFor(() => {
+    const img = open.querySelector('img');
+    expect(img).not.toBeNull();
+    return img as HTMLImageElement;
+  });
+  Object.defineProperty(thumb, 'naturalWidth', { value: 350 });
+  Object.defineProperty(thumb, 'naturalHeight', { value: 197 });
+  fireEvent.load(thumb);
+  await user.click(open);
+  const dialog = await screen.findByRole('dialog', { name: 'First' });
+  // Sized as a picture of the original's shape and many times the thumbnail's size would be, so it doesn't grow later.
+  const sizer = dialog.querySelector('img.gallery-sizer');
+  expect(sizer).not.toBeNull();
+  expect(decodeURIComponent(sizer!.getAttribute('src')!)).toContain("width='3500' height='1970'");
+  expect(dialog.querySelector('img[data-loading]')).not.toBeNull();
+  await waitFor(() => expect(asked).toContain('https://cdn.modrinth.com/data/x/b.png'));
 });

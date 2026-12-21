@@ -98,6 +98,9 @@ pub struct PackFile {
 pub struct PackArt {
     pub icon: Option<String>,
     pub banner: Option<String>,
+    /// Saved instead of `banner` when that can't be: a full-size picture over the size cap.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub banner_fallback: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -345,6 +348,15 @@ impl Sources {
                 perland::resolve_ref(self, invite, engine, sink, cancel).await
             }
             other => self.resolve(other).await,
+        }
+    }
+
+    /// The pack's art as its source has it now, for sources that can say without the pack:
+    /// Modrinth. `None` for the rest, or when it can't be had: the art saved stays.
+    pub async fn art(&self, source: &SourceRef) -> Option<PackArt> {
+        match source {
+            SourceRef::Modrinth { project_id, .. } => modrinth::art(self, project_id).await.ok(),
+            _ => None,
         }
     }
 

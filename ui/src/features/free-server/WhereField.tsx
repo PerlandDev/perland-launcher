@@ -24,7 +24,7 @@ export function WhereField({
   return (
     <fieldset className="grid gap-1.5">
       <legend className="mb-1.5 text-sm font-semibold">{t('teamServer.where')}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="key-rows flex flex-wrap gap-2">
         {choices.map((choice) => (
           <label key={choice.value} className="seg min-w-0 text-ink" data-checked={value === choice.value ? '' : undefined}>
             <input type="radio" name="server-where" className="sr-only" checked={value === choice.value} onChange={() => onChange(choice.value)} />

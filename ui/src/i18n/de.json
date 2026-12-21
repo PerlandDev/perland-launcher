@@ -527,10 +527,18 @@
     "updatesAsk": "Nachfragen",
     "updatesPinned": "Nicht aktualisieren",
     "gameFromPack": "Das Pack wählt die Minecraft-Version und den Loader.",
-    "jumpLabel": "Auf dieser Seite",
     "contentMoreModded": "Öffne einen Tab, um mehr zu finden, oder schau dich in „Mods & mehr“ um.",
     "contentVanilla": "Ressourcenpakete funktionieren in jeder Instanz. Mods und Shader brauchen einen Loader.",
-    "loaderHint": "Mods und Shader brauchen einen Loader. Fabric funktioniert mit den meisten."
+    "loaderHint": "Mods und Shader brauchen einen Loader. Fabric funktioniert mit den meisten.",
+    "hints": {
+      "game": "Name, Minecraft-Version und Mod-Loader.",
+      "gamePack": "Name, Version und wie sich das Modpack aktualisiert.",
+      "window": "Wie sich Minecraft beim Spielen öffnet.",
+      "content": "Was in dieser Instanz installiert ist.",
+      "memory": "Wie viel Speicher diese Instanz nutzt.",
+      "java": "Mit welchem Java sie startet, und ihre Argumente.",
+      "server": "Der Perland-Server, mit dem sie aktuell bleibt."
+    }
   },
   "damaged": {
     "title": "„{{id}}“ lässt sich nicht öffnen",
@@ -805,6 +813,14 @@
       "share": "Anonyme Daten teilen",
       "shareHint": "Fehlerberichte und Nutzungszahlen helfen uns, Probleme schneller zu beheben. Sie verraten nie, wer du bist.",
       "whatIsSent": "Was gesendet wird"
+    },
+    "hints": {
+      "general": "Sprache, Aussehen und Datenordner.",
+      "performance": "Speicher und Grafikkarte für deine neuen Instanzen.",
+      "updates": "Deine Launcher-Version und die Neuigkeiten.",
+      "help": "Kommst du nicht weiter? Hier gibt es Hilfe.",
+      "privacy": "Was du mit Perland teilst.",
+      "about": "Version, Lizenz und Quellcode."
     }
   },
   "serverPack": {
@@ -1713,7 +1729,9 @@
     "invalid_team_server": {
       "message": "Mit dieser Auswahl konnte der Server nicht erstellt werden."
     },
-    "offline_name_taken": { "message": "Du hast schon ein Konto mit diesem Namen." },
+    "offline_name_taken": {
+      "message": "Du hast schon ein Konto mit diesem Namen."
+    },
     "offline_name_invalid": {
       "message": "Spielernamen müssen 3–16 Buchstaben, Zahlen oder Unterstriche lang sein."
     },

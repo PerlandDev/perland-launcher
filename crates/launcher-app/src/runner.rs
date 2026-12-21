@@ -111,6 +111,8 @@ pub trait Runner: Send + Sync + 'static {
     ) -> BoxFuture<Result<Option<PendingUpdate>>>;
     /// The cheap update check only (no pack download): a server's banner.
     fn check_update(&self, instance: Instance) -> BoxFuture<UpdateCheck>;
+    /// Download the pack's art again ("Change image…", the pack's own). Never fails.
+    fn refresh_pack_art(&self, instance: Instance) -> BoxFuture<()>;
     /// Bring a pack instance to `accept` (or what's installed). The caller holds `lock`.
     fn sync(
         &self,
@@ -336,6 +338,11 @@ impl Runner for CoreRunner {
     fn check_update(&self, instance: Instance) -> BoxFuture<UpdateCheck> {
         let (syncer, store) = (self.syncer.clone(), self.store());
         Box::pin(async move { syncer.check(&store, &instance).await })
+    }
+
+    fn refresh_pack_art(&self, instance: Instance) -> BoxFuture<()> {
+        let (syncer, store) = (self.syncer.clone(), self.store());
+        Box::pin(async move { syncer.refresh_art(&store, &instance).await })
     }
 
     fn sync(

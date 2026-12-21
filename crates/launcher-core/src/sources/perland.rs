@@ -158,6 +158,7 @@ fn about(link: &InviteLink, ev: &EngineView) -> PackAbout {
             // this URL can't leave it.
             icon: Some(invite_route(&ev.engine, link, "/icon").to_string()),
             banner: None,
+            banner_fallback: None,
         },
         policy: Some(UpdatePolicy::Auto),
     }

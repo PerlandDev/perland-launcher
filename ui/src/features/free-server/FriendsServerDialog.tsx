@@ -230,7 +230,7 @@ export function FriendsServerDialog({
         {ready && (
           <Field label={t('freeServer.pick.name')} hint={t('freeServer.pick.nameHint')} error={nameError} alert>
             <input
-              className="field-input text-ink"
+              className="field-input field-short text-ink"
               value={name}
               maxLength={32}
               spellCheck={false}
@@ -253,7 +253,7 @@ export function FriendsServerDialog({
   }
   return (
     <Dialog open onClose={onClose} title={title} actions={actions}>
-      <div ref={body} tabIndex={-1} className={`grid gap-3 pt-1 outline-none${step.kind === 'pick' ? ' share-sheet' : ''}`}>
+      <div ref={body} tabIndex={-1} className={`grid gap-3 pt-1 outline-none${step.kind === 'pick' ? ' share-sheet server-sheet' : ''}`}>
         {content}
         {team && (
           <TeamServerForm

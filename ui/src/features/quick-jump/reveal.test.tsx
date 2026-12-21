@@ -32,9 +32,9 @@ describe('reveal', () => {
     expect(await reveal(findOf('Data folder', 'settings'))).toBe(true);
     expect(document.activeElement).toHaveTextContent('Open folder');
     expect(await reveal(findOf('Privacy', 'settings'))).toBe(true);
-    expect(within(screen.getByRole('region', { name: 'Privacy' })).getAllByRole('button')).toContain(document.activeElement);
+    expect(within(screen.getByRole('tabpanel', { name: 'Privacy' })).getAllByRole('button')).toContain(document.activeElement);
     expect(await reveal(findOf('About', 'settings'))).toBe(true);
-    expect(within(screen.getByRole('region', { name: 'Perland Launcher' })).getAllByRole('button')).toContain(document.activeElement);
+    expect(within(screen.getByRole('tabpanel', { name: 'About' })).getAllByRole('button')).toContain(document.activeElement);
   });
 
   it('finds every field Go to lists for Settings', async () => {
