@@ -48,6 +48,7 @@ import { ScreenLoading } from '../../ui/ScreenLoading';
 import { SkinsHead } from './SkinsHead';
 import { FIRST_TAB, type Tab } from './tabs';
 import './skins.css';
+import './skins.notch.css';
 
 /** One wardrobe per account; `null` is the skins made with no account signed in. */
 const skinsKey = (owner: string | null) => ['skins', owner] as const;
