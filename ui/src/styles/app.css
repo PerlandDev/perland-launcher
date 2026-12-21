@@ -343,6 +343,13 @@
     border-radius: 6px;
     corner-shape: notch;
   }
+  /* Their steps live here, not in Tailwind classes, so WebKitGTK's notch fallback draws them too (notchFallback.ts). */
+  .first-run-card {
+    box-shadow: 0 8px 0 var(--color-dirt-deep);
+  }
+  .toast {
+    box-shadow: 0 6px 0 var(--color-dirt-deep);
+  }
   /* A recessed row inside a panel or dialog: sunk into the ground, so it never vanishes into its host. */
   .well {
     background: var(--color-ground);

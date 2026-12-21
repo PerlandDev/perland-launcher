@@ -27,6 +27,19 @@ describe('notchPaint', () => {
     const paint = notchPaint(parseShadows('inset 0 0 0 1px var(--color-line)'));
     expect(paint.boxShadow).toBe('none');
     expect(paint.layers).toHaveLength(12);
+    // WebKitGTK rounds each strip to the pixel on its own, so a strip ending at a fractional edge comes up short and a
+    // 1px piece set in from one can vanish: every strip runs from a box edge and ends inside the cut corner, which
+    // trims it, and no two overlap outside the cut (a ring may be translucent).
+    expect(paint.layers.slice(0, 4).map((l) => [l.size, l.position])).toEqual([
+      ['100% 1px', 'left 0 top 0'],
+      ['100% 1px', 'left 0 bottom 0'],
+      ['1px 100%', 'left 0 top 0'],
+      ['1px 100%', 'right 0 top 0'],
+    ]);
+    expect(paint.layers.slice(4, 6).map((l) => [l.size, l.position])).toEqual([
+      ['calc(var(--fb-n) + 1px) calc(var(--fb-n) - 1px)', 'left 0 top 1px'],
+      ['var(--fb-n) 1px', 'left 1px top var(--fb-n)'],
+    ]);
     expect(new Set(paint.layers.map((l) => l.color))).toEqual(new Set(['var(--color-line)']));
   });
 
@@ -34,6 +47,7 @@ describe('notchPaint', () => {
     const paint = notchPaint(parseShadows('inset 0 2px 0 rgb(0 0 0 / 0.45), inset 0 0 0 1px var(--color-line)'));
     expect(paint.layers).toHaveLength(3 + 12);
     expect(paint.layers.slice(0, 3).every((l) => l.color === 'rgb(0 0 0 / 0.45)')).toBe(true);
+    expect(paint.layers[0]).toMatchObject({ size: '100% 2px', position: 'left 0 top 0' });
     expect(paint.layers[1]).toMatchObject({ size: 'var(--fb-n) 2px', position: 'left 0 top var(--fb-n)' });
   });
 
@@ -45,6 +59,15 @@ describe('notchPaint', () => {
       { color: 'var(--base)', size: 'var(--fb-n) min(var(--fb-n), var(--step))', position: 'right 0 bottom calc(var(--fb-n) - min(var(--fb-n), var(--step)))' },
     ]);
     expect(paint.clip).toContain('calc(100% + var(--step))');
+  });
+
+  it('keeps the strips of an inset ring out of the bottom cut corners where a step shows through them', () => {
+    const paint = notchPaint(parseShadows('inset 0 0 0 1px var(--color-line), 0 4px 0 var(--color-dirt-deep)'));
+    const [top, bottom, left] = paint.layers;
+    expect([top!.size, top!.position]).toEqual(['100% 1px', 'left 0 top 0']);
+    expect([bottom!.size, bottom!.position]).toEqual(['calc(100% - 2 * var(--fb-n)) 1px', 'left var(--fb-n) bottom 0']);
+    expect([left!.size, left!.position]).toEqual(['1px calc(100% - var(--fb-n))', 'left 0 top 0']);
+    expect(paint.layers.filter((l) => l.position.includes('bottom') && l.size.startsWith('calc(var(--fb-n) + 1px)'))).toEqual([]);
   });
 
   it('keeps the empty step of a pressed key, which draws nothing, so the press still animates', () => {
@@ -60,9 +83,9 @@ describe('notchPaint', () => {
     const paint = notchPaint(parseShadows('0 0 0 1px var(--color-line)'));
     expect(paint.boxShadow).toBe('0 0 0 1px var(--color-line)');
     expect(paint.clip).toContain('-1px -1px, calc(var(--fb-n) - 1px) -1px');
-    expect(paint.layers).toHaveLength(8);
-    expect(paint.layers[0]).toEqual({ color: 'var(--color-line)', size: '1px var(--fb-n)', position: 'left calc(var(--fb-n) - 1px) top 0' });
-    expect(paint.layers[1]).toEqual({ color: 'var(--color-line)', size: 'calc(var(--fb-n) - 1px) 1px', position: 'left 0 top calc(var(--fb-n) - 1px)' });
+    // The ring's step fills the box's cut corner but for the ring's own cut: one square from the corner, trimmed by it.
+    expect(paint.layers).toHaveLength(4);
+    expect(paint.layers[0]).toEqual({ color: 'var(--color-line)', size: 'var(--fb-n) var(--fb-n)', position: 'left 0 top 0' });
   });
 
   // Under a ring, WebView2's step leaves the ring's own step showing below the box at each bottom corner. A step
@@ -80,7 +103,7 @@ describe('notchPaint', () => {
     expect(paint.clip).toContain('calc(var(--fb-n) - 1px) calc(100% + 1px)');
     expect(paint.layers.map((l) => l.color)).toEqual([
       'var(--color-dirt-deep)', 'var(--color-dirt-deep)',
-      ...Array(8).fill('var(--color-line)'),
+      ...Array(4).fill('var(--color-line)'),
     ]);
   });
 

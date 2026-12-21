@@ -83,6 +83,7 @@ export function parseShadows(value: string): Shadow[] {
 }
 
 const neg = (v: string) => (isZero(v) ? '0' : /^\d/.test(v) ? `-${v}` : `calc(-1 * ${v})`);
+const plus = (a: string, b: string) => (isZero(b) ? a : `calc(${a} + ${b})`);
 const minus = (a: string, b: string) => (isZero(b) ? a : `calc(${a} - ${b})`);
 
 type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
@@ -129,39 +130,58 @@ function clipWith(holes: { corner: Corner; rect: Local }[]): string {
   return `polygon(evenodd, ${[...outer, ...cuts].join(', ')})`;
 }
 
-/** The strips an inset shadow paints inside a notched box (see the file comment). */
-function insetLayers(s: Shadow): Layer[] {
+/** Which cut corners are empty, so strips may run into them and be trimmed there: none under an outer ring (its step
+ *  fills them), the top ones over a step (the step shows through the bottom ones), all of them otherwise. */
+interface Reach {
+  top: boolean;
+  bottom: boolean;
+}
+
+/** The strips an inset shadow paints inside a notched box (see the file comment). WebKitGTK rounds each strip to the
+ *  pixel on its own, so one ending at a fractional edge comes up short and a 1px piece set in from one can vanish:
+ *  so where a cut corner is empty, strips run from the box's edge into it and are trimmed there. No two overlap
+ *  outside the cut, since a ring may be translucent. */
+function insetLayers(s: Shadow, reach: Reach): Layer[] {
   const c = s.color;
   if (!isZero(s.blur)) throw new Error(`can't notch a blurred inset shadow (blur ${s.blur})`);
+  const reaches = (corner: Corner) => (corner.startsWith('top') ? reach.top : reach.bottom);
+  // Down a side: from the top edge or the top notch, to the bottom edge or the bottom notch.
+  const sideFrom = reach.top ? '0' : N;
+  const sideLength = reach.top && reach.bottom ? '100%' : reach.top || reach.bottom ? `calc(100% - ${N})` : `calc(100% - 2 * ${N})`;
+  const across = (edgeReaches: boolean) => (edgeReaches ? '100%' : `calc(100% - 2 * ${N})`);
+  const acrossFrom = (edgeReaches: boolean) => (edgeReaches ? '0' : N);
   if (isZero(s.x) && isZero(s.y) && !isZero(s.spread)) {
     const w = s.spread;
-    const across = `calc(100% - 2 * ${N})`;
     return [
-      { color: c, size: `${across} ${w}`, position: `left ${N} top 0` },
-      { color: c, size: `${across} ${w}`, position: `left ${N} bottom 0` },
-      { color: c, size: `${w} ${across}`, position: `left 0 top ${N}` },
-      { color: c, size: `${w} ${across}`, position: `right 0 top ${N}` },
-      ...CORNERS.flatMap((corner) => [
-        strip(corner, c, { x: N, y: w, w, h: N }),
-        strip(corner, c, { x: w, y: N, w: minus(N, w), h: w }),
-      ]),
+      { color: c, size: `${across(reach.top)} ${w}`, position: `left ${acrossFrom(reach.top)} top 0` },
+      { color: c, size: `${across(reach.bottom)} ${w}`, position: `left ${acrossFrom(reach.bottom)} bottom 0` },
+      { color: c, size: `${w} ${sideLength}`, position: `left 0 top ${sideFrom}` },
+      { color: c, size: `${w} ${sideLength}`, position: `right 0 top ${sideFrom}` },
+      ...CORNERS.flatMap((corner) =>
+        reaches(corner)
+          ? [
+              // The step down the notch, from the box's edge through the cut corner; then the step across, with the
+              // step down's last row.
+              strip(corner, c, { x: '0', y: w, w: plus(N, w), h: minus(N, w) }),
+              strip(corner, c, { x: w, y: N, w: N, h: w }),
+            ]
+          : [strip(corner, c, { x: N, y: w, w, h: N }), strip(corner, c, { x: w, y: N, w: minus(N, w), h: w })],
+      ),
     ];
   }
   if (isZero(s.x) && !isZero(s.y) && isZero(s.spread) && !s.y.startsWith('-')) {
     const h = s.y;
     return [
-      { color: c, size: `calc(100% - 2 * ${N}) ${h}`, position: `left ${N} top 0` },
+      { color: c, size: `${across(reach.top)} ${h}`, position: `left ${acrossFrom(reach.top)} top 0` },
       strip('top-left', c, { x: '0', y: N, w: N, h }),
       strip('top-right', c, { x: '0', y: N, w: N, h }),
     ];
   }
   if (isZero(s.y) && !isZero(s.x) && isZero(s.spread) && !s.x.startsWith('-')) {
     const w = s.x;
-    return [
-      { color: c, size: `${w} calc(100% - 2 * ${N})`, position: `left 0 top ${N}` },
-      strip('top-left', c, { x: N, y: '0', w, h: N }),
-      strip('bottom-left', c, { x: N, y: '0', w, h: N }),
-    ];
+    const corner = (at: Corner) =>
+      reaches(at) ? strip(at, c, { x: '0', y: '0', w: plus(N, w), h: N }) : strip(at, c, { x: N, y: '0', w, h: N });
+    return [{ color: c, size: `${w} ${sideLength}`, position: `left 0 top ${sideFrom}` }, corner('top-left'), corner('bottom-left')];
   }
   throw new Error(`can't notch the inset shadow "${s.x} ${s.y} ${s.blur} ${s.spread}"`);
 }
@@ -171,7 +191,11 @@ const SQUARE: Local = { x0: '0', x1: N, y0: '0', y1: N };
 /** How a notched box with these shadows is drawn without `corner-shape` (see the file comment). */
 export function notchPaint(shadows: Shadow[]): NotchPaint {
   const outer = shadows.filter((s) => !s.inset);
-  const layers = shadows.filter((s) => s.inset).flatMap(insetLayers);
+  const drawnOuter = shadows.filter((s) => !s.inset && !(isZero(s.y) && isZero(s.spread)));
+  const ringed = drawnOuter.some((s) => isZero(s.y));
+  const stepped = drawnOuter.some((s) => !isZero(s.y));
+  const reach: Reach = { top: !ringed, bottom: !ringed && !stepped };
+  const layers = shadows.filter((s) => s.inset).flatMap((s) => insetLayers(s, reach));
   for (const s of outer) if (!isZero(s.blur)) throw new Error(`can't notch a blurred shadow (blur ${s.blur})`);
   for (const s of outer) if (!isZero(s.x)) throw new Error(`can't notch a shadow offset sideways (${s.x})`);
   const boxShadow = outer.length
@@ -192,11 +216,8 @@ export function notchPaint(shadows: Shadow[]): NotchPaint {
   // width further out and as much shallower, and the ring steps in along the box's notch, through the box's cut
   // corner, where nothing else is drawn, so the step is painted there.
   const ringCut = (s: string): Local => ({ x0: neg(s), x1: minus(N, s), y0: neg(s), y1: minus(N, s) });
-  const ringSteps = (r: Shadow) =>
-    CORNERS.flatMap((corner) => [
-      strip(corner, r.color, { x: minus(N, r.spread), y: '0', w: r.spread, h: N }),
-      strip(corner, r.color, { x: '0', y: minus(N, r.spread), w: minus(N, r.spread), h: r.spread }),
-    ]);
+  // The ring's step fills the box's cut corner but for the ring's own, smaller cut: one square from the corner.
+  const ringSteps = (r: Shadow) => CORNERS.map((corner) => strip(corner, r.color, { x: '0', y: '0', w: N, h: N }));
   if (!step) {
     const rect = ringCut(ring!.spread);
     return { boxShadow, layers: [...layers, ...ringSteps(ring!)], clip: clipWith(CORNERS.map((corner) => ({ corner, rect }))) };
