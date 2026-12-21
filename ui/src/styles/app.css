@@ -3717,6 +3717,18 @@
     border-radius: var(--radius-step);
     corner-shape: notch;
   }
+  /* While the original loads: the sizer takes the original's room, the thumbnail fills it. */
+  .gallery-standin {
+    position: relative;
+    display: block;
+  }
+  .gallery-standin > .gallery-full:not(.gallery-sizer) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
   .gallery-empty {
     aspect-ratio: 16 / 9;
     background: var(--color-ground);

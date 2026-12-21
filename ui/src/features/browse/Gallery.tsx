@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore, type SyntheticEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GalleryImage } from '../../ipc/schema';
 import { useBrowseImage } from '../../state/queries';
@@ -6,22 +6,64 @@ import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { ChevronDown } from '../../ui/Icon';
 
+/** Each thumbnail's size once drawn, by its url: the original has the same shape, so the viewer can be the original's
+ *  size before the original arrives. */
+const shapes = new Map<string, { w: number; h: number }>();
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+function useShape(url: string) {
+  return useSyncExternalStore(subscribe, () => shapes.get(url));
+}
+const remember = (url: string) => (event: SyntheticEvent<HTMLImageElement>) => {
+  const { naturalWidth: w, naturalHeight: h } = event.currentTarget;
+  if (!w || !h || shapes.has(url)) return;
+  shapes.set(url, { w, h });
+  listeners.forEach((listener) => listener());
+};
+
 function Thumb({ url }: { url: string }) {
   const image = useBrowseImage(url, 'gallery');
-  return image.data ? <img src={image.data} alt="" className="gallery-thumb" draggable={false} /> : <span className="gallery-thumb gallery-empty" />;
+  return image.data ? (
+    <img src={image.data} alt="" className="gallery-thumb" draggable={false} onLoad={remember(url)} />
+  ) : (
+    <span className="gallery-thumb gallery-empty" />
+  );
+}
+
+/** Asks for an original ahead, so the next turn shows it at once. */
+function Ahead({ image }: { image: GalleryImage | undefined }) {
+  useBrowseImage(image ? (image.full ?? image.url) : null, 'gallery');
+  return null;
 }
 
 /** The viewer's picture: the original when the project has one, the thumbnail while it loads (or when it can't), so
- *  the viewer never shows a thumbnail blown up. It is drawn at its own size, scaled down to fit the window, never up. */
+ *  the viewer never shows a thumbnail blown up for good. It is drawn at its own size, scaled down to fit the window, never
+ *  up. While the original loads, the thumbnail stands in its place: an empty picture of the same shape, ten times the
+ *  thumbnail's size, takes the room the original will (`.gallery-sizer`), so the viewer doesn't open small and grow. */
 function Full({ image, alt }: { image: GalleryImage; alt: string }) {
   const thumb = useBrowseImage(image.url, 'gallery');
   const full = useBrowseImage(image.full ?? image.url, 'gallery');
+  const shape = useShape(image.url);
   const src = full.data ?? thumb.data;
+  const standIn = !full.data && thumb.data && shape;
   // The frame: a recessed ground mat round the picture, ringed in the room's line, so it never floats on the panel.
   return (
     <span className="gallery-frame">
-      {src ? (
-        <img key={image.url} src={src} alt={alt} className="gallery-full" data-loading={full.data ? undefined : ''} draggable={false} />
+      {standIn ? (
+        <span key={image.url} className="gallery-standin">
+          <img
+            src={`data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${shape.w * 10}' height='${shape.h * 10}'/>`)}`}
+            alt=""
+            className="gallery-full gallery-sizer"
+            draggable={false}
+          />
+          <img src={thumb.data!} alt={alt} className="gallery-full" data-loading="" draggable={false} />
+        </span>
+      ) : src ? (
+        <img key={image.url} src={src} alt={alt} className="gallery-full" data-loading={full.data ? undefined : ''} draggable={false} onLoad={remember(image.url)} />
       ) : (
         <span className="gallery-full gallery-empty" />
       )}
@@ -90,6 +132,8 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               />
             )}
             <Full image={current} alt={name(open)} />
+            <Ahead image={images[open - 1]} />
+            <Ahead image={images[open + 1]} />
             {count > 1 && (
               <Button
                 size="icon"
