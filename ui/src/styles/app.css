@@ -6205,9 +6205,11 @@
   inset: -3rem;
   filter: blur(22px);
 }
-/* On Home, Home's own picture painted where Home draws it (FollowHome): the canvas takes the same box as any glass art. */
+/* On Home, Home's own picture painted where Home draws it (FollowHome): the canvas takes the same box as any glass art,
+   and is dimmed as the marquee behind the bars was, so the bars are as dark as before (owner's choice, 2026-12-21). */
 .glass-backdrop > canvas.glass-follow {
   position: absolute;
+  filter: blur(22px) brightness(0.5) saturate(0.75);
   width: calc(100% + 6rem);
   height: calc(100% + 6rem);
 }

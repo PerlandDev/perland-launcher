@@ -8,7 +8,7 @@ const OVERSHOOT_REM = 3;
 /**
  * Glass on Home: Home's own picture painted behind the window exactly where Home draws it, so under the bars is the part
  * of the picture that really goes there; past where the picture ends, its edge stretched out (edgeSlices). The canvas is
- * blurred like any glass art (app.css), never dimmed, so nothing steps at the seam.
+ * blurred like any glass art and dimmed as the marquee behind the bars was (app.css), so the bars are as dark as before.
  */
 export function FollowHome({ art }: { art: HomeArt }) {
   const canvas = useRef<HTMLCanvasElement>(null);
