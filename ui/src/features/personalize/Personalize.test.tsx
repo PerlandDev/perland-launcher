@@ -30,16 +30,14 @@ it('offers every theme, the new ones tagged, and puts one on at once', async () 
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { theme: 'cherry' } }));
 });
 
-it('picks a button colour and saves it', async () => {
-  const { user, calls } = open();
-  const accents = await screen.findByRole('radiogroup', { name: 'Button colour' });
-  expect(within(accents).getByRole('radio', { name: "The theme's" })).toBeChecked();
-  await user.click(within(accents).getByRole('radio', { name: 'Violet' }));
-  expect(document.documentElement).toHaveAttribute('data-accent', 'violet');
-  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { accent: 'violet' } }));
+it('offers no button colour of its own: Customize theme holds the colours', async () => {
+  open();
+  await screen.findByRole('radiogroup', { name: 'Themes' });
+  expect(screen.queryByRole('radiogroup', { name: 'Button colour' })).toBeNull();
+  expect(screen.queryByText(/The colour of Play and the buttons that act/)).toBeNull();
 });
 
-it('offers your colours only on your own room, and the button colour only off it', async () => {
+it('offers your colours only on your own room', async () => {
   const { user } = open();
   const rooms = await screen.findByRole('radiogroup', { name: 'Themes' });
   expect(screen.queryByRole('region', { name: 'Your colours' })).toBeNull();
@@ -52,7 +50,6 @@ it('offers your colours only on your own room, and the button colour only off it
   expect(customize).toHaveAttribute('aria-pressed', 'true');
   expect(document.documentElement).toHaveAttribute('data-theme', 'custom');
   expect(await screen.findByRole('region', { name: 'Your colours' })).toBeInTheDocument();
-  expect(screen.queryByRole('radiogroup', { name: 'Button colour' })).toBeNull();
 
   // Picking a made theme again leaves your own.
   await user.click(within(rooms).getByRole('radio', { name: 'Stone' }));
@@ -113,12 +110,12 @@ it('keeps the text font, instance icons and transitions', async () => {
   await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { transitions: 'stepped' } }));
 });
 
-it('offers glass, off by default, and puts it on at once', async () => {
+it('offers transparency, off by default, named so it needs no line under it, and puts it on at once', async () => {
   const { user, calls } = open();
-  // Built like the other choices: a titled group of two keys, Off pressed until the player picks On.
-  const glass = await screen.findByRole('group', { name: 'Glass' });
+  const glass = await screen.findByRole('group', { name: 'Transparency' });
   expect(within(glass).getAllByRole('radio').map((r) => r.parentElement?.textContent)).toEqual(['Off', 'On']);
   expect(within(glass).getByRole('radio', { name: 'Off' })).toBeChecked();
+  expect(screen.queryByText('Transparency effects.')).toBeNull();
   expect(document.documentElement).not.toHaveAttribute('data-glass');
   await user.click(within(glass).getByRole('radio', { name: 'On' }));
   expect(document.documentElement).toHaveAttribute('data-glass');

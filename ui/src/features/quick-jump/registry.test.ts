@@ -94,9 +94,9 @@ describe('buildEntries', () => {
       'Privacy',
       'About',
     ]);
-    expect(labelsOf(build(), 'personalize')).toEqual(['Themes', 'Customize theme', 'Button colour', 'Text font', 'Instance icons', 'Screen transitions']);
-    // With the player's own theme on, Your colours shows and Button colour doesn't.
-    expect(labelsOf(build({ ownTheme: true }), 'personalize')).toEqual(['Themes', 'Customize theme', 'Your colours', 'Text font', 'Instance icons', 'Screen transitions']);
+    expect(labelsOf(build(), 'personalize')).toEqual(['Themes', 'Customize theme', 'Text font', 'Instance icons', 'Screen transitions', 'Transparency']);
+    // With the player's own theme on, Your colours shows.
+    expect(labelsOf(build({ ownTheme: true }), 'personalize')).toEqual(['Themes', 'Customize theme', 'Your colours', 'Text font', 'Instance icons', 'Screen transitions', 'Transparency']);
   });
 
   it('speaks the language in use', async () => {

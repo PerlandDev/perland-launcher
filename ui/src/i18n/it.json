@@ -73,17 +73,6 @@
     "customizeHint": "Scegli i tuoi colori per lo sfondo e i pulsanti.",
     "customizeOn": "Con i tuoi colori",
     "new": "Novità",
-    "accent": "Colore dei pulsanti",
-    "accentHint": "Il colore di Gioca e dei pulsanti che fanno qualcosa. Verde, rosso e blu non ci sono: il launcher li usa per dirti se qualcosa è in corso, non funziona o sta arrivando.",
-    "accents": {
-      "room": "Quello del tema",
-      "amber": "Ambra",
-      "orange": "Arancione",
-      "pink": "Rosa",
-      "violet": "Viola",
-      "cyan": "Ciano",
-      "bone": "Osso"
-    },
     "yourColours": "I tuoi colori",
     "yourColoursHint": "Scegli uno sfondo e poi i pulsanti. Ti proponiamo solo colori che si leggono bene insieme.",
     "background": "Sfondo",
@@ -114,10 +103,9 @@
       "bold": "intenso"
     },
     "oldColours": "I tuoi colori di prima non si leggevano bene insieme, quindi il launcher non li usa. Scegline altri qui.",
-    "glass": "Vetro",
-    "glassHint": "Effetti di trasparenza.",
-    "glassOff": "Disattivato",
-    "glassOn": "Attivato",
+    "glass": "Trasparenza",
+    "glassOff": "Disattivata",
+    "glassOn": "Attivata",
     "languageHint": "Cerchi la lingua?",
     "languageLink": "Cambiala nelle Impostazioni"
   },

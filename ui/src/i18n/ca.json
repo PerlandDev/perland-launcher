@@ -73,17 +73,6 @@
     "customizeHint": "Tria els teus propis colors per al fons i els botons.",
     "customizeOn": "Fas servir els teus colors",
     "new": "Nou",
-    "accent": "Color dels botons",
-    "accentHint": "El color de Juga i dels botons que fan accions. El verd, el vermell i el blau no hi són: el launcher els fa servir per dir-te si alguna cosa funciona, falla o està en camí.",
-    "accents": {
-      "room": "El del tema",
-      "amber": "Ambre",
-      "orange": "Taronja",
-      "pink": "Rosa",
-      "violet": "Violeta",
-      "cyan": "Cian",
-      "bone": "Os"
-    },
     "yourColours": "Els teus colors",
     "yourColoursHint": "Tria un fons i després els botons. Només surten els colors que es llegeixen bé junts.",
     "background": "Fons",
@@ -114,10 +103,9 @@
       "bold": "intens"
     },
     "oldColours": "Els teus colors d'abans no es llegien bé junts, així que el launcher no els fa servir. Tria'n d'altres aquí.",
-    "glass": "Vidre",
-    "glassHint": "Efectes de transparència.",
-    "glassOff": "Desactivat",
-    "glassOn": "Activat",
+    "glass": "Transparència",
+    "glassOff": "Desactivada",
+    "glassOn": "Activada",
     "languageHint": "Busques l'idioma?",
     "languageLink": "Canvia'l a Configuració"
   },

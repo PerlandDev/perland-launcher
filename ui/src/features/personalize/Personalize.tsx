@@ -1,7 +1,7 @@
 import { useEffect, useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { transitions as transitionsSchema, type Accent, type CustomRoom, type Theme } from '../../ipc/schema';
-import { ACCENTS, FONTS, MADE_THEMES } from '../../state/appearance';
+import { transitions as transitionsSchema, type CustomRoom, type Theme } from '../../ipc/schema';
+import { FONTS, MADE_THEMES } from '../../state/appearance';
 import { BACKGROUNDS, buttonsFor, deriveRoom, fitButtons, isHex, roomOk, type Swatch } from '../../state/customRoom';
 import { useSettings } from '../../state/queries';
 import { markPersonalizeSeen } from '../../state/personalizeSeen';
@@ -13,8 +13,9 @@ import { ScreenFrame } from '../../ui/ScreenFrame';
 import { ScreenLoading } from '../../ui/ScreenLoading';
 import { useSettingsDraft } from '../settings/useSettingsDraft';
 
-// Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room, the button
-// colour and the player's own room come first, then the text, the icons and the transitions Settings used to hold.
+// Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room and the player's
+// own room come first, then the text, the icons, the transitions and transparency. The button colour it offered beside
+// a made room left on 2026-12-21: Customize theme picks the buttons' colour, so the screen had it twice.
 
 /** The rooms added in this version, which carry a New tag. */
 const NEW_ROOMS: readonly Theme[] = ['nether', 'end', 'cherry'];
@@ -140,21 +141,6 @@ export function Personalize() {
             </Section>
           )}
 
-          {/* The own room carries its own act hue, so the button colour is only offered beside a made room. */}
-          {!own && (
-            <Section title={t('personalize.accent')} hint={t('personalize.accentHint')} radios="radiogroup">
-              <div className="swatch-keys swatch-keys-wide">
-                {ACCENTS.map((accent) => (
-                  <label key={accent} className="swatch-key" data-checked={data.accent === accent ? '' : undefined}>
-                    <input type="radio" name="accent" className="sr-only" checked={data.accent === accent} onChange={() => edit({ accent })} />
-                    <span className="chip-face" data-chip={accent === 'room' ? undefined : (accent as Exclude<Accent, 'room'>)} data-swatch={accent === 'room' ? roomSwatch(data.theme) : undefined} aria-hidden />
-                    <span className="swatch-name">{t(`personalize.accents.${accent}`)}</span>
-                  </label>
-                ))}
-              </div>
-            </Section>
-          )}
-
           <Section title={t('settings.font')} radios="group">
             <Segments
               name="font"
@@ -180,8 +166,9 @@ export function Personalize() {
           </Section>
 
           {/* Glass is off until the player turns it on: away from Home, the instance's art shows blurred through the
-              chrome, tinted with the room ([data-backdrop] in app.css). Two keys like every other choice here. */}
-          <Section title={t('personalize.glass')} hint={t('personalize.glassHint')} radios="group">
+              chrome, tinted with the room ([data-backdrop] in app.css). Two keys like every other choice here; named
+              Transparency, which says what it does without a line under it. */}
+          <Section title={t('personalize.glass')} radios="group">
             <Segments name="glass" options={GLASS} value={data.glass ? 'on' : 'off'} onChange={(choice) => edit({ glass: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
           </Section>
 
@@ -218,9 +205,6 @@ function Palette({ label, name, swatches, value, onPick, nameOf }: { label: stri
     </div>
   );
 }
-
-/** A made room to paint a sample with; the own room borrows the default's, since its own sample is inline. */
-const roomSwatch = (theme: Theme): Theme => (theme === 'custom' ? 'laminate' : theme);
 
 /** The own room's sample, painted from the two colours rather than from a stylesheet block: the same tokens a
  *  `[data-swatch]` block sets, on the sample itself. */

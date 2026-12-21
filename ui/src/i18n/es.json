@@ -71,17 +71,6 @@
     "customizeHint": "Elige tus propios colores para el fondo y los botones.",
     "customizeOn": "Usando tus colores",
     "new": "Nuevo",
-    "accent": "Color de los botones",
-    "accentHint": "El color de Jugar y de los botones que actúan. Verde, rojo y azul no están: el launcher los usa para decirte si algo funciona, falla o va en camino.",
-    "accents": {
-      "room": "El del tema",
-      "amber": "Ámbar",
-      "orange": "Naranja",
-      "pink": "Rosa",
-      "violet": "Violeta",
-      "cyan": "Cian",
-      "bone": "Hueso"
-    },
     "yourColours": "Tus colores",
     "yourColoursHint": "Elige un fondo y después los botones. Solo salen los colores que se leen bien juntos.",
     "background": "Fondo",
@@ -112,10 +101,9 @@
       "bold": "intenso"
     },
     "oldColours": "Tus colores de antes no se leían bien juntos, así que el launcher no los usa. Elige otros aquí.",
-    "glass": "Cristal",
-    "glassHint": "Efectos de transparencia.",
-    "glassOff": "Desactivado",
-    "glassOn": "Activado",
+    "glass": "Transparencia",
+    "glassOff": "Desactivada",
+    "glassOn": "Activada",
     "languageHint": "¿Buscas el idioma?",
     "languageLink": "Cámbialo en Configuración"
   },

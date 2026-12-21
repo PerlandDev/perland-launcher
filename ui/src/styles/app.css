@@ -137,40 +137,6 @@
     --color-amber: #ff8fc0;
     --color-amber-hi: #ffb1d4;
   }
-  /* The button colour (Personalize → Button colour): it replaces the room's act hue and nothing else, in every
-     room, so Play belongs to the player rather than to the room. `room` is the absence of a block. Lime, coral and
-     blue are never offered: they mean running, failing and in progress. `[data-chip]` paints a colour's sample on
-     its Personalize key whatever room is in use. */
-  :root[data-accent='amber'],
-  [data-chip='amber'] {
-    --color-amber: #ffc233;
-    --color-amber-hi: #ffd76e;
-  }
-  :root[data-accent='orange'],
-  [data-chip='orange'] {
-    --color-amber: #ff9640;
-    --color-amber-hi: #ffb373;
-  }
-  :root[data-accent='pink'],
-  [data-chip='pink'] {
-    --color-amber: #ff8fc0;
-    --color-amber-hi: #ffb1d4;
-  }
-  :root[data-accent='violet'],
-  [data-chip='violet'] {
-    --color-amber: #b994f2;
-    --color-amber-hi: #cfb4f7;
-  }
-  :root[data-accent='cyan'],
-  [data-chip='cyan'] {
-    --color-amber: #4fd1c5;
-    --color-amber-hi: #82e0d8;
-  }
-  :root[data-accent='bone'],
-  [data-chip='bone'] {
-    --color-amber: #e8e0cc;
-    --color-amber-hi: #f6f1e4;
-  }
   :root[data-font='system'] {
     --font-sans: var(--font-system);
   }
@@ -1030,9 +996,21 @@
     height: 2px;
     background: var(--color-ink);
   }
-  /* Personalize's keys hold a name and a tag, so they sit in a wider, filling grid. */
+  /* Personalize's keys hold a name and a tag, so they sit in a wider grid that always ends in whole rows: all seven
+     themes on one row when the choices are wide enough, four and three when not, two a row below that. Never six and
+     one alone on a row, as a filling grid left Cherry. */
   .swatch-keys-wide {
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @container personalize-choices (width >= 36rem) {
+    .swatch-keys-wide {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container personalize-choices (width >= 62rem) {
+    .swatch-keys-wide {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
   }
   /* Personalize → Customize theme: one wide key under the made themes, the brush, its words and a sample of the
      player's own colours. */
@@ -1047,25 +1025,6 @@
   }
   .customize-sample {
     flex: 0 0 9rem;
-  }
-  /* A button colour's sample: its face on the room's floor, the shape a key's face has. */
-  .chip-face {
-    position: relative;
-    display: block;
-    height: 3rem;
-    background: var(--color-ground);
-    border-radius: 3px;
-    corner-shape: notch;
-    box-shadow: inset 0 0 0 1px var(--color-line);
-  }
-  .chip-face::after {
-    content: '';
-    position: absolute;
-    inset: 0.875rem 0.75rem 1.125rem;
-    background: var(--color-amber);
-    border-radius: 2px;
-    corner-shape: notch;
-    box-shadow: 0 4px 0 var(--color-dirt);
   }
   .new-tag {
     flex: none;
@@ -1516,7 +1475,30 @@
     align-items: start;
   }
   .personalize-choices {
+    container: personalize-choices / inline-size;
     max-width: 48rem;
+  }
+  /* Narrow, the preview is a compact bar over the choices (Play at the docked bar's size) that stays in view while they
+     scroll, as the side column does on a wide page, so a change still shows while the key that made it is on screen. */
+  @container personalize (width < 64rem) {
+    .personalize > .preview-strip {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      gap: 0.75rem 1rem;
+      padding: 0.75rem 1rem;
+    }
+    .personalize > .preview-strip > .preview-play {
+      width: auto;
+    }
+    .personalize > .preview-strip > .preview-play > .play {
+      --step: 4px;
+      width: 13rem;
+      min-height: 3rem;
+      gap: 0.25rem;
+      padding: 0.375rem 1rem;
+      font-size: 1.25rem;
+    }
   }
   @container personalize (width >= 64rem) {
     .personalize {
@@ -6245,6 +6227,13 @@
 }
 [data-backdrop='screen'] main :is(.panel:not(.action-plate), .note-plate, .preview-strip, .settings-card):not(dialog, dialog *) {
   background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
+}
+/* Personalize's narrow preview stays over the choices as they scroll under it: solid, so they never show through. As
+   specific as the tint above (which it follows), so it wins. */
+@container personalize (width < 64rem) {
+  [data-backdrop='screen'] main .personalize > .preview-strip:not(dialog *) {
+    background-color: var(--color-panel);
+  }
 }
 [data-backdrop='screen'] main .update-readout {
   background-color: color-mix(in srgb, var(--color-ground) 70%, transparent);
