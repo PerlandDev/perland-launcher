@@ -29,7 +29,7 @@ export function Select({
   const hintId = `${id}-hint`;
   const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined;
   return (
-    <div className="grid gap-1.5">
+    <div className="field grid gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>

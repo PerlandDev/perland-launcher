@@ -3,6 +3,7 @@ import { expect, it, vi } from 'vitest';
 import { navigate, rememberInstance, routeSnapshot } from '../../state/route';
 import { toastsSnapshot } from '../../state/toasts';
 import { createMockBackend } from '../../ipc/mock';
+import { openTab } from '../../test/tabs';
 import { renderApp, sent } from '../../test/backend';
 import { renderWithProviders } from '../../test/render';
 import { Settings } from './Settings';
@@ -62,6 +63,7 @@ it('follows the computer language again when "same as this computer" is picked',
 
 it('sends one save for a whole drag of the memory slider', async () => {
   const { calls } = renderApp(<Settings />);
+  await openTab('Performance');
   await screen.findByRole('slider');
   fireEvent.change(slider(), { target: { value: '5120' } });
   fireEvent.change(slider(), { target: { value: '5632' } });
@@ -79,6 +81,7 @@ it('sends one save for a whole drag of the memory slider', async () => {
 
 it('saves a memory change that is still settling when the screen is left', async () => {
   const { calls, unmount } = renderApp(<Settings />);
+  await openTab('Performance');
   await screen.findByRole('slider');
   fireEvent.change(slider(), { target: { value: '2048' } });
   unmount();
@@ -172,11 +175,12 @@ it('shows it when the data folder cannot be opened', async () => {
 
 it('shows the version, the data folder and the license, with links that open outside the app', async () => {
   const { user, calls } = renderApp(<Settings />);
-  expect(await screen.findByText('Version 0.1.0 · Developer build')).toBeInTheDocument();
-  expect(screen.getByText('C:/Users/player/AppData/Roaming/PerlandLauncher')).toBeInTheDocument();
-  expect(screen.getByText('Free software under the GNU General Public License v3.')).toBeInTheDocument();
-  // Updates have their own section; the About card makes no update claims.
-  expect(within(screen.getByRole('region', { name: 'Perland Launcher' })).queryByText(/update/i)).not.toBeInTheDocument();
+  expect(await screen.findByText('C:/Users/player/AppData/Roaming/PerlandLauncher')).toBeVisible();
+  await openTab('About');
+  expect(screen.getByText('Version 0.1.0 · Developer build')).toBeVisible();
+  expect(screen.getByText('Free software under the GNU General Public License v3.')).toBeVisible();
+  // Updates have their own part; About makes no update claims.
+  expect(within(screen.getByRole('tabpanel', { name: 'About' })).queryByText(/update/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/modrinth/i)).not.toBeInTheDocument();
 
   await user.click(screen.getByRole('button', { name: 'Read the license' }));
@@ -189,7 +193,8 @@ it('shows the version, the data folder and the license, with links that open out
 
 it('links to the Discord server for help', async () => {
   const { user, calls } = renderApp(<Settings />);
-  const help = await screen.findByRole('region', { name: 'Help' });
+  await openTab('Help');
+  const help = screen.getByRole('tabpanel', { name: 'Help' });
   await user.click(within(help).getByRole('button', { name: 'Get help on Discord' }));
   await waitFor(() =>
     expect(sent(calls, 'plugin:opener|open_url')).toEqual([expect.objectContaining({ url: 'https://discord.gg/H8tSuSTxV7' })]),
@@ -199,7 +204,8 @@ it('links to the Discord server for help', async () => {
 it('shows it when a link cannot be opened', async () => {
   const { user, backend } = renderApp(<Settings />);
   intercept(backend, 'plugin:opener|open_url').mode = 'fail';
-  await user.click(await screen.findByRole('button', { name: 'Read the license' }));
+  await openTab('About');
+  await user.click(screen.getByRole('button', { name: 'Read the license' }));
   await waitFor(() => expect(toastsSnapshot()).toHaveLength(1));
 });
 
@@ -222,7 +228,8 @@ it('keeps the way back while the settings fail to load', async () => {
 
 it("the privacy switch records share or don't share, and shows ask as off", async () => {
   const { user, calls } = renderApp(<Settings />, { dataSharing: 'ask' });
-  const privacy = await screen.findByRole('region', { name: 'Privacy' });
+  await openTab('Privacy');
+  const privacy = screen.getByRole('tabpanel', { name: 'Privacy' });
   const share = within(privacy).getByRole('switch', { name: 'Share anonymous data' });
   expect(share).not.toBeChecked();
   expect(within(privacy).getByText(/They never say who you are\./)).toBeInTheDocument();
@@ -236,7 +243,8 @@ it("the privacy switch records share or don't share, and shows ask as off", asyn
 
 it('links to the list of what is sent', async () => {
   const { user, calls } = renderApp(<Settings />);
-  const privacy = await screen.findByRole('region', { name: 'Privacy' });
+  await openTab('Privacy');
+  const privacy = screen.getByRole('tabpanel', { name: 'Privacy' });
   await user.click(within(privacy).getByRole('button', { name: 'What is sent' }));
   await waitFor(() =>
     expect(sent(calls, 'plugin:opener|open_url')).toEqual([
@@ -246,7 +254,10 @@ it('links to the list of what is sent', async () => {
 });
 
 /** The graphics card choice: three keys in a group named by its legend, described by its hint. */
-const graphics = () => screen.findByRole('group', { name: 'Graphics card' });
+const graphics = async () => {
+  await openTab('Performance');
+  return screen.getByRole('group', { name: 'Graphics card' });
+};
 const choices = (group: HTMLElement) => within(group).getAllByRole('radio');
 const names = (group: HTMLElement) => choices(group).map((radio) => radio.closest('label')!.textContent);
 
@@ -298,7 +309,8 @@ it('offers the graphics card in Spanish', async () => {
   await i18n.changeLanguage('es');
   try {
     renderApp(<Settings />);
-    const group = await screen.findByRole('group', { name: 'Tarjeta gráfica' });
+    await openTab('Rendimiento');
+    const group = screen.getByRole('group', { name: 'Tarjeta gráfica' });
     expect(names(group)).toEqual(['Automática', 'Dedicada (más rendimiento)', 'Integrada (ahorra batería)']);
     expect(group).toHaveAccessibleDescription(
       'La tarjeta gráfica con la que corre Minecraft. Se aplica la próxima vez que inicies un juego. Detectadas: Intel(R) UHD Graphics 770, NVIDIA GeForce RTX 4060.',
@@ -308,12 +320,16 @@ it('offers the graphics card in Spanish', async () => {
   }
 });
 
-it('groups the settings in cards, Personalize one row of General', async () => {
+it('shows one part at a time under its tab, Personalize one row of General', async () => {
   const { user } = renderApp(<Settings />);
-  const general = await screen.findByRole('region', { name: 'General' });
-  expect(within(general).getByRole('combobox', { name: 'Language' })).toBeInTheDocument();
+  const general = await screen.findByRole('tabpanel', { name: 'General' });
+  expect(within(general).getByText('Language, appearance and data folder.')).toBeVisible();
+  expect(within(general).getByRole('combobox', { name: 'Language' })).toBeVisible();
   expect(within(general).getByText('Themes, colours, the font, icons and transitions are in Personalize.')).toBeInTheDocument();
-  expect(screen.getByRole('region', { name: 'Performance' })).toContainElement(screen.getByRole('slider', { name: 'Memory for new instances' }));
+  expect(screen.queryByRole('slider', { name: 'Memory for new instances' })).toBeNull();
+  await openTab('Performance');
+  expect(screen.getByRole('tabpanel', { name: 'Performance' })).toContainElement(screen.getByRole('slider', { name: 'Memory for new instances' }));
+  await openTab('General');
   await user.click(within(general).getByRole('button', { name: 'Personalize' }));
   expect(routeSnapshot()).toEqual({ name: 'personalize' });
 });
@@ -328,6 +344,7 @@ it('shows the whole data folder, wrapping instead of cutting it off', async () =
 it("points from the memory for new instances to the last instance's own", async () => {
   navigate({ name: 'home', id: 'creative-flat' });
   const { user } = renderApp(<Settings />);
+  await openTab('Performance');
   await screen.findByRole('slider', { name: 'Memory for new instances' });
   expect(screen.getByText(/Each instance can have its own amount\./)).toBeInTheDocument();
   await user.click(await screen.findByRole('button', { name: 'Change it for Creative Flat' }));
@@ -338,18 +355,21 @@ it("shows the instance's own icon on the key: its picture, else the plate the ra
   // Sky Islands' pack brings a picture.
   navigate({ name: 'home', id: 'sky-islands' });
   renderApp(<Settings />);
+  await openTab('Performance');
   const sky = await screen.findByRole('button', { name: 'Change it for Sky Islands' });
   await waitFor(() => expect(sky.querySelector('img')).not.toBeNull());
   cleanup();
   // Creative Flat has none, so it wears its generated plate.
   navigate({ name: 'home', id: 'creative-flat' });
   renderApp(<Settings />);
+  await openTab('Performance');
   const flat = await screen.findByRole('button', { name: 'Change it for Creative Flat' });
   expect(flat.querySelector('svg[viewBox="0 0 40 40"]')).not.toBeNull();
 });
 
 it('leaves the instance link out when no instance was opened, or the last one is gone', async () => {
   renderApp(<Settings />);
+  await openTab('Performance');
   await screen.findByRole('slider', { name: 'Memory for new instances' });
   expect(screen.getByText(/Each instance can have its own amount\./)).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /Change it for/ })).toBeNull();
@@ -358,8 +378,8 @@ it('leaves the instance link out when no instance was opened, or the last one is
   for (const id of ['old-pack', 'deleted-one']) {
     rememberInstance(id);
     renderApp(<Settings />);
+    await openTab('Performance');
     await screen.findByRole('slider', { name: 'Memory for new instances' });
-    await screen.findByRole('button', { name: 'Personalize' });
     await pause(20);
     expect(screen.queryByRole('button', { name: /Change it for/ })).toBeNull();
     cleanup();
@@ -371,12 +391,13 @@ it('offers the pointers in Spanish', async () => {
   const { user } = renderApp(<Settings />);
   await user.selectOptions(await screen.findByRole('combobox', { name: 'Language' }), 'es');
   expect(await screen.findByRole('button', { name: 'Personalizar' })).toBeInTheDocument();
+  await openTab('Rendimiento');
   expect(screen.getByText(/Cada instancia puede tener su propia cantidad\./)).toBeInTheDocument();
   expect(await screen.findByRole('button', { name: 'Cámbiala para Asalith Fields' })).toBeInTheDocument();
 });
 
-it("indexes its parts by short names, Updates for the launcher's updates", async () => {
+it("names its tabs by short names, Updates for the launcher's updates", async () => {
   renderApp(<Settings />);
-  const index = within(await screen.findByRole('navigation', { name: 'On this page' }));
-  expect(index.getAllByRole('button').map((b) => b.textContent)).toEqual(['General', 'Performance', 'Updates', 'Help', 'Privacy', 'About']);
+  const tabs = within(await screen.findByRole('tablist', { name: 'Settings' }));
+  expect(tabs.getAllByRole('tab').map((b) => b.textContent)).toEqual(['General', 'Performance', 'Updates', 'Help', 'Privacy', 'About']);
 });

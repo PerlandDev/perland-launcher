@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Marquee } from '../../art/Marquee';
+import { useReportHomeArt } from '../glass/homeArt';
 import { artSeed } from '../../art/seed';
 import { pixelUpscale } from '../../art/upscale';
 import { commands } from '../../ipc/commands';
@@ -92,6 +93,10 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
   // While Activity covers Home, Play docks in Activity's bar, so the one lit button is never hidden under it.
   const activity = useActivity();
   const dock = !preview && activity.open ? activity.playSlot : null;
+  // Glass paints this picture behind the bars exactly where this draws it (features/glass), so it carries on under them.
+  const glass = useSettings().data?.glass ?? false;
+  const hero = useRef<HTMLElement>(null);
+  useReportHomeArt(hero, glass && !preview);
   const play = (
     <PlayButton
       state={run.state}
@@ -105,6 +110,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
   return (
     // Home measures its own width (`@container`), not the window's, so the wide rail narrows it honestly.
     <section
+      ref={hero}
       data-home-hero={preview ? undefined : ''}
       className="@container relative h-full overflow-hidden"
       aria-labelledby="instance-name"
@@ -154,7 +160,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
             {icon && <IconPlate src={icon} shape={iconShape} />}
             {/* Sized in app.css: words stay whole, and one too wide for the row shrinks the type. It fills
                 the row so useNameFit can read the room it has from its own width. */}
-            <h1 ref={nameRef} id="instance-name" className="marquee-name min-w-0 flex-1 font-display leading-[round(down,0.95em,1px)]">
+            <h1 ref={nameRef} id="instance-name" className="marquee-name min-w-0 flex-1 font-display leading-[0.95]">
               {instance.name}
             </h1>
           </div>

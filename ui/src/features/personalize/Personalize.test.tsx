@@ -164,7 +164,8 @@ it('is opened by the brush in the title bar', async () => {
 it('is pointed to from Settings by one quiet line, not a section', async () => {
   navigate({ name: 'settings' });
   const { user } = renderApp(<Settings />);
-  await screen.findByRole('heading', { name: 'Launcher updates' });
+  await screen.findByRole('tabpanel', { name: 'General' });
+  expect(screen.queryByRole('tab', { name: 'Appearance' })).toBeNull();
   expect(screen.queryByRole('region', { name: 'Appearance' })).toBeNull();
   await user.click(screen.getByRole('button', { name: 'Personalize' }));
   expect(routeSnapshot()).toEqual({ name: 'personalize' });

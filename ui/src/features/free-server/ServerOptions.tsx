@@ -41,7 +41,7 @@ export function ServerOptions({ options }: { options: ServerOptionsModel }) {
         <div id={id} className="grid gap-5">
           <fieldset className="grid gap-1.5">
             <legend className="mb-1.5 text-sm font-semibold">{t('manage.settings.mode')}</legend>
-            <div className="flex flex-wrap gap-2">
+            <div className="key-rows flex flex-wrap gap-2">
               {modes.map((mode) => (
                 <label key={mode} className="seg text-ink" data-checked={state.gameMode === mode ? '' : undefined}>
                   <input
@@ -131,7 +131,7 @@ export function ServerOptions({ options }: { options: ServerOptionsModel }) {
           )}
           <Field label={t('freeServer.options.seed')} hint={t('freeServer.options.seedHint')} error={errors['settings.seed']} alert>
             <input
-              className="field-input text-ink"
+              className="field-input field-short text-ink"
               value={state.seed}
               maxLength={limits.settings.seedMaxBytes}
               spellCheck={false}

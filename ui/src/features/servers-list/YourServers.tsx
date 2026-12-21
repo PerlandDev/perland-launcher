@@ -102,7 +102,7 @@ export function YourServers() {
   );
   return (
     <section className="grid gap-4" aria-labelledby="your-servers">
-      <h2 ref={heading} id="your-servers" tabIndex={-1} className="text-[1.125rem] leading-[22px] font-bold">
+      <h2 ref={heading} id="your-servers" tabIndex={-1} className="text-[1.125rem] leading-tight font-bold">
         {t('servers.yours.title')}
       </h2>
       {(free || teams.length > 0) && <FreeServerEntry page={free ?? null} teams={teams} />}

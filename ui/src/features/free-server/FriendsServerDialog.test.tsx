@@ -256,3 +256,17 @@ describe('Play this with friends, by instance kind', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('its size', () => {
+  it('keeps one sheet whatever Where is, the name short and the places in even rows', async () => {
+    const { box, user } = await open({ perland: 'signedIn', free: 'none', teams: 'some' });
+    const sheet = () => box.querySelector('.server-sheet');
+    expect(await within(box).findByRole('textbox', { name: 'Server name' })).toHaveClass('field-short');
+    expect(sheet()).not.toBeNull();
+    const where = within(box).getByRole('group', { name: 'Where' });
+    expect(where.querySelector('.key-rows')).not.toBeNull();
+    await user.click(within(where).getByRole('radio', { name: 'Builders' }));
+    expect(sheet()).not.toBeNull();
+    expect(await within(box).findByRole('textbox', { name: 'Server name' })).toHaveClass('field-short');
+  });
+});

@@ -66,7 +66,7 @@ async fn sky(server: &MockServer, tmp: &std::path::Path) {
         "project_type": "modpack", "icon_url": "https://cdn.example.com/icon.png",
         "gallery": [
             { "url": "https://cdn.example.com/a.png", "featured": false },
-            { "url": "https://cdn.example.com/b.png", "featured": true }
+            { "url": "https://cdn.example.com/b_350.webp", "raw_url": "https://cdn.example.com/b.png", "featured": true }
         ]
     });
     mount_json(server, "/v2/project/sky", project.clone()).await;
@@ -122,6 +122,10 @@ async fn opens_the_newest_release_of_a_modpack() {
     assert_eq!(
         desired.about.art.banner.as_deref(),
         Some("https://cdn.example.com/b.png")
+    );
+    assert_eq!(
+        desired.about.art.banner_fallback.as_deref(),
+        Some("https://cdn.example.com/b_350.webp")
     );
     assert_eq!(desired.files[0].path, "options.txt");
     assert_eq!(src.resolve(&source).await.unwrap(), desired);
@@ -284,4 +288,34 @@ async fn a_deleted_installed_version_still_finds_updates() {
             version: "R1-num".into(),
         }
     );
+}
+
+#[tokio::test]
+async fn a_modrinth_packs_art_is_asked_again_at_full_size() {
+    let server = MockServer::start().await;
+    let tmp = tempfile::tempdir().unwrap();
+    sky(&server, tmp.path()).await;
+    let src = sources(&server, tmp.path());
+    let art = src
+        .art(&SourceRef::Modrinth {
+            project_id: "P1".into(),
+            version_id: "R1".into(),
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        art.icon.as_deref(),
+        Some("https://cdn.example.com/icon.png")
+    );
+    assert_eq!(art.banner.as_deref(), Some("https://cdn.example.com/b.png"));
+    assert_eq!(
+        art.banner_fallback.as_deref(),
+        Some("https://cdn.example.com/b_350.webp")
+    );
+    // Other sources keep the art their last sync saved.
+    let packwiz = SourceRef::Packwiz {
+        url: "https://example.com/pack.toml".into(),
+    };
+    assert_eq!(src.art(&packwiz).await, None);
+    assert_eq!(src.art(&SourceRef::None).await, None);
 }

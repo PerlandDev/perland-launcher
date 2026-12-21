@@ -188,8 +188,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 15px;
-    --lh: 1.5;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.5;
     overflow: hidden;
     user-select: none;
     -webkit-font-smoothing: antialiased;
@@ -362,7 +361,6 @@
     padding: 0.0625rem 0.3125rem;
     font-family: var(--font-mono);
     font-size: 13px;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     background: var(--color-ground);
     border-radius: 3px;
     corner-shape: notch;
@@ -374,7 +372,6 @@
     gap: 0.25rem;
     padding: 0.125rem 0.5rem;
     font-size: 0.75rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     color: var(--color-ink-dim);
     background: var(--color-raised);
@@ -396,8 +393,7 @@
     padding: 0 1rem;
     font-weight: 650;
     font-size: 0.9375rem;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
     white-space: nowrap;
     color: var(--face-ink);
     background: var(--face);
@@ -475,7 +471,6 @@
     min-height: 3rem;
     padding: 0 1.5rem;
     font-size: 1rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .btn-icon {
     min-height: 2.25rem;
@@ -493,7 +488,6 @@
      (`data-fit="floor"`, a long name with no spaces) may a word break. */
   .marquee-name {
     font-size: calc(clamp(2.5rem, 5.2cqi, 5.5rem) * var(--name-fit, 1));
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     overflow-wrap: normal;
     word-break: normal;
     hyphens: manual;
@@ -577,8 +571,7 @@
     display: grid;
     gap: 0.5rem;
     font-size: 0.875rem;
-    --lh: 1.43;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.43;
   }
   .signin-steps li {
     display: flex;
@@ -733,8 +726,7 @@
       inset 0 3px 0 var(--lit);
     font-family: var(--font-display);
     font-size: 2rem;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
     letter-spacing: 0.02em;
     text-align: center;
     cursor: pointer;
@@ -770,7 +762,6 @@
     padding-inline: 1rem;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     letter-spacing: 0;
     text-align: left;
@@ -1013,8 +1004,7 @@
     gap: 0.5rem;
     padding: 0.5rem 0.5rem 0.625rem;
     font-weight: 650;
-    --lh: 1.2;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.2;
     background: var(--color-raised);
     border-radius: var(--radius-step);
     corner-shape: notch;
@@ -1170,7 +1160,6 @@
     flex: none;
     padding-inline: 0.375rem;
     font-size: 0.75rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 700;
     color: var(--color-ground);
     background: var(--color-lime);
@@ -1195,98 +1184,199 @@
     width: 18rem;
     max-width: 100%;
   }
-  /* Settings and Instance settings (2026-12-20): one column of cards beside an index of keys, a key per part with its
-     glyph in a slot, the part in view pressed. Every field fills its card, rows of keys share the card's width out
-     (.key-fill), and a new option only lengthens its own card. Narrow, the index is a row of small keys over the cards;
-     from 64rem of page it is a sticky column at the cards' left, so every part stays a click away. */
-  div:has(> .settings-stack) {
+  /* Settings and Instance settings (2026-12-21), in the language of Mods & more: a row of keys, one per part, the chosen
+     one lit, then one part at a time on the ground, not in a card: its title, a line on what it holds, and its options
+     as open rows split by seams, each named on the left with its control on the right. One plate stands beside the
+     parts on a wide page (the instance and its Save, or what About says). Nothing grows past its measure: the parts
+     stop at 46rem and the plate at 19rem. Narrow, the keys share rows of three and the plate goes over the parts. */
+  [data-frame='wide']:has(.settings-tabs) > .screen-head {
+    max-width: 72rem !important;
+  }
+  div:has(> .settings-tabs) {
     container: settings / inline-size;
   }
-  .settings-stack {
+  .settings-tabs {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.75rem;
     width: 100%;
+    max-width: 72rem;
     margin-inline: auto;
   }
-  .settings-cards {
-    display: grid;
-    gap: 1.5rem;
-    min-width: 0;
-  }
-  /* The title row narrows to the column, so the back key and the title start where the index does. */
-  [data-frame='wide']:has(.settings-stack) > .screen-head {
-    max-width: 83rem !important;
-  }
-  .jump-keys {
+  .settings-tablist {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  .jump-key {
+  .settings-tablist > .seg {
     gap: 0.5rem;
     min-width: 0;
-    min-height: 2.25rem;
-    max-width: 100%;
-    padding: 0 0.75rem 0 0.375rem;
-    font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    white-space: nowrap;
   }
-  /* A name longer than its key (another language, a narrow column) is cut short inside it, never pushed past its edge. */
-  .jump-key > .truncate {
-    min-width: 0;
-  }
-  .jump-slot {
+  .settings-body {
     display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.625rem;
-    height: 1.625rem;
-    background: var(--color-ground);
-    border-radius: var(--radius-step);
-    corner-shape: notch;
-    box-shadow:
-      inset 0 2px 0 rgb(0 0 0 / 0.45),
-      inset 0 0 0 1px var(--color-line);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .settings-panels {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    max-width: 46rem;
+  }
+  .settings-panel {
+    container: panel / inline-size;
+    display: grid;
+    align-content: start;
+  }
+  .settings-panel[hidden] {
+    display: none;
+  }
+  .settings-panel-head {
+    display: grid;
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+  }
+  .settings-panel-head > h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+  .settings-panel-head > p {
     color: var(--color-ink-dim);
   }
-  /* The part in view: the key sits pressed in its slot, as a chosen key does, but with no lamp, since a place on the
-     page is not a choice. */
-  .jump-key[aria-current] {
-    translate: 0 4px;
-    background: var(--color-ground);
+  /* Each option a row on a seam. A fieldset's seam is its row's own top edge, drawn by the row before it, since a
+     legend would cut a fieldset's border. */
+  .settings-panel > :not(.settings-panel-head, fieldset) {
+    padding-block: 1.125rem;
+    box-shadow: 0 -1px 0 var(--color-line);
+  }
+  .settings-panel > fieldset {
+    padding-block: 1.125rem;
+  }
+  .settings-panel > :has(+ fieldset) {
     box-shadow:
-      inset 0 2px 0 rgb(0 0 0 / 0.45),
-      inset 0 0 0 1px var(--color-line);
+      0 -1px 0 var(--color-line),
+      0 1px 0 var(--color-line);
   }
-  .jump-key[aria-current] .jump-slot {
-    background: var(--color-panel);
-    color: var(--color-ink);
+  .settings-panel > .settings-panel-head:has(+ fieldset) {
+    box-shadow: 0 1px 0 var(--color-line);
   }
-  @container settings (width >= 64rem) {
-    .settings-stack {
-      grid-template-columns: 15rem minmax(0, 1fr);
-      align-items: start;
-      column-gap: 2rem;
-      max-width: 78rem;
+  /* A line that leads into the keys under it reads with them, on one seam. */
+  .settings-panel > p:has(+ .key-fill) {
+    padding-bottom: 0.25rem;
+  }
+  .settings-panel > p + .key-fill {
+    box-shadow: none;
+    padding-top: 0.5rem;
+  }
+  /* And a note on what the keys above it do reads with them too. */
+  .settings-panel > .key-fill:has(+ p) {
+    padding-bottom: 0.5rem;
+  }
+  .settings-panel > .key-fill + p {
+    box-shadow: none;
+    padding-top: 0;
+  }
+  /* A field with a short control (a list, a name) sits on one line with its label, the control in a 17rem column at
+     the right; a longer note goes under both. */
+  @container panel (width >= 30rem) {
+    .settings-panel .field:has(> :is(select, input:not([type='checkbox'], [type='radio']))) {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      align-items: center;
+      column-gap: 1.5rem;
     }
-    .jump-nav {
-      position: sticky;
-      top: 0;
+    .settings-panel .field:has(> :is(select, input:not([type='checkbox'], [type='radio']))) > :not(label, select, input) {
+      grid-column: 1 / -1;
     }
-    .jump-keys {
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .jump-key {
-      width: 100%;
-      min-height: 2.75rem;
-      padding: 0 0.875rem 0 0.5rem;
+    .settings-panel .field > label {
       font-size: 0.9375rem;
-      line-height: round(down, calc(var(--lh) * 1em), 1px);
     }
-    .jump-slot {
-      width: 2rem;
-      height: 2rem;
+  }
+  /* Keys that open somewhere (Mods, Discord, a licence) keep their own width; only a choice shares the row out. */
+  .settings-panel .key-fill:has(> .btn) {
+    display: flex !important;
+    flex-wrap: wrap;
+  }
+  .settings-panel .key-fill:has(> .btn) > .btn {
+    flex: none;
+  }
+  .settings-aside {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .settings-aside .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  /* Its keys stand one under the other, each the plate's width. */
+  .settings-aside .key-fill,
+  .settings-aside .key-fill:has(> :nth-child(2)) {
+    display: grid !important;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-aside hr {
+    height: 1px;
+    margin: 0;
+    background: var(--color-line);
+    border: 0;
+  }
+  /* Who or what the page is about: its picture and name, a line under it. */
+  .settings-id {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+  }
+  .settings-id > :first-child {
+    flex: none;
+  }
+  .settings-id-name {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+  .settings-id-line {
+    font-size: 0.8125rem;
+    color: var(--color-ink-dim);
+  }
+  @container settings (width >= 62rem) {
+    .settings-body[data-plate] {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      column-gap: 3.5rem;
+    }
+  }
+  /* Narrow: the keys share rows of three, so none is hidden or left alone, and the plate is a strip over the parts. */
+  @container settings (width < 62rem) {
+    .settings-tablist {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .settings-tablist > .seg {
+      justify-content: center;
+    }
+    .settings-panels {
+      max-width: none;
+    }
+    .settings-aside {
+      order: -1;
+      position: static;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 0.875rem 1rem;
+    }
+    .settings-aside > :not(.settings-id, .settings-aside-act) {
+      display: none;
+    }
+    .settings-aside .btn {
+      width: auto;
+    }
+  }
+  @container settings (width < 34rem) {
+    .settings-tablist {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   /* Two keys or more share the row evenly; a name too long for its share goes onto a second line inside its key. */
@@ -1380,8 +1470,7 @@
     min-width: 0;
     padding: 0.75rem 0.5rem;
     text-align: center;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
   }
   .source-seg[data-checked]::before {
     position: absolute;
@@ -1471,7 +1560,6 @@
       display: block;
       margin-top: 0.125rem;
       font-size: 0.875rem;
-      line-height: round(down, calc(var(--lh) * 1em), 1px);
       font-weight: 400;
       color: var(--color-ink-dim);
     }
@@ -1768,8 +1856,7 @@
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 650;
-    --lh: 1.2;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.2;
     text-align: start;
     color: var(--color-ink);
     background: var(--color-raised);
@@ -1833,8 +1920,7 @@
     color: var(--color-ink-dim);
     font-size: 0.8125rem;
     font-weight: 400;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
     /* Its copy is tied with no-break spaces, so at half the dialog it breaks only between the kinds
        and what suits the slot, never mid-list. */
   }
@@ -1941,8 +2027,7 @@
     color: var(--color-ink);
     font-size: 1.0625rem;
     font-weight: 700;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
   }
 
   /* Adjust the background: Home's header, scaled into a recessed well that fills the dialog, then the zoom and
@@ -2012,7 +2097,6 @@
   }
   .banner-control-label {
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
   }
   .banner-zoom {
@@ -2029,7 +2113,6 @@
     text-align: right;
     color: var(--color-ink-dim);
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   /* Its label and its segments sit in the grid's two columns. */
   .banner-edges-row {
@@ -2208,7 +2291,6 @@
     border: 0;
     font: inherit;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     cursor: pointer;
   }
   .tb-btn svg {
@@ -2279,14 +2361,12 @@
   .bell-title {
     padding: 0.375rem 0.625rem 0.5rem;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     color: var(--color-ink-dim);
   }
   .bell-empty {
     padding: 0.25rem 0.625rem 0.625rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .bell-list {
@@ -2369,7 +2449,6 @@
   .bell-head {
     overflow: hidden;
     font-size: 0.9375rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2378,7 +2457,6 @@
     display: -webkit-box;
     overflow: hidden;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -2426,8 +2504,7 @@
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 650;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -2478,7 +2555,8 @@
      `main` in full screen. Its top edge is a hard dirt-deep lip, like a cabinet's lid. */
   .activity-drawer {
     position: absolute;
-    inset-inline: 0;
+    /* Inside the screen's frame (its 4px band and 2px line), so the lip never runs over the frame into the rail. */
+    inset-inline: 6px 0;
     bottom: 0;
     z-index: 20;
     display: flex;
@@ -2490,7 +2568,7 @@
     box-shadow: 0 -4px 0 var(--color-dirt-deep);
   }
   .activity-drawer[data-full] {
-    top: 0;
+    top: 6px;
     height: auto;
     max-height: none;
     box-shadow: none;
@@ -2571,7 +2649,6 @@
     overflow: hidden;
     padding: 0.25rem 0.625rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -2603,21 +2680,18 @@
     gap: 0.25rem;
     padding: 0.375rem 1rem;
     font-size: 1.25rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .activity-play .play[data-state='queued'],
   .activity-play .play[data-state='preparing'] {
     width: 16rem;
     padding-block: 0.375rem;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .activity-play .play .meter {
     display: none;
   }
   .activity-play .play-sub {
     font-size: 0.75rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   /* The window's foot, where the Activity bar was: Activity at the left and Discord at the right, each
      a small key on a laminate plate so the art behind never decides its contrast. Never lit. */
@@ -2630,7 +2704,6 @@
     padding: 0 0.625rem;
     font: inherit;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     color: var(--color-ink-dim);
     background: color-mix(in oklab, var(--color-ground), transparent 12%);
@@ -2746,7 +2819,6 @@
     outline: 0;
     font: inherit;
     font-size: 0.9375rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .rail-find-field input::placeholder {
     color: var(--color-ink-dim);
@@ -2774,8 +2846,7 @@
     padding-inline: 0.75rem;
     color: var(--color-ink-dim);
     font-size: 0.8125rem;
-    --lh: 1.375;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.375;
     text-align: center;
   }
   .rail[data-wide] .rail-none {
@@ -2876,8 +2947,7 @@
     background: none;
     font-size: 0.75rem;
     font-weight: 650;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-ink-dim);
@@ -2917,8 +2987,7 @@
   .rail-all-count {
     font-size: 0.75rem;
     font-weight: 650;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
   }
   .rail-all[aria-current='page'] {
     color: var(--color-ink);
@@ -2954,8 +3023,7 @@
     flex: 1;
     min-width: 0;
     padding-block: 0.375rem;
-    --lh: 1.2;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.2;
     text-wrap: balance;
     overflow-wrap: anywhere;
     text-align: left;
@@ -3061,14 +3129,12 @@
   .rail-name {
     font-weight: 650;
     font-size: 0.9375rem;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
   }
   .rail-word {
     color: var(--color-ink-dim);
     font-size: 0.8125rem;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
     font-variant-numeric: tabular-nums;
   }
   /* Every icon sits on a ground tile of the chosen shape, so a picture with clear corners (a round logo) still
@@ -3286,7 +3352,6 @@
     min-height: 2rem;
     padding: 0.25rem 0.75rem 0.25rem 0.625rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--color-ink);
@@ -3401,7 +3466,6 @@
     max-width: 100%;
     min-height: 2rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-variant-numeric: tabular-nums;
   }
   .stats-plate.marquee-plate {
@@ -3566,8 +3630,7 @@
     font: inherit;
     font-size: 0.875rem;
     font-weight: 650;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
     white-space: nowrap;
     color: var(--color-ink);
     background: var(--color-raised);
@@ -3710,8 +3773,7 @@
     min-height: 2.5rem;
     padding: 0.5rem 0.875rem;
     font-weight: 650;
-    --lh: 1.3;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.3;
     color: var(--color-ink);
     background: var(--color-ground);
     border-radius: var(--radius-step);
@@ -3726,7 +3788,6 @@
     align-items: center;
     gap: 1rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .browse-end::before,
@@ -3782,7 +3843,6 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     color: var(--color-blue-ink);
   }
@@ -3858,6 +3918,18 @@
     border-radius: var(--radius-step);
     corner-shape: notch;
   }
+  /* While the original loads: the sizer takes the original's room, the thumbnail fills it. */
+  .gallery-standin {
+    position: relative;
+    display: block;
+  }
+  .gallery-standin > .gallery-full:not(.gallery-sizer) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
   .gallery-empty {
     aspect-ratio: 16 / 9;
     background: var(--color-ground);
@@ -3901,25 +3973,20 @@
   .markdown :where(h2, h3, h4, h5, h6) {
     margin: 1.75rem 0 0.5rem;
     font-weight: 700;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
     color: var(--color-ink);
   }
   .markdown h2 {
     font-size: 1.375rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .markdown h3 {
     font-size: 1.125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .markdown h4 {
     font-size: 1rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .markdown :where(h5, h6) {
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .markdown :where(ul, ol) {
@@ -3948,7 +4015,6 @@
     padding: 0.0625rem 0.3125rem;
     font-family: var(--font-mono);
     font-size: 13px;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     background: var(--color-ground);
     border-radius: 3px;
     corner-shape: notch;
@@ -3995,7 +4061,6 @@
   }
   .markdown th {
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     background: var(--color-panel);
   }
@@ -4035,7 +4100,6 @@
     display: inline-block;
     padding: 0 0.4375rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     border-radius: 3px;
     corner-shape: notch;
@@ -4250,15 +4314,13 @@
   .drop-title {
     font-size: 1.25rem;
     font-weight: 700;
-    --lh: 1.3;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.3;
     text-wrap: balance;
   }
   .drop-file {
     max-width: 100%;
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     overflow-wrap: anywhere;
   }
@@ -4274,7 +4336,6 @@
     display: flex;
     gap: 0.625rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .drop-note::before {
@@ -4291,7 +4352,6 @@
     margin-top: 0.5rem;
     padding-top: 0.75rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     box-shadow: 0 -1px 0 var(--color-line);
   }
@@ -4315,8 +4375,7 @@
     min-height: 2rem;
     padding-left: 0.75rem;
     font-size: 0.875rem;
-    --lh: 1;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1;
     white-space: nowrap;
     background: var(--color-raised);
     border-radius: var(--radius-step);
@@ -4424,8 +4483,7 @@
     font-family: var(--font-display);
     font-size: calc(1.25rem * var(--name-fit, 1));
     font-weight: 400;
-    --lh: 1.15;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.15;
     overflow-wrap: normal;
   }
   .server-tile-name[data-fit='floor'] {
@@ -4439,7 +4497,6 @@
   }
   .server-tile-facts .invite-only {
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .server-tile-facts .invite-only > svg {
     margin-top: 0.0625rem;
@@ -4451,7 +4508,6 @@
     align-items: flex-start;
     gap: 0.5rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
   }
   .server-tile-note > svg {
@@ -4476,7 +4532,6 @@
     margin-top: auto;
     font-family: var(--font-display);
     font-size: 1.125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 400;
     letter-spacing: 0.02em;
   }
@@ -4495,14 +4550,12 @@
   .server-tile-second {
     font-family: var(--font-display);
     font-size: 1.125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 400;
     letter-spacing: 0.02em;
   }
   .server-tile-second[aria-disabled='true'] {
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     letter-spacing: 0;
   }
@@ -4510,7 +4563,6 @@
   .server-tile-play[aria-disabled='true'] {
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     letter-spacing: 0;
   }
@@ -4573,7 +4625,6 @@
     margin: -0.375rem -0.5rem;
     padding: 0 0.5rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     text-align: left;
     color: var(--color-ink);
     background: transparent;
@@ -4647,6 +4698,29 @@
   .dialog[open]:has(.server-form:not([hidden])) {
     width: min(46rem, calc(100vw - 4rem));
   }
+  /* Make a server and Play with friends (2026-12-21): one size whatever Where is, so choosing a team never widens the
+     dialog or moves it; wide enough for three places in a row, and no taller than it needs. Only the body scrolls. */
+  .dialog[open]:has(.server-sheet) {
+    width: min(38rem, calc(100vw - 4rem));
+    max-height: min(44rem, calc(100dvh - 4rem));
+  }
+  /* A field that holds a short value (a server's name, a seed) is as wide as what fits in it, not the whole dialog. */
+  .field-short {
+    max-width: 24rem;
+  }
+  /* Keys that share their rows out evenly: three to a row, two for two or four, so none is ever left alone on a row.
+     A name too long for its share is cut inside its key. */
+  .key-rows {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .key-rows:is(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .key-rows > .seg {
+    justify-content: center;
+    min-width: 0;
+  }
 
   /* Share: only the body scrolls, so Save file stays in view at 960 × 600; the choices sit a little tighter than file rows. */
   .dialog[open]:has(.share-sheet) {
@@ -4714,8 +4788,7 @@
   .news-post-title {
     font-size: 1rem;
     font-weight: 700;
-    --lh: 1.3;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.3;
     overflow-wrap: anywhere;
   }
   .news-post-when {
@@ -4725,7 +4798,6 @@
     gap: 0.25rem 0.375rem;
     margin-top: 0.125rem;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
     font-variant-numeric: tabular-nums;
   }
@@ -4771,7 +4843,6 @@
     gap: 0.25rem 0.75rem;
     margin-top: 0.5rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .news-mods > div {
     display: contents;
@@ -4817,7 +4888,6 @@
     overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink);
     user-select: text;
   }
@@ -4876,7 +4946,6 @@
   }
   .medal-tag {
     font-size: 0.6875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     padding: 0.0625rem 0.375rem;
     border: 1px solid var(--color-line);
@@ -5006,8 +5075,7 @@
   .whats-new-version-title {
     font-size: 1rem;
     font-weight: 700;
-    --lh: 1.3;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.3;
     font-variant-numeric: tabular-nums;
   }
   .whats-new-kind {
@@ -5021,7 +5089,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     /* The notes' own line box (15px at 1.5), so the label sits on the first note's line. */
-    line-height: 1.375rem;
+    line-height: 1.40625rem;
     color: var(--color-ink-dim);
   }
   .whats-new-notes {
@@ -5076,7 +5144,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.25rem 1rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .achievements-items > li {
     display: flex;
@@ -5186,7 +5253,6 @@
   .manage-link {
     justify-self: start;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     text-align: left;
     color: var(--color-blue-ink);
@@ -5253,7 +5319,6 @@
     align-items: center;
     gap: 0.5rem 0.75rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     color: var(--color-blue-ink);
   }
@@ -5412,8 +5477,7 @@
   .profile-title {
     font-size: 1.125rem;
     font-weight: 700;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
   }
   /* The stage: the fitting room's recessed well, the figure standing on its floor. */
   .profile-stage {
@@ -5598,7 +5662,6 @@
     gap: 0.25rem;
     color: var(--color-lime);
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 600;
     white-space: nowrap;
   }
@@ -5611,7 +5674,6 @@
   .profile-subtitle {
     color: var(--color-ink-dim);
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 700;
   }
   .profile-medal-rows {
@@ -6027,14 +6089,12 @@
   .inst-section > h2 {
     font-size: 1.125rem;
     font-weight: 700;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
   }
   .inst-hint {
     max-width: 44rem;
     margin-top: 0.25rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .inst-grid {
@@ -6072,7 +6132,6 @@
     max-width: calc(100% - 1rem);
     padding: 0.25rem 0.5rem;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     white-space: nowrap;
     overflow: hidden;
@@ -6117,8 +6176,7 @@
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 400;
-    --lh: 1.25;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
+    line-height: 1.25;
   }
   .inst-tile-name > button,
   .inst-row-open {
@@ -6154,7 +6212,6 @@
   .inst-play {
     font-family: var(--font-display);
     font-size: 1rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 400;
     letter-spacing: 0.02em;
   }
@@ -6187,7 +6244,6 @@
     padding: 0.5rem 0.5rem;
     border-bottom: 1px solid var(--color-line);
     font-size: 0.9375rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
   .inst-row:not(.inst-head):hover {
     background: var(--color-panel);
@@ -6195,7 +6251,6 @@
   .inst-head {
     min-height: 2.25rem;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     font-weight: 650;
     color: var(--color-ink-dim);
   }
@@ -6213,7 +6268,6 @@
     align-items: center;
     gap: 0.375rem;
     font-size: 0.8125rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
     color: var(--color-ink-dim);
   }
   .inst-row-actions {
@@ -6226,7 +6280,6 @@
     min-height: 2.25rem;
     padding-inline: 0.875rem;
     font-size: 0.875rem;
-    line-height: round(down, calc(var(--lh) * 1em), 1px);
   }
 }
 
@@ -6256,6 +6309,14 @@
     overflow: visible;
     clip-path: inset(0);
   }
+}
+/* On Home, Home's own picture painted where Home draws it (FollowHome): the canvas takes the same box as any glass art,
+   and is dimmed as the marquee behind the bars was, so the bars are as dark as before (owner's choice, 2026-12-21). */
+.glass-backdrop > canvas.glass-follow {
+  position: absolute;
+  filter: blur(22px) brightness(0.5) saturate(0.75);
+  width: calc(100% + 6rem);
+  height: calc(100% + 6rem);
 }
 /* The bars sit above the screen, so their menus (the bell, the account, a cabinet's ⋯) open over it: the screen's
    own blur would otherwise paint over them. */

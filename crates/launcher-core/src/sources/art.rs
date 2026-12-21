@@ -30,13 +30,24 @@ pub async fn fetch(http: &reqwest::Client, art: &PackArt, dir: &Path) {
     fetch_limited(http, art, dir, MAX_ART_BYTES).await
 }
 
-/// Save `art` as `icon.<ext>` and `banner.<ext>` in `dir`. Never fails.
+/// Save `art` as `icon.<ext>` and `banner.<ext>` in `dir`, the banner from its fallback
+/// when the first can't be had. Never fails.
 pub async fn fetch_limited(http: &reqwest::Client, art: &PackArt, dir: &Path, limit: usize) {
-    for (stem, url) in [("icon", &art.icon), ("banner", &art.banner)] {
-        let Some(url) = url else { continue };
-        let Some((bytes, ext)) = download(http, url, limit).await else {
-            continue;
-        };
+    let icon: Vec<String> = art.icon.iter().cloned().collect();
+    let banner: Vec<String> = [&art.banner, &art.banner_fallback]
+        .into_iter()
+        .flatten()
+        .cloned()
+        .collect();
+    for (stem, urls) in [("icon", icon), ("banner", banner)] {
+        let mut found = None;
+        for url in urls {
+            found = download(http, &url, limit).await;
+            if found.is_some() {
+                break;
+            }
+        }
+        let Some((bytes, ext)) = found else { continue };
         if write_atomic(&dir.join(format!("{stem}.{ext}")), &bytes)
             .await
             .is_err()
@@ -113,6 +124,7 @@ mod tests {
         let art = PackArt {
             icon: Some(format!("{}/icon.png", server.uri())),
             banner: Some(format!("{}/banner", server.uri())),
+            banner_fallback: None,
         };
         fetch(&reqwest::Client::new(), &art, dir.path()).await;
         assert_eq!(std::fs::read(dir.path().join("icon.png")).unwrap(), PNG);
@@ -133,8 +145,34 @@ mod tests {
         let art = PackArt {
             icon: Some(format!("{}/icon.png", big.uri())),
             banner: None,
+            banner_fallback: None,
         };
         fetch_limited(&reqwest::Client::new(), &art, small.path(), 32).await;
         assert!(!small.path().join("icon.png").exists(), "over the limit");
+    }
+
+    #[tokio::test]
+    async fn a_banner_too_big_or_missing_falls_back_to_the_thumbnail() {
+        let server = MockServer::start().await;
+        serve(&server, "/full.png", &[PNG, &[0u8; 64]].concat()).await;
+        serve(&server, "/thumb.webp", b"RIFF\0\0\0\0WEBPVP8 ").await;
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("banner.png"), PNG).unwrap();
+        let art = PackArt {
+            icon: None,
+            banner: Some(format!("{}/full.png", server.uri())),
+            banner_fallback: Some(format!("{}/thumb.webp", server.uri())),
+        };
+        fetch_limited(&reqwest::Client::new(), &art, dir.path(), 32).await;
+        assert!(dir.path().join("banner.webp").exists(), "the thumbnail");
+        assert!(
+            !dir.path().join("banner.png").exists(),
+            "the old banner goes"
+        );
+
+        let fits = tempfile::tempdir().unwrap();
+        fetch(&reqwest::Client::new(), &art, fits.path()).await;
+        assert!(fits.path().join("banner.png").exists(), "the full picture");
+        assert!(!fits.path().join("banner.webp").exists());
     }
 }

@@ -482,6 +482,15 @@
     "keepsPlaytime": "Sus {{time}} de juego se suman a tu tiempo jugado."
   },
   "instanceSettings": {
+    "hints": {
+      "game": "Nombre, versión de Minecraft y loader de mods.",
+      "gamePack": "Nombre, versión y cómo se actualiza el modpack.",
+      "window": "Cómo se abre Minecraft al jugar.",
+      "content": "Lo que tiene instalado esta instancia.",
+      "memory": "Cuánta memoria usa esta instancia.",
+      "java": "Con qué Java se abre y sus argumentos.",
+      "server": "El servidor de Perland con el que se mantiene al día."
+    },
     "title": "Configuración de la instancia",
     "game": "Juego",
     "memory": "Memoria",
@@ -525,7 +534,6 @@
     "updatesAsk": "Preguntarme",
     "updatesPinned": "No actualizar",
     "gameFromPack": "El pack elige la versión de Minecraft y el loader.",
-    "jumpLabel": "En esta página",
     "contentMoreModded": "Abre una pestaña para buscar más o explora Mods y más.",
     "contentVanilla": "Los paquetes de recursos funcionan en cualquier instancia. Los mods y shaders necesitan un loader.",
     "loaderHint": "Los mods y shaders necesitan un loader. Fabric funciona con la mayoría."
@@ -699,6 +707,14 @@
     }
   },
   "settings": {
+    "hints": {
+      "general": "Idioma, apariencia y carpeta de datos.",
+      "performance": "Memoria y tarjeta gráfica para tus instancias nuevas.",
+      "updates": "Tu versión del launcher y sus novedades.",
+      "help": "Si te trabaste, aquí tienes ayuda.",
+      "privacy": "Qué datos compartes con Perland.",
+      "about": "Versión, licencia y código fuente."
+    },
     "title": "Configuración",
     "language": "Idioma",
     "languageSystem": "El mismo que esta computadora",

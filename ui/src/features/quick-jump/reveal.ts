@@ -2,6 +2,8 @@
 // shows for it (the same i18n key Go to lists it by), so the screens need no hooks of their own and a field found in
 // English is found in Spanish. The tests in reveal.test.tsx render the real screens and fail if a label stops matching.
 
+import { openPanelOf } from '../../ui/settingsPanels';
+
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 /** Elements that can carry a field's or a section's label. */
 const LABELS = 'label, legend, h1, h2, h3, p, span, button, [aria-label]';
@@ -78,6 +80,8 @@ export function reveal(text: string, timeout = 3000): Promise<boolean> {
   return whenFound(
     () => labelled(screenRoot(), text),
     (label) => {
+      // A settings page shows one part at a time: the part holding the field opens first.
+      openPanelOf(label);
       const { control, block } = controlFor(label);
       if (control) return focusOn(control, block);
       label.tabIndex = -1;

@@ -24,7 +24,7 @@ export function Field({
   const noteId = `${id}-note`;
   const note = error ?? hint;
   return (
-    <div className="grid gap-1.5">
+    <div className="field grid gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
