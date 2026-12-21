@@ -54,20 +54,34 @@ describe('notchPaint', () => {
     expect(paint.layers).toEqual([]);
   });
 
-  it('widens the corner cuts by an outer ring', () => {
+  // WebView2 notches an outer ring as deep as the box, from the ring's own edge: its cut is 1px further out and 1px
+  // shallower, and the ring steps in along the box's notch, through the box's cut corner (measured, 2026-12-21).
+  it('cuts the corner of an outer ring as deep as the box, and draws its step inside the cut corner of the box', () => {
     const paint = notchPaint(parseShadows('0 0 0 1px var(--color-line)'));
     expect(paint.boxShadow).toBe('0 0 0 1px var(--color-line)');
-    expect(paint.clip).toContain('-1px');
+    expect(paint.clip).toContain('-1px -1px, calc(var(--fb-n) - 1px) -1px');
+    expect(paint.layers).toHaveLength(8);
+    expect(paint.layers[0]).toEqual({ color: 'var(--color-line)', size: '1px var(--fb-n)', position: 'left calc(var(--fb-n) - 1px) top 0' });
+    expect(paint.layers[1]).toEqual({ color: 'var(--color-line)', size: 'calc(var(--fb-n) - 1px) 1px', position: 'left 0 top calc(var(--fb-n) - 1px)' });
   });
 
-  it('keeps a step over an outer ring, cutting the ring at the corners the step leaves open', () => {
+  // Under a ring, WebView2's step leaves the ring's own step showing below the box at each bottom corner. A step
+  // drawn as one rectangle would cover it, so it is drawn as two: narrowed by the notch at full depth, and full width
+  // only as far as it reaches past the notch.
+  it('draws a step over an outer ring as two rectangles that leave the ring its step', () => {
     const paint = notchPaint(parseShadows('0 6px 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line)'));
-    expect(paint.boxShadow).toBe('0 6px 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line)');
-    // Top corners as a ring's; bottom corners as a step's, plus the ring's column beside the face's corner.
-    expect(paint.clip).toContain('-1px -1px, var(--fb-n) -1px');
-    expect(paint.clip).toContain('calc(100% + 6px)');
-    expect(paint.clip).toContain('-1px calc(100% - var(--fb-n))');
-    expect(paint.layers.map((l) => l.color)).toEqual(['var(--color-dirt-deep)', 'var(--color-dirt-deep)']);
+    expect(paint.boxShadow).toBe(
+      '0 calc(6px + var(--fb-n)) 0 calc(-1 * var(--fb-n)) var(--color-dirt-deep), ' +
+        '0 max(0px, 6px - var(--fb-n)) 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line)',
+    );
+    expect(paint.clip).toContain('-1px -1px, calc(var(--fb-n) - 1px) -1px');
+    // Bottom: the ring's column beside the face's corner, from the ring's notch down, and the ring's row under it.
+    expect(paint.clip).toContain('-1px calc(100% - (var(--fb-n) - 1px))');
+    expect(paint.clip).toContain('calc(var(--fb-n) - 1px) calc(100% + 1px)');
+    expect(paint.layers.map((l) => l.color)).toEqual([
+      'var(--color-dirt-deep)', 'var(--color-dirt-deep)',
+      ...Array(8).fill('var(--color-line)'),
+    ]);
   });
 
   it('refuses what it cannot draw exactly', () => {

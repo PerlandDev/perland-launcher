@@ -224,6 +224,11 @@
      launcher draws WebView2's thin scrollbar itself, to the pixel: a 10px channel that takes its room, a 6px thumb in
      the room's line with 3px round ends, 20% lighter under the pointer, and a small stepped arrow at each end. */
   @supports not (corner-shape: notch) {
+    /* A notched key's focus ring is drawn by a box laid over it (ui/notchFocusRing.ts), along the notch as in
+       WebView2; the square outline WebKitGTK would draw goes transparent, its width and offset unchanged. */
+    [data-fb-ring] {
+      outline-color: transparent !important;
+    }
     * {
       scrollbar-width: auto;
       scrollbar-color: auto;
@@ -306,6 +311,15 @@
 }
 
 @layer components {
+  /* The focus ring WebKitGTK lays over a notched key (ui/notchFocusRing.ts): the outline's own box, notched as deep as
+     the key, its ring as wide as the outline and in its colour. It exists only where corner-shape isn't drawn. */
+  .fb-focus-ring {
+    z-index: 2147483647;
+    pointer-events: none;
+    border-radius: var(--ring-r);
+    corner-shape: notch;
+    box-shadow: inset 0 0 0 var(--ring-w) var(--ring-c);
+  }
   .stepped {
     border-radius: var(--radius-step);
     corner-shape: notch;
@@ -6227,6 +6241,14 @@
 .glass-backdrop > * {
   inset: -3rem;
   filter: blur(22px);
+}
+/* WebKitGTK clips the picture to the window before blurring it where `overflow` clips it, so the blur darkens towards
+   the window's edges; clipped by a clip-path it blurs the whole picture, as WebView2 does. */
+@supports not (corner-shape: notch) {
+  .glass-backdrop {
+    overflow: visible;
+    clip-path: inset(0);
+  }
 }
 /* The bars sit above the screen, so their menus (the bell, the account, a cabinet's ⋯) open over it: the screen's
    own blur would otherwise paint over them. */

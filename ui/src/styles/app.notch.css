@@ -193,6 +193,30 @@
 }
 @layer components {
 @supports not (corner-shape: notch) {
+  .fb-focus-ring {
+    border-radius: 0 !important;
+    clip-path: var(--fb-clip, polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, 0 0, var(--fb-n) 0, var(--fb-n) var(--fb-n), 0 var(--fb-n), 0 0, -9999px -9999px, 100% 0, calc(100% - var(--fb-n)) 0, calc(100% - var(--fb-n)) var(--fb-n), 100% var(--fb-n), 100% 0, -9999px -9999px, 0 100%, var(--fb-n) 100%, var(--fb-n) calc(100% - var(--fb-n)), 0 calc(100% - var(--fb-n)), 0 100%, -9999px -9999px, 100% 100%, calc(100% - var(--fb-n)) 100%, calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), 100% calc(100% - var(--fb-n)), 100% 100%, -9999px -9999px));
+    box-shadow: var(--fb-box-shadow, none) !important;
+    background-image: var(--fb-img, none), var(--fb-own-image, none) !important;
+    background-size: var(--fb-size, auto), var(--fb-own-size, auto) !important;
+    background-position: var(--fb-pos, 0 0), var(--fb-own-position, 0% 0%) !important;
+    background-repeat: var(--fb-repeat, no-repeat), var(--fb-own-repeat, repeat) !important;
+    background-origin: var(--fb-origin, border-box), var(--fb-own-origin, padding-box) !important;
+    background-clip: var(--fb-bclip, border-box), var(--fb-own-clip, border-box) !important;
+    --fb-n: var(--ring-r);
+    --fb-box-shadow: none;
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, 0 0, var(--fb-n) 0, var(--fb-n) var(--fb-n), 0 var(--fb-n), 0 0, -9999px -9999px, 100% 0, calc(100% - var(--fb-n)) 0, calc(100% - var(--fb-n)) var(--fb-n), 100% var(--fb-n), 100% 0, -9999px -9999px, 0 100%, var(--fb-n) 100%, var(--fb-n) calc(100% - var(--fb-n)), 0 calc(100% - var(--fb-n)), 0 100%, -9999px -9999px, 100% 100%, calc(100% - var(--fb-n)) 100%, calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), 100% calc(100% - var(--fb-n)), 100% 100%, -9999px -9999px);
+    --fb-img: linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c)), linear-gradient(var(--ring-c), var(--ring-c));
+    --fb-size: calc(100% - 2 * var(--fb-n)) var(--ring-w), calc(100% - 2 * var(--fb-n)) var(--ring-w), var(--ring-w) calc(100% - 2 * var(--fb-n)), var(--ring-w) calc(100% - 2 * var(--fb-n)), var(--ring-w) var(--fb-n), calc(var(--fb-n) - var(--ring-w)) var(--ring-w), var(--ring-w) var(--fb-n), calc(var(--fb-n) - var(--ring-w)) var(--ring-w), var(--ring-w) var(--fb-n), calc(var(--fb-n) - var(--ring-w)) var(--ring-w), var(--ring-w) var(--fb-n), calc(var(--fb-n) - var(--ring-w)) var(--ring-w);
+    --fb-pos: left var(--fb-n) top 0, left var(--fb-n) bottom 0, left 0 top var(--fb-n), right 0 top var(--fb-n), left var(--fb-n) top var(--ring-w), left var(--ring-w) top var(--fb-n), right var(--fb-n) top var(--ring-w), right var(--ring-w) top var(--fb-n), left var(--fb-n) bottom var(--ring-w), left var(--ring-w) bottom var(--fb-n), right var(--fb-n) bottom var(--ring-w), right var(--ring-w) bottom var(--fb-n);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+  }
+}
+}
+@layer components {
+@supports not (corner-shape: notch) {
   .stepped {
     border-radius: 0 !important;
     clip-path: var(--fb-clip, polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, 0 0, var(--fb-n) 0, var(--fb-n) var(--fb-n), 0 var(--fb-n), 0 0, -9999px -9999px, 100% 0, calc(100% - var(--fb-n)) 0, calc(100% - var(--fb-n)) var(--fb-n), 100% var(--fb-n), 100% 0, -9999px -9999px, 0 100%, var(--fb-n) 100%, var(--fb-n) calc(100% - var(--fb-n)), 0 calc(100% - var(--fb-n)), 0 100%, -9999px -9999px, 100% 100%, calc(100% - var(--fb-n)) 100%, calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), 100% calc(100% - var(--fb-n)), 100% 100%, -9999px -9999px));
@@ -1078,13 +1102,13 @@
 @supports not (corner-shape: notch) {
   .colour-chip[data-checked]::after {
     --fb-box-shadow: 0 0 0 1px var(--color-ground);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -1px -1px, var(--fb-n) -1px, var(--fb-n) var(--fb-n), -1px var(--fb-n), -1px -1px, -9999px -9999px, calc(100% + 1px) -1px, calc(100% - var(--fb-n)) -1px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 1px) var(--fb-n), calc(100% + 1px) -1px, -9999px -9999px, -1px calc(100% + 1px), var(--fb-n) calc(100% + 1px), var(--fb-n) calc(100% - var(--fb-n)), -1px calc(100% - var(--fb-n)), -1px calc(100% + 1px), -9999px -9999px, calc(100% + 1px) calc(100% + 1px), calc(100% - var(--fb-n)) calc(100% + 1px), calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), calc(100% + 1px) calc(100% - var(--fb-n)), calc(100% + 1px) calc(100% + 1px), -9999px -9999px);
-    --fb-img: none;
-    --fb-size: auto;
-    --fb-pos: 0 0;
-    --fb-repeat: no-repeat;
-    --fb-origin: border-box;
-    --fb-bclip: border-box;
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -1px -1px, calc(var(--fb-n) - 1px) -1px, calc(var(--fb-n) - 1px) calc(var(--fb-n) - 1px), -1px calc(var(--fb-n) - 1px), -1px -1px, -9999px -9999px, calc(100% + 1px) -1px, calc(100% - (var(--fb-n) - 1px)) -1px, calc(100% - (var(--fb-n) - 1px)) calc(var(--fb-n) - 1px), calc(100% + 1px) calc(var(--fb-n) - 1px), calc(100% + 1px) -1px, -9999px -9999px, -1px calc(100% + 1px), calc(var(--fb-n) - 1px) calc(100% + 1px), calc(var(--fb-n) - 1px) calc(100% - (var(--fb-n) - 1px)), -1px calc(100% - (var(--fb-n) - 1px)), -1px calc(100% + 1px), -9999px -9999px, calc(100% + 1px) calc(100% + 1px), calc(100% - (var(--fb-n) - 1px)) calc(100% + 1px), calc(100% - (var(--fb-n) - 1px)) calc(100% - (var(--fb-n) - 1px)), calc(100% + 1px) calc(100% - (var(--fb-n) - 1px)), calc(100% + 1px) calc(100% + 1px), -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground));
+    --fb-size: 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px;
+    --fb-pos: left calc(var(--fb-n) - 1px) top 0, left 0 top calc(var(--fb-n) - 1px), right calc(var(--fb-n) - 1px) top 0, right 0 top calc(var(--fb-n) - 1px), left calc(var(--fb-n) - 1px) bottom 0, left 0 bottom calc(var(--fb-n) - 1px), right calc(var(--fb-n) - 1px) bottom 0, right 0 bottom calc(var(--fb-n) - 1px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
     --fb-own-image: none;
     --fb-own-size: auto;
     --fb-own-position: 0% 0%;
@@ -1763,13 +1787,13 @@
 @supports not (corner-shape: notch) {
   .art-tile[aria-checked='true']::before {
     --fb-box-shadow: 0 0 0 3px var(--color-ground);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -3px -3px, var(--fb-n) -3px, var(--fb-n) var(--fb-n), -3px var(--fb-n), -3px -3px, -9999px -9999px, calc(100% + 3px) -3px, calc(100% - var(--fb-n)) -3px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 3px) var(--fb-n), calc(100% + 3px) -3px, -9999px -9999px, -3px calc(100% + 3px), var(--fb-n) calc(100% + 3px), var(--fb-n) calc(100% - var(--fb-n)), -3px calc(100% - var(--fb-n)), -3px calc(100% + 3px), -9999px -9999px, calc(100% + 3px) calc(100% + 3px), calc(100% - var(--fb-n)) calc(100% + 3px), calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), calc(100% + 3px) calc(100% - var(--fb-n)), calc(100% + 3px) calc(100% + 3px), -9999px -9999px);
-    --fb-img: none;
-    --fb-size: auto;
-    --fb-pos: 0 0;
-    --fb-repeat: no-repeat;
-    --fb-origin: border-box;
-    --fb-bclip: border-box;
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -3px -3px, calc(var(--fb-n) - 3px) -3px, calc(var(--fb-n) - 3px) calc(var(--fb-n) - 3px), -3px calc(var(--fb-n) - 3px), -3px -3px, -9999px -9999px, calc(100% + 3px) -3px, calc(100% - (var(--fb-n) - 3px)) -3px, calc(100% - (var(--fb-n) - 3px)) calc(var(--fb-n) - 3px), calc(100% + 3px) calc(var(--fb-n) - 3px), calc(100% + 3px) -3px, -9999px -9999px, -3px calc(100% + 3px), calc(var(--fb-n) - 3px) calc(100% + 3px), calc(var(--fb-n) - 3px) calc(100% - (var(--fb-n) - 3px)), -3px calc(100% - (var(--fb-n) - 3px)), -3px calc(100% + 3px), -9999px -9999px, calc(100% + 3px) calc(100% + 3px), calc(100% - (var(--fb-n) - 3px)) calc(100% + 3px), calc(100% - (var(--fb-n) - 3px)) calc(100% - (var(--fb-n) - 3px)), calc(100% + 3px) calc(100% - (var(--fb-n) - 3px)), calc(100% + 3px) calc(100% + 3px), -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground));
+    --fb-size: 3px var(--fb-n), calc(var(--fb-n) - 3px) 3px, 3px var(--fb-n), calc(var(--fb-n) - 3px) 3px, 3px var(--fb-n), calc(var(--fb-n) - 3px) 3px, 3px var(--fb-n), calc(var(--fb-n) - 3px) 3px;
+    --fb-pos: left calc(var(--fb-n) - 3px) top 0, left 0 top calc(var(--fb-n) - 3px), right calc(var(--fb-n) - 3px) top 0, right 0 top calc(var(--fb-n) - 3px), left calc(var(--fb-n) - 3px) bottom 0, left 0 bottom calc(var(--fb-n) - 3px), right calc(var(--fb-n) - 3px) bottom 0, right 0 bottom calc(var(--fb-n) - 3px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
     --fb-own-image: none;
     --fb-own-size: auto;
     --fb-own-position: 0% 0%;
@@ -2000,14 +2024,14 @@
     background-origin: var(--fb-origin, border-box), var(--fb-own-origin, padding-box) !important;
     background-clip: var(--fb-bclip, border-box), var(--fb-own-clip, border-box) !important;
     --fb-n: 6px;
-    --fb-box-shadow: 0 6px 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -1px -1px, var(--fb-n) -1px, var(--fb-n) var(--fb-n), -1px var(--fb-n), -1px -1px, -9999px -9999px, calc(100% + 1px) -1px, calc(100% - var(--fb-n)) -1px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 1px) var(--fb-n), calc(100% + 1px) -1px, -9999px -9999px, 0 calc(100% - (var(--fb-n) - 6px)), var(--fb-n) calc(100% - (var(--fb-n) - 6px)), var(--fb-n) calc(100% + 6px), 0 calc(100% + 6px), 0 calc(100% - (var(--fb-n) - 6px)), -9999px -9999px, 100% calc(100% - (var(--fb-n) - 6px)), calc(100% - var(--fb-n)) calc(100% - (var(--fb-n) - 6px)), calc(100% - var(--fb-n)) calc(100% + 6px), 100% calc(100% + 6px), 100% calc(100% - (var(--fb-n) - 6px)), -9999px -9999px, -1px calc(100% - var(--fb-n)), 0 calc(100% - var(--fb-n)), 0 calc(100% + 1px), -1px calc(100% + 1px), -1px calc(100% - var(--fb-n)), -9999px -9999px, calc(100% + 1px) calc(100% - var(--fb-n)), 100% calc(100% - var(--fb-n)), 100% calc(100% + 1px), calc(100% + 1px) calc(100% + 1px), calc(100% + 1px) calc(100% - var(--fb-n)), -9999px -9999px);
-    --fb-img: linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)), linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep));
-    --fb-size: var(--fb-n) min(var(--fb-n), 6px), var(--fb-n) min(var(--fb-n), 6px);
-    --fb-pos: left 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px)), right 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px));
-    --fb-repeat: no-repeat, no-repeat;
-    --fb-origin: border-box, border-box;
-    --fb-bclip: border-box, border-box;
+    --fb-box-shadow: 0 calc(6px + var(--fb-n)) 0 calc(-1 * var(--fb-n)) var(--color-dirt-deep), 0 max(0px, 6px - var(--fb-n)) 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line);
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -1px -1px, calc(var(--fb-n) - 1px) -1px, calc(var(--fb-n) - 1px) calc(var(--fb-n) - 1px), -1px calc(var(--fb-n) - 1px), -1px -1px, -9999px -9999px, calc(100% + 1px) -1px, calc(100% - (var(--fb-n) - 1px)) -1px, calc(100% - (var(--fb-n) - 1px)) calc(var(--fb-n) - 1px), calc(100% + 1px) calc(var(--fb-n) - 1px), calc(100% + 1px) -1px, -9999px -9999px, -1px calc(100% - (var(--fb-n) - 1px)), 0 calc(100% - (var(--fb-n) - 1px)), 0 calc(100% + 1px), -1px calc(100% + 1px), -1px calc(100% - (var(--fb-n) - 1px)), -9999px -9999px, 0 100%, calc(var(--fb-n) - 1px) 100%, calc(var(--fb-n) - 1px) calc(100% + 1px), 0 calc(100% + 1px), 0 100%, -9999px -9999px, calc(100% + 1px) calc(100% - (var(--fb-n) - 1px)), 100% calc(100% - (var(--fb-n) - 1px)), 100% calc(100% + 1px), calc(100% + 1px) calc(100% + 1px), calc(100% + 1px) calc(100% - (var(--fb-n) - 1px)), -9999px -9999px, 100% 100%, calc(100% - (var(--fb-n) - 1px)) 100%, calc(100% - (var(--fb-n) - 1px)) calc(100% + 1px), 100% calc(100% + 1px), 100% 100%, -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)), linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line));
+    --fb-size: var(--fb-n) min(var(--fb-n), 6px), var(--fb-n) min(var(--fb-n), 6px), 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px;
+    --fb-pos: left 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px)), right 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px)), left calc(var(--fb-n) - 1px) top 0, left 0 top calc(var(--fb-n) - 1px), right calc(var(--fb-n) - 1px) top 0, right 0 top calc(var(--fb-n) - 1px), left calc(var(--fb-n) - 1px) bottom 0, left 0 bottom calc(var(--fb-n) - 1px), right calc(var(--fb-n) - 1px) bottom 0, right 0 bottom calc(var(--fb-n) - 1px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
     --fb-own-image: none;
     --fb-own-size: auto;
     --fb-own-position: 0% 0%;
@@ -2144,13 +2168,13 @@
 @supports not (corner-shape: notch) {
   .tb-new {
     --fb-box-shadow: 0 0 0 2px var(--color-ground);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -2px -2px, var(--fb-n) -2px, var(--fb-n) var(--fb-n), -2px var(--fb-n), -2px -2px, -9999px -9999px, calc(100% + 2px) -2px, calc(100% - var(--fb-n)) -2px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 2px) var(--fb-n), calc(100% + 2px) -2px, -9999px -9999px, -2px calc(100% + 2px), var(--fb-n) calc(100% + 2px), var(--fb-n) calc(100% - var(--fb-n)), -2px calc(100% - var(--fb-n)), -2px calc(100% + 2px), -9999px -9999px, calc(100% + 2px) calc(100% + 2px), calc(100% - var(--fb-n)) calc(100% + 2px), calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), calc(100% + 2px) calc(100% - var(--fb-n)), calc(100% + 2px) calc(100% + 2px), -9999px -9999px);
-    --fb-img: none;
-    --fb-size: auto;
-    --fb-pos: 0 0;
-    --fb-repeat: no-repeat;
-    --fb-origin: border-box;
-    --fb-bclip: border-box;
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -2px -2px, calc(var(--fb-n) - 2px) -2px, calc(var(--fb-n) - 2px) calc(var(--fb-n) - 2px), -2px calc(var(--fb-n) - 2px), -2px -2px, -9999px -9999px, calc(100% + 2px) -2px, calc(100% - (var(--fb-n) - 2px)) -2px, calc(100% - (var(--fb-n) - 2px)) calc(var(--fb-n) - 2px), calc(100% + 2px) calc(var(--fb-n) - 2px), calc(100% + 2px) -2px, -9999px -9999px, -2px calc(100% + 2px), calc(var(--fb-n) - 2px) calc(100% + 2px), calc(var(--fb-n) - 2px) calc(100% - (var(--fb-n) - 2px)), -2px calc(100% - (var(--fb-n) - 2px)), -2px calc(100% + 2px), -9999px -9999px, calc(100% + 2px) calc(100% + 2px), calc(100% - (var(--fb-n) - 2px)) calc(100% + 2px), calc(100% - (var(--fb-n) - 2px)) calc(100% - (var(--fb-n) - 2px)), calc(100% + 2px) calc(100% - (var(--fb-n) - 2px)), calc(100% + 2px) calc(100% + 2px), -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground));
+    --fb-size: 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px, 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px, 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px, 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px;
+    --fb-pos: left calc(var(--fb-n) - 2px) top 0, left 0 top calc(var(--fb-n) - 2px), right calc(var(--fb-n) - 2px) top 0, right 0 top calc(var(--fb-n) - 2px), left calc(var(--fb-n) - 2px) bottom 0, left 0 bottom calc(var(--fb-n) - 2px), right calc(var(--fb-n) - 2px) bottom 0, right 0 bottom calc(var(--fb-n) - 2px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
     --fb-own-image: none;
     --fb-own-size: auto;
     --fb-own-position: 0% 0%;
@@ -2164,13 +2188,13 @@
 @supports not (corner-shape: notch) {
   .tb-btn:hover > .tb-new {
     --fb-box-shadow: 0 0 0 2px var(--color-raised);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -2px -2px, var(--fb-n) -2px, var(--fb-n) var(--fb-n), -2px var(--fb-n), -2px -2px, -9999px -9999px, calc(100% + 2px) -2px, calc(100% - var(--fb-n)) -2px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 2px) var(--fb-n), calc(100% + 2px) -2px, -9999px -9999px, -2px calc(100% + 2px), var(--fb-n) calc(100% + 2px), var(--fb-n) calc(100% - var(--fb-n)), -2px calc(100% - var(--fb-n)), -2px calc(100% + 2px), -9999px -9999px, calc(100% + 2px) calc(100% + 2px), calc(100% - var(--fb-n)) calc(100% + 2px), calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), calc(100% + 2px) calc(100% - var(--fb-n)), calc(100% + 2px) calc(100% + 2px), -9999px -9999px);
-    --fb-img: none;
-    --fb-size: auto;
-    --fb-pos: 0 0;
-    --fb-repeat: no-repeat;
-    --fb-origin: border-box;
-    --fb-bclip: border-box;
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -2px -2px, calc(var(--fb-n) - 2px) -2px, calc(var(--fb-n) - 2px) calc(var(--fb-n) - 2px), -2px calc(var(--fb-n) - 2px), -2px -2px, -9999px -9999px, calc(100% + 2px) -2px, calc(100% - (var(--fb-n) - 2px)) -2px, calc(100% - (var(--fb-n) - 2px)) calc(var(--fb-n) - 2px), calc(100% + 2px) calc(var(--fb-n) - 2px), calc(100% + 2px) -2px, -9999px -9999px, -2px calc(100% + 2px), calc(var(--fb-n) - 2px) calc(100% + 2px), calc(var(--fb-n) - 2px) calc(100% - (var(--fb-n) - 2px)), -2px calc(100% - (var(--fb-n) - 2px)), -2px calc(100% + 2px), -9999px -9999px, calc(100% + 2px) calc(100% + 2px), calc(100% - (var(--fb-n) - 2px)) calc(100% + 2px), calc(100% - (var(--fb-n) - 2px)) calc(100% - (var(--fb-n) - 2px)), calc(100% + 2px) calc(100% - (var(--fb-n) - 2px)), calc(100% + 2px) calc(100% + 2px), -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised)), linear-gradient(var(--color-raised), var(--color-raised));
+    --fb-size: 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px, 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px, 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px, 2px var(--fb-n), calc(var(--fb-n) - 2px) 2px;
+    --fb-pos: left calc(var(--fb-n) - 2px) top 0, left 0 top calc(var(--fb-n) - 2px), right calc(var(--fb-n) - 2px) top 0, right 0 top calc(var(--fb-n) - 2px), left calc(var(--fb-n) - 2px) bottom 0, left 0 bottom calc(var(--fb-n) - 2px), right calc(var(--fb-n) - 2px) bottom 0, right 0 bottom calc(var(--fb-n) - 2px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
   }
 }
 }
@@ -2187,14 +2211,14 @@
     background-origin: var(--fb-origin, border-box), var(--fb-own-origin, padding-box) !important;
     background-clip: var(--fb-bclip, border-box), var(--fb-own-clip, border-box) !important;
     --fb-n: 6px;
-    --fb-box-shadow: 0 6px 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -1px -1px, var(--fb-n) -1px, var(--fb-n) var(--fb-n), -1px var(--fb-n), -1px -1px, -9999px -9999px, calc(100% + 1px) -1px, calc(100% - var(--fb-n)) -1px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 1px) var(--fb-n), calc(100% + 1px) -1px, -9999px -9999px, 0 calc(100% - (var(--fb-n) - 6px)), var(--fb-n) calc(100% - (var(--fb-n) - 6px)), var(--fb-n) calc(100% + 6px), 0 calc(100% + 6px), 0 calc(100% - (var(--fb-n) - 6px)), -9999px -9999px, 100% calc(100% - (var(--fb-n) - 6px)), calc(100% - var(--fb-n)) calc(100% - (var(--fb-n) - 6px)), calc(100% - var(--fb-n)) calc(100% + 6px), 100% calc(100% + 6px), 100% calc(100% - (var(--fb-n) - 6px)), -9999px -9999px, -1px calc(100% - var(--fb-n)), 0 calc(100% - var(--fb-n)), 0 calc(100% + 1px), -1px calc(100% + 1px), -1px calc(100% - var(--fb-n)), -9999px -9999px, calc(100% + 1px) calc(100% - var(--fb-n)), 100% calc(100% - var(--fb-n)), 100% calc(100% + 1px), calc(100% + 1px) calc(100% + 1px), calc(100% + 1px) calc(100% - var(--fb-n)), -9999px -9999px);
-    --fb-img: linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)), linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep));
-    --fb-size: var(--fb-n) min(var(--fb-n), 6px), var(--fb-n) min(var(--fb-n), 6px);
-    --fb-pos: left 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px)), right 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px));
-    --fb-repeat: no-repeat, no-repeat;
-    --fb-origin: border-box, border-box;
-    --fb-bclip: border-box, border-box;
+    --fb-box-shadow: 0 calc(6px + var(--fb-n)) 0 calc(-1 * var(--fb-n)) var(--color-dirt-deep), 0 max(0px, 6px - var(--fb-n)) 0 var(--color-dirt-deep), 0 0 0 1px var(--color-line);
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -1px -1px, calc(var(--fb-n) - 1px) -1px, calc(var(--fb-n) - 1px) calc(var(--fb-n) - 1px), -1px calc(var(--fb-n) - 1px), -1px -1px, -9999px -9999px, calc(100% + 1px) -1px, calc(100% - (var(--fb-n) - 1px)) -1px, calc(100% - (var(--fb-n) - 1px)) calc(var(--fb-n) - 1px), calc(100% + 1px) calc(var(--fb-n) - 1px), calc(100% + 1px) -1px, -9999px -9999px, -1px calc(100% - (var(--fb-n) - 1px)), 0 calc(100% - (var(--fb-n) - 1px)), 0 calc(100% + 1px), -1px calc(100% + 1px), -1px calc(100% - (var(--fb-n) - 1px)), -9999px -9999px, 0 100%, calc(var(--fb-n) - 1px) 100%, calc(var(--fb-n) - 1px) calc(100% + 1px), 0 calc(100% + 1px), 0 100%, -9999px -9999px, calc(100% + 1px) calc(100% - (var(--fb-n) - 1px)), 100% calc(100% - (var(--fb-n) - 1px)), 100% calc(100% + 1px), calc(100% + 1px) calc(100% + 1px), calc(100% + 1px) calc(100% - (var(--fb-n) - 1px)), -9999px -9999px, 100% 100%, calc(100% - (var(--fb-n) - 1px)) 100%, calc(100% - (var(--fb-n) - 1px)) calc(100% + 1px), 100% calc(100% + 1px), 100% 100%, -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)), linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line));
+    --fb-size: var(--fb-n) min(var(--fb-n), 6px), var(--fb-n) min(var(--fb-n), 6px), 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px, 1px var(--fb-n), calc(var(--fb-n) - 1px) 1px;
+    --fb-pos: left 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px)), right 0 bottom calc(var(--fb-n) - min(var(--fb-n), 6px)), left calc(var(--fb-n) - 1px) top 0, left 0 top calc(var(--fb-n) - 1px), right calc(var(--fb-n) - 1px) top 0, right 0 top calc(var(--fb-n) - 1px), left calc(var(--fb-n) - 1px) bottom 0, left 0 bottom calc(var(--fb-n) - 1px), right calc(var(--fb-n) - 1px) bottom 0, right 0 bottom calc(var(--fb-n) - 1px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
     --fb-own-image: none;
     --fb-own-size: auto;
     --fb-own-position: 0% 0%;
@@ -3422,13 +3446,13 @@
 @supports not (corner-shape: notch) {
   .action-plate {
     --fb-box-shadow: 0 0 0 6px var(--color-ground);
-    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -6px -6px, var(--fb-n) -6px, var(--fb-n) var(--fb-n), -6px var(--fb-n), -6px -6px, -9999px -9999px, calc(100% + 6px) -6px, calc(100% - var(--fb-n)) -6px, calc(100% - var(--fb-n)) var(--fb-n), calc(100% + 6px) var(--fb-n), calc(100% + 6px) -6px, -9999px -9999px, -6px calc(100% + 6px), var(--fb-n) calc(100% + 6px), var(--fb-n) calc(100% - var(--fb-n)), -6px calc(100% - var(--fb-n)), -6px calc(100% + 6px), -9999px -9999px, calc(100% + 6px) calc(100% + 6px), calc(100% - var(--fb-n)) calc(100% + 6px), calc(100% - var(--fb-n)) calc(100% - var(--fb-n)), calc(100% + 6px) calc(100% - var(--fb-n)), calc(100% + 6px) calc(100% + 6px), -9999px -9999px);
-    --fb-img: none;
-    --fb-size: auto;
-    --fb-pos: 0 0;
-    --fb-repeat: no-repeat;
-    --fb-origin: border-box;
-    --fb-bclip: border-box;
+    --fb-clip: polygon(evenodd, -9999px -9999px, calc(100% + 9999px) -9999px, calc(100% + 9999px) calc(100% + 9999px), -9999px calc(100% + 9999px), -9999px -9999px, -6px -6px, calc(var(--fb-n) - 6px) -6px, calc(var(--fb-n) - 6px) calc(var(--fb-n) - 6px), -6px calc(var(--fb-n) - 6px), -6px -6px, -9999px -9999px, calc(100% + 6px) -6px, calc(100% - (var(--fb-n) - 6px)) -6px, calc(100% - (var(--fb-n) - 6px)) calc(var(--fb-n) - 6px), calc(100% + 6px) calc(var(--fb-n) - 6px), calc(100% + 6px) -6px, -9999px -9999px, -6px calc(100% + 6px), calc(var(--fb-n) - 6px) calc(100% + 6px), calc(var(--fb-n) - 6px) calc(100% - (var(--fb-n) - 6px)), -6px calc(100% - (var(--fb-n) - 6px)), -6px calc(100% + 6px), -9999px -9999px, calc(100% + 6px) calc(100% + 6px), calc(100% - (var(--fb-n) - 6px)) calc(100% + 6px), calc(100% - (var(--fb-n) - 6px)) calc(100% - (var(--fb-n) - 6px)), calc(100% + 6px) calc(100% - (var(--fb-n) - 6px)), calc(100% + 6px) calc(100% + 6px), -9999px -9999px);
+    --fb-img: linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground)), linear-gradient(var(--color-ground), var(--color-ground));
+    --fb-size: 6px var(--fb-n), calc(var(--fb-n) - 6px) 6px, 6px var(--fb-n), calc(var(--fb-n) - 6px) 6px, 6px var(--fb-n), calc(var(--fb-n) - 6px) 6px, 6px var(--fb-n), calc(var(--fb-n) - 6px) 6px;
+    --fb-pos: left calc(var(--fb-n) - 6px) top 0, left 0 top calc(var(--fb-n) - 6px), right calc(var(--fb-n) - 6px) top 0, right 0 top calc(var(--fb-n) - 6px), left calc(var(--fb-n) - 6px) bottom 0, left 0 bottom calc(var(--fb-n) - 6px), right calc(var(--fb-n) - 6px) bottom 0, right 0 bottom calc(var(--fb-n) - 6px);
+    --fb-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    --fb-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    --fb-bclip: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
   }
 }
 }

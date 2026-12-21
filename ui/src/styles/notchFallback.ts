@@ -188,30 +188,54 @@ export function notchPaint(shadows: Shadow[]): NotchPaint {
   const ring = second ? (step && isRing(second) ? second : undefined) : isRing(first) ? first : undefined;
   if (drawn.length > 2 || (second && !(step && ring)) || (!step && !ring))
     throw new Error(`can't notch the outer shadows ${drawn.map((s) => `"${s.y} ${s.spread}"`).join(', ')}`);
-  // A ring around the box: its notch is the box's, widened by the ring.
-  const ringCut = (s: string): Local => ({ x0: neg(s), x1: N, y0: neg(s), y1: N });
+  // A ring around the box. WebView2 notches it as deep as the box, from the ring's own edge: its cut is the ring's
+  // width further out and as much shallower, and the ring steps in along the box's notch, through the box's cut
+  // corner, where nothing else is drawn, so the step is painted there.
+  const ringCut = (s: string): Local => ({ x0: neg(s), x1: minus(N, s), y0: neg(s), y1: minus(N, s) });
+  const ringSteps = (r: Shadow) =>
+    CORNERS.flatMap((corner) => [
+      strip(corner, r.color, { x: minus(N, r.spread), y: '0', w: r.spread, h: N }),
+      strip(corner, r.color, { x: '0', y: minus(N, r.spread), w: minus(N, r.spread), h: r.spread }),
+    ]);
   if (!step) {
     const rect = ringCut(ring!.spread);
-    return { boxShadow, layers, clip: clipWith(CORNERS.map((corner) => ({ corner, rect }))) };
+    return { boxShadow, layers: [...layers, ...ringSteps(ring!)], clip: clipWith(CORNERS.map((corner) => ({ corner, rect }))) };
   }
   // A step: the box's own notch moved down by it. Its bottom corners are cut where the step ends, and the face's
-  // bottom corners show the step through. Under it, a ring's column beside the face's bottom corner is cut too.
+  // bottom corners show the step through.
   const y = step.y;
   const shown = `min(${N}, ${y})`;
-  const bottom: Local = { x0: '0', x1: N, y0: minus(N, y), y1: neg(y) };
-  const top = ring ? ringCut(ring.spread) : SQUARE;
-  const holes = [
-    { corner: 'top-left' as Corner, rect: top },
-    { corner: 'top-right' as Corner, rect: top },
-    { corner: 'bottom-left' as Corner, rect: bottom },
-    { corner: 'bottom-right' as Corner, rect: bottom },
-  ];
-  if (ring) {
-    const column: Local = { x0: neg(ring.spread), x1: '0', y0: N, y1: neg(ring.spread) };
-    holes.push({ corner: 'bottom-left', rect: column }, { corner: 'bottom-right', rect: column });
-  }
   const face = (corner: Corner) => strip(corner, step.color, { x: '0', y: minus(N, shown), w: N, h: shown });
-  return { boxShadow, clip: clipWith(holes), layers: [...layers, face('bottom-left'), face('bottom-right')] };
+  if (!ring) {
+    const bottom: Local = { x0: '0', x1: N, y0: minus(N, y), y1: neg(y) };
+    const holes = [
+      { corner: 'top-left' as Corner, rect: SQUARE },
+      { corner: 'top-right' as Corner, rect: SQUARE },
+      { corner: 'bottom-left' as Corner, rect: bottom },
+      { corner: 'bottom-right' as Corner, rect: bottom },
+    ];
+    return { boxShadow, clip: clipWith(holes), layers: [...layers, face('bottom-left'), face('bottom-right')] };
+  }
+  // A step over a ring. At the bottom WebView2's step leaves the ring's own step showing below the box, which a step
+  // drawn as one rectangle would cover; so it is drawn as two: narrowed by the notch at full depth, and full width only
+  // as far as it reaches past the notch. The ring's column beside the face's corner and its row below it are cut.
+  const s0 = ring.spread;
+  const holes = [
+    { corner: 'top-left' as Corner, rect: ringCut(s0) },
+    { corner: 'top-right' as Corner, rect: ringCut(s0) },
+  ];
+  for (const corner of ['bottom-left', 'bottom-right'] as Corner[]) {
+    holes.push(
+      { corner, rect: { x0: neg(s0), x1: '0', y0: minus(N, s0), y1: neg(s0) } },
+      { corner, rect: { x0: '0', x1: minus(N, s0), y0: '0', y1: neg(s0) } },
+    );
+  }
+  const steps = [
+    `0 calc(${y} + ${N}) 0 calc(-1 * ${N}) ${step.color}`,
+    `0 max(0px, ${y} - ${N}) 0 ${step.color}`,
+    `0 0 0 ${s0} ${ring.color}`,
+  ].join(', ');
+  return { boxShadow: steps, clip: clipWith(holes), layers: [...layers, face('bottom-left'), face('bottom-right'), ...ringSteps(ring)] };
 }
 
 const FB_PROPS = ['--fb-n', '--fb-box-shadow', '--fb-clip', '--fb-img', '--fb-size', '--fb-pos', '--fb-repeat', '--fb-origin', '--fb-bclip'];
