@@ -2363,7 +2363,8 @@
      `main` in full screen. Its top edge is a hard dirt-deep lip, like a cabinet's lid. */
   .activity-drawer {
     position: absolute;
-    inset-inline: 0;
+    /* Inside the screen's frame (its 4px band and 2px line), so the lip never runs over the frame into the rail. */
+    inset-inline: 6px 0;
     bottom: 0;
     z-index: 20;
     display: flex;
@@ -2375,7 +2376,7 @@
     box-shadow: 0 -4px 0 var(--color-dirt-deep);
   }
   .activity-drawer[data-full] {
-    top: 0;
+    top: 6px;
     height: auto;
     max-height: none;
     box-shadow: none;

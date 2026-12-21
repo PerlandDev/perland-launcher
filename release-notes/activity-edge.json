@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "Activity's top edge no longer runs past the screen's frame into the bar of instances.",
+  "es": "El borde de arriba de Actividad ya no se sale del marco de la pantalla hacia la barra de instancias.",
+  "ca": "La vora de dalt d'Activitat ja no surt del marc de la pantalla cap a la barra d'instàncies.",
+  "fr": "Le bord du haut d'Activité ne dépasse plus du cadre de l'écran vers la barre des instances.",
+  "de": "Die obere Kante von Aktivität ragt nicht mehr über den Bildschirmrahmen in die Instanzleiste.",
+  "ru": "Верхний край «Активности» больше не выходит за рамку экрана на панель сборок.",
+  "pt": "A borda de cima de Atividade não passa mais da moldura da tela para a barra de instâncias.",
+  "it": "Il bordo in alto di Attività non esce più dalla cornice dello schermo verso la barra delle istanze."
+}
