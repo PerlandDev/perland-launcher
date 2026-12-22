@@ -9,7 +9,7 @@ import { land, reveal } from './reveal';
 
 const t = i18n.t.bind(i18n);
 const fieldsOf = (group: string, ownTheme = false) =>
-  buildEntries({ t, instances: [], current: null, running: [], ownTheme }).filter((e) => e.group.id === group && e.target.kind === 'field');
+  buildEntries({ t, instances: [], current: null, running: [], ownTheme, inSeason: false }).filter((e) => e.group.id === group && e.target.kind === 'field');
 const findOf = (label: string, group: string) => {
   const target = fieldsOf(group).find((e) => e.label === label)!.target;
   return target.kind === 'field' ? target.find : '';

@@ -12,6 +12,7 @@ import { PlayButton } from '../../ui/PlayButton';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { ScreenLoading } from '../../ui/ScreenLoading';
 import { useSettingsDraft } from '../settings/useSettingsDraft';
+import { useSeason } from '../season/season';
 
 // Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room and the player's
 // own room come first, then the text, the icons, the transitions and transparency. The button colour it offered beside
@@ -20,7 +21,7 @@ import { useSettingsDraft } from '../settings/useSettingsDraft';
 /** The rooms added in this version, which carry a New tag. */
 const NEW_ROOMS: readonly Theme[] = ['nether', 'end', 'cherry'];
 const TRANSITIONS = transitionsSchema.options;
-const GLASS = ['off', 'on'] as const;
+const OFF_ON = ['off', 'on'] as const;
 
 /** One titled block of the screen. `radios` makes it a radio group, which names its options for assistive tech. */
 function Section({ title, hint, radios, children }: { title: string; hint?: string; radios?: 'radiogroup' | 'group'; children: ReactNode }) {
@@ -59,6 +60,7 @@ export function Personalize() {
   const settings = useSettings();
   const { draft, edit } = useSettingsDraft();
   const data = draft ?? settings.data;
+  const season = useSeason();
   // However the player got here, the brush in the title bar is no longer new to them.
   useEffect(markPersonalizeSeen, []);
 
@@ -169,8 +171,14 @@ export function Personalize() {
               chrome, tinted with the room ([data-backdrop] in app.css). Two keys like every other choice here; named
               Transparency, which says what it does without a line under it. */}
           <Section title={t('personalize.glass')} radios="group">
-            <Segments name="glass" options={GLASS} value={data.glass ? 'on' : 'off'} onChange={(choice) => edit({ glass: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
+            <Segments name="glass" options={OFF_ON} value={data.glass ? 'on' : 'off'} onChange={(choice) => edit({ glass: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
           </Section>
+
+          {/* Offered only on the days it shows (owner's choice, 2026-12-22): the rest of the year it changes nothing in
+              sight. What the player chose is kept for the next season. */}
+          {season && <Section title={t('personalize.seasonal')} hint={t('personalize.seasonalHint')} radios="group">
+            <Segments name="seasonal" options={OFF_ON} value={data.seasonal ? 'on' : 'off'} onChange={(choice) => edit({ seasonal: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
+          </Section>}
 
           {/* Many players count the language as part of the look; it lives in Settings, so say where and go there. */}
           <p className="text-sm text-ink-dim">

@@ -106,6 +106,8 @@
     "glass": "Transparenz",
     "glassOff": "Aus",
     "glassOn": "An",
+    "seasonal": "Saisonale Dekoration",
+    "seasonalHint": "Zu Weihnachten und Halloween.",
     "languageHint": "Suchst du die Sprache?",
     "languageLink": "In den Einstellungen ändern"
   },

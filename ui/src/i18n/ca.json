@@ -106,6 +106,8 @@
     "glass": "Transparència",
     "glassOff": "Desactivada",
     "glassOn": "Activada",
+    "seasonal": "Decoració de temporada",
+    "seasonalHint": "Per Nadal i Halloween.",
     "languageHint": "Busques l'idioma?",
     "languageLink": "Canvia'l a Configuració"
   },

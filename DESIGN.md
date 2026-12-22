@@ -344,6 +344,14 @@ An option in Personalize ("Transparency" / "Transparencia" after Screen transiti
 
 **Glass dialogs (2026-12-20).** With Glass on, every dialog is glass over the same art, at the rail's level (owner's choice): `DialogGlass` gives each `Dialog` (and Quick jump) a `GlassBackdrop variant="dialog"` behind its panel, tinted 82% panel so the words keep their contrast. On Windows (WebView2) the panel blurs what lies behind it live (`data-live-blur`: `backdrop-filter: blur(22px)`, a lighter 35% `::backdrop`). On Linux WebKitGTK leaves a blurred surface unpainted without a GPU, so there the panel carries a fixed, blurred copy of the art instead, moving with Home's art. Glass off, a dialog is its solid panel.
 
+### Seasonal decorations (2026-12-22)
+An option in Personalize ("Seasonal decorations" / "Decoración de temporada", after Transparency, Off / On, `seasonal` in settings, **on by default**), offered there and in Go to only while a season is on (owner's choice); the choice is kept for the next one. By the computer's own clock, Halloween runs 24 to 31 October and Christmas 20 December to 6 January. `features/season` draws both on one canvas (`SeasonLayer`), in the launcher's own pixel art, never Mojang's.
+- **Every screen** gets a garland in swags inside the frame, about 20px deep, above the first row of keys: fir with lamps and bows, or bunting with jack-o'-lanterns. Lamps switch, never fade.
+- **Home's art** also gets weather (snow in the room's `ink`, or leaves) and visitors (a sleigh and shooting stars, or a witch, bats and ghosts). Nothing is drawn over words, keys, notices or anything that opens: figures pass behind boxes, and snow and leaves thin out before them. There is no sky behind a dialog, and none while a game is getting ready or running.
+- **Rims follow the picture:** dark over a bright or mid picture, dusky violet over a dark one; on a bright picture snow has a blue shade.
+- **Colours:** the figures and garlands keep their own colours in every room. It is the one decoration that may use coral, lime, blue and warm yellow, because it lasts days and never stands for a status.
+- **Animations off** (Settings → Performance) makes it one still picture.
+
 ### Themes
 A player picks the room in Personalize → Theme (`theme` in settings; the brush in the title bar). The UI calls a room a theme. A theme is a different material for the same cabinet: it swaps the eight neutrals (`ground`, `panel`, `raised`, `line`, `ink`, `ink-dim`, `dirt`, `dirt-deep`) and its **act hue** (`amber`, `amber-hi`: Play, every other lit key, the focus ring, the caret and the drop line), drawn from the room's own family so Play belongs to the room it sits in. The token keeps the name `amber`; its job is unchanged: it acts, and at rest only Play is lit. Lime, coral, blue and blue-ink are identical in every theme, so every status rule holds unchanged. Every theme is dark.
 

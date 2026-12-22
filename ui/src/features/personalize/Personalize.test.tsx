@@ -10,6 +10,7 @@ import { TitleBar } from '../titlebar/TitleBar';
 import { Settings } from '../settings/Settings';
 import { BACKGROUNDS, BUTTONS, buttonsFor } from '../../state/customRoom';
 import { afterEach } from 'vitest';
+import { forceSeason } from '../season/season';
 
 afterEach(() => {
   resetAppearance();
@@ -189,4 +190,20 @@ it('takes the new mark off the brush once it is open', async () => {
   await screen.findByRole('radiogroup', { name: 'Themes' });
   await waitFor(() => expect(screen.getByRole('button', { name: 'Personalize' })).not.toHaveAccessibleDescription());
   expect(screen.getByRole('button', { name: 'Personalize' }).querySelector('.tb-new')).toBeNull();
+});
+
+it('hides the seasonal decorations the rest of the year', async () => {
+  open();
+  await screen.findByRole('group', { name: 'Transparency' });
+  expect(screen.queryByRole('group', { name: 'Seasonal decorations' })).toBeNull();
+});
+
+it('offers the seasonal decorations in their season, on by default, and says when they show', async () => {
+  forceSeason('christmas');
+  const { user, calls } = open();
+  const seasonal = await screen.findByRole('group', { name: 'Seasonal decorations' });
+  expect(within(seasonal).getByRole('radio', { name: 'On' })).toBeChecked();
+  expect(within(seasonal).getByText('At Christmas and Halloween.')).toBeInTheDocument();
+  await user.click(within(seasonal).getByRole('radio', { name: 'Off' }));
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { seasonal: false } }));
 });
