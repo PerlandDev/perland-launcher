@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { taskLabel } from '../ipc/errors';
 import type { RunStateKind } from '../ipc/schema';
@@ -13,6 +13,32 @@ export interface PlayButtonProps {
   disabledReason?: string;
   onPlay: () => void;
   onStop: () => void;
+}
+
+/** A label in Bungee on the face. A long one ("Deteniendo…" in Spanish) can run wider than the face, so it measures
+ *  itself and steps down to three quarters of the size; anything still too wide ends in an ellipsis instead of running
+ *  out of the button. Measured again when the words change and when the face is resized (Personalize's column). */
+function PlayLabel({ children }: { children: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      delete el.dataset.fit;
+      if (el.scrollWidth > el.clientWidth + 1) el.dataset.fit = 'tight';
+    };
+    fit();
+    if (typeof ResizeObserver === 'undefined') return;
+    // The face's width never follows the label's size, so stepping down can't set this off again.
+    const observer = new ResizeObserver(fit);
+    observer.observe(el.parentElement ?? el);
+    return () => observer.disconnect();
+  }, [children]);
+  return (
+    <span ref={ref} className="play-label">
+      {children}
+    </span>
+  );
 }
 
 export function PlayButton({ state, progress, disabled, disabledReason, onPlay, onStop }: PlayButtonProps) {
@@ -73,7 +99,7 @@ export function PlayButton({ state, progress, disabled, disabledReason, onPlay, 
   if (state === 'running' || state === 'stopping') {
     return (
       <button type="button" className="play" data-state="running" onClick={onStop} disabled={state === 'stopping'}>
-        {state === 'stopping' ? t('play.stopping') : t('play.stop')}
+        <PlayLabel>{state === 'stopping' ? t('play.stopping') : t('play.stop')}</PlayLabel>
       </button>
     );
   }
@@ -88,7 +114,7 @@ export function PlayButton({ state, progress, disabled, disabledReason, onPlay, 
         disabled={disabled}
         aria-describedby={disabled && disabledReason ? reasonId : undefined}
       >
-        {t('play.play')}
+        <PlayLabel>{t('play.play')}</PlayLabel>
       </button>
       {disabled && disabledReason && (
         <span id={reasonId} className="sr-only">
