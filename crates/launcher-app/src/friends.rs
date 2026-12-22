@@ -334,7 +334,7 @@ mod tests {
         instance.id
     }
 
-    /// An Engine that checks the version and takes settings, and no packs.
+    /// An Engine that checks the version and takes settings (online mode included), and no packs.
     fn takes_settings(runner: &FakeRunner) {
         let mut state = free_state(None);
         state.limits.settings = Some(FreeSettingsLimits {
@@ -342,6 +342,7 @@ mod tests {
             difficulties: vec!["easy".into(), "hard".into()],
             seed_max_bytes: 64,
             motd_max_bytes: 64,
+            online_mode: true,
         });
         *runner.player.free.lock().unwrap() = Ok(Some(state));
     }
@@ -577,6 +578,25 @@ mod tests {
         assert!(runner.browser.share_lookups.lock().unwrap().is_empty());
     }
 
+    /// Online mode off is the owner's choice on a free server too (2026-12-22): it is sent, and the
+    /// Engine says whether it takes it.
+    #[tokio::test]
+    async fn online_mode_off_is_sent() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core);
+        takes_settings(&runner);
+        let vanilla = instance(&core, false, &[]).await;
+        let settings = FreeServerSettings {
+            online_mode: Some(false),
+            ..Default::default()
+        };
+        core.friends_create(&vanilla, "Amigos", Some(settings.clone()), "en")
+            .await
+            .unwrap();
+        let sent = runner.player.create_requests.lock().unwrap().clone();
+        assert_eq!(sent.last().and_then(|r| r.settings.clone()), Some(settings));
+    }
+
     #[tokio::test]
     async fn refusals_before_anything_is_sent() {
         let (core, runner, _host, _t) = core(BuildKind::Dev);
@@ -620,23 +640,6 @@ mod tests {
         assert_eq!(
             error.params.get("field").map(String::as_str),
             Some("settings.maxPlayers")
-        );
-        // A free server stays in online mode.
-        let error = core
-            .friends_create(
-                &vanilla,
-                "Amigos",
-                Some(FreeServerSettings {
-                    online_mode: Some(false),
-                    ..Default::default()
-                }),
-                "en",
-            )
-            .await
-            .unwrap_err();
-        assert_eq!(
-            error.params.get("field").map(String::as_str),
-            Some("settings.onlineMode")
         );
         assert!(runner.player.calls.lock().unwrap().is_empty());
 

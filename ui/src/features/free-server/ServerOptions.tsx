@@ -110,7 +110,7 @@ export function ServerOptions({ options }: { options: ServerOptionsModel }) {
             onChange={(whitelist) => set({ whitelist })}
             after={line('settings.whitelist')}
           />
-          {limits.onlineMode && (
+          {limits.settings.onlineMode && (
             <SwitchRow
               label={t('freeServer.options.onlineMode')}
               hint={t('freeServer.options.onlineModeHint')}

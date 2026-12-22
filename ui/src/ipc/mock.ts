@@ -20,7 +20,7 @@ import versionsFx from './contract/versions.json';
 import { fitFor, fitsVersion, pickDefault } from '../features/browse/compat';
 import { APP_EVENT } from './events';
 import { inviteCanonical } from './inviteLink';
-import { handleFree, modrinthInstances, NOT_FREE, repeatsFreeServer, seedFree, type FreeScenario } from './mockFree';
+import { handleFree, modrinthInstances, NOT_FREE, repeatsFreeServer, seedFree, type FreeScenario, type FreeEngine } from './mockFree';
 import { closeConsole, freeManageRef, handleManage, managedForYourServers, MOCK_TEAM_TENANT, NOT_MANAGE, seedManage, type ManageScenario } from './mockManage';
 import { handlePerland, mockPerlandStats, NOT_PERLAND, seedPerland, type PerlandScenario, type PerlandSignInOutcome } from './mockPerland';
 import { mockCrash, type CrashScenario } from './mockCrash';
@@ -156,7 +156,7 @@ export interface MockOptions {
   friends?: 'ok' | 'missing' | 'heavy';
   /** The Engine behind the free server: `current` (default) or `older`, from before free-server settings (no
    *  `limits.settings`: no version picker or Options, and a vanilla instance can't become a server). */
-  freeEngine?: 'current' | 'older';
+  freeEngine?: FreeEngine;
   /** What the save dialog returns; null means the player cancelled. Defaults to the suggested name in Downloads. */
   savePath?: string | null;
   /** The rail starts wide, with names. */

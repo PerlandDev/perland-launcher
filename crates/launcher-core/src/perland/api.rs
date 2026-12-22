@@ -322,6 +322,9 @@ pub struct FreeSettingsLimits {
     pub difficulties: Vec<String>,
     pub seed_max_bytes: u32,
     pub motd_max_bytes: u32,
+    /// Whether the owner may turn online mode off: an Engine from 2026-12-22 says so, an older
+    /// one leaves it out (false), and the launcher then offers no switch.
+    pub online_mode: bool,
 }
 
 /// The basic settings a free server is created with. Each one left out keeps the Engine's
@@ -345,8 +348,8 @@ pub struct FreeServerSettings {
     pub seed: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub motd: Option<String>,
-    /// `false` lets players without a Minecraft account join. Team servers only: a free
-    /// server stays in online mode, and the Engine refuses it there.
+    /// `false` lets players without a Minecraft account join, under any name. A team server
+    /// takes it, and a free server on an Engine whose `limits.settings.online_mode` says so.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub online_mode: Option<bool>,
 }

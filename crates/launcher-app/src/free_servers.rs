@@ -111,19 +111,13 @@ pub(crate) fn checked_settings(
     Ok(Some(settings))
 }
 
-/// The settings of a free server: [`checked_settings`], and no online mode, since a free
-/// server always checks Minecraft accounts (the Engine refuses it).
+/// The settings of a free server: [`checked_settings`]. Online mode is the owner's choice
+/// there too (2026-12-22); the UI offers it only on an Engine that takes it
+/// (`limits.settings.online_mode`), and an older Engine refuses it itself.
 pub(crate) fn checked_free_settings(
     settings: Option<FreeServerSettings>,
 ) -> Result<Option<FreeServerSettings>> {
-    let settings = checked_settings(settings)?;
-    if settings.as_ref().is_some_and(|s| s.online_mode.is_some()) {
-        return Err(invalid_field(
-            "settings.onlineMode",
-            "Free servers always check Minecraft accounts.",
-        ));
-    }
-    Ok(settings)
+    checked_settings(settings)
 }
 
 pub(crate) fn invalid() -> LauncherError {
@@ -800,13 +794,6 @@ mod tests {
                 },
                 "settings.motd",
             ),
-            (
-                FreeServerSettings {
-                    online_mode: Some(false),
-                    ..Default::default()
-                },
-                "settings.onlineMode",
-            ),
         ];
         for (settings, want) in cases {
             let error = core
@@ -831,7 +818,8 @@ mod tests {
             whitelist: Some(true),
             seed: Some("s".repeat(64)),
             motd: Some("Hola amigos ñ".into()),
-            online_mode: None,
+            // The owner's choice on a free server too (2026-12-22); the Engine says whether it takes it.
+            online_mode: Some(false),
         };
         core.free_server_create(
             "Survival",
