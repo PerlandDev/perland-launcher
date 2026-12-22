@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useReducedMotion } from '../../state/motion';
+import { BAT, BOW, bake, FLAKES, GHOST, LEAVES, PUMPKIN, REINDEER, SLEIGH, WITCH, type Sprite } from './sprites';
 import './season.css';
 
 // SPIKE (throwaway): a seasonal layer over the player's own theme. It reads the room's colours from the page, so it
@@ -27,25 +28,6 @@ function pickSeason(): Season | null {
 function token(name: string, fallback: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
-
-type Flake = { x: number; y: number; size: number; speed: number; phase: number; sway: number; alpha: number };
-type Bat = { x: number; y: number; dir: 1 | -1; speed: number; phase: number; scale: number };
-
-// An 11 × 5 bat, two wing frames: 1 is filled.
-const BAT = [
-  ['10000000001', '11000000011', '01111111110', '00011111000', '00001010000'],
-  ['00000000000', '00000000000', '11111111111', '01111111110', '00001010000'],
-];
-
-// A 9 × 10 ghost, two frames (the hem waves): 1 is the sheet, 2 an eye.
-const GHOST = [
-  ['001111100', '011111110', '112111211', '112111211', '111111111', '111111111', '111111111', '111111111', '111111111', '101101101'],
-  ['001111100', '011111110', '112111211', '112111211', '111111111', '111111111', '111111111', '111111111', '111111111', '010110110'],
-];
-
-// The sleigh and its two reindeer, facing left (where they fly): 1 is the body, 2 the sleigh's red, 3 a lamp.
-const REINDEER = ['100100000000', '011000000000', '311100000000', '001111111110', '000111111110', '000100000100', '000100000100'];
-const SLEIGH = ['00000000000110', '00000000001111', '22222222222222', '02222222222220', '00222222222200', '10000000000001', '01111111111110'];
 
 /** How bright the top half of Home's picture is, 0 (black) to 1 (white); null when it can't be read. The
     picture is the largest image or canvas on the screen; it is shrunk to 16 × 9 and averaged. */
@@ -88,13 +70,16 @@ function readHoles(): { clip: DOMRect | null; holes: DOMRect[]; off: boolean } {
   // Only Home's art carries the season's sky: every other screen is all content (it has the molding), and while a
   // window of the launcher's own is open over the screen (a dialog), the sky goes still and empty behind it.
   const off = main.classList.contains('screen-molding') || document.querySelector('dialog[open], [aria-modal="true"]') !== null;
-  const clip = main.getBoundingClientRect();
+  // Inside the frame line `main` draws round the screen, so nothing touches the rail or the title bar.
+  const box = main.getBoundingClientRect();
+  const clip = new DOMRect(box.x + 6, box.y + 5, box.width - 6, box.height - 5);
   const screenArea = clip.width * clip.height;
   const holes: DOMRect[] = [];
   const seen = new Set<Element>();
   const pad = 12;
-  const add = (r: DOMRect) => {
-    if (r.width > 0 && r.height > 0) holes.push(new DOMRect(r.x - pad, r.y - pad, r.width + pad * 2, r.height + pad * 2));
+  // A box is cut to its own edge, so a figure passes behind it; text straight on the art gets room round it.
+  const add = (r: DOMRect, room = 0) => {
+    if (r.width > 0 && r.height > 0) holes.push(new DOMRect(r.x - room, r.y - room, r.width + room * 2, r.height + room * 2));
   };
   const painted = (el: Element) => {
     const cs = getComputedStyle(el);
@@ -136,83 +121,71 @@ function readHoles(): { clip: DOMRect | null; holes: DOMRect[]; off: boolean } {
     // Text straight on the art (Home's title and its line): its own lines.
     const range = document.createRange();
     range.selectNodeContents(n);
-    for (const r of Array.from(range.getClientRects())) add(r);
+    for (const r of Array.from(range.getClientRects())) add(r, pad);
   }
   return { clip, holes, off };
 }
 
-function useWindowWidth(): number {
-  const [w, setW] = useState(() => window.innerWidth);
-  useEffect(() => {
-    const on = () => setW(window.innerWidth);
-    window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
-  }, []);
-  return w;
+type Bit = { x: number; y: number; depth: 0 | 1 | 2; speed: number; phase: number; sway: number; kind: number };
+type Flyer = { x: number; y: number; dir: 1 | -1; speed: number; phase: number; px: number };
+
+const FPS = 30;
+const DARK = '#1a1020';
+const pick = <T,>(list: T[], i: number): T => list[((Math.floor(i) % list.length) + list.length) % list.length]!;
+
+/** 1 in the open, 0 on a hole, two steps between: the small things thin out before they reach a box. */
+function clearance(holes: DOMRect[], x: number, y: number): number {
+  let near = Infinity;
+  for (const r of holes) {
+    const dx = Math.max(r.left - x, 0, x - r.right);
+    const dy = Math.max(r.top - y, 0, y - r.bottom);
+    near = Math.min(near, Math.max(dx, dy));
+  }
+  return near < 8 ? 0 : near < 16 ? 0.35 : near < 26 ? 0.7 : 1;
 }
 
-function Particles({ season, still }: { season: Season; still: boolean }) {
+function Scene({ season, still }: { season: Season; still: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const xmas = season === 'christmas';
+    const snow = token('--color-ink', '#f6f1e7');
     let w = 0;
     let h = 0;
-    let flakes: Flake[] = [];
-    let bats: Bat[] = [];
-    let ghosts: Bat[] = [];
+    let bits: Bit[] = [];
+    let bats: Flyer[] = [];
+    let ghosts: Flyer[] = [];
+    let trail: { x: number; y: number; born: number; kind: number }[] = [];
     let area = readHoles();
     let readAt = 0;
-    // Christmas: a sleigh crosses the sky every 16s and a shooting star falls every 5 to 8s; both start soon after the
-    // launcher opens, so the first visit sees them.
-    let sleighAt = performance.now() / 1000 + 0.5;
-    let starAt = performance.now() / 1000 + 1.2;
-    let star = { x: 0, y: 0, born: -99 };
-    const ink = token('--color-ink', '#f6f1e7');
-    const line = token('--color-line', '#463a2f');
-    // Outlines follow the picture: over a dark sky the dark figures get a moonlit rim in the room's ink, and over a
-    // bright one the snow and embers get a firmer dark edge.
-    let sky: number | null = null;
     let skyAt = -1e9;
-    let rim = line;
-    let edge = 0.55;
+    let bright = false;
+    // Figures carry a dark rim, or a dusky violet one over a dark sky, where a dark rim would be lost.
+    let rim = '#7d70a3';
+    let passAt = 0.6;
+    let starAt = 2;
+    let star = { x: 0, y: 0, born: -99 };
+
     const seed = () => {
-      const area = w * h;
-      const count = Math.round(area / (season === 'christmas' ? 7000 : 9000));
-      flakes = Array.from({ length: count }, () => {
-        const size = season === 'christmas' ? ([2, 2, 3, 3, 4][Math.floor(Math.random() * 5)] ?? 2) : (Math.random() < 0.4 ? 3 : 2);
-        return {
-          x: Math.random() * w,
-          y: Math.random() * h,
-          size,
-          speed: season === 'christmas' ? 12 + size * 9 : 8 + Math.random() * 14,
-          phase: Math.random() * Math.PI * 2,
-          sway: 6 + Math.random() * 14,
-          alpha: season === 'christmas' ? 0.35 + size * 0.14 : 0.5 + Math.random() * 0.5,
-        };
-      });
-      bats = season === 'halloween'
-        ? Array.from({ length: Math.max(3, Math.round(w / 320)) }, (_, i) => ({
-            x: Math.random() * w,
-            y: 70 + Math.random() * h * 0.45,
-            dir: i % 2 ? 1 : -1,
-            speed: 28 + Math.random() * 24,
-            phase: Math.random() * 10,
-            scale: Math.random() < 0.5 ? 3 : 4,
-          }))
-        : [];
-      ghosts = season === 'halloween'
-        ? Array.from({ length: Math.max(2, Math.round(w / 600)) }, (_, i) => ({
-            x: w * (0.2 + 0.55 * Math.random()),
-            y: 120 + Math.random() * h * 0.3,
-            dir: i % 2 ? 1 : -1,
-            speed: 10 + Math.random() * 8,
-            phase: Math.random() * 10,
-            scale: 3,
-          }))
-        : [];
+      const far = Math.round((w * h) / (xmas ? 9000 : 42000));
+      const depths: [Bit['depth'], number][] = [[0, far], [1, Math.round(far * (xmas ? 0.45 : 0.9))], [2, Math.round(far * (xmas ? 0.14 : 0.5))]];
+      bits = depths.flatMap(([depth, n]) => Array.from({ length: n }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        depth,
+        speed: [16, 30, 46][depth]! * (0.8 + Math.random() * 0.4),
+        phase: Math.random() * 100,
+        sway: [6, 12, 20][depth]!,
+        kind: Math.floor(Math.random() * 4),
+      })));
+      bats = xmas ? [] : Array.from({ length: Math.max(4, Math.round(w / 260)) }, (_, i) => ({
+        x: Math.random() * w, y: 120 + Math.random() * h * 0.36, dir: i % 3 ? -1 : 1, speed: 34 + Math.random() * 34, phase: Math.random() * 10, px: i % 3 === 0 ? 3 : 2,
+      }));
+      ghosts = xmas ? [] : Array.from({ length: Math.max(2, Math.round(w / 560)) }, (_, i, ) => ({
+        x: w * (0.22 + i * 0.36 + Math.random() * 0.08), y: h * (0.3 + 0.12 * (i % 2)), dir: i % 2 ? 1 : -1, speed: 9 + Math.random() * 6, phase: Math.random() * 10, px: 3,
+      }));
     };
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
@@ -221,218 +194,237 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = false;
       seed();
     };
-    resize();
-    window.addEventListener('resize', resize);
-    const ember = ['#ff8a3d', '#ffb15c', '#b46cff'];
-    let last = performance.now();
-    let raf = 0;
-    const draw = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      ctx.clearRect(0, 0, w, h);
-      const t = now / 1000;
-      for (const f of flakes) {
-        if (!still) {
-          f.y += (season === 'christmas' ? f.speed : -f.speed) * dt;
-          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-          if (f.y < -4) { f.y = h + 4; f.x = Math.random() * w; }
-        }
-        const x = Math.round(f.x + Math.sin(t * 0.8 + f.phase) * f.sway);
+    const put = (sprite: Sprite, x: number, y: number, px: number, edge: string | null = rim, flip = false) => {
+      const img = bake(sprite, px, edge);
+      if (!flip) { ctx.drawImage(img, Math.round(x), Math.round(y)); return; }
+      ctx.save();
+      ctx.translate(Math.round(x) + img.width, Math.round(y));
+      ctx.scale(-1, 1);
+      ctx.drawImage(img, 0, 0);
+      ctx.restore();
+    };
+
+    const drawBits = (t: number, dt: number) => {
+      // One wind for the whole sky: it breathes, and now and then it gusts.
+      const wind = Math.sin(t * 0.23) * 10 + Math.max(0, Math.sin(t * 0.41 + 1)) ** 6 * 60;
+      for (const f of bits) {
+        f.y += f.speed * dt;
+        f.x += wind * (0.4 + f.depth * 0.4) * dt;
+        if (f.y > h + 16) { f.y = -16; f.x = Math.random() * w; }
+        if (f.x > w + 16) f.x = -16;
+        if (f.x < -16) f.x = w + 16;
+        const x = Math.round(f.x + Math.sin(t * 0.9 + f.phase) * f.sway);
         const y = Math.round(f.y);
-        if (season === 'christmas') {
-          ctx.fillStyle = ink;
-          if (f.phase < 0.45) {
-            // One flake in fourteen is a glint: a plus that twinkles in steps.
-            ctx.globalAlpha = [1, 0.25, 0.7, 0.25][Math.floor(t * 4 + f.phase * 9) % 4] ?? 1;
-            const a = ctx.globalAlpha;
-            ctx.globalAlpha = a * edge;
-            ctx.fillStyle = '#0b0710';
-            ctx.fillRect(x - 3, y - 1, 8, 4);
-            ctx.fillRect(x - 1, y - 3, 4, 8);
-            ctx.globalAlpha = a;
-            ctx.fillStyle = ink;
-            ctx.fillRect(x - 2, y, 6, 2);
-            ctx.fillRect(x, y - 2, 2, 6);
-            continue;
-          }
-          ctx.globalAlpha = f.alpha;
-        } else {
-          // Embers flicker in steps, never smoothly.
-          ctx.globalAlpha = f.alpha * (Math.floor(t * 6 + f.phase * 3) % 3 === 0 ? 0.35 : 1);
-          ctx.fillStyle = ember[Math.floor(f.phase) % ember.length] ?? '#ff8a3d';
+        const open = clearance(area.holes, x, y);
+        if (open === 0) continue;
+        if (!xmas) {
+          ctx.globalAlpha = open * (f.depth === 0 ? 0.75 : 1);
+          put(pick(LEAVES[f.kind]!, t * 2.2 + f.phase), x, y, 2, bright ? DARK : null);
+          continue;
         }
-        // A one-pixel dark outline, as pixel art has: it keeps snow and embers visible on a bright picture.
-        const keep = ctx.fillStyle;
-        const a = ctx.globalAlpha;
-        ctx.globalAlpha = a * edge;
-        ctx.fillStyle = '#0b0710';
-        ctx.fillRect(x - 1, y - 1, f.size + 2, f.size + 2);
-        ctx.globalAlpha = a;
-        ctx.fillStyle = keep;
-        ctx.fillRect(x, y, f.size, f.size);
+        if (f.depth === 2) {
+          ctx.globalAlpha = open;
+          put(pick(FLAKES(snow, '#bcd6f2'), f.kind), x, y, 2, bright ? '#5c7ba6' : null);
+          continue;
+        }
+        const size = f.depth === 0 ? 2 : 4;
+        if (bright) {
+          // Snow on a bright sky has a blue shade under it, not a box round it.
+          ctx.globalAlpha = open * 0.8;
+          ctx.fillStyle = '#5c7ba6';
+          ctx.fillRect(x + 1, y + 1, size, size);
+        }
+        ctx.globalAlpha = open * (f.depth === 0 ? 0.6 : 0.95);
+        ctx.fillStyle = snow;
+        ctx.fillRect(x, y, size, size);
       }
-      ctx.globalAlpha = 0.9;
-      for (const b of bats) {
-        if (!still) {
-          b.x += b.dir * b.speed * dt;
-          if (b.x > w + 40) b.x = -40;
-          if (b.x < -40) b.x = w + 40;
-        }
-        const frame = BAT[Math.floor(t * 5 + b.phase) % 2] ?? BAT[0]!;
-        const bob = Math.round(Math.sin(t * 2 + b.phase) * 6);
-        const bx = Math.round(b.x);
-        const by = Math.round(b.y) + bob;
-        // A one-pixel rim keeps the bat visible: the room's line colour, or its ink over a dark sky.
-        ctx.globalAlpha = rim === ink ? 0.55 : 0.9;
-        ctx.fillStyle = rim;
-        frame.forEach((row, ry) => {
-          for (let rx = 0; rx < row.length; rx++) {
-            if (row[rx] === '1') ctx.fillRect(bx + rx * b.scale - 1, by + ry * b.scale - 1, b.scale + 2, b.scale + 2);
-          }
-        });
-        ctx.globalAlpha = 0.9;
-        ctx.fillStyle = '#0b0710';
-        frame.forEach((row, ry) => {
-          for (let rx = 0; rx < row.length; rx++) {
-            if (row[rx] === '1') ctx.fillRect(bx + rx * b.scale, by + ry * b.scale, b.scale, b.scale);
-          }
-        });
-        ctx.fillStyle = '#ff8a3d';
-        ctx.fillRect(bx + 4 * b.scale, by + 3 * b.scale, b.scale, b.scale);
-        ctx.fillRect(bx + 6 * b.scale, by + 3 * b.scale, b.scale, b.scale);
+    };
+
+    const drawPass = (t: number, top: number) => {
+      // The season's own traveller crosses every 20s: the sleigh, or the witch. Both start soon after the launcher opens.
+      const lasts = 11;
+      if (t > passAt + lasts) passAt = t + 9;
+      const run = (t - passAt) / lasts;
+      if (run >= 0) {
+        const long = xmas ? 260 : 90;
+        const x = w + 20 - run * (w + long + 40);
+        const y = top + 74 + Math.sin(t * 1.6) * 6 + (xmas ? 0 : Math.sin(run * 9) * 14);
+        const tail = x + long - 14;
+        if (trail.length < 90 && Math.random() < 0.8) trail.push({ x: tail, y: y + 30 + Math.random() * 18, born: t, kind: Math.floor(Math.random() * 3) });
+        ctx.globalAlpha = 1;
+        if (xmas) {
+          const lope = (k: number) => Math.round(Math.sin(t * 7 + k) * 2);
+          ctx.fillStyle = '#d8343c';
+          ctx.fillRect(Math.round(x + 28), Math.round(y + 28), 160, 2);
+          put(REINDEER[Math.floor(t * 5) % 2]!, x, y + lope(0), 3);
+          put(REINDEER[Math.floor(t * 5 + 1) % 2]!, x + 66, y + lope(2), 3);
+          put(SLEIGH, x + 150, y - 6, 3);
+        } else put(WITCH, x, y, 3);
       }
-      if (season === 'christmas') {
-        if (!still && t > starAt) {
-          star = { x: w * (0.15 + Math.random() * 0.6), y: 60 + Math.random() * h * 0.2, born: t };
-          starAt = t + 5 + Math.random() * 3;
-        }
-        const age = t - star.born;
-        if (age < 0.9) {
-          const hx = star.x + age * 520;
-          const hy = star.y + age * 190;
-          ctx.fillStyle = ink;
-          for (let k = 0; k < 14; k++) {
-            ctx.globalAlpha = Math.max(0, 1 - k / 14) * (age > 0.6 ? (0.9 - age) / 0.3 : 1);
-            ctx.fillRect(Math.round(hx - k * 8), Math.round(hy - k * 3), k < 2 ? 4 : 2, k < 2 ? 4 : 2);
-          }
-        }
-        if (!still && t > sleighAt + 9) sleighAt = t + 7;
-        const run = t - sleighAt;
-        if (run >= 0 && run < 9) {
-          const px = 4;
-          const sx = Math.round(w + 40 - run * ((w + 260) / 9));
-          const sy = Math.round(h * 0.16 + Math.sin(run * 2.2) * 8 + run * 4);
-          const sprite = (rows: string[], ox: number) => rows.forEach((row, ry) => {
-            for (let rx = 0; rx < row.length; rx++) {
-              const c = row[rx];
-              if (c === '0') continue;
-              ctx.fillStyle = c === '2' ? token('--color-coral', '#ff5a5f') : c === '3' ? '#ff5a5f' : '#0b0710';
-              ctx.fillRect(ox + rx * px, sy + ry * px, px, px);
-            }
-          });
-          // The same rim as the bats, drawn under the team and the sleigh.
-          const rimmed = (rows: string[], ox: number) => rows.forEach((row, ry) => {
-            for (let rx = 0; rx < row.length; rx++) if (row[rx] !== '0') ctx.fillRect(ox + rx * px - 1, sy + ry * px - 1, px + 2, px + 2);
-          });
-          ctx.globalAlpha = rim === ink ? 0.55 : 0.9;
-          ctx.fillStyle = rim;
-          ctx.fillRect(sx + 10 * px - 1, sy + 4 * px - 1, 22 * px + 2, 4);
-          rimmed(REINDEER, sx);
-          rimmed(REINDEER, sx + 16 * px);
-          rimmed(SLEIGH, sx + 32 * px);
-          ctx.globalAlpha = 1;
-          // the reins
-          ctx.fillStyle = '#0b0710';
-          ctx.fillRect(sx + 10 * px, sy + 4 * px, 22 * px, 2);
-          sprite(REINDEER, sx);
-          sprite(REINDEER, sx + 16 * px);
-          sprite(SLEIGH, sx + 32 * px);
-        }
+      // What it leaves behind: stardust, or sparks off the broom.
+      trail = trail.filter((d) => t - d.born < 1.6);
+      const dust = xmas ? [snow, '#ffe7a3', '#9fd2ff'] : ['#ff9a4a', '#c08bff', '#ffd98a'];
+      for (const d of trail) {
+        const age = (t - d.born) / 1.6;
+        ctx.globalAlpha = Math.ceil((1 - age) * 4) / 4;
+        ctx.fillStyle = dust[d.kind]!;
+        const s = age < 0.4 ? 4 : 2;
+        ctx.fillRect(Math.round(d.x + age * 14), Math.round(d.y + age * 26), s, s);
       }
+    };
+
+    const drawStar = (t: number, top: number) => {
+      if (t > starAt) {
+        star = { x: w * (0.12 + Math.random() * 0.5), y: top + 40 + Math.random() * h * 0.15, born: t };
+        starAt = t + 6 + Math.random() * 5;
+      }
+      const age = t - star.born;
+      if (age > 0.9) return;
+      ctx.fillStyle = snow;
+      for (let k = 0; k < 16; k++) {
+        ctx.globalAlpha = Math.ceil((1 - k / 16) * 4) / 4 * (age > 0.65 ? 0.4 : 1);
+        const s = k === 0 ? 6 : k < 5 ? 4 : 2;
+        ctx.fillRect(Math.round(star.x + age * 480 - k * 8), Math.round(star.y + age * 180 - k * 3), s, s);
+      }
+    };
+
+    const drawNight = (t: number, dt: number) => {
       for (const g of ghosts) {
-        if (!still) {
-          g.x += g.dir * g.speed * dt;
-          if (g.x > w + 40) g.x = -40;
-          if (g.x < -40) g.x = w + 40;
-        }
-        const frame = GHOST[Math.floor(t * 3 + g.phase) % 2] ?? GHOST[0]!;
-        const gx = Math.round(g.x);
-        const gy = Math.round(g.y + Math.sin(t * 1.3 + g.phase) * 10);
-        // The ghost fades in and out in four steps.
-        ctx.globalAlpha = [0.2, 0.45, 0.7, 0.45][Math.floor(t * 1.2 + g.phase) % 4] ?? 0.45;
-        ctx.fillStyle = '#0b0710';
-        frame.forEach((row, ry) => {
-          for (let rx = 0; rx < row.length; rx++) {
-            if (row[rx] !== '0') ctx.fillRect(gx + rx * g.scale - 1, gy + ry * g.scale - 1, g.scale + 2, g.scale + 2);
-          }
-        });
-        frame.forEach((row, ry) => {
-          for (let rx = 0; rx < row.length; rx++) {
-            const c = row[rx];
-            if (c === '0') continue;
-            ctx.fillStyle = c === '2' ? '#0b0710' : ink;
-            ctx.fillRect(gx + rx * g.scale, gy + ry * g.scale, g.scale, g.scale);
-          }
-        });
+        g.x += g.dir * g.speed * dt;
+        if (g.x > w + 50) g.x = -50;
+        if (g.x < -50) g.x = w + 50;
+        // It comes and goes in steps, and never goes altogether.
+        ctx.globalAlpha = pick([0.9, 0.9, 0.9, 0.7, 0.45, 0.7], t * 1.1 + g.phase);
+        put(GHOST[Math.floor(t * 2.5 + g.phase) % 2]!, g.x, g.y + Math.sin(t * 1.2 + g.phase) * 12, g.px, rim, g.dir === -1);
       }
       ctx.globalAlpha = 1;
-      // Nothing falls on the title bar, the rail, or any text, key or field on the screen.
-      if (now - readAt > 300) { area = readHoles(); readAt = now; }
-      if (now - skyAt > 2000) {
-        sky = readSky();
-        skyAt = now;
-        rim = sky !== null && sky < 0.28 ? ink : line;
-        edge = sky !== null && sky > 0.65 ? 0.85 : 0.55;
+      for (const b of bats) {
+        b.x += b.dir * b.speed * dt;
+        if (b.x > w + 60) b.x = -60;
+        if (b.x < -60) b.x = w + 60;
+        put(pick([BAT[0]!, BAT[1]!, BAT[2]!, BAT[1]!], t * 9 + b.phase), b.x, b.y + Math.sin(t * 2.4 + b.phase) * 9, b.px);
       }
-      const c = area.clip;
-      if (area.off) ctx.clearRect(0, 0, w, h);
-      else if (c) {
-        ctx.clearRect(0, 0, w, c.top);
-        ctx.clearRect(0, 0, c.left, h);
-        ctx.clearRect(c.right, 0, w - c.right, h);
-        ctx.clearRect(0, c.bottom, w, h - c.bottom);
-      }
-      for (const r of area.holes) ctx.clearRect(r.x, r.y, r.width, r.height);
-      if (!still) raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
+
+    /** The garland, in swags from the screen's frame. It stays above the first row of keys (20px deep) on every screen. */
+    const drawGarland = (t: number, clip: DOMRect) => {
+      const n = Math.max(4, Math.round(clip.width / 132));
+      const span = clip.width / n;
+      const y0 = Math.round(clip.top);
+      const sag = (x: number) => { const u = (x % span) / span; return 4 * u * (1 - u); };
+      ctx.globalAlpha = 1;
+      if (xmas) {
+        // Fir: two greens in a fixed scatter of needles, dusted with snow on top.
+        const greens = ['#2f6b3c', '#3f8a4a', '#24543a'];
+        for (let i = 0; i * 2 < clip.width; i++) {
+          const x = Math.round(clip.left) + i * 2;
+          const y = y0 + Math.round((sag(i * 2) * 7) / 2) * 2;
+          const r = (i * 7919) % 11;
+          ctx.fillStyle = greens[r % 3]!;
+          ctx.fillRect(x, y - (r % 2) * 2, 2, 6 + (r % 4) * 2 - (r % 2) * 2);
+          if (r < 4) { ctx.fillStyle = snow; ctx.fillRect(x, y - (r % 2) * 2, 2, 2); }
+        }
+        const lamps: [string, string][] = [['#ff5a5f', '#ffb3b0'], ['#ffc94a', '#fff0b8'], ['#5cb3f0', '#cfeaff'], ['#7ccf5a', '#dcf7c8']];
+        const total = n * 4;
+        for (let i = 0; i < total; i++) {
+          if (i % 4 === 0) continue;
+          const at = (i / 4) * span;
+          const x = Math.round(clip.left + at) - 3;
+          const y = y0 + Math.round(sag(at) * 7) + 5;
+          const [lamp, hot] = lamps[(i * 3) % 4]!;
+          // Two lights in three are on, and the dark one walks along the wire.
+          const on = still || (Math.floor(t * 1.6) + i) % 3 !== 0;
+          if (on) { ctx.globalAlpha = 0.28; ctx.fillStyle = lamp; ctx.fillRect(x - 2, y, 10, 8); ctx.fillRect(x, y - 2, 6, 12); }
+          ctx.globalAlpha = on ? 1 : 0.55;
+          ctx.fillStyle = '#24543a';
+          ctx.fillRect(x + 2, y - 2, 2, 2);
+          ctx.fillStyle = lamp;
+          ctx.fillRect(x, y, 6, 6);
+          ctx.fillRect(x + 2, y + 6, 2, 2);
+          if (on) { ctx.fillStyle = hot; ctx.fillRect(x + 2, y + 2, 2, 2); }
+        }
+        ctx.globalAlpha = 1;
+        for (let i = 1; i < n; i++) put(BOW, clip.left + i * span - 8, y0 - 3, 2, DARK);
+        return;
+      }
+      ctx.fillStyle = '#6b4a86';
+      for (let i = 0; i * 2 < clip.width; i++) ctx.fillRect(Math.round(clip.left) + i * 2, y0 + Math.round((sag(i * 2) * 6) / 2) * 2, 2, 2);
+      const flags = ['#f27a24', '#8451c2', '#f1e4cf'];
+      for (let i = 0; i < n * 6; i++) {
+        if (i % 6 === 0) continue;
+        const at = (i / 6) * span;
+        const x = Math.round(clip.left + at) - 5;
+        const y = y0 + Math.round(sag(at) * 6) + 2;
+        ctx.fillStyle = flags[i % 3]!;
+        for (let k = 0; k < 5; k++) ctx.fillRect(x + k, y + k * 2, 10 - k * 2, 2);
+      }
+      for (let i = 1; i < n; i++) {
+        // Each candle gutters at its own pace.
+        const beat = Math.sin(t * 3.1 + i * 2.7) + Math.sin(t * 7.3 + i * 5.1);
+        put(PUMPKIN[still || beat > -0.7 ? 0 : beat > -1.5 ? 1 : 2]!, clip.left + i * span - 10, y0 - 3, 2, DARK);
+      }
+    };
+
+    const start = performance.now();
+    let last = start;
+    let raf = 0;
+    let timer = 0;
+    const draw = (now: number) => {
+      if (!still) raf = requestAnimationFrame(draw);
+      if (!still && now - last < 1000 / FPS - 2) return;
+      const dt = still ? 0 : Math.min(0.06, (now - last) / 1000);
+      const t = still ? 0 : (now - start) / 1000;
+      last = now;
+      if (still || now - readAt > 250) { area = readHoles(); readAt = now; }
+      if (still || now - skyAt > 2000) {
+        const sky = readSky();
+        skyAt = now;
+        bright = sky !== null && sky > 0.55;
+        rim = sky !== null && sky > 0.3 ? DARK : '#7d70a3';
+      }
+      ctx.clearRect(0, 0, w, h);
+      const { clip } = area;
+      if (!clip) return;
+      if (!area.off) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(clip.left, clip.top, clip.width, clip.height);
+        ctx.clip();
+        if (xmas) drawStar(t, clip.top);
+        else drawNight(t, dt);
+        drawPass(t, clip.top);
+        drawBits(t, dt);
+        for (const r of area.holes) ctx.clearRect(r.x, r.y, r.width, r.height);
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(clip.left, clip.top - 4, clip.width, 40);
+      ctx.clip();
+      drawGarland(t, clip);
+      ctx.restore();
+    };
+    resize();
+    const onResize = () => { resize(); area = readHoles(); if (still) draw(performance.now()); };
+    window.addEventListener('resize', onResize);
+    // Without animations the scene is one still picture, checked twice a second for what opened over it.
+    if (still) { draw(start); timer = window.setInterval(() => draw(performance.now()), 500); }
+    else raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      window.clearInterval(timer);
+      window.removeEventListener('resize', onResize);
     };
   }, [season, still]);
-  return <canvas ref={ref} className="season-particles" aria-hidden="true" />;
-}
-
-/** The string of lights (or lanterns) along the title bar's foot: one every 40px, however wide the window is. */
-function Garland({ season }: { season: Season }) {
-  const width = useWindowWidth();
-  const count = Math.max(8, Math.floor(width / 40));
-  // The bulbs hang from the screen's own frame line, so the garland adds no line of its own.
-  const [top, setTop] = useState<number | null>(null);
-  useEffect(() => {
-    const main = document.querySelector('main');
-    if (main) setTop(main.getBoundingClientRect().top);
-  }, [width]);
-  return (
-    <div className="season-garland" style={top === null ? undefined : { top }} aria-hidden="true">
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="season-bulb" data-tone={season === 'christmas' ? i % 4 : i % 2} style={{ ['--i' as string]: i % 3, ['--k' as string]: i }} />
-      ))}
-    </div>
-  );
+  return <canvas ref={ref} className="season-scene" aria-hidden="true" />;
 }
 
 export function SeasonLayer() {
   const [season] = useState(pickSeason);
   const still = useReducedMotion();
   if (!season) return null;
-  return (
-    <div className="season" data-season={season}>
-      <Particles season={season} still={still} />
-      <Garland season={season} />
-    </div>
-  );
+  return <Scene season={season} still={still} />;
 }
