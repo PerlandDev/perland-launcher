@@ -15,6 +15,7 @@ import { resetRoute } from '../state/route';
 import { runStore } from '../state/runStore';
 import { closeSignInPrompt } from '../state/signInPrompt';
 import { resetFriendsHint } from '../state/friendsHintSeen';
+import { forceSeason } from '../features/season/season';
 import { clearToasts } from '../state/toasts';
 
 // Dates (event times) read in the computer's zone; pin it so the tests don't depend on where they run, even with
@@ -47,6 +48,8 @@ if (!Element.prototype.scrollTo) {
 
 // Home's one-time friends hint stays out of every test but its own (features/together/friendsHint.test.tsx).
 beforeEach(() => resetFriendsHint());
+// No season but in its own tests, so none depends on the day it runs.
+beforeEach(() => forceSeason(null));
 
 afterEach(async () => {
   cleanup();

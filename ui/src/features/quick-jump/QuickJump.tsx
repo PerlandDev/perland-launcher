@@ -16,6 +16,7 @@ import './quickJump.css';
 import './quickJump.notch.css';
 
 /** Enough to choose from without scrolling a wall: a query that matches more is a query to type further. */
+import { useSeason } from '../season/season';
 const MAX_RESULTS = 40;
 
 /** An instance action chosen in Go to: the same list the ⋯ menu shows runs it, and holds the dialog it opens. */
@@ -58,6 +59,7 @@ export function QuickJump() {
   const listing = useInstances().data;
   const settings = useSettings().data;
   const running = useActiveIds();
+  const season = useSeason();
 
   const instances = listing?.instances ?? [];
   const entries = buildEntries({
@@ -66,6 +68,7 @@ export function QuickJump() {
     current: pickId(listing, instanceOf(route)),
     running,
     ownTheme: settings?.theme === 'custom',
+    inSeason: season !== null,
   });
   const results = query.trim() === '' ? suggested(entries) : rank(entries, query).slice(0, MAX_RESULTS);
   const groups = grouped(results);

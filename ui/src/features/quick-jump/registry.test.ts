@@ -10,7 +10,7 @@ const flat = listing.instances.find((i) => i.id === 'creative-flat')!;
 const t = i18n.t.bind(i18n);
 
 const build = (over: Partial<Parameters<typeof buildEntries>[0]> = {}) =>
-  buildEntries({ t, instances: [asalith, flat], current: 'asalith-fields', running: [], ownTheme: false, ...over });
+  buildEntries({ t, instances: [asalith, flat], current: 'asalith-fields', running: [], ownTheme: false, inSeason: false, ...over });
 const labelsOf = (entries: Entry[], group: string) => entries.filter((e) => e.group.id === group).map((e) => e.label);
 
 afterEach(() => void i18n.changeLanguage('en'));
@@ -98,6 +98,11 @@ describe('buildEntries', () => {
     expect(labelsOf(build(), 'personalize')).toEqual(['Themes', 'Customize theme', 'Text font', 'Instance icons', 'Screen transitions', 'Transparency']);
     // With the player's own theme on, Your colours shows.
     expect(labelsOf(build({ ownTheme: true }), 'personalize')).toEqual(['Themes', 'Customize theme', 'Your colours', 'Text font', 'Instance icons', 'Screen transitions', 'Transparency']);
+  });
+
+  it('finds the seasonal decorations only while Personalize offers them', () => {
+    expect(labelsOf(build(), 'personalize')).not.toContain('Seasonal decorations');
+    expect(labelsOf(build({ inSeason: true }), 'personalize').at(-1)).toBe('Seasonal decorations');
   });
 
   it('speaks the language in use', async () => {

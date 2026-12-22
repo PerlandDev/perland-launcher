@@ -66,6 +66,8 @@ export interface Sources {
   running: readonly string[];
   /** The player's own theme is on: Personalize shows Your colours in place of Button colour. */
   ownTheme: boolean;
+  /** It is Christmas or Halloween, the only days Personalize offers their decorations. */
+  inSeason: boolean;
 }
 
 /** The places, in the title bar's order, then the keys at its end, then New instance. */
@@ -141,7 +143,7 @@ function fields(t: TFunction, group: { id: string; label: string }, route: Route
   }));
 }
 
-export function buildEntries({ t, instances, current, running, ownTheme }: Sources): Entry[] {
+export function buildEntries({ t, instances, current, running, ownTheme, inSeason }: Sources): Entry[] {
   const mine = instances.find((i) => i.id === current);
   const ordered = mine ? [mine, ...instances.filter((i) => i !== mine)] : instances;
   const settings = { id: 'settings', label: t('settings.title') };
@@ -172,6 +174,7 @@ export function buildEntries({ t, instances, current, running, ownTheme }: Sourc
       { key: 'iconShape', label: t('settings.iconShape'), icon: Square },
       { key: 'transitions', label: t('settings.transitions'), icon: Brush },
       { key: 'glass', label: t('personalize.glass'), icon: Brush },
+      ...(inSeason ? [{ key: 'seasonal', label: t('personalize.seasonal'), icon: Brush }] : []),
     ]),
   ];
 }

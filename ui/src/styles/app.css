@@ -6299,6 +6299,17 @@
   }
 }
 
+/* The season's canvas (features/season): over Home's art and words, which it keeps clear of itself, and under everything
+   that opens over the screen (the friends hint, Activity, menus, the bell's panel, toasts). */
+.season-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Glass (Personalize, off by default; see DESIGN.md "Glass"). Away from Home the last instance's art lies behind the
    window, dimmed, and the chrome is smoked glass over it: the title bar and the rail hint at the art's colours without
    boosting them, and the screen lets the art through. Steps stay solid dirt, so every key still stands on its step.

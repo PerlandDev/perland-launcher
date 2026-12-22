@@ -260,6 +260,9 @@ pub struct Settings {
     /// Glass: away from Home, the instance's art shows blurred through tinted chrome. Off until the
     /// player turns it on in Personalize.
     pub glass: bool,
+    /// Christmas and Halloween decorate the launcher on their days. On until the player turns it off
+    /// in Personalize.
+    pub seasonal: bool,
     /// The instances the rail keeps once it holds too many to show them all, in the rail's order.
     /// `None` until the player pins or unpins one; the UI then keeps the first few of the order.
     pub pinned_instances: Option<Vec<String>>,
@@ -288,6 +291,7 @@ impl Default for Settings {
             transitions: Transitions::Smooth,
             motion: Motion::Full,
             glass: false,
+            seasonal: true,
             pinned_instances: None,
         }
     }
@@ -504,6 +508,26 @@ mod tests {
         store.save(&chosen).await.unwrap();
         let raw = std::fs::read_to_string(&path).unwrap();
         assert!(raw.contains("\"glass\": true"), "{raw}");
+        assert_eq!(store.load().await, (chosen, None));
+    }
+
+    #[tokio::test]
+    async fn seasonal_is_on_for_older_files_and_round_trips() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        std::fs::write(&path, r#"{"version": 1, "firstRunDone": true}"#).unwrap();
+        let store = SettingsStore::new(&path);
+        let (settings, warning) = store.load().await;
+        assert!(warning.is_none());
+        assert!(settings.seasonal);
+
+        let chosen = Settings {
+            seasonal: false,
+            ..settings
+        };
+        store.save(&chosen).await.unwrap();
+        let raw = std::fs::read_to_string(&path).unwrap();
+        assert!(raw.contains("\"seasonal\": false"), "{raw}");
         assert_eq!(store.load().await, (chosen, None));
     }
 

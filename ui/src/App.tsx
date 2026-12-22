@@ -12,6 +12,7 @@ import { HeroCopy, Home } from './features/home/Home';
 import { HeroPreview } from './features/home/heroPreview';
 import { AllInstances } from './features/instances/AllInstances';
 import { GlassBackdrop } from './features/glass/GlassBackdrop';
+import { SeasonLayer } from './features/season/SeasonLayer';
 import { DialogGlass } from './ui/dialogGlass';
 import { InstanceSettings } from './features/instance-settings/InstanceSettings';
 import { JoinServer } from './features/join/JoinServer';
@@ -167,6 +168,7 @@ function Shell() {
           </main>
         </div>
       </div>
+      {settings?.seasonal && <SeasonLayer home={route.name === 'home'} />}
       <QuickJump />
       </DialogGlass.Provider>
     </HeroPreview.Provider>

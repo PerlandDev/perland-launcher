@@ -43,6 +43,11 @@ async function bootstrap() {
     const { teamsScenario } = await import("./ipc/mockTeams");
     const { crashScenario } = await import("./ipc/mockCrash");
     const params = new URLSearchParams(window.location.search);
+    // `?season=christmas`, `halloween` or `none`, whatever the date.
+    const { forceSeason } = await import("./features/season/season");
+    const season = params.get("season");
+    if (season === "christmas" || season === "halloween") forceSeason(season);
+    else if (season === "none") forceSeason(null);
     const dataSharingParam = dataSharing.safeParse(params.get("dataSharing"));
     const themeParam = theme.safeParse(params.get("theme"));
     const fontParam = uiFont.safeParse(params.get("font"));
