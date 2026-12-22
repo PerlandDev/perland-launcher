@@ -47,24 +47,6 @@ const GHOST = [
 const REINDEER = ['100100000000', '011000000000', '311100000000', '001111111110', '000111111110', '000100000100', '000100000100'];
 const SLEIGH = ['00000000000110', '00000000001111', '22222222222222', '02222222222220', '00222222222200', '10000000000001', '01111111111110'];
 
-// A web for the top corners, drawn from the corner out: threads and two rings, in 2px pixels.
-function web(ctx: CanvasRenderingContext2D, ox: number, oy: number, dir: 1 | -1, colour: string) {
-  ctx.fillStyle = colour;
-  const p = 2;
-  for (let i = 0; i < 26; i++) {
-    ctx.fillRect(ox + dir * i * p, oy + i * p, p, p); // the diagonal
-    ctx.fillRect(ox + dir * i * p, oy + Math.round(i * 0.45) * p, p, p);
-    ctx.fillRect(ox + dir * Math.round(i * 0.45) * p, oy + i * p, p, p);
-  }
-  for (const r of [10, 19]) {
-    for (let k = 0; k <= r; k++) {
-      const a = (k / r) * (Math.PI / 2);
-      const sag = Math.sin(a * 2) * 2;
-      ctx.fillRect(ox + dir * Math.round(Math.cos(a) * (r - sag)) * p, oy + Math.round(Math.sin(a) * (r - sag)) * p, p, p);
-    }
-  }
-}
-
 /** The boxes nothing may fall over: every notice, panel, menu, dialog, key and field on the screen, whole, with room
     around them. A text or key counts with the box it sits on: the nearest ancestor that paints a background and is
     not the screen itself. */
@@ -344,13 +326,6 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
             ctx.fillRect(gx + rx * g.scale, gy + ry * g.scale, g.scale, g.scale);
           }
         });
-      }
-      if (season === 'halloween' && area.clip) {
-        ctx.globalAlpha = 0.4;
-        web(ctx, Math.round(area.clip.left) + 1, Math.round(area.clip.top) + 1, 1, '#0b0710');
-        web(ctx, Math.round(area.clip.right) - 1, Math.round(area.clip.top) + 1, -1, '#0b0710');
-        web(ctx, Math.round(area.clip.left), Math.round(area.clip.top), 1, ink);
-        web(ctx, Math.round(area.clip.right) - 2, Math.round(area.clip.top), -1, ink);
       }
       ctx.globalAlpha = 1;
       // Nothing falls on the title bar, the rail, or any text, key or field on the screen.
