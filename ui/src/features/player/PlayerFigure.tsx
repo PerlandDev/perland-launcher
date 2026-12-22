@@ -1,25 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePlayerSkin } from '../../state/queries';
 import { decodeTexture } from '../skins/codec';
 import { starterSkin } from '../skins/starter';
 import type { Stage } from '../skins/stageScene';
+import { useReducedMotion } from '../../state/motion';
 import { flatFront, FLAT_H, FLAT_W } from './flatFront';
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
-
-/** The system asks for less motion. */
-function useReducedMotion(): boolean {
-  return useSyncExternalStore(
-    (changed) => {
-      const query = window.matchMedia?.(REDUCED);
-      query?.addEventListener('change', changed);
-      return () => query?.removeEventListener('change', changed);
-    },
-    () => window.matchMedia?.(REDUCED).matches ?? false,
-    () => false,
-  );
-}
 
 /** Once the browser is idle (or soon after, where it can't say), so loading the 3D figure never delays a first paint. */
 function whenIdle(run: () => void): () => void {

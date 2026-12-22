@@ -260,18 +260,18 @@
     color: var(--color-blue-ink);
     text-underline-offset: 3px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    /* A lamp parked in the meter would read as progress that isn't happening: show the honest empty channel. */
-    .meter[data-scan]::after {
-      display: none;
-    }
+  /* Animations off (Settings → Performance → Animations, `motion: reduced`): everything snaps. The launcher's own
+     choice, never the system's reduced-motion setting, which many players turn on in Windows for speed (2026-12-22). */
+  :root[data-motion='reduced'] *,
+  :root[data-motion='reduced'] *::before,
+  :root[data-motion='reduced'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* A lamp parked in the meter would read as progress that isn't happening: show the honest empty channel. */
+  :root[data-motion='reduced'] .meter[data-scan]::after {
+    display: none;
   }
 }
 
@@ -1224,10 +1224,16 @@
     padding-block: 1.125rem;
     box-shadow: 0 -1px 0 var(--color-line);
   }
+  /* A group's legend sits on the fieldset's top edge, outside its padding: the legend carries the row's top space
+     instead, so the name sits as far below its seam as every other row's does. */
   .settings-panel > fieldset {
-    padding-block: 1.125rem;
+    padding-block: 0 1.125rem;
   }
-  .settings-panel > :has(+ fieldset) {
+  .settings-panel > fieldset > legend {
+    padding-top: 1.125rem;
+  }
+  /* As specific as the row rule above, which it must beat, so a row before a group of keys keeps its seam below. */
+  .settings-panel > :not(.settings-panel-head):has(+ fieldset) {
     box-shadow:
       0 -1px 0 var(--color-line),
       0 1px 0 var(--color-line);
@@ -5963,15 +5969,9 @@
       opacity: 0.2;
     }
   }
-  /* Less motion: nothing arrives, it is simply there. */
-  @media (prefers-reduced-motion: reduce) {
-    .arrive,
-    .arrive .marquee,
-    .arrive .marquee-name,
-    .arrive .marquee-plate,
-    .arrive .play {
-      animation: none !important;
-    }
+  /* Animations off: nothing arrives, it is simply there. */
+  :root[data-motion='reduced'] :is(.arrive, .arrive .marquee, .arrive .marquee-name, .arrive .marquee-plate, .arrive .play) {
+    animation: none !important;
   }
 }
 

@@ -1,6 +1,7 @@
 // The Catalog tab's shelves and grid: search, tag keys with their counts, arms and order, then the looks. With nothing
 // searched or filtered there is a shelf per tag over the grid of everything; any search or filter leaves just the
 // grid. The grid draws its looks a page at a time as the player scrolls, so a catalog of hundreds stays light.
+import { reducedMotion } from '../../state/motion';
 import { memo, useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, Shuffle } from 'pixelarticons/react';
@@ -55,7 +56,7 @@ function Shelf({ shelf, lang, thumbs, onOpen, onSeeAll }: { shelf: LookShelf; la
   const turn = (by: 1 | -1) => {
     const el = strip.current;
     if (!el) return;
-    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const calm = reducedMotion();
     el.scrollBy?.({ left: by * el.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' });
   };
   return (

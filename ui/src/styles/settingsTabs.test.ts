@@ -31,3 +31,9 @@ it('shares the tabs out in rows of three on a narrow page, so none is hidden or 
 it('puts a short field on one line with its label, the control in its own column', () => {
   expect(block('  @container panel (width >= 30rem)')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\) 17rem/);
 });
+
+// A row followed by a group of keys (Animations, then the graphics card) keeps a seam below it: the rule has to be at
+// least as specific as the plain row rule it overrides, or it never applies (2026-12-22).
+it('keeps the seam under a row that a group of keys follows', () => {
+  expect(css).toMatch(/\.settings-panel > :not\(\.settings-panel-head\):has\(\+ fieldset\)\s*\{\s*box-shadow:\s*0 -1px 0 var\(--color-line\),\s*0 1px 0 var\(--color-line\);/);
+});

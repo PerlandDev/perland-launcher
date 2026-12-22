@@ -401,3 +401,16 @@ it("names its tabs by short names, Updates for the launcher's updates", async ()
   const tabs = within(await screen.findByRole('tablist', { name: 'Settings' }));
   expect(tabs.getAllByRole('tab').map((b) => b.textContent)).toEqual(['General', 'Performance', 'Updates', 'Help', 'Privacy', 'About']);
 });
+
+it("turns the launcher's animations off from Performance, whatever the system asks", async () => {
+  const { user, calls } = renderApp(<Settings />);
+  await openTab('Performance');
+  const animations = await screen.findByRole('switch', { name: 'Animations' });
+  expect(animations).toHaveAttribute('aria-checked', 'true');
+  expect(screen.getByText(/Turn them off if your computer runs slow/)).toBeInTheDocument();
+  await user.click(animations);
+  expect(document.documentElement).toHaveAttribute('data-motion', 'reduced');
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { motion: 'reduced' } }));
+  await user.click(screen.getByRole('switch', { name: 'Animations' }));
+  expect(document.documentElement).not.toHaveAttribute('data-motion');
+});

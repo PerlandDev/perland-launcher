@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { applyAppearance, DEFAULT_APPEARANCE, lookOf, readMirror, resetAppearance, writeMirror } from './appearance';
 
-const LOOK = { theme: 'night', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false } as const;
+const LOOK = { theme: 'night', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false, motion: 'full' } as const;
 
 const KEY = 'perland.appearance';
 
@@ -63,7 +63,7 @@ it('marks the page with glass only while it is on, and remembers it', () => {
 
 it('starts from the defaults when nothing is remembered', () => {
   expect(readMirror()).toEqual(DEFAULT_APPEARANCE);
-  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false });
+  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false, motion: 'full' });
 });
 
 it('reads garbage as the defaults, keeping whichever half is valid', () => {
@@ -96,4 +96,16 @@ it('survives storage that throws', () => {
   // The page still changes even when it can't be remembered.
   applyAppearance({ ...LOOK, theme: 'stone' });
   expect(document.documentElement.dataset.theme).toBe('stone');
+});
+
+// The launcher's own choice (Settings → Performance → Animations), whatever the operating system asks (2026-12-22).
+it('marks the page with reduced motion only while the player has asked for it, and remembers it', () => {
+  applyAppearance({ ...LOOK, motion: 'reduced' });
+  expect(document.documentElement).toHaveAttribute('data-motion', 'reduced');
+  expect(readMirror().motion).toBe('reduced');
+  applyAppearance(LOOK);
+  expect(document.documentElement).not.toHaveAttribute('data-motion');
+  expect(readMirror().motion).toBe('full');
+  localStorage.setItem(KEY, JSON.stringify({ motion: 'dizzy' }));
+  expect(readMirror().motion).toBe('full');
 });

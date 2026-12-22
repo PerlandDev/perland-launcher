@@ -464,8 +464,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .look-tile {
-    transition: none;
-  }
+/* Animations off (Settings → Performance): the tiles snap. */
+:root[data-motion='reduced'] .look-tile {
+  transition: none;
 }

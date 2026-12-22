@@ -216,6 +216,16 @@ export function Settings() {
                     </Button>
                   )}
                 </div>
+                {/* The launcher's own animations, whatever Windows asks: many players turn the system's off for speed. */}
+                <div className="flex items-start justify-between gap-6">
+                  <div>
+                    <p className="font-semibold" aria-hidden>
+                      {t('settings.motion')}
+                    </p>
+                    <p className="text-sm text-ink-dim">{t('settings.motionHint')}</p>
+                  </div>
+                  <Toggle checked={data.motion === 'full'} label={t('settings.motion')} onChange={(on) => edit({ motion: on ? 'full' : 'reduced' })} />
+                </div>
                 {/* Three choices, all on view: keys like every other choice here, not a list to open. */}
                 <fieldset className="grid gap-1.5" disabled={graphics.status !== 'choose'} aria-describedby="graphics-hint">
                   <legend className="mb-1.5 font-semibold">{t('settings.graphics.label')}</legend>

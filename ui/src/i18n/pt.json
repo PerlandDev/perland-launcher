@@ -744,6 +744,8 @@
     "personalizeLink": "Personalizar",
     "minimize": "Minimizar enquanto joga",
     "minimizeHint": "O launcher volta quando o jogo fecha.",
+    "motion": "Animações",
+    "motionHint": "Desative-as se o seu computador estiver lento ou se o movimento incomodar você.",
     "graphics": {
       "label": "Placa de vídeo",
       "automatic": "Automática",

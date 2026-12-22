@@ -87,6 +87,7 @@ describe('buildEntries', () => {
       'Language',
       'Memory for new instances',
       'Graphics card',
+      'Animations',
       'Minimize while playing',
       'Data folder',
       'Launcher updates',

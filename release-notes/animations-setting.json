@@ -1,0 +1,11 @@
+{
+  "kind": "new",
+  "en": "The launcher's animations no longer stop when Windows' are off: turn them off yourself in Settings, Performance, Animations.",
+  "es": "Las animaciones del launcher ya no se apagan con las de Windows: apágalas tú en Configuración, Rendimiento, Animaciones.",
+  "ca": "Les animacions del launcher ja no s'apaguen amb les de Windows: apaga-les tu a Configuració, Rendiment, Animacions.",
+  "fr": "Les animations du launcher ne s'arrêtent plus avec celles de Windows : désactive-les toi-même dans Paramètres, Performances, Animations.",
+  "de": "Die Animationen des Launchers stoppen nicht mehr mit denen von Windows: Schalte sie selbst unter Einstellungen, Leistung, Animationen aus.",
+  "ru": "Анимации лаунчера больше не выключаются вместе с анимациями Windows: выключите их сами в «Настройки», «Производительность».",
+  "pt": "As animações do launcher não param mais com as do Windows: desative-as você em Configurações, Desempenho, Animações.",
+  "it": "Le animazioni del launcher non si fermano più con quelle di Windows: disattivale tu in Impostazioni, Prestazioni, Animazioni."
+}

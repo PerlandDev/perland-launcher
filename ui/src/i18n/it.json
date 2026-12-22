@@ -744,6 +744,8 @@
     "personalizeLink": "Personalizza",
     "minimize": "Riduci a icona mentre giochi",
     "minimizeHint": "Il launcher ritorna quando il gioco si chiude.",
+    "motion": "Animazioni",
+    "motionHint": "Disattivale se il tuo computer è lento o se il movimento ti dà fastidio.",
     "graphics": {
       "label": "Scheda grafica",
       "automatic": "Automatica",

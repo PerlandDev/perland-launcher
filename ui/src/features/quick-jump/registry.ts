@@ -153,6 +153,7 @@ export function buildEntries({ t, instances, current, running, ownTheme }: Sourc
       { key: 'language', label: t('settings.language'), icon: Languages },
       { key: 'memory', label: t('settings.memory'), icon: MemoryStick },
       { key: 'graphics', label: t('settings.graphics.label'), icon: SettingsCog },
+      { key: 'motion', label: t('settings.motion'), icon: SettingsCog },
       { key: 'minimize', label: t('settings.minimize'), icon: Minus },
       { key: 'dataFolder', label: t('settings.dataFolder'), icon: Folder },
       // Its part is titled by the tab's short name.

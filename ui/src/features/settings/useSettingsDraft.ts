@@ -5,8 +5,8 @@ import type { Settings } from '../../ipc/schema';
 import { applyAppearance, lookOf } from '../../state/appearance';
 import { qk, useSaveSettings } from '../../state/queries';
 
-/** The settings Personalize changes, which apply to the page as they are edited. */
-const LOOK_FIELDS = ['theme', 'customRoom', 'font', 'glass'] as const satisfies readonly (keyof Settings)[];
+/** The settings that change the page as they are edited: Personalize's, and Performance's Animations. */
+const LOOK_FIELDS = ['theme', 'customRoom', 'font', 'glass', 'motion'] as const satisfies readonly (keyof Settings)[];
 
 /** How long a slider has to sit still before its value is saved. */
 const SETTLE_MS = 400;

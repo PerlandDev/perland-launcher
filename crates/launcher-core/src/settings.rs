@@ -156,6 +156,21 @@ pub enum Transitions {
     Smooth,
 }
 
+/// How much the launcher moves: its own choice, whatever the operating system asks (many players
+/// turn Windows' animations off for speed, not for comfort).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Motion {
+    /// Nothing drifts, sweeps or turns: Home's hills, the loading sweeps and the player's figure
+    /// stand still, and the interface's own animations snap.
+    Reduced,
+    /// Everything moves. Also what an unknown choice from a newer launcher loads as.
+    /// (`serde(other)` must be the last variant.)
+    #[default]
+    #[serde(other)]
+    Full,
+}
+
 /// Whether the player lets the launcher send anonymous error reports and usage counts (see
 /// `telemetry`). Nothing is sent until the player has said yes.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -240,6 +255,8 @@ pub struct Settings {
     pub graphics_card: GraphicsCard,
     /// How screens come in.
     pub transitions: Transitions,
+    /// How much the launcher moves (Personalize → Animations).
+    pub motion: Motion,
     /// Glass: away from Home, the instance's art shows blurred through tinted chrome. Off until the
     /// player turns it on in Personalize.
     pub glass: bool,
@@ -269,6 +286,7 @@ impl Default for Settings {
             anonymous_data: DataSharing::Ask,
             graphics_card: GraphicsCard::Automatic,
             transitions: Transitions::Smooth,
+            motion: Motion::Full,
             glass: false,
             pinned_instances: None,
         }
@@ -438,6 +456,34 @@ mod tests {
         let (settings, warning) = store.load().await;
         assert!(warning.is_none(), "{warning:?}");
         assert_eq!(settings.transitions, Transitions::Smooth);
+    }
+
+    #[tokio::test]
+    async fn motion_is_full_by_default_round_trips_and_falls_back() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("settings.json");
+        let store = SettingsStore::new(&path);
+        // Full, whatever the operating system asks: the launcher's own choice (2026-12-22).
+        assert_eq!(store.load().await.0.motion, Motion::Full);
+
+        for (choice, word) in [(Motion::Reduced, "reduced"), (Motion::Full, "full")] {
+            let chosen = Settings {
+                motion: choice,
+                ..Settings::default()
+            };
+            store.save(&chosen).await.unwrap();
+            let raw = std::fs::read_to_string(&path).unwrap();
+            assert!(raw.contains(&format!("\"motion\": \"{word}\"")), "{raw}");
+            assert_eq!(store.load().await, (chosen, None));
+        }
+
+        // An older file has no motion, and a newer launcher's choice reads as the default.
+        std::fs::write(&path, r#"{"firstRunDone": true}"#).unwrap();
+        assert_eq!(store.load().await.0.motion, Motion::Full);
+        std::fs::write(&path, r#"{"motion": "dizzy"}"#).unwrap();
+        let (settings, warning) = store.load().await;
+        assert!(warning.is_none(), "{warning:?}");
+        assert_eq!(settings.motion, Motion::Full);
     }
 
     #[tokio::test]

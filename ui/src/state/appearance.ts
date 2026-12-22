@@ -1,4 +1,4 @@
-import { theme as themeSchema, uiFont, type CustomRoom, type Theme, type UiFont } from '../ipc/schema';
+import { motion as motionSchema, theme as themeSchema, uiFont, type CustomRoom, type Motion, type Theme, type UiFont } from '../ipc/schema';
 
 import { customRoom as customRoomSchema } from '../ipc/schema';
 import { deriveRoom, isHex, roomOk } from './customRoom';
@@ -12,6 +12,9 @@ export interface Appearance {
   font: UiFont;
   /** Away from Home, the instance's art shows blurred through chrome tinted with the room (`:root[data-glass]`). */
   glass: boolean;
+  /** How much the launcher moves (Settings → Performance → Animations; `:root[data-motion='reduced']`), whatever the
+   *  operating system asks. */
+  motion: Motion;
 }
 
 /** Every room, in the order Personalize offers them. The first is the default; `custom` is the player's own. */
@@ -25,6 +28,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   customRoom: { background: '#101820', buttons: '#ff6ad5' },
   font: 'hyperlegible',
   glass: false,
+  motion: 'full',
 };
 
 /** The CSS custom properties the player's own room sets on `<html>`; cleared with every other room. */
@@ -36,6 +40,7 @@ export const lookOf = (settings: Appearance): Appearance => ({
   customRoom: settings.customRoom,
   font: settings.font,
   glass: settings.glass,
+  motion: settings.motion,
 });
 
 /** A copy of the last applied look, read before the first render so a start never flashes the old theme. */
@@ -51,6 +56,8 @@ export function applyAppearance(look: Appearance) {
   root.dataset.font = look.font;
   if (look.glass) root.dataset.glass = '';
   else delete root.dataset.glass;
+  if (look.motion === 'reduced') root.dataset.motion = 'reduced';
+  else delete root.dataset.motion;
   // An older launcher's button colour (`data-accent`) is never put on.
   delete root.dataset.accent;
   for (const name of ROOM_PROPERTIES) root.style.removeProperty(name);
@@ -74,6 +81,7 @@ export function readMirror(): Appearance {
   const record = typeof stored === 'object' && stored !== null ? (stored as Record<string, unknown>) : {};
   const theme = themeSchema.safeParse(record.theme);
   const font = uiFont.safeParse(record.font);
+  const motion = motionSchema.safeParse(record.motion);
   const room = customRoomSchema.safeParse(record.customRoom);
   const picked = room.success ? { background: room.data.background.toLowerCase(), buttons: room.data.buttons.toLowerCase() } : null;
   return {
@@ -81,12 +89,13 @@ export function readMirror(): Appearance {
     customRoom: picked && isHex(picked.background) && isHex(picked.buttons) ? picked : DEFAULT_APPEARANCE.customRoom,
     font: font.success ? font.data : DEFAULT_APPEARANCE.font,
     glass: record.glass === true,
+    motion: motion.success ? motion.data : DEFAULT_APPEARANCE.motion,
   };
 }
 
 export function writeMirror(look: Appearance) {
   try {
-    localStorage.setItem(MIRROR_KEY, JSON.stringify({ theme: look.theme, customRoom: look.customRoom, font: look.font, glass: look.glass }));
+    localStorage.setItem(MIRROR_KEY, JSON.stringify({ theme: look.theme, customRoom: look.customRoom, font: look.font, glass: look.glass, motion: look.motion }));
   } catch {
     // ignore: the mirror only saves a flash on the next start
   }
@@ -99,6 +108,7 @@ export function resetAppearance() {
   delete document.documentElement.dataset.accent;
   delete document.documentElement.dataset.room;
   delete document.documentElement.dataset.glass;
+  delete document.documentElement.dataset.motion;
   for (const name of ROOM_PROPERTIES) document.documentElement.style.removeProperty(name);
   try {
     localStorage.removeItem(MIRROR_KEY);
