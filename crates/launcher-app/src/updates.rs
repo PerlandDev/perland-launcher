@@ -1,5 +1,6 @@
-//! The launcher's own updates (spec §4): check on start, download in the background, install on
-//! quit or Restart now, and never while something runs. Tauri's updater sits behind
+//! The launcher's own updates (spec §4): check on start and again every two hours while the
+//! launcher stays open, download in the background, install on quit or Restart now, and never
+//! while something runs. Tauri's updater sits behind
 //! `UpdateSource`, so all of this runs in tests with a fake.
 use crate::telemetry::Telemetry;
 use launcher_core::telemetry::Counter;
@@ -23,6 +24,9 @@ pub const STABLE_ENDPOINT: &str =
 
 /// How long after start the first check waits, so it doesn't compete with the first screen.
 pub const START_DELAY: Duration = Duration::from_secs(5);
+/// How often an open launcher looks again. Players leave it open for days, and a release that
+/// came out meanwhile would otherwise wait for the next start to reach the bell.
+pub const RECHECK_EVERY: Duration = Duration::from_secs(2 * 60 * 60);
 
 pub fn endpoint(channel: Channel) -> &'static str {
     match channel {
@@ -165,6 +169,23 @@ impl<S: UpdateSource, H: Host> Updates<S, H> {
         }
         tokio::time::sleep(delay).await;
         self.check().await;
+    }
+
+    /// The check on start, after `delay`, then one every `every` for as long as the launcher runs.
+    /// A check already in flight (Settings' Check now, a channel switch) goes first. Once an update
+    /// is ready nothing more is asked: it installs on quit, and a check would only pass the bell's
+    /// row through Checking. Dev builds return at once.
+    pub async fn run(&self, delay: Duration, every: Duration) {
+        if !self.enabled {
+            return;
+        }
+        self.start(delay).await;
+        loop {
+            tokio::time::sleep(every).await;
+            if self.ready_state().is_none() {
+                self.check().await;
+            }
+        }
     }
 
     /// Look for a newer version on the current channel and download it.
@@ -457,6 +478,101 @@ mod tests {
             ]
         );
         assert_eq!(updates.status(), ready("0.2.0-beta.2"));
+    }
+
+    /// Lets the spawned checker run up to `at` from now on the paused clock.
+    async fn advance_to(at: Duration) {
+        tokio::time::sleep(at).await;
+        for _ in 0..10 {
+            tokio::task::yield_now().await;
+        }
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn while_open_it_checks_again_and_finds_a_release_published_later() {
+        let source = Arc::new(FakeSource::default());
+        let host = RecordingHost::new();
+        let updates = Updates::new(
+            source.clone(),
+            host.clone(),
+            BuildKind::Release,
+            Channel::Stable,
+        );
+        let checker = updates.clone();
+        tokio::spawn(async move { checker.run(START_DELAY, RECHECK_EVERY).await });
+
+        advance_to(START_DELAY + Duration::from_secs(1)).await;
+        assert_eq!(updates.status(), UpdateState::UpToDate);
+        assert_eq!(source.endpoints.lock().unwrap().len(), 1);
+
+        // A release comes out while the launcher stays open.
+        *source.found.lock().unwrap() = Some(Ok(Some("2026.12.20".into())));
+        advance_to(RECHECK_EVERY - Duration::from_secs(60)).await;
+        assert_eq!(
+            source.endpoints.lock().unwrap().len(),
+            1,
+            "not before the interval"
+        );
+        advance_to(Duration::from_secs(120)).await;
+        assert_eq!(source.endpoints.lock().unwrap().len(), 2);
+        assert_eq!(updates.status(), ready("2026.12.20"));
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_failed_check_is_tried_again_at_the_next_interval() {
+        let source = Arc::new(FakeSource {
+            found: StdMutex::new(Some(Err(net_error()))),
+            ..FakeSource::default()
+        });
+        let host = RecordingHost::new();
+        let updates = Updates::new(
+            source.clone(),
+            host.clone(),
+            BuildKind::Release,
+            Channel::Stable,
+        );
+        let checker = updates.clone();
+        tokio::spawn(async move { checker.run(Duration::ZERO, RECHECK_EVERY).await });
+
+        advance_to(Duration::from_secs(1)).await;
+        assert!(matches!(updates.status(), UpdateState::Failed { .. }));
+        *source.found.lock().unwrap() = Some(Ok(Some("2026.12.20".into())));
+        advance_to(RECHECK_EVERY).await;
+        assert_eq!(updates.status(), ready("2026.12.20"));
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_ready_update_stops_the_later_checks() {
+        let source = Arc::new(FakeSource::offering("2026.12.20"));
+        let host = RecordingHost::new();
+        let updates = Updates::new(
+            source.clone(),
+            host.clone(),
+            BuildKind::Release,
+            Channel::Stable,
+        );
+        let checker = updates.clone();
+        tokio::spawn(async move { checker.run(Duration::ZERO, RECHECK_EVERY).await });
+
+        advance_to(RECHECK_EVERY * 3 + Duration::from_secs(1)).await;
+        // It installs on quit, so looking again would only flicker the bell's row through Checking.
+        assert_eq!(source.endpoints.lock().unwrap().len(), 1);
+        assert_eq!(states(&host).last(), Some(&ready("2026.12.20")));
+        assert_eq!(updates.status(), ready("2026.12.20"));
+    }
+
+    #[tokio::test]
+    async fn dev_builds_never_keep_checking() {
+        let source = Arc::new(FakeSource::offering("2026.12.20"));
+        let updates = Updates::new(
+            source.clone(),
+            RecordingHost::new(),
+            BuildKind::Dev,
+            Channel::Stable,
+        );
+        // Returns at once rather than looping.
+        updates.run(Duration::ZERO, RECHECK_EVERY).await;
+        assert!(source.endpoints.lock().unwrap().is_empty());
     }
 
     #[tokio::test]
