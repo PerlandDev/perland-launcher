@@ -21,7 +21,7 @@ export interface OptionsState {
   whitelist: boolean;
   seed: string;
   motd: string;
-  /** Off: players without a Minecraft account can join. Only a team server shows it. */
+  /** Off: players without a Minecraft account can join, under any name. Shown where `settings.onlineMode` says so. */
   onlineMode: boolean;
   /** The most the field takes. */
   limit: number;
@@ -35,17 +35,21 @@ export interface OptionLimits {
   maxPlayers: number;
   defaultPlayers?: number;
   settings: FreeSettingsLimits | null;
-  /** Whether the server may turn online mode off: a team server's may, a free server always checks Minecraft accounts. */
-  onlineMode?: boolean;
 }
 
 /** A team server's Options (spec 2026-10-21 §6.3): every mode and difficulty, 20 players by default, up to the Engine's 1000,
- *  the same seed and message rules as a free server, and online mode, which the team may turn off. */
+ *  the same seed and message rules as a free server, and online mode, which the team may turn off (as a free server's owner
+ *  may since 2026-12-22, where the Engine's `limits.settings.onlineMode` says so). */
 export const TEAM_OPTION_LIMITS: OptionLimits = {
   maxPlayers: 1000,
   defaultPlayers: 20,
-  settings: { gameModes: ['survival', 'creative', 'adventure', 'hardcore'], difficulties: ['peaceful', 'easy', 'normal', 'hard'], seedMaxBytes: 64, motdMaxBytes: 64 },
-  onlineMode: true,
+  settings: {
+    gameModes: ['survival', 'creative', 'adventure', 'hardcore'],
+    difficulties: ['peaceful', 'easy', 'normal', 'hard'],
+    seedMaxBytes: 64,
+    motdMaxBytes: 64,
+    onlineMode: true,
+  },
 };
 
 /** What a server left alone gets (the Engine's defaults): survival, easy, the default players, PvP on, whitelist off, online mode on. */

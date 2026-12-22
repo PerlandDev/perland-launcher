@@ -400,6 +400,7 @@ fn free_server_pages() -> Vec<FreeServerPage> {
                 .to_vec(),
             seed_max_bytes: 64,
             motd_max_bytes: 64,
+            online_mode: true,
         }),
     };
     let card = PublicServerCard {

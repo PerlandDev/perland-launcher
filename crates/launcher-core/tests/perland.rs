@@ -1236,7 +1236,7 @@ async fn free_server_reads_settings_limits() {
         "difficulties": ["peaceful", "easy", "normal", "hard"],
         "seedMaxBytes": 64, "motdMaxBytes": 64
     });
-    answer(&server, "GET", "/free-server", 200, envelope(state)).await;
+    answer(&server, "GET", "/free-server", 200, envelope(state.clone())).await;
     let read = client(&server)
         .free_server(&token())
         .await
@@ -1259,8 +1259,20 @@ async fn free_server_reads_settings_limits() {
             ],
             seed_max_bytes: 64,
             motd_max_bytes: 64,
+            online_mode: false,
         })
     );
+
+    // An Engine that lets the owner turn online mode off says so (2026-12-22).
+    let server = MockServer::start().await;
+    state["limits"]["settings"]["onlineMode"] = json!(true);
+    answer(&server, "GET", "/free-server", 200, envelope(state)).await;
+    let read = client(&server)
+        .free_server(&token())
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(read.limits.settings.unwrap().online_mode);
 }
 
 /// Matches a multipart body holding every one of these byte strings.

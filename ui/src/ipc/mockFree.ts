@@ -53,6 +53,7 @@ export const MOCK_FREE_LIMITS: FreeLimits = {
     difficulties: ['peaceful', 'easy', 'normal', 'hard'],
     seedMaxBytes: 64,
     motdMaxBytes: 64,
+    onlineMode: true,
   },
 };
 /** What a modpack that needs more than a free server's memory asks for. */
@@ -173,7 +174,10 @@ function cardOf(view: View): FreeServerCard {
 }
 
 /** `older`: an Engine from before free-server settings (no `limits.settings`, so no version picker or Options). */
-export function seedFree(scenario: FreeScenario = 'none', engine: 'current' | 'older' = 'current'): MockFree {
+/** `older`: an Engine without settings at all; `noOnlineMode`: one from before 2026-12-22, whose free servers stay in online mode. */
+export type FreeEngine = 'current' | 'older' | 'noOnlineMode';
+
+export function seedFree(scenario: FreeScenario = 'none', engine: FreeEngine = 'current'): MockFree {
   const base: View = { name: 'Weekend SMP', kind: 'vanilla', freeStatus: 'sleeping', invited: true, deletion: { deletesAt: inDays(30), warned: false }, usedBytes: GIB };
   const views: Partial<Record<FreeScenario, View>> = {
     has: base,
@@ -182,7 +186,12 @@ export function seedFree(scenario: FreeScenario = 'none', engine: 'current' | 'o
     creating: { ...base, freeStatus: 'creating', invited: false, deletion: null, usedBytes: 0 },
   };
   const view = views[scenario];
-  const limits = engine === 'older' ? { ...MOCK_FREE_LIMITS, settings: null } : MOCK_FREE_LIMITS;
+  const limits =
+    engine === 'older'
+      ? { ...MOCK_FREE_LIMITS, settings: null }
+      : engine === 'noOnlineMode'
+        ? { ...MOCK_FREE_LIMITS, settings: { ...MOCK_FREE_LIMITS.settings!, onlineMode: false } }
+        : MOCK_FREE_LIMITS;
   return { scenario, limits, server: view ? cardOf(view) : null };
 }
 

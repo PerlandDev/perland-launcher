@@ -89,7 +89,7 @@ async function bootstrap() {
       friends: (["ok", "missing", "heavy"] as const).find(
         (v) => v === params.get("friends"),
       ),
-      freeEngine: params.get("freeEngine") === "older" ? "older" : undefined,
+      freeEngine: (["older", "noOnlineMode"] as const).find((v) => v === params.get("freeEngine")),
       serverPack: (["owned", "clean", "behind", "notEditable", "undeployed", "stale", "none"] as const).find(
         (v) => v === params.get("serverPack"),
       ),

@@ -28,7 +28,8 @@
           "hard"
         ],
         "seedMaxBytes": 64,
-        "motdMaxBytes": 64
+        "motdMaxBytes": 64,
+        "onlineMode": true
       }
     },
     "create": {

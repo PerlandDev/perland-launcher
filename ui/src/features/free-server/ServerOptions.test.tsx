@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { MOCK_FREE_LIMITS } from '../../ipc/mockFree';
 import { renderWithProviders } from '../../test/render';
 import { ServerOptions } from './ServerOptions';
-import { initialOptions, isOptionField, settingsOf, TEAM_OPTION_LIMITS, useServerOptions } from './optionRules';
+import { initialOptions, isOptionField, settingsOf, TEAM_OPTION_LIMITS, useServerOptions, type OptionLimits } from './optionRules';
 
 const base = initialOptions(MOCK_FREE_LIMITS);
 
@@ -36,8 +36,8 @@ describe('settingsOf', () => {
   });
 });
 
-function Harness() {
-  const options = useServerOptions(MOCK_FREE_LIMITS);
+function Harness({ limits = MOCK_FREE_LIMITS }: { limits?: OptionLimits }) {
+  const options = useServerOptions(limits);
   return (
     <>
       <ServerOptions options={options} />
@@ -92,8 +92,21 @@ describe('ServerOptions', () => {
     expect(sentSettings()).toBeNull();
   });
 
-  it('has no online mode on a free server, which always checks Minecraft accounts', async () => {
+  // The owner's choice on a free server too (2026-12-22), on an Engine that takes it.
+  it('offers online mode on a free server when the Engine takes it, and sends it only turned off', async () => {
     const { user } = renderWithProviders(<Harness />);
+    await user.click(screen.getByRole('button', { name: /^Options/ }));
+    const online = screen.getByRole('switch', { name: 'Online mode' });
+    expect(online).toHaveAttribute('aria-checked', 'true');
+    expect(sentSettings()).toBeNull();
+    await user.click(online);
+    expect(screen.getByText(/Anyone can join under any name, even yours/)).toBeInTheDocument();
+    expect(sentSettings()).toEqual({ onlineMode: false });
+  });
+
+  it('has no online mode on an Engine that does not take it on a free server', async () => {
+    const limits = { ...MOCK_FREE_LIMITS, settings: { ...MOCK_FREE_LIMITS.settings!, onlineMode: false } };
+    const { user } = renderWithProviders(<Harness limits={limits} />);
     await user.click(screen.getByRole('button', { name: /^Options/ }));
     expect(screen.queryByRole('switch', { name: 'Online mode' })).toBeNull();
   });

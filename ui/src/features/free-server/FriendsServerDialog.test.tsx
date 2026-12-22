@@ -209,6 +209,18 @@ describe('Play this with friends, by instance kind', () => {
     expect(sent(calls, 'friends_check')).toEqual([]);
   });
 
+  it('turns online mode off on the free server, saying what it lets in', async () => {
+    const { user, calls } = await homeWith('creative-flat', 'Creative Flat');
+    await user.click(await screen.findByRole('menuitem', { name: ITEM }));
+    const box = screen.getByRole('dialog', { name: 'Play Creative Flat with friends' });
+    await user.click(within(box).getByRole('button', { name: /^Options/ }));
+    await user.click(within(box).getByRole('switch', { name: 'Online mode' }));
+    expect(within(box).getByText(/Anyone can join under any name, even yours/)).toBeInTheDocument();
+    await user.click(within(box).getByRole('button', { name: 'Create' }));
+    await vi.waitFor(() => expect(sent(calls, 'friends_create')).toHaveLength(1));
+    expect(sent(calls, 'friends_create')).toEqual([{ id: 'creative-flat', name: 'Steve', settings: { onlineMode: false }, language: 'en' }]);
+  });
+
   it('Modrinth modpack: runs the pack as published, no mods check', async () => {
     const { user, calls } = await homeWith('cozy-pack', 'Cozy Pack');
     await user.click(await screen.findByRole('menuitem', { name: ITEM }));

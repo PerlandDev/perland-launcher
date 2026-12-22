@@ -189,7 +189,7 @@ export const freeServerSettings = z.strictObject({
   seed: z.string().optional(),
   /** The server list message: at most `motdMaxBytes` UTF-8 bytes, no control characters, no `§`. */
   motd: z.string().optional(),
-  /** Off: players without a Minecraft account can join. Team servers only; a free server stays in online mode. */
+  /** Off: players without a Minecraft account can join, under any name. Offered where `settings.onlineMode` says so. */
   onlineMode: z.boolean().optional(),
 });
 /** The settings a free server takes at create (`limits.settings`). */
@@ -198,6 +198,8 @@ export const freeSettingsLimits = z.strictObject({
   difficulties: z.array(z.string()),
   seedMaxBytes: z.number().int(),
   motdMaxBytes: z.number().int(),
+  /** Whether `onlineMode` may be turned off: true on a team server, and on a free server on an Engine from 2026-12-22. */
+  onlineMode: z.boolean(),
 });
 /** What every free server has (the Engine's limits; 0 `sleepMinutes` means idle servers never stop). */
 export const freeLimits = z.strictObject({
