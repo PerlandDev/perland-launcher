@@ -132,7 +132,7 @@ export function FirstRun() {
         {/* Auto margins centre the card and fall to zero when it outgrows the window (a sign-in's steps at 960 × 600), so it scrolls
             instead of being cut. */}
         <div className="relative flex h-full overflow-y-auto p-10">
-          <div className="panel m-auto grid w-full max-w-lg gap-6 p-8 shadow-[0_8px_0_var(--color-dirt-deep)]">
+          <div className="panel first-run-card m-auto grid w-full max-w-lg gap-6 p-8">
             {step === 0 && (
               <>
                 <img src={mark} alt="" width={112} height={96} />
