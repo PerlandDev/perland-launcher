@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "The launcher no longer flashes white or grey when it opens: its window appears once it is ready, in your theme.",
+  "es": "El launcher ya no se pone blanco ni gris al abrirse: la ventana aparece cuando ya está lista, con tu tema.",
+  "ca": "El launcher ja no es posa blanc ni gris en obrir-se: la finestra apareix quan ja està llesta, amb el teu tema.",
+  "fr": "Le launcher ne clignote plus en blanc ou en gris à l'ouverture : sa fenêtre apparaît une fois prête, dans ton thème.",
+  "de": "Der Launcher blitzt beim Öffnen nicht mehr weiß oder grau auf: Sein Fenster erscheint erst, wenn es bereit ist, in deinem Design.",
+  "ru": "Лаунчер больше не мигает белым или серым при запуске: окно появляется, когда уже готово, в вашей теме.",
+  "pt": "O launcher não pisca mais em branco ou cinza ao abrir: a janela aparece quando já está pronta, no seu tema.",
+  "it": "Il launcher non lampeggia più di bianco o di grigio all'apertura: la finestra compare quando è pronta, nel tuo tema."
+}

@@ -12,6 +12,7 @@ import { handleEvent } from "./state/handleEvent";
 import { hydrateRuns } from "./state/hydrateRuns";
 import { queryClient } from "./state/queries";
 import { installBrowserGuard } from "./shell/browserGuard";
+import { RevealWindow } from "./shell/revealWindow";
 import { installErrorReporting } from "./state/reportErrors";
 import { pushError } from "./state/toasts";
 import { installNotchFocusRing } from "./ui/notchFocusRing";
@@ -110,6 +111,7 @@ async function bootstrap() {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <App />
+        <RevealWindow />
       </QueryClientProvider>
     </StrictMode>,
   );
