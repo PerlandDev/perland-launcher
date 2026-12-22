@@ -230,14 +230,14 @@ function Scene({ season, still }: { season: Season; still: boolean }) {
           put(pick(FLAKES(snow, '#bcd6f2'), f.kind), x, y, 2, bright ? '#5c7ba6' : null);
           continue;
         }
-        const size = f.depth === 0 ? 2 : 4;
+        const size = f.depth === 0 ? (bright ? 3 : 2) : 4;
         if (bright) {
-          // Snow on a bright sky has a blue shade under it, not a box round it.
-          ctx.globalAlpha = open * 0.8;
-          ctx.fillStyle = '#5c7ba6';
-          ctx.fillRect(x + 1, y + 1, size, size);
+          // Snow on a bright sky has a blue shade under it and to its right, not a box round it.
+          ctx.globalAlpha = open;
+          ctx.fillStyle = '#40618f';
+          ctx.fillRect(x + 1, y + 1, size + 1, size + 1);
         }
-        ctx.globalAlpha = open * (f.depth === 0 ? 0.6 : 0.95);
+        ctx.globalAlpha = open * (f.depth === 0 && !bright ? 0.6 : 0.95);
         ctx.fillStyle = snow;
         ctx.fillRect(x, y, size, size);
       }
