@@ -1,12 +1,14 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate, type ModsTab } from '../../state/route';
 
 const MODS_TABS: ModsTab[] = ['mod', 'resource_pack', 'shader'];
 
-/** Mods · Resource packs · Shaders. Each tab is a route of its own, so Back from Browse can return to it. */
-export function ContentTabs({ id, active }: { id: string; active: ModsTab }) {
+/** Mods · Resource packs · Shaders. Each tab is a route of its own, so Back from Browse can return to it. A long tab's
+ *  filter (`children`) sits at the end of the same row, and drops to a line of its own when the row has no room. */
+export function ContentTabs({ id, active, children }: { id: string; active: ModsTab; children?: ReactNode }) {
   const { t } = useTranslation();
-  return (
+  const tabs = (
     <div role="tablist" aria-label={t('mods.screenTitle')} className="flex flex-wrap gap-2">
       {MODS_TABS.map((kind) => (
         <button
@@ -21,6 +23,13 @@ export function ContentTabs({ id, active }: { id: string; active: ModsTab }) {
           {t(`mods.tabs.${kind}`)}
         </button>
       ))}
+    </div>
+  );
+  if (!children) return tabs;
+  return (
+    <div className="content-tabs-row">
+      {tabs}
+      {children}
     </div>
   );
 }

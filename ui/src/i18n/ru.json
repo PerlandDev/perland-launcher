@@ -607,7 +607,40 @@
     "fromPack": "Модпак",
     "optionalNote": "Необязательные моды изменятся при следующей игре.",
     "noAdditions": "Здесь появятся добавленные вами моды. Обновления их не трогают.",
-    "packEmpty": "Моды этого модпака появятся после первого запуска."
+    "packEmpty": "Моды этого модпака появятся после первого запуска.",
+    "filter": {
+      "label": "Отфильтровать список",
+      "clear": "Очистить фильтр",
+      "none": "Здесь ничего не подходит под «{{query}}».",
+      "placeholder": {
+        "mod_one": "Искать среди {{count}} мода",
+        "mod_few": "Искать среди {{count}} модов",
+        "mod_many": "Искать среди {{count}} модов",
+        "mod_other": "Искать среди {{count}} мода",
+        "resource_pack_one": "Искать среди {{count}} пакета ресурсов",
+        "resource_pack_few": "Искать среди {{count}} пакетов ресурсов",
+        "resource_pack_many": "Искать среди {{count}} пакетов ресурсов",
+        "resource_pack_other": "Искать среди {{count}} пакета ресурсов",
+        "shader_one": "Искать среди {{count}} шейдера",
+        "shader_few": "Искать среди {{count}} шейдеров",
+        "shader_many": "Искать среди {{count}} шейдеров",
+        "shader_other": "Искать среди {{count}} шейдера"
+      },
+      "shown": {
+        "mod_one": "{{shown}} из {{count}} мода",
+        "mod_few": "{{shown}} из {{count}} модов",
+        "mod_many": "{{shown}} из {{count}} модов",
+        "mod_other": "{{shown}} из {{count}} мода",
+        "resource_pack_one": "{{shown}} из {{count}} пакета ресурсов",
+        "resource_pack_few": "{{shown}} из {{count}} пакетов ресурсов",
+        "resource_pack_many": "{{shown}} из {{count}} пакетов ресурсов",
+        "resource_pack_other": "{{shown}} из {{count}} пакета ресурсов",
+        "shader_one": "{{shown}} из {{count}} шейдера",
+        "shader_few": "{{shown}} из {{count}} шейдеров",
+        "shader_many": "{{shown}} из {{count}} шейдеров",
+        "shader_other": "{{shown}} из {{count}} шейдера"
+      }
+    }
   },
   "drop": {
     "toAdd": "Отпустите, чтобы добавить {{what}}",

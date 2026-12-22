@@ -9,6 +9,7 @@ import appInfoFx from './contract/app_info.json';
 import listingFx from './contract/instance_listing.json';
 import loaderVersionsFx from './contract/loader_versions.json';
 import localModsFx from './contract/local_mods.json';
+import { longLocalMods, longResourcePacks, withLongPack } from './mockLongLists';
 import manualProgressFx from './contract/manual_progress.json';
 import mcVersionsFx from './contract/mc_versions.json';
 import packContentsFx from './contract/pack_contents.json';
@@ -26,7 +27,7 @@ import { mockCrash, type CrashScenario } from './mockCrash';
 import { handleTeams, NOT_TEAMS, type TeamsScenario } from './mockTeams';
 import { handleSkins, NOT_SKINS, seedSkins, type SkinsScenario } from './mockSkins';
 import { handleServer, instanceTrustPrompt, MOCK_SERVER_ID, NOT_MINE, seedServers, wakesOnPlay, type ServerScenario } from './mockServers';
-import { handleServerPack, linkServerPack, NOT_SERVER_PACK, seedServerPack, type ServerPackScenario, type ServerPackState } from './mockServerPack';
+import { handleServerPack, lengthenServerPack, linkServerPack, NOT_SERVER_PACK, seedServerPack, type ServerPackScenario, type ServerPackState } from './mockServerPack';
 import { MSA_STEPS, type MsaStep } from './schema';
 import { mockMedalsView } from './mockMedals';
 import type {
@@ -160,6 +161,8 @@ export interface MockOptions {
   savePath?: string | null;
   /** The rail starts wide, with names. */
   railExpanded?: boolean;
+  /** `?longLists`: long mod, pack and resource-pack lists (see `mockLongLists.ts`), so Mods & packs shows its filter. */
+  longLists?: boolean;
   /** About two dozen more instances, played at different times: the rail caps itself and All instances has a list. */
   many?: boolean;
   /** The rail draws round instance icons. */
@@ -547,7 +550,9 @@ function seed(options: MockOptions) {
     if (!accounts.accounts.some((a) => a.uuid === accounts.active)) accounts.active = null;
   }
   const update: UpdateState = options.update ?? { state: options.release || options.beta ? 'idle' : 'off' };
-  const mods = new Map<string, LocalMod[]>([['asalith-fields', clone(localModsFx) as LocalMod[]]]);
+  const mods = new Map<string, LocalMod[]>([
+    ['asalith-fields', [...(clone(localModsFx) as LocalMod[]), ...(options.longLists ? longLocalMods() : [])].sort((a, b) => a.fileName.localeCompare(b.fileName))],
+  ]);
   const packs = new Map<string, MockPack>();
   // Resource packs and shaders per instance and kind, like the real folders. Mods have their own list.
   const content = new Map<string, ContentFile[]>();
@@ -555,6 +560,7 @@ function seed(options: MockOptions) {
     content.set(contentKey('asalith-fields', 'resource_pack'), [
       { fileName: 'Faithful 32x.zip', size: 3_000_000, folder: false, managed: false },
       { fileName: 'My Pack', size: 0, folder: true, managed: false },
+      ...(options.longLists ? longResourcePacks() : []),
     ]);
     content.set(contentKey('asalith-fields', 'shader'), [
       { fileName: 'ComplementaryReimagined.zip', size: 1_500_000, folder: false, managed: false },
@@ -588,7 +594,7 @@ function seed(options: MockOptions) {
     packs.set(sky.id, {
       installed: '1.0.3',
       update: options.noUpdate ? null : offer,
-      contents: withOculus(clone(packContentsFx) as PackContents),
+      contents: ((c: PackContents) => (options.longLists ? withLongPack(c) : c))(withOculus(clone(packContentsFx) as PackContents)),
       art: SKY_ART,
       manual: options.manual
         ? [
@@ -678,6 +684,7 @@ function seed(options: MockOptions) {
   if (ownedServer?.server && options.serverPack && options.serverPack !== 'none') {
     ownedServer.server = { ...ownedServer.server, manage: { tenantId: MOCK_TEAM_TENANT, stack: 'survival' } };
     seedServerPack(serverPack, MOCK_SERVER_ID, MOCK_TEAM_TENANT, 'survival', options.serverPack);
+    if (options.longLists) lengthenServerPack(serverPack, MOCK_SERVER_ID);
     // As in the app, a server instance installed its pack: its Mods tab reads the pack's contents (and the player's own jars).
     if (!packs.has(MOCK_SERVER_ID)) {
       const contents = clone(packContentsFx) as PackContents;

@@ -575,7 +575,28 @@
     "fromPack": "Pack",
     "optionalNote": "Els mods opcionals canvien el pròxim cop que juguis.",
     "noAdditions": "Els mods que afegeixis surten aquí. Les actualitzacions no els toquen mai.",
-    "packEmpty": "Els mods d'aquest pack surten després de jugar-hi per primer cop."
+    "packEmpty": "Els mods d'aquest pack surten després de jugar-hi per primer cop.",
+    "filter": {
+      "label": "Filtra aquesta llista",
+      "clear": "Esborra el filtre",
+      "none": "Res d’aquí coincideix amb «{{query}}».",
+      "placeholder": {
+        "mod_one": "Filtra {{count}} mod",
+        "mod_other": "Filtra aquests {{count}} mods",
+        "resource_pack_one": "Filtra {{count}} paquet de recursos",
+        "resource_pack_other": "Filtra aquests {{count}} paquets de recursos",
+        "shader_one": "Filtra {{count}} shader",
+        "shader_other": "Filtra aquests {{count}} shaders"
+      },
+      "shown": {
+        "mod_one": "{{shown}} de {{count}} mod",
+        "mod_other": "{{shown}} de {{count}} mods",
+        "resource_pack_one": "{{shown}} de {{count}} paquet de recursos",
+        "resource_pack_other": "{{shown}} de {{count}} paquets de recursos",
+        "shader_one": "{{shown}} de {{count}} shader",
+        "shader_other": "{{shown}} de {{count}} shaders"
+      }
+    }
   },
   "drop": {
     "toAdd": "Deixa anar per afegir {{what}}",
