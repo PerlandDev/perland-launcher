@@ -13,6 +13,7 @@ import { buildEntries, suggested, type Entry, type InstanceAction } from './regi
 import { land, reveal } from './reveal';
 import { isShortcut, onOpenQuickJump } from './store';
 import './quickJump.css';
+import './quickJump.notch.css';
 
 /** Enough to choose from without scrolling a wall: a query that matches more is a query to type further. */
 const MAX_RESULTS = 40;

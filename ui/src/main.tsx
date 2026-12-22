@@ -14,7 +14,11 @@ import { queryClient } from "./state/queries";
 import { installBrowserGuard } from "./shell/browserGuard";
 import { installErrorReporting } from "./state/reportErrors";
 import { pushError } from "./state/toasts";
+import { installNotchFocusRing } from "./ui/notchFocusRing";
 import "./styles/app.css";
+// WebKitGTK's notched corners (generated beside app.css, then the hand-written rest).
+import "./styles/app.notch.css";
+import "./styles/app.notch.manual.css";
 
 // The last look, before anything renders, so the window never opens in the wrong theme. The settings
 // confirm or correct it once they load (App).
@@ -99,6 +103,8 @@ async function bootstrap() {
   }
   await hydrateRuns();
 
+  // WebKitGTK: notched focus rings, as WebView2 draws them (nothing where corner-shape is drawn).
+  installNotchFocusRing();
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
