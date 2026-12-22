@@ -47,6 +47,38 @@ const GHOST = [
 const REINDEER = ['100100000000', '011000000000', '311100000000', '001111111110', '000111111110', '000100000100', '000100000100'];
 const SLEIGH = ['00000000000110', '00000000001111', '22222222222222', '02222222222220', '00222222222200', '10000000000001', '01111111111110'];
 
+/** How bright the top half of Home's picture is, 0 (black) to 1 (white); null when it can't be read. The
+    picture is the largest image or canvas on the screen; it is shrunk to 16 × 9 and averaged. */
+function readSky(): number | null {
+  const main = document.querySelector('main');
+  if (!main) return null;
+  let best: HTMLImageElement | HTMLCanvasElement | null = null;
+  let area = 0;
+  main.querySelectorAll('img, canvas').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width * r.height > area) { area = r.width * r.height; best = el as HTMLImageElement | HTMLCanvasElement; }
+  });
+  const src = best as HTMLImageElement | HTMLCanvasElement | null;
+  if (!src || area < 100_000) return null;
+  try {
+    const probe = document.createElement('canvas');
+    probe.width = 16;
+    probe.height = 9;
+    const c = probe.getContext('2d', { willReadFrequently: true });
+    if (!c) return null;
+    const sw = src instanceof HTMLImageElement ? src.naturalWidth : src.width;
+    const sh = src instanceof HTMLImageElement ? src.naturalHeight : src.height;
+    if (!sw || !sh) return null;
+    c.drawImage(src, 0, 0, sw, sh / 2, 0, 0, 16, 9);
+    const px = c.getImageData(0, 0, 16, 9).data;
+    let sum = 0;
+    for (let i = 0; i < px.length; i += 4) sum += (0.2126 * px[i]! + 0.7152 * px[i + 1]! + 0.0722 * px[i + 2]!) / 255;
+    return sum / (px.length / 4);
+  } catch {
+    return null;
+  }
+}
+
 /** The boxes nothing may fall over: every notice, panel, menu, dialog, key and field on the screen, whole, with room
     around them. A text or key counts with the box it sits on: the nearest ancestor that paints a background and is
     not the screen itself. */
@@ -139,7 +171,13 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
     let starAt = performance.now() / 1000 + 1.2;
     let star = { x: 0, y: 0, born: -99 };
     const ink = token('--color-ink', '#f6f1e7');
-    const rim = token('--color-line', '#463a2f');
+    const line = token('--color-line', '#463a2f');
+    // Outlines follow the picture: over a dark sky the dark figures get a moonlit rim in the room's ink, and over a
+    // bright one the snow and embers get a firmer dark edge.
+    let sky: number | null = null;
+    let skyAt = -1e9;
+    let rim = line;
+    let edge = 0.55;
     const seed = () => {
       const area = w * h;
       const count = Math.round(area / (season === 'christmas' ? 7000 : 9000));
@@ -209,7 +247,7 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
             // One flake in fourteen is a glint: a plus that twinkles in steps.
             ctx.globalAlpha = [1, 0.25, 0.7, 0.25][Math.floor(t * 4 + f.phase * 9) % 4] ?? 1;
             const a = ctx.globalAlpha;
-            ctx.globalAlpha = a * 0.55;
+            ctx.globalAlpha = a * edge;
             ctx.fillStyle = '#0b0710';
             ctx.fillRect(x - 3, y - 1, 8, 4);
             ctx.fillRect(x - 1, y - 3, 4, 8);
@@ -228,7 +266,7 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
         // A one-pixel dark outline, as pixel art has: it keeps snow and embers visible on a bright picture.
         const keep = ctx.fillStyle;
         const a = ctx.globalAlpha;
-        ctx.globalAlpha = a * 0.55;
+        ctx.globalAlpha = a * edge;
         ctx.fillStyle = '#0b0710';
         ctx.fillRect(x - 1, y - 1, f.size + 2, f.size + 2);
         ctx.globalAlpha = a;
@@ -246,13 +284,15 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
         const bob = Math.round(Math.sin(t * 2 + b.phase) * 6);
         const bx = Math.round(b.x);
         const by = Math.round(b.y) + bob;
-        // A one-pixel rim in the room's line colour keeps the bat visible over a dark room.
+        // A one-pixel rim keeps the bat visible: the room's line colour, or its ink over a dark sky.
+        ctx.globalAlpha = rim === ink ? 0.55 : 0.9;
         ctx.fillStyle = rim;
         frame.forEach((row, ry) => {
           for (let rx = 0; rx < row.length; rx++) {
             if (row[rx] === '1') ctx.fillRect(bx + rx * b.scale - 1, by + ry * b.scale - 1, b.scale + 2, b.scale + 2);
           }
         });
+        ctx.globalAlpha = 0.9;
         ctx.fillStyle = '#0b0710';
         frame.forEach((row, ry) => {
           for (let rx = 0; rx < row.length; rx++) {
@@ -292,6 +332,16 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
               ctx.fillRect(ox + rx * px, sy + ry * px, px, px);
             }
           });
+          // The same rim as the bats, drawn under the team and the sleigh.
+          const rimmed = (rows: string[], ox: number) => rows.forEach((row, ry) => {
+            for (let rx = 0; rx < row.length; rx++) if (row[rx] !== '0') ctx.fillRect(ox + rx * px - 1, sy + ry * px - 1, px + 2, px + 2);
+          });
+          ctx.globalAlpha = rim === ink ? 0.55 : 0.9;
+          ctx.fillStyle = rim;
+          ctx.fillRect(sx + 10 * px - 1, sy + 4 * px - 1, 22 * px + 2, 4);
+          rimmed(REINDEER, sx);
+          rimmed(REINDEER, sx + 16 * px);
+          rimmed(SLEIGH, sx + 32 * px);
           ctx.globalAlpha = 1;
           // the reins
           ctx.fillStyle = '#0b0710';
@@ -330,6 +380,12 @@ function Particles({ season, still }: { season: Season; still: boolean }) {
       ctx.globalAlpha = 1;
       // Nothing falls on the title bar, the rail, or any text, key or field on the screen.
       if (now - readAt > 300) { area = readHoles(); readAt = now; }
+      if (now - skyAt > 2000) {
+        sky = readSky();
+        skyAt = now;
+        rim = sky !== null && sky < 0.28 ? ink : line;
+        edge = sky !== null && sky > 0.65 ? 0.85 : 0.55;
+      }
       const c = area.clip;
       if (area.off) ctx.clearRect(0, 0, w, h);
       else if (c) {
