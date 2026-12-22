@@ -4123,6 +4123,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1rem;
+    /* The first row of the screen's scroller, which clips: room for the focus ring above the tabs and the filter (its
+       2px past its 3px offset), or the ring's top is cut off. */
+    padding-top: 5px;
   }
   .list-filter {
     flex: 0 1 18rem;

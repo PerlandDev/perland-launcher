@@ -15,6 +15,8 @@ describe('the Mods & packs filter', () => {
     renderApp(<Mods id="asalith-fields" />);
     expect(await screen.findByText('sodium-fabric-0.5.8+mc1.20.1')).toBeInTheDocument();
     expect(screen.queryByRole('searchbox', { name: 'Filter this list' })).not.toBeInTheDocument();
+    // The tabs sit in the same row either way, so their focus ring keeps its room above them.
+    expect(screen.getByRole('tablist').parentElement).toHaveClass('content-tabs-row');
   });
 
   it("sits in the tabs' row on a long list and narrows every section as the player types", async () => {

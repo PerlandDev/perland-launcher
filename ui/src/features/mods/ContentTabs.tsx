@@ -25,7 +25,7 @@ export function ContentTabs({ id, active, children }: { id: string; active: Mods
       ))}
     </div>
   );
-  if (!children) return tabs;
+  // Always the row, filter or not: it keeps the focus ring's room above the tabs (see .content-tabs-row).
   return (
     <div className="content-tabs-row">
       {tabs}
