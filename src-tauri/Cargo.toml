@@ -33,3 +33,5 @@ sysinfo = { version = "0.39", default-features = false, features = ["system"] }
 # Opens folders in the file manager over D-Bus (the same zbus the opener plugin uses).
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus = "5.9"
+# The window's GTK settings (text hinting); the same gtk Tauri runs on.
+gtk = "0.18"

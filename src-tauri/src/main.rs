@@ -64,6 +64,14 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
+            // Before the window lays out any text: unhinted glyphs, so text runs as wide as on
+            // Windows (see `LINUX_FONT_HINT_STYLE`).
+            #[cfg(target_os = "linux")]
+            if let Some(settings) = gtk::Settings::default() {
+                use gtk::glib::prelude::ObjectExt;
+                let (name, value) = launcher_core::webview::LINUX_FONT_HINT_STYLE;
+                settings.set_property(name, value);
+            }
             // The window is built here rather than from the config so that DevTools exist only
             // while developing (`tauri dev`): tester builds have debug assertions on, which would
             // otherwise turn them on (and "Inspect" in the page menu) for players.

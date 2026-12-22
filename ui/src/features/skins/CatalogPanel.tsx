@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { CatalogLook, SkinEntry } from '../../ipc/schema';
 import { browseLooks, NO_FILTER, type Lang, type LookFilter } from './catalogSearch';
 import './catalog.css';
+import './catalog.notch.css';
 import { LookPage } from './LookPage';
 import { LooksBrowse } from './LooksBrowse';
 import { useCatalog } from './useCatalog';
