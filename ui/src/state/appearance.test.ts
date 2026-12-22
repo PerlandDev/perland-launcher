@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { applyAppearance, DEFAULT_APPEARANCE, readMirror, resetAppearance, writeMirror } from './appearance';
+import { applyAppearance, DEFAULT_APPEARANCE, lookOf, readMirror, resetAppearance, writeMirror } from './appearance';
 
-const LOOK = { theme: 'night', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false } as const;
+const LOOK = { theme: 'night', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false } as const;
 
 const KEY = 'perland.appearance';
 
@@ -19,11 +19,13 @@ it('marks the page with the theme and font and remembers them for the next start
   expect(JSON.parse(localStorage.getItem(KEY)!)).toEqual({ ...LOOK, theme: 'forest', font: 'hyperlegible' });
 });
 
-it("marks the page with a button colour, but never with the room's own", () => {
-  applyAppearance({ ...LOOK, accent: 'violet' });
-  expect(document.documentElement.dataset.accent).toBe('violet');
-  applyAppearance({ ...LOOK, accent: 'room' });
+// Personalize offered a button colour until 2026-12-21; Customize theme holds the colours now. A colour picked
+// before stays in settings.json for older launchers, but this one never paints it.
+it('never paints a button colour picked in an older version, and forgets it', () => {
+  const older = { ...LOOK, accent: 'violet' };
+  applyAppearance(lookOf(older));
   expect(document.documentElement).not.toHaveAttribute('data-accent');
+  expect(JSON.parse(localStorage.getItem(KEY)!)).not.toHaveProperty('accent');
 });
 
 it("puts the player's own room on the page, and keeps a room that fails a check off it", () => {
@@ -32,8 +34,6 @@ it("puts the player's own room on the page, and keeps a room that fails a check 
   expect(document.documentElement.dataset.room).toBe('#101820,#ff6ad5');
   expect(document.documentElement.style.getPropertyValue('--color-ground')).toBe('#101820');
   expect(document.documentElement.style.getPropertyValue('--color-amber')).toBe('#ff6ad5');
-  // A button colour never overrides the room the player mixed themselves.
-  expect(document.documentElement).not.toHaveAttribute('data-accent');
 
   // Too light to read on: the room is still remembered, but Laminate is what shows.
   applyAppearance({ ...LOOK, theme: 'custom', customRoom: { background: '#d8d0c0', buttons: '#ff7a2f' } });
@@ -63,7 +63,7 @@ it('marks the page with glass only while it is on, and remembers it', () => {
 
 it('starts from the defaults when nothing is remembered', () => {
   expect(readMirror()).toEqual(DEFAULT_APPEARANCE);
-  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', accent: 'room', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false });
+  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false });
 });
 
 it('reads garbage as the defaults, keeping whichever half is valid', () => {
@@ -77,10 +77,11 @@ it('reads garbage as the defaults, keeping whichever half is valid', () => {
   expect(readMirror()).toEqual({ ...DEFAULT_APPEARANCE, font: 'system' });
   localStorage.setItem(KEY, JSON.stringify({ theme: 'stone', font: 42 }));
   expect(readMirror()).toEqual({ ...DEFAULT_APPEARANCE, theme: 'stone' });
-  localStorage.setItem(KEY, JSON.stringify({ accent: 'neon', customRoom: { background: 'red', buttons: '#ff6ad5' } }));
+  localStorage.setItem(KEY, JSON.stringify({ customRoom: { background: 'red', buttons: '#ff6ad5' } }));
   expect(readMirror()).toEqual(DEFAULT_APPEARANCE);
+  // An older launcher's button colour is left behind.
   localStorage.setItem(KEY, JSON.stringify({ accent: 'cyan', customRoom: { background: '#0F1C26', buttons: '#5ad1e6' } }));
-  expect(readMirror()).toEqual({ ...DEFAULT_APPEARANCE, accent: 'cyan', customRoom: { background: '#0f1c26', buttons: '#5ad1e6' } });
+  expect(readMirror()).toEqual({ ...DEFAULT_APPEARANCE, customRoom: { background: '#0f1c26', buttons: '#5ad1e6' } });
 });
 
 it('survives storage that throws', () => {

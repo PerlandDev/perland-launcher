@@ -165,13 +165,12 @@ export function buildEntries({ t, instances, current, running, ownTheme }: Sourc
     ...fields(t, personalize, { name: 'personalize' }, [
       { key: 'themes', label: t('personalize.room'), icon: Brush },
       { key: 'customize', label: t('personalize.customize'), icon: Brush },
-      // The button colour belongs to a made theme; the player's own theme carries its own, and its two colours instead.
-      ownTheme
-        ? { key: 'yourColours', label: t('personalize.yourColours'), icon: Brush }
-        : { key: 'accent', label: t('personalize.accent'), icon: Brush },
+      // The player's own theme adds its two colours.
+      ...(ownTheme ? [{ key: 'yourColours', label: t('personalize.yourColours'), icon: Brush }] : []),
       { key: 'font', label: t('settings.font'), icon: Brush },
       { key: 'iconShape', label: t('settings.iconShape'), icon: Square },
       { key: 'transitions', label: t('settings.transitions'), icon: Brush },
+      { key: 'glass', label: t('personalize.glass'), icon: Brush },
     ]),
   ];
 }

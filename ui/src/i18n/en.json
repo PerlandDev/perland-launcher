@@ -71,17 +71,6 @@
     "customizeHint": "Pick your own colours for the background and the buttons.",
     "customizeOn": "Using your colours",
     "new": "New",
-    "accent": "Button colour",
-    "accentHint": "The colour of Play and the buttons that act. Green, red and blue aren't here: the launcher uses them to tell you whether something is running, failing or on its way.",
-    "accents": {
-      "room": "The theme's",
-      "amber": "Amber",
-      "orange": "Orange",
-      "pink": "Pink",
-      "violet": "Violet",
-      "cyan": "Cyan",
-      "bone": "Bone"
-    },
     "yourColours": "Your colours",
     "yourColoursHint": "Pick a background, then buttons. Only colours that read well together are offered.",
     "background": "Background",
@@ -112,8 +101,7 @@
       "bold": "bold"
     },
     "oldColours": "Your earlier colours didn't read well together, so the launcher isn't using them. Pick new ones here.",
-    "glass": "Glass",
-    "glassHint": "Transparency effects.",
+    "glass": "Transparency",
     "glassOff": "Off",
     "glassOn": "On",
     "languageHint": "Looking for the language?",

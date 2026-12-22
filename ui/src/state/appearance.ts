@@ -1,13 +1,13 @@
-import { accent as accentSchema, theme as themeSchema, uiFont, type Accent, type CustomRoom, type Theme, type UiFont } from '../ipc/schema';
+import { theme as themeSchema, uiFont, type CustomRoom, type Theme, type UiFont } from '../ipc/schema';
 
 import { customRoom as customRoomSchema } from '../ipc/schema';
 import { deriveRoom, isHex, roomOk } from './customRoom';
 
-/** Everything Personalize sets (spec 2026-11-25): the room, the button colour, the player's own room's two
- *  colours, the text font, and glass. */
+/** Everything Personalize sets (spec 2026-11-25): the room, the player's own room's two colours, the text font, and
+ *  glass. The button colour it offered until 2026-12-21 is gone: settings.json still carries `accent` for older
+ *  launchers, but nothing reads it here, so a colour picked then no longer paints the buttons. */
 export interface Appearance {
   theme: Theme;
-  accent: Accent;
   customRoom: CustomRoom;
   font: UiFont;
   /** Away from Home, the instance's art shows blurred through chrome tinted with the room (`:root[data-glass]`). */
@@ -18,13 +18,10 @@ export interface Appearance {
 export const THEMES = themeSchema.options;
 /** The rooms written in app.css, which the contrast test holds to the floor. `custom` is mixed at runtime instead. */
 export const MADE_THEMES = THEMES.filter((theme) => theme !== 'custom');
-/** Every button colour, `room` (the room's own act hue) first. */
-export const ACCENTS = accentSchema.options;
 export const FONTS = uiFont.options;
 
 export const DEFAULT_APPEARANCE: Appearance = {
   theme: 'laminate',
-  accent: 'room',
   customRoom: { background: '#101820', buttons: '#ff6ad5' },
   font: 'hyperlegible',
   glass: false,
@@ -36,7 +33,6 @@ const ROOM_PROPERTIES = Object.keys(deriveRoom(DEFAULT_APPEARANCE.customRoom)).m
 /** The look part of the settings, for `applyAppearance`. */
 export const lookOf = (settings: Appearance): Appearance => ({
   theme: settings.theme,
-  accent: settings.accent,
   customRoom: settings.customRoom,
   font: settings.font,
   glass: settings.glass,
@@ -45,8 +41,7 @@ export const lookOf = (settings: Appearance): Appearance => ({
 /** A copy of the last applied look, read before the first render so a start never flashes the old theme. */
 const MIRROR_KEY = 'perland.appearance';
 
-/** Theme the whole page: app.css swaps the neutral tokens on `:root[data-theme]`, the act hue on
- *  `:root[data-accent]` and the body face on `:root[data-font]`. The player's own room has no block in the
+/** Theme the whole page: app.css swaps the tokens on `:root[data-theme]` and the body face on `:root[data-font]`. The player's own room has no block in the
  *  stylesheet: its tokens are mixed here and set on `<html>`, with its two colours in `data-room` so the
  *  landscapes follow. A room that fails a check is remembered but never put on (spec 2026-11-25). */
 export function applyAppearance(look: Appearance) {
@@ -56,9 +51,8 @@ export function applyAppearance(look: Appearance) {
   root.dataset.font = look.font;
   if (look.glass) root.dataset.glass = '';
   else delete root.dataset.glass;
-  // The player's own room carries its own act hue, so a button colour never overrides it.
-  if (look.accent === 'room' || own) delete root.dataset.accent;
-  else root.dataset.accent = look.accent;
+  // An older launcher's button colour (`data-accent`) is never put on.
+  delete root.dataset.accent;
   for (const name of ROOM_PROPERTIES) root.style.removeProperty(name);
   if (own) {
     root.dataset.room = `${look.customRoom.background},${look.customRoom.buttons}`;
@@ -79,13 +73,11 @@ export function readMirror(): Appearance {
   }
   const record = typeof stored === 'object' && stored !== null ? (stored as Record<string, unknown>) : {};
   const theme = themeSchema.safeParse(record.theme);
-  const accent = accentSchema.safeParse(record.accent);
   const font = uiFont.safeParse(record.font);
   const room = customRoomSchema.safeParse(record.customRoom);
   const picked = room.success ? { background: room.data.background.toLowerCase(), buttons: room.data.buttons.toLowerCase() } : null;
   return {
     theme: theme.success ? theme.data : DEFAULT_APPEARANCE.theme,
-    accent: accent.success ? accent.data : DEFAULT_APPEARANCE.accent,
     customRoom: picked && isHex(picked.background) && isHex(picked.buttons) ? picked : DEFAULT_APPEARANCE.customRoom,
     font: font.success ? font.data : DEFAULT_APPEARANCE.font,
     glass: record.glass === true,
@@ -94,7 +86,7 @@ export function readMirror(): Appearance {
 
 export function writeMirror(look: Appearance) {
   try {
-    localStorage.setItem(MIRROR_KEY, JSON.stringify({ theme: look.theme, accent: look.accent, customRoom: look.customRoom, font: look.font, glass: look.glass }));
+    localStorage.setItem(MIRROR_KEY, JSON.stringify({ theme: look.theme, customRoom: look.customRoom, font: look.font, glass: look.glass }));
   } catch {
     // ignore: the mirror only saves a flash on the next start
   }

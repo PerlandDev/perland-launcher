@@ -73,17 +73,6 @@
     "customizeHint": "Choisis tes propres couleurs pour le fond et les boutons.",
     "customizeOn": "Tes couleurs sont utilisées",
     "new": "Nouveau",
-    "accent": "Couleur des boutons",
-    "accentHint": "La couleur de Jouer et des boutons d'action. Le vert, le rouge et le bleu n'y sont pas : le launcher s'en sert pour te dire si quelque chose tourne, échoue ou arrive.",
-    "accents": {
-      "room": "Celle du thème",
-      "amber": "Ambre",
-      "orange": "Orange",
-      "pink": "Rose",
-      "violet": "Violet",
-      "cyan": "Cyan",
-      "bone": "Os"
-    },
     "yourColours": "Tes couleurs",
     "yourColoursHint": "Choisis un fond, puis les boutons. Seules les couleurs qui vont bien ensemble sont proposées.",
     "background": "Fond",
@@ -114,10 +103,9 @@
       "bold": "vif"
     },
     "oldColours": "Tes anciennes couleurs n'allaient pas bien ensemble, alors le launcher ne les utilise pas. Choisis-en de nouvelles ici.",
-    "glass": "Verre",
-    "glassHint": "Effets de transparence.",
-    "glassOff": "Désactivé",
-    "glassOn": "Activé",
+    "glass": "Transparence",
+    "glassOff": "Désactivée",
+    "glassOn": "Activée",
     "languageHint": "Tu cherches la langue ?",
     "languageLink": "Change-la dans les Paramètres"
   },

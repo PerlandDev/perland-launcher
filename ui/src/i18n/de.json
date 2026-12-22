@@ -73,17 +73,6 @@
     "customizeHint": "Wähle eigene Farben für Hintergrund und Buttons.",
     "customizeOn": "Deine Farben aktiv",
     "new": "Neu",
-    "accent": "Button-Farbe",
-    "accentHint": "Die Farbe von „Spielen“ und den Buttons, die etwas tun. Grün, Rot und Blau fehlen: Damit zeigt dir der Launcher, ob etwas läuft, schiefgeht oder unterwegs ist.",
-    "accents": {
-      "room": "Vom Design",
-      "amber": "Bernstein",
-      "orange": "Orange",
-      "pink": "Pink",
-      "violet": "Violett",
-      "cyan": "Cyan",
-      "bone": "Elfenbein"
-    },
     "yourColours": "Deine Farben",
     "yourColoursHint": "Wähle einen Hintergrund, dann die Buttons. Es gibt nur Farben, die gut zusammen lesbar sind.",
     "background": "Hintergrund",
@@ -114,8 +103,7 @@
       "bold": "kräftig"
     },
     "oldColours": "Deine bisherigen Farben waren zusammen schlecht lesbar, deshalb nutzt der Launcher sie nicht. Wähl hier neue aus.",
-    "glass": "Glas",
-    "glassHint": "Transparenzeffekte.",
+    "glass": "Transparenz",
     "glassOff": "Aus",
     "glassOn": "An",
     "languageHint": "Suchst du die Sprache?",
