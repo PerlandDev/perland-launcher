@@ -3671,6 +3671,7 @@ dependencies = [
 name = "perland-launcher"
 version = "0.2.15"
 dependencies = [
+ "gtk",
  "launcher-app",
  "launcher-core",
  "serde_json",
