@@ -13,7 +13,7 @@
   image-rendering: pixelated;
 }
 
-/* The garland hangs from the title bar's foot (2.75rem): a two-pixel wire, and on it a pixel bulb (or a pumpkin
+/* The garland hangs from the screen's frame line (set from `main`; 2.75rem until measured): a pixel bulb (or a pumpkin
    lantern) every 40px, alternately on a short and a long lead. The bulbs blink in steps, never fade. */
 .season-garland {
   position: absolute;
@@ -23,7 +23,6 @@
   display: flex;
   justify-content: space-around;
   height: 22px;
-  background: linear-gradient(var(--color-dirt-deep), var(--color-dirt-deep)) 0 0 / 100% 2px no-repeat;
 }
 .season-bulb {
   position: relative;
@@ -86,14 +85,22 @@
   0%, 66% { filter: none; }
   67%, 100% { filter: brightness(0.55); }
 }
+.season[data-season='christmas'] .season-bulb { animation: season-chase 2.6s steps(1, end) infinite; animation-delay: calc(var(--k) * 0.07s - 3s); }
+/* Christmas: the lights chase along the wire, one lit wave at a time. */
+@keyframes season-chase {
+  0%, 10% { filter: brightness(1.35); }
+  11%, 100% { filter: brightness(0.62); }
+}
+.season[data-season='halloween'] .season-bulb { animation-name: season-flicker; animation-duration: 2.3s; animation-delay: calc(var(--i) * -0.77s); }
+.season[data-season='halloween'] .season-bulb:nth-child(3n) { animation-duration: 1.7s; }
+.season[data-season='halloween'] .season-bulb:nth-child(5n) { animation-duration: 3.1s; }
+/* A candle in a pumpkin gutters: bright, a dip, a near-out, bright again, in steps. */
+@keyframes season-flicker {
+  0%, 40% { filter: none; }
+  41%, 47% { filter: brightness(0.6); }
+  48%, 70% { filter: none; }
+  71%, 74% { filter: brightness(0.35); }
+  75%, 100% { filter: brightness(1.12); }
+}
 :root[data-motion='reduced'] .season-bulb { animation: none; }
 
-.season-ground {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 12px;
-}
-.season-ground[data-season='christmas'] { background: var(--color-ink); opacity: 0.92; }
-.season-ground[data-season='halloween'] { height: 26px; background: linear-gradient(transparent 0 30%, #b46cff 30%); opacity: 0.22; }
