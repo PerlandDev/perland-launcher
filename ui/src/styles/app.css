@@ -645,6 +645,20 @@
       translate 180ms steps(2, end),
       box-shadow 180ms steps(2, end);
   }
+  /* Play's words, one line in the face. A long one steps down to 3/4 of the size (PlayLabel measures it), and past that
+     ends in an ellipsis, so it never runs out of the button. The block padding keeps accents (Ê, Й) above the clip. */
+  .play-label {
+    display: block;
+    min-width: 0;
+    padding-block: 0.15em;
+    margin-block: -0.15em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .play-label[data-fit='tight'] {
+    font-size: 0.75em;
+  }
   .play[data-state='idle']:not(:disabled) {
     animation: play-lit 2.4s steps(3, end) infinite alternate;
   }
