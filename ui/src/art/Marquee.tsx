@@ -31,6 +31,7 @@ export function Marquee({
   zoom = null,
   edges = null,
   aspect = null,
+  onBannerSettled,
   className,
 }: {
   seed: string;
@@ -47,6 +48,8 @@ export function Marquee({
   /** The panel's shape when the zoom was chosen (width per 1000 of height), so another shape shows what was framed
    *  whole instead of zooming in. Null is 3:2. */
   aspect?: number | null;
+  /** Called with the banner's src once it is drawn or has failed (Home keeps the window hidden until then). */
+  onBannerSettled?: (src: string) => void;
   className?: string;
 }) {
   // The theme's own colours: the same landscape in every room, lit like that room.
@@ -103,8 +106,14 @@ export function Marquee({
           draggable={false}
           data-zoomed={placed ? '' : undefined}
           data-upscale={natural?.src === art && pixelUpscale(natural, drawn) ? '' : undefined}
-          onLoad={(e) => setNatural({ src: art, width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })}
-          onError={() => setFailed(art)}
+          onLoad={(e) => {
+            setNatural({ src: art, width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight });
+            onBannerSettled?.(art);
+          }}
+          onError={() => {
+            setFailed(art);
+            onBannerSettled?.(art);
+          }}
         />
       )}
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="h-full w-full">

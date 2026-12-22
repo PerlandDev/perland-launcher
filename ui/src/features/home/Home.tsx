@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useHoldReveal } from '../../shell/revealGate';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Marquee } from '../../art/Marquee';
@@ -80,6 +81,10 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
   const played = formatPlaytime(seconds, t);
   // The background arrives apart from the icon, the player's own picture included.
   const banner = art.data?.banner ?? null;
+  // The window opens on the instance's own picture rather than on the generated hills it replaces a moment later: it
+  // stays hidden until the picture is drawn (or fails), within revealGate's cap.
+  const [drawn, setDrawn] = useState<string | null>(null);
+  useHoldReveal(!preview && (art.isPending || (banner !== null && drawn !== banner)));
   // Only a real icon gets a plate: the generated initials would only repeat the name.
   const icon = art.data?.icon ?? null;
   // The plate takes the rail's shape, so the instance looks the same in both places.
@@ -132,6 +137,7 @@ function InstanceView({ instance, preview = false }: { instance: Instance; previ
         zoom={instance.bannerZoom}
         edges={instance.bannerEdges}
         aspect={instance.bannerAspect}
+        onBannerSettled={setDrawn}
         className="absolute inset-0"
       />
       {/* The two things a newcomer looks for first, out in the open at the top right, away from Play's corner.
@@ -258,6 +264,8 @@ const heroCopy = (instance: Instance) => <HeroCopy instance={instance} />;
 export function Home({ id }: { id: string | null }) {
   const { t } = useTranslation();
   const listing = useInstances();
+  // The window stays hidden until there is an instance to draw (revealGate).
+  useHoldReveal(listing.isPending);
   if (listing.isPending)
     return (
       <div className="h-full bg-panel">

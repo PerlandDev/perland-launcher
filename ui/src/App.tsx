@@ -42,6 +42,7 @@ import { screenError } from './ui/screenError';
 import { Toasts } from './ui/Toasts';
 import { useSingleFlight } from './ui/useSingleFlight';
 import { whenIdle } from './ui/whenIdle';
+import { useHoldReveal } from './shell/revealGate';
 
 /** Home's header as a still copy, for the background preview opened from anywhere (the rail's menu too). */
 const heroCopy = (instance: Instance) => <HeroCopy instance={instance} />;
@@ -211,6 +212,8 @@ export default function App() {
   if (settings.isError && settings.data === undefined && failure !== settings.error) setFailure(settings.error);
   if (settings.data !== undefined && failure !== null) setFailure(null);
 
+  // The window stays hidden while the settings arrive, so it never opens on this empty ground.
+  useHoldReveal(settings.isPending && failure === null);
   if (settings.isPending && failure === null) return <div className="h-full bg-ground" aria-busy="true" />;
   return (
     <>
