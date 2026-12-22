@@ -83,9 +83,20 @@ fn main() {
                 .find(|w| w.label == "main")
                 .ok_or("the main window is missing from tauri.conf.json")?
                 .clone();
-            tauri::WebviewWindowBuilder::from_config(app.handle(), &window)?
+            // It opens hidden (`visible: false`) on the room's dark ground rather than the webview's
+            // white: the UI shows it once its first screen is drawn in the player's theme
+            // (`RevealWindow`). Should the UI never get that far, it shows anyway after a few seconds.
+            let main = tauri::WebviewWindowBuilder::from_config(app.handle(), &window)?
                 .devtools(cfg!(dev))
+                .background_color(tauri::window::Color(0x18, 0x14, 0x10, 0xff))
                 .build()?;
+            tauri::async_runtime::spawn(async move {
+                tokio::time::sleep(std::time::Duration::from_secs(4)).await;
+                if !main.is_visible().unwrap_or(true) {
+                    tracing::warn!("the UI didn't show the window; showing it");
+                    let _ = main.show();
+                }
+            });
             let telemetry = build_telemetry();
             launcher_app::telemetry::set_app_telemetry(telemetry.clone());
             launcher_app::telemetry::install_panic_hook(telemetry.clone());
