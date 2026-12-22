@@ -740,6 +740,8 @@
     "personalizeLink": "Personalize",
     "minimize": "Minimize while playing",
     "minimizeHint": "The launcher comes back when the game closes.",
+    "motion": "Animations",
+    "motionHint": "Turn them off if your computer runs slow or if movement bothers you.",
     "graphics": {
       "label": "Graphics card",
       "automatic": "Automatic",

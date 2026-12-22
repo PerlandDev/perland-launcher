@@ -740,6 +740,8 @@
     "personalizeLink": "Personalizar",
     "minimize": "Minimizar mientras juegas",
     "minimizeHint": "El launcher vuelve cuando se cierra el juego.",
+    "motion": "Animaciones",
+    "motionHint": "Apágalas si tu computadora va lenta o si el movimiento te molesta.",
     "graphics": {
       "label": "Tarjeta gráfica",
       "automatic": "Automática",

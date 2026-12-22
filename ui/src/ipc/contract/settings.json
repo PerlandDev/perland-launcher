@@ -17,6 +17,7 @@
   "anonymousData": "dontShare",
   "graphicsCard": "automatic",
   "transitions": "stepped",
+  "motion": "full",
   "glass": true,
   "pinnedInstances": [
     "survival",

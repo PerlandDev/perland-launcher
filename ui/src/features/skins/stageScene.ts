@@ -4,6 +4,7 @@
 // horse are simple block props built here in the launcher's own palette, not anything of Mojang's. The
 // outer layer is drawn in 3D: each painted texel a small block standing on the body (see outerWalls).
 // Kept behind this small adapter so the screen can be tested without WebGL.
+import { reducedMotion } from '../../state/motion';
 import {
   BufferAttribute,
   BufferGeometry,
@@ -383,9 +384,8 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   const camera = new PerspectiveCamera(32, 1, 1, 600);
-  // Only the camera's glides follow the system's reduced-motion setting (they jump); the figure's own motion is the
-  // Animation switch's.
-  const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  // Only the camera's glides follow the launcher's Animations setting (they jump when it is off); the figure's own
+  // motion is the studio's Animation switch's.
 
   const world = new Group();
   scene.add(world);
@@ -497,7 +497,7 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
       options.onFirstFrame?.();
     }
     // The figure is a little alive (breathing, looking around) while Animation is on; that switch is the player's,
-    // so the system's reduced-motion setting doesn't stop it. The celebration plays either way, and so does a camera
+    // so neither the system's reduced-motion setting nor the launcher's Animations stop it. The celebration plays either way, and so does a camera
     // glide. A still stage redraws only when something changes.
     const celebrating = now - celebratedAt < CELEBRATE_S * 1000;
     if (gliding || (!straight && running) || celebrating) frame = requestAnimationFrame(draw);
@@ -531,7 +531,7 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
   const reframe = ({ angle, instant = false }: { angle: boolean; instant?: boolean }) => {
     const goal = shotNow(follow.aimed);
     const to: View = { ...startView(), yaw: goal.yaw, pitch: goal.pitch };
-    if (instant || motion?.matches === true) {
+    if (instant || reducedMotion()) {
       shot = goal;
       shotGlide = null;
       if (angle) {

@@ -61,7 +61,8 @@ use launcher_core::{
     public_list::{Facets, ListQuery, ListSort},
     restore::{Change, PointKind},
     settings::{
-        Accent, CustomRoom, DataSharing, IconShape, Lang, Settings, Theme, Transitions, UiFont,
+        Accent, CustomRoom, DataSharing, IconShape, Lang, Motion, Settings, Theme, Transitions,
+        UiFont,
     },
     shader_mods::{ShaderMod, ShaderSupport},
     share::{Category, CategoryCount, ShareChoice},
@@ -1067,6 +1068,7 @@ fn contract_fixtures_are_current() {
             },
             font: UiFont::System,
             transitions: Transitions::Stepped,
+            motion: Motion::Full,
             glass: true,
             anonymous_data: DataSharing::DontShare,
             pinned_instances: Some(vec!["survival".into(), "asalith-fields".into()]),

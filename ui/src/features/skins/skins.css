@@ -1094,12 +1094,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .piece-tile,
-  .expression-chip,
-  .hotbar-slot {
-    transition: none;
-  }
+/* Animations off (Settings → Performance): the tiles snap. */
+:root[data-motion='reduced'] .piece-tile,
+:root[data-motion='reduced'] .expression-chip,
+:root[data-motion='reduced'] .hotbar-slot {
+  transition: none;
 }
 /* Under the texture: a stroke went under the pieces worn on top of it. */
 .paint-covered {

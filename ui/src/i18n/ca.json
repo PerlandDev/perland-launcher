@@ -744,6 +744,8 @@
     "personalizeLink": "Personalització",
     "minimize": "Minimitza mentre jugues",
     "minimizeHint": "El launcher torna quan es tanca el joc.",
+    "motion": "Animacions",
+    "motionHint": "Apaga-les si el teu ordinador va lent o si el moviment et molesta.",
     "graphics": {
       "label": "Targeta gràfica",
       "automatic": "Automàtica",

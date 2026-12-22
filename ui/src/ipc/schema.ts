@@ -563,6 +563,8 @@ export const uiFont = z.enum(['hyperlegible', 'system']);
 /** How a screen comes in when the player moves to it: eased fades and slides (the default), the arcade cabinet's own snapped
  *  frames, or nothing. In the order Settings offers them. */
 export const transitions = z.enum(['smooth', 'stepped', 'off']);
+/** How much the launcher moves (Settings → Performance → Animations), whatever the operating system asks. */
+export const motion = z.enum(['full', 'reduced']);
 /** The graphics card games start on: the system's pick, the high-performance card or the power-saving one. */
 export const graphicsCard = z.enum(['automatic', 'dedicated', 'integrated']);
 /** Whether anonymous error reports and usage counts may be sent; `ask` until the player answers. */
@@ -584,6 +586,7 @@ export const settings = z.strictObject({
   anonymousData: dataSharing,
   graphicsCard,
   transitions,
+  motion,
   /** Glass: away from Home, the instance's art shows blurred through tinted chrome. Off by default. */
   glass: z.boolean(),
   /** The instances the rail keeps once it holds too many to show them all, in the rail's order; null until the player pins or unpins one. */
@@ -1167,6 +1170,7 @@ export type Accent = z.infer<typeof accent>;
 export type CustomRoom = z.infer<typeof customRoom>;
 export type UiFont = z.infer<typeof uiFont>;
 export type Transitions = z.infer<typeof transitions>;
+export type Motion = z.infer<typeof motion>;
 export type Settings = z.infer<typeof settings>;
 export type GraphicsCard = z.infer<typeof graphicsCard>;
 export type AppInfo = z.infer<typeof appInfo>;
