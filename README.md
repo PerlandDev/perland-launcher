@@ -12,12 +12,20 @@
 <p align="center">
   <a href="https://perland.online/launcher"><strong>Download</strong></a> ·
   <a href="https://github.com/PerlandDev/perland-launcher/releases">All releases</a> ·
-  Windows and Linux · English and Español · GPL-3.0
+  Windows and Linux · 8 languages · GPL-3.0
 </p>
 
 <p align="center">
   <img src="docs/screenshots/home.webp" alt="The Perland Launcher home screen: an instance's pixel-art landscape fills the window, with its name, Minecraft version and loader, time played, and a big yellow Play button" width="900">
 </p>
+
+## 🎄 Dressed up for Christmas
+
+<p align="center">
+  <img src="docs/screenshots/christmas.webp" alt="The home screen at Christmas: a garland of fir, lamps and red bows along the top, snow falling over the pixel-art landscape, and Santa's sleigh and two reindeer crossing the night sky" width="900">
+</p>
+
+From 20 December to 6 January the launcher hangs a garland on every screen, and on Home it snows while Santa's sleigh crosses the sky. It goes on top of your own theme and background picture, and stops while a game is running. Halloween gets its own look too, from 24 to 31 October. Rather not? Turn it off in **Personalize → Seasonal decorations**.
 
 ## Why Perland Launcher
 
@@ -31,9 +39,9 @@ Most launchers hand you a pile of settings. Perland Launcher hands you a **Play*
 - **A skin studio.** Paint on a 3D figure, build a skin from hundreds of pieces in your own colours, or pick from 500+ ready-made looks, then keep them all in your wardrobe.
 - **Servers in a few clicks.** Browse Perland's public servers and press Play to join with the right modpack already installed. With a Perland account, create a free server from any instance and send friends an invite link: they get the same mods automatically.
 - **Help that speaks your language.** When the game crashes, the launcher tells you why in plain words and offers the fix, such as giving Minecraft more memory, with the technical detail one click away.
-- **Make it yours.** Seven themes (or mix your own), the colour of your buttons, the font, the instance icons and the screen transitions.
+- **Make it yours.** Seven themes, or mix your own from a background and a button colour. Then pick the font, the instance icons, the screen transitions, and Transparency to let your instance's art show through.
 - **Medals and achievements.** Earn medals as you play and keep them on your Perland account.
-- **Bilingual from day one.** Every screen and every error exists in English and neutral Latin American Spanish.
+- **In your language.** English, Español, Català, Deutsch, Français, Italiano, Português (Brasil) and Русский, errors included.
 - **Always current.** The launcher updates itself in the background and tells you what's new after each update.
 - **Free and open.** GPL-3.0, no ads, no marketplace. Sign in with a Microsoft account that owns Minecraft: Java Edition, or play with an offline account.
 
@@ -41,7 +49,7 @@ Most launchers hand you a pile of settings. Perland Launcher hands you a **Play*
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/installing.webp" alt="Play turns into a progress bar while the launcher installs Minecraft 1.20.1: 12 of 40 files, 94 MB"></td>
+    <td width="50%"><img src="docs/screenshots/installing.webp" alt="Play turns into a progress bar while the launcher installs Minecraft 1.20.1: 28 of 40 files, 218 MB"></td>
     <td width="50%"><img src="docs/screenshots/skins.webp" alt="The Skins screen: a 3D figure to paint on, the skin's texture map, a colour palette, painting tools and a wardrobe of saved skins"></td>
   </tr>
   <tr>
@@ -50,14 +58,14 @@ Most launchers hand you a pile of settings. Perland Launcher hands you a **Play*
   </tr>
   <tr>
     <td><img src="docs/screenshots/servers.webp" alt="The Servers screen: public Perland servers as cards with their modpack, version, players and a Play button, with filters for mods, version, category, language and region"></td>
-    <td><img src="docs/screenshots/profile.webp" alt="The Profile: the player's skin on a figure, a checklist to connect a Microsoft and a Perland account, the accounts list and the latest medals"></td>
+    <td><img src="docs/screenshots/profile.webp" alt="The Profile: the player's skin on a figure, a checklist to connect a Perland account, the accounts list and the latest medals"></td>
   </tr>
   <tr>
     <td><b>Servers.</b> Find a Perland server, press Play, and the launcher sets up its modpack for you.</td>
     <td><b>Your profile.</b> Your skin, your accounts and your latest medals in one place.</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/crash-help.webp" alt="After a crash, the Activity panel says Minecraft ran out of memory, with buttons to raise its memory to 6 GB, copy a report for support, or see details"></td>
+    <td><img src="docs/screenshots/crash-help.webp" alt="After a crash, the Activity panel says Minecraft ran out of memory, with buttons to raise its memory to 6 GB, copy a report for support, see details, or ask on Discord"></td>
     <td><img src="docs/screenshots/medals.webp" alt="Medals and achievements: earned medals in copper and iron, each with its next tier and progress"></td>
   </tr>
   <tr>
@@ -65,7 +73,7 @@ Most launchers hand you a pile of settings. Perland Launcher hands you a **Play*
     <td><b>Medals and achievements.</b> Earn them by playing, then climb from copper to gold.</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/personalize.webp" alt="Personalize: a preview of Play, and the themes Laminate, Stone, Night, Forest, Nether, End and Cherry, plus Customize theme"></td>
+    <td><img src="docs/screenshots/personalize.webp" alt="Personalize: the themes Laminate, Stone, Night, Forest, Nether, End and Cherry, plus Customize theme, with a preview of Play beside them"></td>
     <td><img src="docs/screenshots/home-night.webp" alt="The home screen in the Night theme: blue-grey landscape and a periwinkle Play button"></td>
   </tr>
   <tr>
@@ -73,11 +81,11 @@ Most launchers hand you a pile of settings. Perland Launcher hands you a **Play*
     <td><b>The Night theme.</b> Every theme recolours the whole launcher, landscapes included.</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/home-es.webp" alt="The home screen in Spanish: Jugar, Servidores, Mods y más, Medallas y logros"></td>
+    <td><img src="docs/screenshots/home-es.webp" alt="The home screen in Spanish: Skins, Servidores, Mods y más, Jugar con amigos and a big Jugar button"></td>
     <td><img src="docs/screenshots/welcome.webp" alt="The first-run welcome: Welcome to Perland, a free launcher for Minecraft, ready in a few clicks, with a Let's go button"></td>
   </tr>
   <tr>
-    <td><b>En español.</b> Every screen, message and error, in neutral Latin American Spanish.</td>
+    <td><b>En español.</b> And in six more languages besides English: every screen, message and error.</td>
     <td><b>Ready in a few clicks.</b> Pick a language, add an account, create an instance, play.</td>
   </tr>
 </table>
@@ -148,7 +156,7 @@ Sent at most once per UTC day, and at most once each time the launcher runs: whe
 | `version` | The launcher's version. |
 | `channel` | `stable` or `beta` (the releases this launcher follows); `dev` only from a development build under test. |
 | `os`, `arch` | `windows`, `linux` or `macos`, and the processor type (such as `x86_64`). |
-| `locale` | The launcher's language (`en` or `es`), or the system's language tag (such as `es-MX`) if you never picked one. |
+| `locale` | The launcher's language (such as `en` or `es`), or the system's language tag (such as `es-MX`) if you never picked one. |
 | `signedIn` | Whether a Perland account is signed in: yes or no, nothing about the account. |
 | `firstEver`, `firstThisWeek`, `firstThisMonth` | Whether this is the launcher's first ping ever, this week and this month. The launcher works this out from the date of its last ping, so the server can count weekly and monthly players without telling installs apart. |
 | `installWeek` | The week sharing first started on this install, such as `2026-W46`. |
