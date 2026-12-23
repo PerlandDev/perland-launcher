@@ -71,11 +71,17 @@ describe('the stage', () => {
     expect(holes.map((r) => [r.x, r.y, r.width, r.height])).toEqual(expect.arrayContaining([[300, 200, 200, 100], [700, 500, 100, 50]]));
   });
 
-  it('has no sky off Home, behind a dialog or while a game has the screen', () => {
+  it('goes on behind a dialog, which lies over it', () => {
+    setUp('<dialog open></dialog>');
+    expect(readStage(true).sky).toBe(true);
+    // Over Glass a dialog carries its own dimmed copy of the art, which is no running game.
+    setUp('<dialog open><div class="marquee" data-dimmed="true"></div></dialog>');
+    expect(readStage(true).sky).toBe(true);
+  });
+
+  it('has no sky off Home or while a game has the screen', () => {
     setUp();
     expect(readStage(false).sky).toBe(false);
-    setUp('<dialog open></dialog>');
-    expect(readStage(true).sky).toBe(false);
     setUp('<div class="marquee" data-dimmed="true"></div>');
     expect(readStage(true)).toMatchObject({ sky: false, holes: [] });
   });

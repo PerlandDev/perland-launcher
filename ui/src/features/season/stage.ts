@@ -5,7 +5,7 @@ export interface Stage {
   frame: DOMRect | null;
   /** The boxes nothing may be drawn over. */
   holes: DOMRect[];
-  /** Whether the sky is on: Home's art, with no dialog open and no game getting ready or running. */
+  /** Whether the sky is on: Home's art, with no game getting ready or running. A dialog lies over it, so it goes on behind. */
   sky: boolean;
 }
 
@@ -31,7 +31,8 @@ export function readStage(home: boolean): Stage {
   if (!main) return { frame: null, holes: [], sky: false };
   const box = main.getBoundingClientRect();
   const frame = new DOMRect(box.x + FRAME_LEFT, box.y + FRAME_TOP, Math.max(0, box.width - FRAME_LEFT), Math.max(0, box.height - FRAME_TOP));
-  const sky = home && !document.querySelector('dialog[open]') && !main.querySelector('.marquee[data-dimmed]');
+  // Home's own art, dimmed: a game has the screen. A dialog over Glass carries a dimmed copy, which doesn't count.
+  const sky = home && !Array.from(main.querySelectorAll('.marquee[data-dimmed]')).some((art) => !art.closest('dialog'));
   if (!sky) return { frame, holes: [], sky };
 
   const holes: DOMRect[] = [];
