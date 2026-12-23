@@ -54,8 +54,6 @@
     "title": "Personalize",
     "subtitle": "Choose how your launcher looks. Everything changes at once.",
     "previewHint": "This is how your launcher looks now.",
-    "previewButton": "Ordinary button",
-    "previewRunning": "Running",
     "room": "Themes",
     "roomHint": "The material of the whole launcher: background, panels, buttons and your instances' landscapes.",
     "rooms": {

@@ -128,15 +128,33 @@ it('grows with the window like the Profile, the preview beside the choices once 
   const themes = await screen.findByRole('radiogroup', { name: 'Themes' });
   const title = screen.getByRole('heading', { name: 'Personalize', level: 1 });
   expect(title.closest('header')).toHaveClass('max-w-[97rem]');
-  const preview = screen.getByRole('button', { name: 'Ordinary button' }).closest('.preview-strip')!;
+  const preview = screen.getByRole('img', { name: 'This is how your launcher looks now.' }).closest('.launcher-preview')!;
   const choices = themes.closest('.personalize-choices')!;
-  // Two columns of one grid: the choices, and the preview that stays in view beside them.
+  // Two columns of one grid.
   expect(preview.parentElement).toBe(choices.parentElement);
   expect(preview.parentElement).toHaveClass('personalize');
-  // Play's width is the stylesheet's, not a fixed utility, so in the side column it fits the preview instead of
-  // running out of it.
-  const play = within(preview as HTMLElement).getByRole('button', { name: /Play/ }).closest('.preview-play')!;
-  expect(play).not.toHaveClass('w-72');
+});
+
+it('shows the whole launcher in miniature, on Home, as a picture nobody can press', async () => {
+  const { user } = open();
+  const preview = await screen.findByRole('img', { name: 'This is how your launcher looks now.' });
+  const mini = within(preview);
+  // The real parts: the title bar, the rail with the instance on it chosen, and that instance's Home.
+  expect(await mini.findByText('Perland Launcher')).toBeInTheDocument();
+  await waitFor(() => expect(mini.getAllByText('Asalith Fields').length).toBeGreaterThan(0));
+  expect(preview.querySelector('.rail [aria-current="page"]')).not.toBeNull();
+  expect(preview.querySelector('header [aria-current="page"]')).toBeNull();
+  expect(preview.querySelector('.play')).not.toBeNull();
+  // Inert and hidden, so Play, the menus and the rail are met once: the launcher's own.
+  const inner = preview.firstElementChild!;
+  expect(inner).toHaveAttribute('inert');
+  expect(inner).toHaveAttribute('aria-hidden', 'true');
+  expect(screen.queryByRole('button', { name: /^Play/ })).toBeNull();
+  // It follows the choices: round icons in the rail, glass behind the bars.
+  await user.click(within(screen.getByRole('group', { name: 'Instance icons' })).getByRole('radio', { name: 'Round' }));
+  await waitFor(() => expect(preview.querySelector('.rail')).toHaveAttribute('data-icon-shape', 'round'));
+  await user.click(within(screen.getByRole('group', { name: 'Transparency' })).getByRole('radio', { name: 'On' }));
+  await waitFor(() => expect(preview.querySelector('[data-backdrop="home"]')).not.toBeNull());
 });
 
 it('puts the stored room back when saving it fails', async () => {

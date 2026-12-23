@@ -14,13 +14,14 @@ import { Places } from './Places';
 /** The custom title bar: drag anywhere that isn't a button. After the mark come the launcher's places as tabs; the account
  *  at the right opens the player's Profile, and sits pressed while it is open. The bell beside it gathers a ready update,
  *  server news and new medals. `minimal` keeps only the window controls, for
- *  screens (first run, settings failed) where nothing else can be reached. */
-export function TitleBar({ minimal = false }: { minimal?: boolean }) {
+ *  screens (first run, settings failed) where nothing else can be reached. `still` is Personalize's picture of the
+ *  launcher on Home, where no page's key is pressed. */
+export function TitleBar({ minimal = false, still = false }: { minimal?: boolean; still?: boolean }) {
   const { t } = useTranslation();
   const accounts = useAccounts();
   const route = useRoute().name;
-  const onProfile = route === 'profile';
-  const onPersonalize = route === 'personalize';
+  const onProfile = !still && route === 'profile';
+  const onPersonalize = !still && route === 'personalize';
   const active = accounts.data?.accounts.find((a) => a.uuid === accounts.data?.active) ?? null;
   const [maximized, setMaximized] = useState(false);
 

@@ -56,8 +56,6 @@
     "title": "Personnaliser",
     "subtitle": "Choisis l'apparence de ton launcher. Tout change d'un coup.",
     "previewHint": "Voici à quoi ressemble ton launcher maintenant.",
-    "previewButton": "Bouton normal",
-    "previewRunning": "En cours",
     "room": "Thèmes",
     "roomHint": "La matière de tout le launcher : fond, panneaux, boutons et paysages de tes instances.",
     "rooms": {

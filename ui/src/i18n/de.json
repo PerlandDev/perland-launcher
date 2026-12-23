@@ -56,8 +56,6 @@
     "title": "Anpassen",
     "subtitle": "Wähle, wie dein Launcher aussieht. Alles ändert sich sofort.",
     "previewHint": "So sieht dein Launcher gerade aus.",
-    "previewButton": "Normaler Button",
-    "previewRunning": "Läuft",
     "room": "Designs",
     "roomHint": "Das Material des ganzen Launchers: Hintergrund, Flächen, Buttons und die Landschaften deiner Instanzen.",
     "rooms": {

@@ -54,8 +54,6 @@
     "title": "Personalización",
     "subtitle": "Elige cómo se ve tu launcher. Todo cambia al momento.",
     "previewHint": "Así se ve tu launcher ahora.",
-    "previewButton": "Botón normal",
-    "previewRunning": "En marcha",
     "room": "Temas",
     "roomHint": "El material de todo el launcher: fondo, paneles, botones y los paisajes de tus instancias.",
     "rooms": {
