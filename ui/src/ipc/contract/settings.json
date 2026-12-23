@@ -19,6 +19,7 @@
   "transitions": "stepped",
   "motion": "full",
   "glass": true,
+  "scanlines": true,
   "seasonal": true,
   "pinnedInstances": [
     "survival",

@@ -12,6 +12,8 @@ export interface Appearance {
   font: UiFont;
   /** Away from Home, the instance's art shows blurred through chrome tinted with the room (`:root[data-glass]`). */
   glass: boolean;
+  /** Fine dark lines lie across the art, as on an old screen (`:root[data-scanlines='off']` without them). */
+  scanlines: boolean;
   /** How much the launcher moves (Settings → Performance → Animations; `:root[data-motion='reduced']`), whatever the
    *  operating system asks. */
   motion: Motion;
@@ -28,6 +30,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   customRoom: { background: '#101820', buttons: '#ff6ad5' },
   font: 'hyperlegible',
   glass: false,
+  scanlines: true,
   motion: 'full',
 };
 
@@ -40,6 +43,7 @@ export const lookOf = (settings: Appearance): Appearance => ({
   customRoom: settings.customRoom,
   font: settings.font,
   glass: settings.glass,
+  scanlines: settings.scanlines,
   motion: settings.motion,
 });
 
@@ -56,6 +60,8 @@ export function applyAppearance(look: Appearance) {
   root.dataset.font = look.font;
   if (look.glass) root.dataset.glass = '';
   else delete root.dataset.glass;
+  if (look.scanlines) delete root.dataset.scanlines;
+  else root.dataset.scanlines = 'off';
   if (look.motion === 'reduced') root.dataset.motion = 'reduced';
   else delete root.dataset.motion;
   // An older launcher's button colour (`data-accent`) is never put on.
@@ -89,13 +95,14 @@ export function readMirror(): Appearance {
     customRoom: picked && isHex(picked.background) && isHex(picked.buttons) ? picked : DEFAULT_APPEARANCE.customRoom,
     font: font.success ? font.data : DEFAULT_APPEARANCE.font,
     glass: record.glass === true,
+    scanlines: record.scanlines !== false,
     motion: motion.success ? motion.data : DEFAULT_APPEARANCE.motion,
   };
 }
 
 export function writeMirror(look: Appearance) {
   try {
-    localStorage.setItem(MIRROR_KEY, JSON.stringify({ theme: look.theme, customRoom: look.customRoom, font: look.font, glass: look.glass, motion: look.motion }));
+    localStorage.setItem(MIRROR_KEY, JSON.stringify({ theme: look.theme, customRoom: look.customRoom, font: look.font, glass: look.glass, scanlines: look.scanlines, motion: look.motion }));
   } catch {
     // ignore: the mirror only saves a flash on the next start
   }
@@ -108,6 +115,7 @@ export function resetAppearance() {
   delete document.documentElement.dataset.accent;
   delete document.documentElement.dataset.room;
   delete document.documentElement.dataset.glass;
+  delete document.documentElement.dataset.scanlines;
   delete document.documentElement.dataset.motion;
   for (const name of ROOM_PROPERTIES) document.documentElement.style.removeProperty(name);
   try {

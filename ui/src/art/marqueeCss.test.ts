@@ -16,3 +16,7 @@ it('lets a zoomed banner be wider and taller than the panel, so it is never stre
   expect(zoomed).toMatch(/max-width:\s*none/);
   expect(zoomed).toMatch(/max-height:\s*none/);
 });
+
+it('draws the scanlines until the player turns them off', () => {
+  expect(rule(':root[data-scanlines=\'off\'] .marquee-grille')).toMatch(/display:\s*none/);
+});

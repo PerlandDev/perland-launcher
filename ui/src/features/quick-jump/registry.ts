@@ -174,6 +174,7 @@ export function buildEntries({ t, instances, current, running, ownTheme, inSeaso
       { key: 'iconShape', label: t('settings.iconShape'), icon: Square },
       { key: 'transitions', label: t('settings.transitions'), icon: Brush },
       { key: 'glass', label: t('personalize.glass'), icon: Brush },
+      { key: 'scanlines', label: t('personalize.scanlines'), icon: Brush },
       ...(inSeason ? [{ key: 'seasonal', label: t('personalize.seasonal'), icon: Brush }] : []),
     ]),
   ];

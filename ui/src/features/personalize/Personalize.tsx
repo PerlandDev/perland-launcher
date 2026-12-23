@@ -174,6 +174,11 @@ export function Personalize() {
             <Segments name="glass" options={OFF_ON} value={data.glass ? 'on' : 'off'} onChange={(choice) => edit({ glass: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
           </Section>
 
+          {/* On until the player turns them off (owner's choice, 2026-12-23); without them their picture shows clean. */}
+          <Section title={t('personalize.scanlines')} hint={t('personalize.scanlinesHint')} radios="group">
+            <Segments name="scanlines" options={OFF_ON} value={data.scanlines ? 'on' : 'off'} onChange={(choice) => edit({ scanlines: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.scanlinesOn' : 'personalize.scanlinesOff')} />
+          </Section>
+
           {/* Offered only on the days it shows (owner's choice, 2026-12-22): the rest of the year it changes nothing in
               sight. What the player chose is kept for the next season. */}
           {season && <Section title={t('personalize.seasonal')} hint={t('personalize.seasonalHint')} radios="group">

@@ -126,3 +126,23 @@ describe('a zoomed banner', () => {
     expect(zoomed({ zoom: 300 }, { width: 600, height: 600 }).img.hasAttribute('data-upscale')).toBe(true);
   });
 });
+
+it("darkens a banner down to the name in bands too fine for an edge to show", () => {
+  const { container } = render(<Marquee seed="sky-islands" attract={false} banner={BANNER} />);
+  const bands = Array.from(container.querySelectorAll('svg g[style*="ground"] rect'), (r) => ({
+    y: Number(r.getAttribute('y')),
+    height: Number(r.getAttribute('height')),
+    opacity: Number(r.getAttribute('fill-opacity')),
+  }));
+  expect(bands.length).toBeGreaterThan(20);
+  bands.forEach((band, i) => {
+    const above = bands[i - 1];
+    // No gap or overlap, and always a little darker than the one above.
+    if (above) expect(band.y).toBe(above.y + above.height);
+    const step = band.opacity - (above?.opacity ?? 0);
+    expect(step).toBeGreaterThan(0);
+    expect(step).toBeLessThan(0.05);
+  });
+  // The name and the plates keep the ground they had, down to the panel's foot.
+  expect(bands.at(-1)).toEqual({ y: 176, height: 94, opacity: 0.6 });
+});

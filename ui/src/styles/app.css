@@ -2244,6 +2244,10 @@
   .marquee svg {
     position: relative;
   }
+  /* Scanlines (Personalize, on by default): the grille over the art, as on an old screen. */
+  :root[data-scanlines='off'] .marquee-grille {
+    display: none;
+  }
   .marquee > svg,
   .marquee > .marquee-banner {
     transition: filter 180ms steps(2, end);

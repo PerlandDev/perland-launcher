@@ -192,6 +192,16 @@ it('takes the new mark off the brush once it is open', async () => {
   expect(screen.getByRole('button', { name: 'Personalize' }).querySelector('.tb-new')).toBeNull();
 });
 
+it('offers scanlines, on by default, and takes them off at once', async () => {
+  const { user, calls } = open();
+  const lines = await screen.findByRole('group', { name: 'Scanlines' });
+  expect(within(lines).getByRole('radio', { name: 'On' })).toBeChecked();
+  expect(document.documentElement).not.toHaveAttribute('data-scanlines');
+  await user.click(within(lines).getByRole('radio', { name: 'Off' }));
+  expect(document.documentElement).toHaveAttribute('data-scanlines', 'off');
+  await waitFor(() => expect(sent(calls, 'settings_set').at(-1)).toMatchObject({ settings: { scanlines: false } }));
+});
+
 it('hides the seasonal decorations the rest of the year', async () => {
   open();
   await screen.findByRole('group', { name: 'Transparency' });

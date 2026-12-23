@@ -6,7 +6,7 @@ import { applyAppearance, lookOf } from '../../state/appearance';
 import { qk, useSaveSettings } from '../../state/queries';
 
 /** The settings that change the page as they are edited: Personalize's, and Performance's Animations. */
-const LOOK_FIELDS = ['theme', 'customRoom', 'font', 'glass', 'motion'] as const satisfies readonly (keyof Settings)[];
+const LOOK_FIELDS = ['theme', 'customRoom', 'font', 'glass', 'scanlines', 'motion'] as const satisfies readonly (keyof Settings)[];
 
 /** How long a slider has to sit still before its value is saved. */
 const SETTLE_MS = 400;
