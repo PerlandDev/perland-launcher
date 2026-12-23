@@ -6304,7 +6304,8 @@
 }
 
 /* The season's canvas (features/season): over Home's art and words, which it keeps clear of itself, and under everything
-   that opens over the screen (the friends hint, Activity, menus, the bell's panel, toasts). */
+   that opens over the screen (the friends hint, menus, the bell's panel, toasts). It shows dimly through Activity, as
+   the art does. */
 .season-scene {
   position: fixed;
   inset: 0;

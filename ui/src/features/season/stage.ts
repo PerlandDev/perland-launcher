@@ -7,15 +7,17 @@ export interface Stage {
   holes: DOMRect[];
   /** Whether the sky is on: Home's art, with no game getting ready or running. A dialog lies over it, so it goes on behind. */
   sky: boolean;
+  /** Activity in full screen covers all of it, from just under the frame line. */
+  covered: boolean;
 }
 
 /** The frame line `main` draws round the screen (its molding), which nothing may cross. */
 const FRAME_LEFT = 6;
 const FRAME_TOP = 5;
-/** The room kept round words that sit straight on the art. */
+/** The room kept round what sits straight on the art: Home's words and the logo. */
 const TEXT_ROOM = 12;
 /** What always stands on a box of its own. */
-const SURFACES = 'button, a, input, select, textarea, [role="status"], [role="alert"], [role="dialog"], [role="menu"], [role="tooltip"], .activity-drawer';
+const SURFACES = 'button, a, input, select, textarea, [role="status"], [role="alert"], [role="dialog"], [role="menu"], [role="tooltip"]';
 
 function paints(el: Element): boolean {
   const { backgroundColor, backgroundImage } = getComputedStyle(el);
@@ -28,12 +30,13 @@ function paints(el: Element): boolean {
 /** Reads the stage. Off Home only the frame is needed, for the garland. */
 export function readStage(home: boolean): Stage {
   const main = document.querySelector('main');
-  if (!main) return { frame: null, holes: [], sky: false };
+  if (!main) return { frame: null, holes: [], sky: false, covered: false };
   const box = main.getBoundingClientRect();
   const frame = new DOMRect(box.x + FRAME_LEFT, box.y + FRAME_TOP, Math.max(0, box.width - FRAME_LEFT), Math.max(0, box.height - FRAME_TOP));
   // Home's own art, dimmed: a game has the screen. A dialog over Glass carries a dimmed copy, which doesn't count.
   const sky = home && !Array.from(main.querySelectorAll('.marquee[data-dimmed]')).some((art) => !art.closest('dialog'));
-  if (!sky) return { frame, holes: [], sky };
+  const covered = main.querySelector('.activity-drawer[data-full]') !== null;
+  if (!sky) return { frame, holes: [], sky, covered };
 
   const holes: DOMRect[] = [];
   const seen = new Set<Element>();
@@ -54,10 +57,19 @@ export function readStage(home: boolean): Stage {
     seen.add(el);
     add(el.getBoundingClientRect());
   };
-  main.querySelectorAll(SURFACES).forEach((el) => cover(boxOf(el) ?? el));
+  // Activity lies over the season, which shows dimly through it as Home's art does: nothing of its own needs a hole, nor
+  // does what it hides under full screen.
+  const counts = (el: Element) => !el.closest('.activity-drawer') && getComputedStyle(el).visibility !== 'hidden';
+  main.querySelectorAll(SURFACES).forEach((el) => {
+    if (counts(el)) cover(boxOf(el) ?? el);
+  });
+  // The instance's logo stands straight on the art beside its name, and moves in with it.
+  main.querySelectorAll('.icon-plate').forEach((plate) => {
+    if (counts(plate)) add(plate.getBoundingClientRect(), TEXT_ROOM);
+  });
   const words = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   for (let node = words.nextNode(); node; node = words.nextNode()) {
-    if (!node.textContent?.trim() || !node.parentElement) continue;
+    if (!node.textContent?.trim() || !node.parentElement || !counts(node.parentElement)) continue;
     const ground = boxOf(node.parentElement);
     if (ground) {
       cover(ground);
@@ -68,7 +80,7 @@ export function readStage(home: boolean): Stage {
     range.selectNodeContents(node);
     for (const r of Array.from(range.getClientRects?.() ?? [])) add(r, TEXT_ROOM);
   }
-  return { frame, holes, sky };
+  return { frame, holes, sky, covered };
 }
 
 /** How much of a small thing shows at a point: 0 on a hole or against it, 1 in the open, two steps between, so snow and
