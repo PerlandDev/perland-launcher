@@ -43,7 +43,7 @@ Most launchers hand you a pile of settings. Perland Launcher hands you a **Play*
 - **Medals and achievements.** Earn medals as you play and keep them on your Perland account.
 - **In your language.** English, Español, Català, Deutsch, Français, Italiano, Português (Brasil) and Русский, errors included.
 - **Always current.** The launcher updates itself in the background and tells you what's new after each update.
-- **Free and open.** GPL-3.0, no ads, no marketplace. Sign in with a Microsoft account that owns Minecraft: Java Edition, or play with an offline account.
+- **Free and open.** GPL-3.0, no ads, no marketplace. Sign in with a Microsoft account that owns Minecraft: Java Edition.
 
 ## A look inside
 
