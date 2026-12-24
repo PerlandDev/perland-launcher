@@ -43,7 +43,7 @@ export function startScene(canvas: HTMLCanvasElement, { season, still, home }: S
   let bats: Flyer[] = [];
   let ghosts: Flyer[] = [];
   let trail: { x: number; y: number; born: number; kind: number }[] = [];
-  let stage: Stage = { frame: null, holes: [], sky: false };
+  let stage: Stage = { frame: null, holes: [], sky: false, covered: false };
   let stageAt = -1e9;
   let pictureAt = -1e9;
   let bright = false;
@@ -281,11 +281,13 @@ export function startScene(canvas: HTMLCanvasElement, { season, still, home }: S
       }
     }
     ctx.clearRect(0, 0, w, h);
-    const { frame, holes, sky } = stage;
+    const { frame, holes, sky, covered } = stage;
     if (!frame) return;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(frame.left, frame.top - 4, frame.width, frame.height + 4);
+    // The bows and pumpkins stand a little over the frame line, but not over Activity's own edge.
+    const top = covered ? frame.top + 1 : frame.top - 4;
+    ctx.rect(frame.left, top, frame.width, frame.bottom - top);
     ctx.clip();
     if (sky) {
       if (xmas) drawStar(t, frame.top);

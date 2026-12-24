@@ -10,17 +10,21 @@ const W = COLS * CELL; // 480
 const H = 270;
 const ROWS = H / CELL; // 33.75
 
-/** Over a pack's banner, laminate bands step down from the floor, whole cells tall, so the name
- *  and the plates below it never depend on how bright the art is: [top y, opacity], floor up. */
-const SCRIM: [number, number][] = [
-  [176, 0.6],
-  [152, 0.42],
-  [128, 0.26],
-  [104, 0.12],
-];
+/** Over a banner, laminate bands darken it down to the floor, so the name and the plates below it never depend on how
+ *  bright the art is. They are half a cell tall and start faint, so none of their edges shows on a clear sky: from
+ *  `SCRIM_TOP` they reach `SCRIM_FULL` where the name stands. */
+const SCRIM_TOP = 80;
+const SCRIM_FULL = 176;
+const SCRIM_BAND = CELL / 2;
+const SCRIM_STEPS = (SCRIM_FULL - SCRIM_TOP) / SCRIM_BAND + 1;
+const SCRIM = Array.from({ length: SCRIM_STEPS }, (_, i) => ({
+  y: SCRIM_TOP + i * SCRIM_BAND,
+  height: i === SCRIM_STEPS - 1 ? H - SCRIM_FULL : SCRIM_BAND,
+  opacity: Number((0.6 * ((i + 1) / SCRIM_STEPS) ** 1.5).toFixed(3)),
+}));
 
 /** The instance's backlit marquee: a lamp blooms behind the horizon, the hills stand in silhouette
- *  with lit rims, and a fine grille sits over the panel. In attract mode the hills drift in slow
+ *  with lit rims, and a fine grille lies over the panel unless the player turned Scanlines off. In attract mode the hills drift in slow
  *  parallax; `dimmed` snaps the panel down while the game has the player's attention. */
 export function Marquee({
   seed,
@@ -155,12 +159,13 @@ export function Marquee({
           ))}
         {art && (
           <g shapeRendering="crispEdges" style={{ fill: 'var(--color-ground)' }}>
-            {SCRIM.map(([y, opacity], i) => (
-              <rect key={y} y={y} width={W} height={(SCRIM[i - 1]?.[0] ?? H) - y} fillOpacity={opacity} />
+            {SCRIM.map(({ y, height, opacity }) => (
+              <rect key={y} y={y} width={W} height={height} fillOpacity={opacity} />
             ))}
           </g>
         )}
-        <rect width={W} height={H} fill={`url(#${id}-grille)`} />
+        {/* The player can turn it off (Personalize → Scanlines; app.css). */}
+        <rect className="marquee-grille" width={W} height={H} fill={`url(#${id}-grille)`} />
         <rect width={W} height={H} fill={`url(#${id}-vignette)`} />
       </svg>
     </div>

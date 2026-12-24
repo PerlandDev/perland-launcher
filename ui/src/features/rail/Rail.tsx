@@ -226,7 +226,8 @@ function RailItem({
  *  and Alt+arrows or a drag move a cabinet to a new place in the player's order.
  *  Its key at the top widens it to show each name and status word, and the settings remember that.
  *  The rail is the instances' alone: the launcher's places (Skins, Servers, Browse, Achievements) are in the title bar. */
-export function Rail() {
+/** `stillOn` is Personalize's picture of the launcher: the rail as Home shows it with that instance chosen. */
+export function Rail({ stillOn }: { stillOn?: string | null }) {
   const { t } = useTranslation();
   const { data } = useInstances();
   const settings = useSettings();
@@ -253,7 +254,7 @@ export function Rail() {
     ],
     [data],
   );
-  const selected = route.name === 'home' || 'id' in route ? pickId(data, instanceOf(route)) : null;
+  const selected = stillOn !== undefined ? stillOn : route.name === 'home' || 'id' in route ? pickId(data, instanceOf(route)) : null;
 
   // The finder: with many instances, a search box narrows the list to the names that match.
   const hasFinder = items.length >= FINDER_FROM;

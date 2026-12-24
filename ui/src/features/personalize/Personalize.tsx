@@ -6,13 +6,12 @@ import { BACKGROUNDS, buttonsFor, deriveRoom, fitButtons, isHex, roomOk, type Sw
 import { useSettings } from '../../state/queries';
 import { markPersonalizeSeen } from '../../state/personalizeSeen';
 import { navigate } from '../../state/route';
-import { Button } from '../../ui/Button';
 import { Brush, WarningDiamond } from '../../ui/Icon';
-import { PlayButton } from '../../ui/PlayButton';
 import { ScreenFrame } from '../../ui/ScreenFrame';
 import { ScreenLoading } from '../../ui/ScreenLoading';
 import { useSettingsDraft } from '../settings/useSettingsDraft';
 import { useSeason } from '../season/season';
+import { LauncherPreview } from './LauncherPreview';
 
 // Personalize (spec 2026-11-25): everything about the look, behind the brush in the title bar. The room and the player's
 // own room come first, then the text, the icons, the transitions and transparency. The button colour it offered beside
@@ -79,21 +78,11 @@ export function Personalize() {
 
   return (
     <ScreenFrame title={t('personalize.title')} subtitle={t('personalize.subtitle')} wide onBack={() => navigate({ name: 'home', id: null })}>
-      {/* Like the Profile, it grows with the window: once there is room the preview stands beside the choices and stays in
-          view while they scroll (app.css, "Personalize"); narrower, it heads them as it always has. */}
+      {/* Like the Profile, it grows with the window: once there is room the preview stands beside the choices; narrower, it
+          heads them. It never follows the scroll (owner's choice, 2026-12-23; app.css, "Personalize"). */}
       <div className="personalize pb-10">
-        {/* The look applies at once, so the strip shows the choice being made rather than describing it. */}
-        <div className="preview-strip">
-          <div className="preview-play">
-            <PlayButton state="idle" progress={null} onPlay={() => {}} onStop={() => {}} />
-          </div>
-          <Button>{t('personalize.previewButton')}</Button>
-          <span className="flex items-center gap-2 text-sm font-semibold">
-            <span className="h-2 w-2 flex-none bg-lime" aria-hidden />
-            {t('personalize.previewRunning')}
-          </span>
-          <span className="text-sm text-ink-dim">{t('personalize.previewHint')}</span>
-        </div>
+        {/* The look applies at once, so the miniature shows the choice being made rather than describing it. */}
+        <LauncherPreview />
 
         <div className="personalize-choices grid gap-10">
           <Section title={t('personalize.room')} hint={t('personalize.roomHint')} radios="radiogroup">
@@ -172,6 +161,11 @@ export function Personalize() {
               Transparency, which says what it does without a line under it. */}
           <Section title={t('personalize.glass')} radios="group">
             <Segments name="glass" options={OFF_ON} value={data.glass ? 'on' : 'off'} onChange={(choice) => edit({ glass: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.glassOn' : 'personalize.glassOff')} />
+          </Section>
+
+          {/* On until the player turns them off (owner's choice, 2026-12-23); without them their picture shows clean. */}
+          <Section title={t('personalize.scanlines')} hint={t('personalize.scanlinesHint')} radios="group">
+            <Segments name="scanlines" options={OFF_ON} value={data.scanlines ? 'on' : 'off'} onChange={(choice) => edit({ scanlines: choice === 'on' })} label={(choice) => t(choice === 'on' ? 'personalize.scanlinesOn' : 'personalize.scanlinesOff')} />
           </Section>
 
           {/* Offered only on the days it shows (owner's choice, 2026-12-22): the rest of the year it changes nothing in

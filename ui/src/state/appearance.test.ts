@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { applyAppearance, DEFAULT_APPEARANCE, lookOf, readMirror, resetAppearance, writeMirror } from './appearance';
 
-const LOOK = { theme: 'night', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false, motion: 'full' } as const;
+const LOOK = { theme: 'night', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'system', glass: false, scanlines: true, motion: 'full' } as const;
 
 const KEY = 'perland.appearance';
 
@@ -61,9 +61,18 @@ it('marks the page with glass only while it is on, and remembers it', () => {
   expect(readMirror().glass).toBe(false);
 });
 
+it('marks the page only while scanlines are off, and remembers it', () => {
+  applyAppearance({ ...LOOK, scanlines: false });
+  expect(document.documentElement).toHaveAttribute('data-scanlines', 'off');
+  expect(readMirror().scanlines).toBe(false);
+  applyAppearance(LOOK);
+  expect(document.documentElement).not.toHaveAttribute('data-scanlines');
+  expect(readMirror().scanlines).toBe(true);
+});
+
 it('starts from the defaults when nothing is remembered', () => {
   expect(readMirror()).toEqual(DEFAULT_APPEARANCE);
-  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false, motion: 'full' });
+  expect(DEFAULT_APPEARANCE).toEqual({ theme: 'laminate', customRoom: { background: '#101820', buttons: '#ff6ad5' }, font: 'hyperlegible', glass: false, scanlines: true, motion: 'full' });
 });
 
 it('reads garbage as the defaults, keeping whichever half is valid', () => {

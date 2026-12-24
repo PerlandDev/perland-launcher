@@ -12,13 +12,11 @@ it("lays Personalize's themes out in whole rows: all on one when there is room, 
   expect(Number(columnsAt('36rem'))).toBe(Math.ceil(MADE_THEMES.length / 2));
 });
 
-// Narrow, the preview heads the choices as a compact bar that stays in view while they scroll, as the side column does
-// on a wide page; over glass it is solid, so the choices scrolling under it never show through.
-it('keeps a narrow preview in view as a compact, solid bar', () => {
-  const narrow = /@container personalize \(width < 64rem\)\s*\{([\s\S]*?)\n {2}\}\n/.exec(css)?.[1] ?? '';
-  expect(narrow).toMatch(/\.personalize > \.preview-strip\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;/);
-  expect(narrow).toMatch(/\.preview-play > \.play\s*\{[^}]*min-height:\s*3rem;/);
-  expect(css).toMatch(
-    /@container personalize \(width < 64rem\)\s*\{\s*\[data-backdrop='screen'\] main \.personalize > \.preview-strip:not\(dialog \*\)\s*\{\s*background-color:\s*var\(--color-panel\);/,
-  );
+// It followed the page until 2026-12-23; the owner asked for a picture of the whole launcher that stays put.
+it('leaves the preview where it is while the choices scroll, at every width', () => {
+  const rules = [...css.matchAll(/[^{}]*\.launcher-preview\b[^{}]*\{[^}]*\}/g)].map((m) => m[0]);
+  expect(rules.length).toBeGreaterThan(1);
+  for (const rule of rules) expect(rule).not.toMatch(/position:\s*(sticky|fixed)/);
+  // Beside the choices already in the smallest window (960 px, some 50rem of page), so the themes stay in sight.
+  expect(css).toMatch(/@container personalize \(width >= 46rem\)\s*\{\s*\.personalize\s*\{\s*grid-template-columns/);
 });

@@ -49,11 +49,11 @@ describe('the sprites', () => {
 
 describe('the stage', () => {
   /** A 1000 × 600 screen with one key, one notice and Home's name on the art. */
-  function setUp(extra = '') {
+  function setUp(extra = '', more: Record<string, DOMRect> = {}) {
     document.body.innerHTML = `<main><div class="marquee"></div>
       <div id="notice" style="background-color: rgb(20, 20, 20)"><p>New</p></div>
       <button id="key" style="background-color: rgb(40, 40, 40)">Play</button>${extra}</main>`;
-    const boxes: Record<string, DOMRect> = { notice: new DOMRect(300, 200, 200, 100), key: new DOMRect(700, 500, 100, 50) };
+    const boxes: Record<string, DOMRect> = { notice: new DOMRect(300, 200, 200, 100), key: new DOMRect(700, 500, 100, 50), ...more };
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
       return this.tagName === 'MAIN' ? new DOMRect(70, 40, 1000, 600) : (boxes[this.id] ?? new DOMRect(0, 0, 0, 0));
     });
@@ -84,6 +84,29 @@ describe('the stage', () => {
     expect(readStage(false).sky).toBe(false);
     setUp('<div class="marquee" data-dimmed="true"></div>');
     expect(readStage(true)).toMatchObject({ sky: false, holes: [] });
+  });
+
+  it("keeps clear of the instance's logo", () => {
+    setUp('<span class="icon-plate" id="logo"><img alt=""></span>', { logo: new DOMRect(100, 400, 72, 72) });
+    expect(readStage(true).holes.map((r) => [r.x, r.y, r.width, r.height])).toContainEqual([88, 388, 96, 96]);
+  });
+
+  it('goes on behind Activity, whose own words and keys lie over it', () => {
+    setUp('<div class="activity-drawer" id="drawer"><button id="play">Play</button><p id="log">Log</p></div>', {
+      drawer: new DOMRect(76, 46, 990, 590),
+      play: new DOMRect(900, 55, 140, 50),
+    });
+    const { sky, holes } = readStage(true);
+    expect(sky).toBe(true);
+    expect(holes.some((r) => r.x === 76 || r.x === 900)).toBe(false);
+  });
+
+  it('tells when Activity covers the whole screen, so nothing peeks out over its top edge', () => {
+    setUp('<div class="activity-drawer"></div>');
+    expect(readStage(true).covered).toBe(false);
+    setUp('<div class="activity-drawer" data-full=""></div>');
+    expect(readStage(true).covered).toBe(true);
+    expect(readStage(false).covered).toBe(true);
   });
 
   it('thins snow out as it nears a box', () => {

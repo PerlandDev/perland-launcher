@@ -86,6 +86,7 @@ async function bootstrap() {
       font: fontParam.success ? fontParam.data : undefined,
       transitions: transitionsParam.success ? transitionsParam.data : undefined,
       glass: params.has("glass"),
+      scanlines: !params.has("noScanlines"),
       pictureBackground: !params.has("noPicture"),
       held: params.has("held"),
       share: (["some", "all", "error"] as const).find(
