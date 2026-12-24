@@ -1350,6 +1350,117 @@ pub struct ManageConsoleReply {
     pub output: String,
 }
 
+/// One medal as the medals screen shows it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MedalView {
+    pub id: String,
+    /// `local` (anyone using the launcher) or `perland` (a Perland account and server).
+    pub group: String,
+    /// `ladder` or `single`.
+    pub kind: String,
+    /// What a ladder counts: `time` (seconds) or `count`.
+    pub unit: String,
+    /// 0 while not earned; 1 to 4 (copper to diamond). A single shows its rim once earned.
+    pub tier: u8,
+    /// The tier a single shows once earned; 0 for a ladder.
+    pub rim: u8,
+    /// A ladder's reading now, or a single's 0/1 (0 for a Perland medal while no stats are read).
+    pub value: u64,
+    /// A ladder's next threshold; none at diamond and for singles.
+    pub goal: Option<u64>,
+    /// A ladder's four thresholds.
+    pub steps: Vec<u64>,
+    /// When the shown tier was first reached (RFC 3339).
+    pub earned_at: Option<String>,
+}
+
+/// The medals screen: every medal in display order, and whether they are saved to a Perland
+/// account (signed in) or this computer only.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MedalsView {
+    pub medals: Vec<MedalView>,
+    pub saved_to_account: bool,
+}
+
+/// A server's modpack as the Mods tab of its instance shows it, for a server the player runs
+/// (server-managed modpacks spec §6.3).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackView {
+    /// False when the Engine can't edit this server's modpack: adds stay on this computer.
+    pub editable: bool,
+    pub tenant_id: String,
+    pub stack: String,
+    /// The player's draft: changes that reach the server when they apply it.
+    pub waiting: Vec<ServerPackChange>,
+    /// The mods the server runs, by name.
+    pub on_server: Vec<ServerPackMod>,
+    /// Teammates' drafts of the same pack.
+    pub others: Vec<ServerPackOther>,
+    /// The Engine's warning codes about the draft (`needed_by`, …).
+    pub warnings: Vec<String>,
+    /// The server's modpack changed since the draft started: bring it up to date first.
+    pub behind: bool,
+    /// The draft follows a branch the server no longer uses.
+    pub stale: bool,
+    /// Changes already merged into the server's modpack that the server hasn't taken yet (the
+    /// deploy after the last Apply failed): Apply sends them again.
+    pub undeployed: bool,
+    /// The draft's head as read for this view: Apply sends it back, so a draft that changed
+    /// since (the panel, another tab) is never published unseen.
+    pub head: Option<String>,
+}
+
+/// One line of the player's draft.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackChange {
+    /// `add`, `remove`, `update`, `set` or `upload`.
+    pub op: String,
+    pub name: String,
+    pub file: String,
+    pub project_id: Option<String>,
+    pub version_id: Option<String>,
+    pub version_number: Option<String>,
+    /// Added by the Engine because another mod needs it.
+    pub dependency: bool,
+    pub required_by: Vec<String>,
+    /// What Undo takes back.
+    pub paths: Vec<String>,
+}
+
+/// One mod the server runs.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackMod {
+    pub file: String,
+    pub name: String,
+    pub filename: String,
+    /// `client`, `server` or `both`.
+    pub side: String,
+    pub project_id: Option<String>,
+    pub version_number: Option<String>,
+    pub icon_url: Option<String>,
+    pub removable: bool,
+}
+
+/// A teammate's draft of the same pack.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackOther {
+    pub author: String,
+    pub item_count: u32,
+}
+
+/// What Apply did: `applied` (the server runs it now) or `pending` (at its next start).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerPackApplied {
+    pub result: String,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1625,115 +1736,4 @@ mod tests {
             ]
         );
     }
-}
-
-/// One medal as the medals screen shows it.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MedalView {
-    pub id: String,
-    /// `local` (anyone using the launcher) or `perland` (a Perland account and server).
-    pub group: String,
-    /// `ladder` or `single`.
-    pub kind: String,
-    /// What a ladder counts: `time` (seconds) or `count`.
-    pub unit: String,
-    /// 0 while not earned; 1 to 4 (copper to diamond). A single shows its rim once earned.
-    pub tier: u8,
-    /// The tier a single shows once earned; 0 for a ladder.
-    pub rim: u8,
-    /// A ladder's reading now, or a single's 0/1 (0 for a Perland medal while no stats are read).
-    pub value: u64,
-    /// A ladder's next threshold; none at diamond and for singles.
-    pub goal: Option<u64>,
-    /// A ladder's four thresholds.
-    pub steps: Vec<u64>,
-    /// When the shown tier was first reached (RFC 3339).
-    pub earned_at: Option<String>,
-}
-
-/// The medals screen: every medal in display order, and whether they are saved to a Perland
-/// account (signed in) or this computer only.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MedalsView {
-    pub medals: Vec<MedalView>,
-    pub saved_to_account: bool,
-}
-
-/// A server's modpack as the Mods tab of its instance shows it, for a server the player runs
-/// (server-managed modpacks spec §6.3).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ServerPackView {
-    /// False when the Engine can't edit this server's modpack: adds stay on this computer.
-    pub editable: bool,
-    pub tenant_id: String,
-    pub stack: String,
-    /// The player's draft: changes that reach the server when they apply it.
-    pub waiting: Vec<ServerPackChange>,
-    /// The mods the server runs, by name.
-    pub on_server: Vec<ServerPackMod>,
-    /// Teammates' drafts of the same pack.
-    pub others: Vec<ServerPackOther>,
-    /// The Engine's warning codes about the draft (`needed_by`, …).
-    pub warnings: Vec<String>,
-    /// The server's modpack changed since the draft started: bring it up to date first.
-    pub behind: bool,
-    /// The draft follows a branch the server no longer uses.
-    pub stale: bool,
-    /// Changes already merged into the server's modpack that the server hasn't taken yet (the
-    /// deploy after the last Apply failed): Apply sends them again.
-    pub undeployed: bool,
-    /// The draft's head as read for this view: Apply sends it back, so a draft that changed
-    /// since (the panel, another tab) is never published unseen.
-    pub head: Option<String>,
-}
-
-/// One line of the player's draft.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ServerPackChange {
-    /// `add`, `remove`, `update`, `set` or `upload`.
-    pub op: String,
-    pub name: String,
-    pub file: String,
-    pub project_id: Option<String>,
-    pub version_id: Option<String>,
-    pub version_number: Option<String>,
-    /// Added by the Engine because another mod needs it.
-    pub dependency: bool,
-    pub required_by: Vec<String>,
-    /// What Undo takes back.
-    pub paths: Vec<String>,
-}
-
-/// One mod the server runs.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ServerPackMod {
-    pub file: String,
-    pub name: String,
-    pub filename: String,
-    /// `client`, `server` or `both`.
-    pub side: String,
-    pub project_id: Option<String>,
-    pub version_number: Option<String>,
-    pub icon_url: Option<String>,
-    pub removable: bool,
-}
-
-/// A teammate's draft of the same pack.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ServerPackOther {
-    pub author: String,
-    pub item_count: u32,
-}
-
-/// What Apply did: `applied` (the server runs it now) or `pending` (at its next start).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ServerPackApplied {
-    pub result: String,
 }
