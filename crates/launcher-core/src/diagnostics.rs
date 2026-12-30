@@ -78,12 +78,13 @@ pub async fn export_with(
         .map_err(|e| LauncherError::from(std::io::Error::other(e)))?
 }
 
+/// The zip couldn't be written where the player chose: its own code, so the player is pointed at
+/// that folder (`disk_write_failed` reads as the launcher's own folder).
 fn write_failed(e: impl std::fmt::Display) -> LauncherError {
     LauncherError::disk(
-        ErrorCode::DiskWriteFailed,
+        ErrorCode::DiagnosticsWriteFailed,
         "Couldn't save the diagnostics file",
     )
-    .with_param("item", "diagnostics")
     .with_fix("Pick another folder, and check there's free disk space")
     .with_detail(e)
 }
@@ -386,7 +387,8 @@ mod tests {
         let (tmp, dirs) = seed();
         let out = tmp.path().join("nope").join("d.zip");
         let err = run(&dirs, &out, Limits::default()).await.unwrap_err();
-        assert_eq!(err.code, crate::ErrorCode::DiskWriteFailed);
+        // Its own code: the player's fix is about the folder they picked, not the launcher's.
+        assert_eq!(err.code, crate::ErrorCode::DiagnosticsWriteFailed);
         assert!(!tmp.path().join("nope").exists());
     }
 

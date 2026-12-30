@@ -1,0 +1,5 @@
+{
+  "kind": "fixed",
+  "en": "If Export diagnostics can't save in the folder you picked, the message now says so and asks you to pick another folder.",
+  "es": "Si Exportar diagnóstico no puede guardar en la carpeta que elegiste, el aviso ahora lo dice y te pide elegir otra."
+}

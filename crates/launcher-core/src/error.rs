@@ -65,7 +65,7 @@ error_codes! {
     MetaChecksum, MetaUnexpected, LoaderInstallerInvalid, LoaderTooOld, LoaderProcessorFailed,
     LoaderOutputCorrupt,
     // settings and logs
-    SettingsDamaged, LogWriteStopped, DiagnosticsPathInvalid,
+    SettingsDamaged, LogWriteStopped, DiagnosticsPathInvalid, DiagnosticsWriteFailed,
     // mods
     ModNotJar, ModExists, ModNotFound, ModNameInvalid, ModManaged,
     // packs and sync
@@ -256,13 +256,20 @@ mod tests {
     }
 
     #[test]
-    fn diagnostics_code_exists() {
-        let code = ErrorCode::DiagnosticsPathInvalid;
-        assert_eq!(
-            serde_json::to_value(code).unwrap(),
-            "diagnostics_path_invalid"
-        );
-        assert!(ErrorCode::ALL.contains(&code));
+    fn diagnostics_codes_exist() {
+        for (code, wire) in [
+            (
+                ErrorCode::DiagnosticsPathInvalid,
+                "diagnostics_path_invalid",
+            ),
+            (
+                ErrorCode::DiagnosticsWriteFailed,
+                "diagnostics_write_failed",
+            ),
+        ] {
+            assert_eq!(serde_json::to_value(code).unwrap(), wire);
+            assert!(ErrorCode::ALL.contains(&code));
+        }
     }
 
     #[test]

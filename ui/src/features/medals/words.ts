@@ -7,9 +7,11 @@ import { formatPlaytime } from '../../ui/playtime';
 
 export const tierName = (tier: number, t: TFunction) => t(`medals.tier${tier}`);
 
-/** A ladder's reading in its unit: time in its two biggest units ("0 min" under a minute), a count as it is. */
+/** A ladder's reading in its unit, in the same words as its tiers: time in whole hours ("130 h", never "5 days 10 h", which
+ *  reads as calendar days beside a "100 h" tier), minutes only under an hour ("0 min" under a minute); a count as it is. */
 export function amount(medal: MedalView, value: number, t: TFunction): string {
   if (medal.unit === 'count') return String(value);
+  if (value >= 3600) return t('time.hours', { count: Math.floor(value / 3600) });
   return formatPlaytime(value, t) || t('time.minutes', { count: 0 });
 }
 

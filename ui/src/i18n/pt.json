@@ -20,6 +20,7 @@
     "comingSoon": "Em breve",
     "details": "Detalhes",
     "hideDetails": "Ocultar detalhes",
+    "copyDetails": "Copiar detalhes",
     "copy": "Copiar",
     "copied": "Copiado",
     "retry": "Tentar de novo",
@@ -437,6 +438,7 @@
     "loaderForge": "Forge",
     "loaderNeoForge": "NeoForge",
     "loaderVersion": "Versão do loader",
+    "loadingVersions": "Carregando versões…",
     "stable": "{{version}} (estável)",
     "beta": "{{version}} (beta)",
     "noLoaderForVersion": "{{loader}} ainda não está disponível para esta versão do Minecraft. Escolha outra versão do Minecraft ou escolha Nenhum.",
@@ -2037,6 +2039,10 @@
     "diagnostics_path_invalid": {
       "message": "O diagnóstico é salvo como um arquivo .zip.",
       "fix": "Escolha um nome de arquivo que termine em .zip."
+    },
+    "diagnostics_write_failed": {
+      "message": "Não foi possível salvar o diagnóstico nessa pasta.",
+      "fix": "Escolha outra pasta onde você possa salvar arquivos e verifique se há espaço livre."
     },
     "share_path_invalid": {
       "message": "Instâncias compartilhadas são salvas como um arquivo .mrpack.",

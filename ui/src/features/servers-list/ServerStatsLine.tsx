@@ -19,10 +19,13 @@ export function statsText(t: TFunction, stats: ServerStats): string {
 }
 
 /** The player's numbers on a server card, in the game line's quiet ink. With achievements to list, the line is a flat key
- *  that opens them. Nothing renders without stats (signed out, not linked, the add-on off) or with nothing to say. */
-export function ServerStatsLine({ token }: { token: string }) {
+ *  that opens them. Nothing renders without stats (signed out, not linked, the add-on off) or with nothing to say. `name` is the
+ *  name the card shows, which the line and its achievements use too (an Engine that sends no display name leaves the stats
+ *  with the server's own, "pure_vanilla"). */
+export function ServerStatsLine({ token, name }: { token: string; name?: string }) {
   const { t } = useTranslation();
-  const stats = useServerStats(token);
+  const found = useServerStats(token);
+  const stats = found && name ? { ...found, displayName: name } : found;
   const { show, dialog } = useAchievementsDialog(stats);
   const text = stats ? statsText(t, stats) : '';
   if (!stats || !text) return null;
@@ -39,7 +42,7 @@ export function ServerStatsLine({ token }: { token: string }) {
       <button
         type="button"
         className="stats-key tabular text-sm text-ink-dim"
-        aria-label={`${t('servers.stats.label')} ${text}. ${t('achievements.open', { server: stats.name })}`}
+        aria-label={`${t('servers.stats.label')} ${text}. ${t('achievements.open', { server: stats.displayName })}`}
         onClick={show}
       >
         {text}

@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { createMockBackend } from '../../ipc/mock';
 import type { LoaderVersion } from '../../ipc/schema';
@@ -226,7 +226,6 @@ it('offers a fourth mode that imports from another launcher', async () => {
   expect(screen.queryByRole('button', { name: 'Create instance' })).not.toBeInTheDocument();
 });
 
-
 it('names each source by its key and describes it by what it does', async () => {
   renderApp(<NewInstance />);
   const version = await screen.findByRole('radio', { name: 'Pick a version' });
@@ -235,4 +234,25 @@ it('names each source by its key and describes it by what it does', async () => 
   expect(screen.getByRole('radio', { name: 'Paste a pack link' })).toHaveAccessibleDescription('From Modrinth, a server or a pack.toml.');
   expect(screen.getByRole('radio', { name: 'Import a .mrpack file' })).toHaveAccessibleDescription('A modpack you already downloaded.');
   expect(screen.getByRole('radio', { name: 'From another launcher' })).toHaveAccessibleDescription('Copy an instance from another launcher.');
+});
+
+it('says the Minecraft versions are loading while their list is on its way', async () => {
+  const backend = createMockBackend();
+  renderWithProviders(<NewInstance />, {
+    ipc: (cmd, args) => (cmd === 'catalog_minecraft' ? new Promise(() => {}) : backend.handle(cmd, args)),
+  });
+  const version = await screen.findByRole('combobox', { name: 'Minecraft version' });
+  expect(within(version).getByRole('option', { name: 'Loading versions…' })).toBeInTheDocument();
+  expect(version).toBeDisabled();
+});
+
+it('says the loader versions are loading while their list is on its way', async () => {
+  const backend = createMockBackend();
+  const { user } = renderWithProviders(<NewInstance />, {
+    ipc: (cmd, args) => (cmd === 'catalog_loaders' ? new Promise(() => {}) : backend.handle(cmd, args)),
+  });
+  await screen.findByRole('option', { name: '26.3' });
+  await user.click(screen.getByRole('radio', { name: 'Fabric' }));
+  const loader = await screen.findByRole('combobox', { name: 'Loader version' });
+  expect(within(loader).getByRole('option', { name: 'Loading versions…' })).toBeInTheDocument();
 });
