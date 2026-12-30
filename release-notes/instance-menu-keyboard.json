@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "The menu you open by right-clicking an instance in the list on the left now works with the arrow keys, and Esc closes it.",
-  "es": "El menú que abres con clic derecho en una instancia de la lista de la izquierda ahora funciona con las flechas, y Esc lo cierra."
+  "es": "El menú que abres con clic derecho en una instancia de la lista de la izquierda ahora funciona con las flechas, y Esc lo cierra.",
+  "ca": "El menú del clic dret sobre una instància de la llista de l'esquerra ara funciona amb les fletxes, i Esc el tanca.",
+  "fr": "Le menu du clic droit sur une instance dans la liste de gauche fonctionne maintenant avec les flèches, et Échap le ferme.",
+  "de": "Das Rechtsklick-Menü einer Instanz in der linken Liste lässt sich jetzt mit den Pfeiltasten bedienen, und Esc schließt es.",
+  "ru": "Меню по правому клику на сборке в списке слева теперь работает со стрелками, а Esc его закрывает.",
+  "pt": "O menu do clique direito em uma instância da lista à esquerda agora funciona com as setas, e Esc o fecha.",
+  "it": "Il menu del clic destro su un'istanza nell'elenco a sinistra ora funziona con le frecce, ed Esc lo chiude."
 }

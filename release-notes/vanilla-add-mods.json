@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "On a vanilla instance, Mods & packs no longer copies in mods it can't load: choose a mod loader first, as dropping them already said.",
-  "es": "En una instancia vanilla, Mods y packs ya no copia mods que no puede cargar: primero elige un loader, como ya decía al soltarlos."
+  "es": "En una instancia vanilla, Mods y packs ya no copia mods que no puede cargar: primero elige un loader, como ya decía al soltarlos.",
+  "ca": "En una instància vanilla, Mods i packs ja no copia mods que no pot carregar: primer tria un loader.",
+  "fr": "Sur une instance vanilla, Mods et packs ne copie plus de mods qu'elle ne peut pas charger : choisis d'abord un loader.",
+  "de": "Bei einer Vanilla-Instanz kopiert Mods & Packs keine Mods mehr, die sie nicht laden kann: Wähle zuerst einen Loader.",
+  "ru": "В ванильной сборке «Моды и пакеты» больше не копирует моды, которые она не загрузит: сначала выберите загрузчик.",
+  "pt": "Em uma instância vanilla, Mods e packs não copia mais mods que ela não pode carregar: primeiro escolha um loader.",
+  "it": "In un'istanza vanilla, Mod e pack non copia più mod che non può caricare: prima scegli un loader."
 }

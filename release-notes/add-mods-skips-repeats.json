@@ -1,5 +1,11 @@
 {
   "kind": "fixed",
   "en": "Add mods now adds every other file you chose when one is already there, and says which one it skipped.",
-  "es": "Agregar mods ahora agrega los demás archivos que elegiste aunque uno ya esté, y te dice cuál omitió."
+  "es": "Agregar mods ahora agrega los demás archivos que elegiste aunque uno ya esté, y te dice cuál omitió.",
+  "ca": "Afegeix mods ara afegeix la resta de fitxers que has triat encara que un ja hi sigui, i et diu quin ha omès.",
+  "fr": "Ajouter des mods ajoute maintenant les autres fichiers choisis même si l'un d'eux est déjà là, et te dit lequel a été ignoré.",
+  "de": "Mods hinzufügen nimmt jetzt alle anderen gewählten Dateien auf, wenn eine schon da ist, und sagt dir, welche übersprungen wurde.",
+  "ru": "«Добавить моды» теперь добавляет остальные выбранные файлы, даже если один уже есть, и сообщает, какой пропущен.",
+  "pt": "Adicionar mods agora adiciona os outros arquivos que você escolheu mesmo se um já existe, e diz qual foi ignorado.",
+  "it": "Aggiungi mod ora aggiunge gli altri file che hai scelto anche se uno c'è già, e ti dice quale ha saltato."
 }
