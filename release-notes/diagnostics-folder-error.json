@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "If Export diagnostics can't save in the folder you picked, the message now says so and asks you to pick another folder.",
+  "es": "Si Exportar diagnóstico no puede guardar en la carpeta que elegiste, el aviso ahora lo dice y te pide elegir otra.",
+  "ca": "Si Exporta el diagnòstic no pot desar a la carpeta que has triat, l'avís ara ho diu i et demana que en triïs una altra.",
+  "fr": "Si Exporter le diagnostic ne peut pas enregistrer dans le dossier choisi, le message le dit et te demande d'en choisir un autre.",
+  "de": "Kann Diagnose exportieren im gewählten Ordner nicht speichern, sagt die Meldung das jetzt und bittet dich um einen anderen.",
+  "ru": "Если «Экспортировать диагностику» не может сохранить в выбранную папку, сообщение теперь скажет об этом и попросит другую.",
+  "pt": "Se Exportar diagnóstico não consegue salvar na pasta escolhida, o aviso agora diz isso e pede que você escolha outra.",
+  "it": "Se Esporta diagnostica non può salvare nella cartella scelta, il messaggio ora lo dice e ti chiede di sceglierne un'altra."
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "Error messages in the corner now stay until you close them, and have Details so you can see and copy them for support.",
+  "es": "Los avisos de error ahora se quedan hasta que los cierras y tienen Detalles para verlos y copiarlos para soporte.",
+  "ca": "Els avisos d'error ara es queden fins que els tanques i tenen Detalls per veure'ls i copiar-los per a suport.",
+  "fr": "Les messages d'erreur restent maintenant jusqu'à ce que tu les fermes, avec Détails pour les voir et les copier pour le support.",
+  "de": "Fehlermeldungen in der Ecke bleiben jetzt, bis du sie schließt, und haben Details zum Ansehen und Kopieren für den Support.",
+  "ru": "Сообщения об ошибках теперь остаются, пока вы их не закроете, а в «Подробности» их можно посмотреть и скопировать.",
+  "pt": "Os avisos de erro agora ficam até você fechá-los e têm Detalhes para ver e copiar para o suporte.",
+  "it": "I messaggi di errore ora restano finché non li chiudi e hanno Dettagli da vedere e copiare per l'assistenza."
+}

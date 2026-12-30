@@ -548,7 +548,19 @@ mod tests {
     #[tokio::test]
     async fn mod_remove_takes_point_and_lock() {
         let (core, _, _, tmp) = ready().await;
-        let id = plain(&core, "Alpha").await;
+        // Only an instance with a loader takes mods.
+        let id = core
+            .instance_create(NewInstance {
+                name: "Alpha".into(),
+                minecraft: "1.20.1".into(),
+                loader: Some(launcher_core::instances::LoaderSpec {
+                    kind: launcher_core::meta::loaders::LoaderKind::Fabric,
+                    version: "0.16.14".into(),
+                }),
+            })
+            .await
+            .unwrap()
+            .id;
         let jar = |name: &str| {
             let path = tmp.path().join(name);
             std::fs::write(&path, b"jar").unwrap();

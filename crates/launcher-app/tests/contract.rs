@@ -19,13 +19,13 @@ use launcher_app::{
         ContinueTarget, DropAdded, DropResult, DropSkipReason, DropSkipped, DroppedFile,
         EmailCodeSent, FreeServerCard, FreeServerPage, FriendsCheck, IconChoice, ImportPreview,
         ImportRequest, InstanceArtData, JavaFound, JavaOverview, JoinPreview, LinkCodeView,
-        ManualProgress, MedalView, MedalsView, MicrosoftSignInPhase, ModSourceCounts, NameListView,
-        NewInstance, NewsChangesView, NewsPostView, OpenTarget, OptionalChoice, PackAddRequest,
-        PackContents, PackMod, PackStatus, PackUpdate, PerlandAccount, PerlandSignInPhase,
-        PerlandStats, PerlandStatus, PlaytimeEntry, PublicServerCard, PublicServerPage,
-        RestorePointDto, RunSnapshot, ServerGame, ServerNews, ServerPack, ServerPlayers,
-        ServerStatsView, ServerStatusView, ServerTeam, SharePreview, SyncSummary, TrustPrompt,
-        UpdateFile, YourServerCard, YourServersPage,
+        ManualProgress, MedalView, MedalsView, MicrosoftSignInPhase, ModSourceCounts, ModsAdded,
+        NameListView, NewInstance, NewsChangesView, NewsPostView, OpenTarget, OptionalChoice,
+        PackAddRequest, PackContents, PackMod, PackStatus, PackUpdate, PerlandAccount,
+        PerlandSignInPhase, PerlandStats, PerlandStatus, PlaytimeEntry, PublicServerCard,
+        PublicServerPage, RestorePointDto, RunSnapshot, ServerGame, ServerNews, ServerPack,
+        ServerPlayers, ServerStatsView, ServerStatusView, ServerTeam, SharePreview, SyncSummary,
+        TrustPrompt, UpdateFile, YourServerCard, YourServersPage,
     },
     events::{AppEvent, CrashFix, ExitInfo, RunStateKind},
     updates::UpdateState,
@@ -1168,6 +1168,21 @@ fn contract_fixtures_are_current() {
         ],
     );
     check(
+        "mods_added",
+        ModsAdded {
+            mods: vec![LocalMod {
+                file_name: "lithium-fabric-0.11.2.jar".into(),
+                enabled: true,
+                size: 734_003,
+            }],
+            skipped: vec![DropSkipped {
+                name: "sodium-fabric-0.5.8+mc1.20.1.jar".into(),
+                kind: DroppedKind::Mod,
+                reason: DropSkipReason::Exists,
+            }],
+        },
+    );
+    check(
         "dropped_files",
         vec![
             DroppedFile {
@@ -1576,7 +1591,8 @@ fn contract_fixtures_are_current() {
                     ServerStatsView {
                         token: "A".repeat(43),
                         instance: Some("asalith-fields".into()),
-                        name: "Asalith".into(),
+                        name: "asalith".into(),
+                        display_name: "Asalith".into(),
                         playtime_seconds: 45_000,
                         advancements: 2,
                         advancement_ids: vec![
@@ -1588,6 +1604,7 @@ fn contract_fixtures_are_current() {
                         token: "B".repeat(43),
                         instance: None,
                         name: "Skyblock".into(),
+                        display_name: "Skyblock".into(),
                         playtime_seconds: 0,
                         advancements: 0,
                         advancement_ids: vec![],

@@ -42,9 +42,28 @@ it('lists, toggles, adds and removes mods', async () => {
   expect(sent(calls, 'mod_remove')).toEqual([{ id: 'asalith-fields', file: 'sodium-fabric-0.5.8+mc1.20.1.jar' }]);
 });
 
+it('gives focus back to the remove key when the remove dialog is cancelled', async () => {
+  const { user } = renderApp(<Mods id="asalith-fields" />);
+  const remove = await screen.findByRole('button', { name: `Remove ${sodium}` });
+  await user.click(remove);
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(remove).toHaveFocus();
+});
+
 it('tells vanilla players they need a loader', async () => {
   renderApp(<Mods id="creative-flat" />);
   expect(await screen.findByText(/Mods need a mod loader/)).toBeInTheDocument();
+});
+
+it('offers no Add mods on a vanilla instance, which skips mods as a drop does', async () => {
+  renderApp(<Mods id="creative-flat" />);
+  await screen.findByText(/Mods need a mod loader/);
+  expect(screen.queryByRole('button', { name: 'Add mods' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Find mods' })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Open folder' })).toBeInTheDocument();
+  // The empty list's "Add .jar files" would say the opposite of the note.
+  expect(screen.queryByText(/No mods yet/)).not.toBeInTheDocument();
 });
 
 it("opens the instance's loader choice from the vanilla note", async () => {
@@ -55,7 +74,8 @@ it("opens the instance's loader choice from the vanilla note", async () => {
 });
 
 it('says so when there are no mods yet', async () => {
-  renderApp(<Mods id="creative-flat" />);
+  const backend = createMockBackend();
+  renderWithProviders(<Mods id="asalith-fields" />, { ipc: (cmd, args) => (cmd === 'mods_list' ? [] : backend.handle(cmd, args)) });
   expect(await screen.findByText(/No mods yet/)).toBeInTheDocument();
 });
 
@@ -114,6 +134,19 @@ it('sends one add for a double click and disables Add mods while it runs', async
   await act(async () => add.release());
   expect(await screen.findByText('lithium-fabric-0.11.2')).toBeInTheDocument();
   expect(sent(calls, 'mods_add')).toHaveLength(1);
+});
+
+it('adds the rest when one chosen jar is already there, and names the one it skipped', async () => {
+  const { user, calls, backend } = renderApp(<Mods id="asalith-fields" />);
+  const handle = backend.handle;
+  const chosen = ['C:/Downloads/lithium-fabric-0.11.2.jar', `C:/Downloads/${sodium}.jar`, 'C:/Downloads/modmenu-7.2.2.jar'];
+  vi.spyOn(backend, 'handle').mockImplementation((cmd, args) => (cmd === 'plugin:dialog|open' ? Promise.resolve(chosen) : handle(cmd, args)));
+  await user.click(await screen.findByRole('button', { name: 'Add mods' }));
+  expect(sent(calls, 'mods_add')).toEqual([{ id: 'asalith-fields', paths: chosen }]);
+  expect(await screen.findByText('lithium-fabric-0.11.2')).toBeInTheDocument();
+  expect(screen.getByText('modmenu-7.2.2')).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent(`Skipped: ${sodium}.jar (already there)`);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
 it('shows a failed add in the screen', async () => {

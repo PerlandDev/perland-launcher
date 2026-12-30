@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "A server's achievements now show the server's name as its card does, not its internal name.",
+  "es": "Los logros de un servidor ahora muestran su nombre como en su tarjeta, no su nombre interno.",
+  "ca": "Els assoliments d'un servidor ara mostren el seu nom com a la targeta, no el nom intern.",
+  "fr": "Les progrès d'un serveur affichent maintenant son nom comme sur sa carte, et non son nom interne.",
+  "de": "Die Erfolge eines Servers zeigen jetzt seinen Namen wie auf seiner Karte, nicht seinen internen Namen.",
+  "ru": "Достижения сервера теперь показывают его название, как на карточке, а не внутреннее имя.",
+  "pt": "As conquistas de um servidor agora mostram o nome dele como no cartão, e não o nome interno.",
+  "it": "I progressi su un server ora mostrano il suo nome come sulla scheda, non il nome interno."
+}

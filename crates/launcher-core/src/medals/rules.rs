@@ -257,6 +257,7 @@ mod tests {
     fn server(seconds: u64, ids: &[&str]) -> ServerStats {
         ServerStats {
             name: "s".into(),
+            display_name: String::new(),
             invite: None,
             playtime_seconds: seconds,
             advancements: ids.len() as u32,

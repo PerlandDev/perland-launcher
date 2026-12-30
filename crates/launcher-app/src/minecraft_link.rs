@@ -114,10 +114,16 @@ impl<R: Runner, H: Host> AppCore<R, H> {
             .into_iter()
             .filter_map(|server| {
                 let token = server.invite?.token;
+                let display_name = if server.display_name.trim().is_empty() {
+                    server.name.clone()
+                } else {
+                    server.display_name
+                };
                 Some(ServerStatsView {
                     instance: instances.get(&token).cloned(),
                     token,
                     name: server.name,
+                    display_name,
                     playtime_seconds: server.playtime_seconds,
                     advancements: server.advancements,
                     advancement_ids: server.advancement_ids,
@@ -203,6 +209,7 @@ mod tests {
     fn server(name: &str, invite: Option<char>, playtime: u64, advancements: u32) -> ServerStats {
         ServerStats {
             name: name.into(),
+            display_name: String::new(),
             invite: invite.map(|c| StatsInvite { token: token(c) }),
             playtime_seconds: playtime,
             advancements,
@@ -255,6 +262,8 @@ mod tests {
                     token: token('A'),
                     instance: Some(joined.id),
                     name: "Asalith".into(),
+                    // Without one from the Engine, the name players see is the server's own.
+                    display_name: "Asalith".into(),
                     playtime_seconds: 7200,
                     advancements: 12,
                     advancement_ids: (0..12).map(|i| format!("minecraft:story/a{i}")).collect(),
@@ -264,6 +273,25 @@ mod tests {
         let call = &runner.player.calls_to("stats")[0];
         assert_eq!(call.engine, engine(ENGINE));
         assert_eq!(call.args, [player_token('s')]);
+    }
+
+    #[tokio::test]
+    async fn stats_carry_the_name_players_see() {
+        let (core, runner, _host, _t) = core(BuildKind::Dev);
+        sign_in(&core, ENGINE, Some("Moi"));
+        serve_stats(
+            &runner,
+            Ok(Some(PlayerStats {
+                minecraft: Some(moi()),
+                servers: vec![ServerStats {
+                    display_name: "Pure Vanilla".into(),
+                    ..server("pure_vanilla", Some('B'), 2400, 3)
+                }],
+            })),
+        );
+        let stats = core.perland_stats().await.unwrap().expect("stats");
+        assert_eq!(stats.servers[0].name, "pure_vanilla");
+        assert_eq!(stats.servers[0].display_name, "Pure Vanilla");
     }
 
     #[tokio::test]

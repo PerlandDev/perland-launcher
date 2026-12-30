@@ -351,7 +351,10 @@ export const linkCode = z.strictObject({ code: z.string(), expiresIn: z.number()
 export const serverStats = z.strictObject({
   token: z.string(),
   instance: z.string().nullable(),
+  /** The server's own name, which never changes. */
   name: z.string(),
+  /** The name players see, as its card shows it: the team's display name, else `name`. */
+  displayName: z.string(),
   playtimeSeconds: z.number(),
   advancements: z.number(),
   /** The completed advancements' IDs (`minecraft:story/mine_stone`), sorted. */
@@ -658,10 +661,13 @@ export const droppedKind = z.enum(['mod', 'resource_pack', 'shader_pack', 'modpa
 export const droppedFile = z.strictObject({ path: z.string(), name: z.string(), kind: droppedKind });
 export const dropSkipReason = z.enum(['not_content', 'not_a_pack', 'needs_loader', 'exists', 'managed', 'modpack']);
 /** What a drop did, in the order the files came. */
+export const dropSkipped = z.strictObject({ name: z.string(), kind: droppedKind, reason: dropSkipReason });
 export const dropResult = z.strictObject({
   added: z.array(z.strictObject({ name: z.string(), kind: droppedKind })),
-  skipped: z.array(z.strictObject({ name: z.string(), kind: droppedKind, reason: dropSkipReason })),
+  skipped: z.array(dropSkipped),
 });
+/** What Add mods did: the mods folder after it, and the jars it skipped (by a drop's rules), in order. */
+export const modsAdded = z.strictObject({ mods: z.array(localMod), skipped: z.array(dropSkipped) });
 export const newInstance = z.strictObject({ name: z.string(), minecraft: z.string(), loader: loaderSpec.nullable() });
 export const shareCategory = z.enum(['mods', 'settings', 'resourcePacks', 'shaderPacks', 'worlds']);
 
@@ -1189,7 +1195,9 @@ export type ShaderSupport = z.infer<typeof shaderSupport>;
 export type DroppedKind = z.infer<typeof droppedKind>;
 export type DroppedFile = z.infer<typeof droppedFile>;
 export type DropSkipReason = z.infer<typeof dropSkipReason>;
+export type DropSkipped = z.infer<typeof dropSkipped>;
 export type DropResult = z.infer<typeof dropResult>;
+export type ModsAdded = z.infer<typeof modsAdded>;
 export type NewInstance = z.infer<typeof newInstance>;
 export type ImportPreview = z.infer<typeof importPreview>;
 export type ShareCategory = z.infer<typeof shareCategory>;

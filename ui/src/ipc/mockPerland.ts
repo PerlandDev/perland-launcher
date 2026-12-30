@@ -188,9 +188,9 @@ function stats(perland: MockPerland, listing: Listing): PerlandStats | null {
   const mockServer = MOCK_PUBLIC_SERVERS.find((c) => c.invite === MOCK_INVITE) as PublicServerCard;
   return {
     servers: [
-      { token: OWNER.repeat(43), instance: null, name: 'My world', playtimeSeconds: 108000, advancements: OWNER_IDS.length, advancementIds: OWNER_IDS },
-      { token: shared.token, instance: joinedInstance(shared, listing), name: shared.name, playtimeSeconds: 2400, advancements: 3, advancementIds: story('root', 'mine_stone', 'upgrade_tools') },
-      { token: mockServer.token, instance: joinedInstance(mockServer, listing), name: mockServer.name, playtimeSeconds: 14400, advancements: MOCK_SERVER_IDS.length, advancementIds: MOCK_SERVER_IDS },
+      { token: OWNER.repeat(43), instance: null, name: 'My world', displayName: 'My world', playtimeSeconds: 108000, advancements: OWNER_IDS.length, advancementIds: OWNER_IDS },
+      { token: shared.token, instance: joinedInstance(shared, listing), name: shared.name, displayName: shared.displayName || shared.name, playtimeSeconds: 2400, advancements: 3, advancementIds: story('root', 'mine_stone', 'upgrade_tools') },
+      { token: mockServer.token, instance: joinedInstance(mockServer, listing), name: mockServer.name, displayName: mockServer.displayName || mockServer.name, playtimeSeconds: 14400, advancements: MOCK_SERVER_IDS.length, advancementIds: MOCK_SERVER_IDS },
     ],
   };
 }

@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "On a slow connection, the Minecraft and loader version lists in New instance now say they're loading instead of staying blank.",
+  "es": "Con la conexión lenta, las listas de versiones de Nueva instancia ahora dicen que están cargando en vez de quedar vacías.",
+  "ca": "Amb una connexió lenta, les llistes de versions de Nova instància ara diuen que s'estan carregant en lloc de quedar buides.",
+  "fr": "Avec une connexion lente, les listes de versions de Nouvelle instance disent maintenant qu'elles chargent au lieu de rester vides.",
+  "de": "Bei langsamer Verbindung zeigen die Versionslisten in Neue Instanz jetzt, dass sie laden, statt leer zu bleiben.",
+  "ru": "При медленном соединении списки версий в «Новая сборка» теперь сообщают, что загружаются, а не остаются пустыми.",
+  "pt": "Com a conexão lenta, as listas de versões de Nova instância agora dizem que estão carregando em vez de ficar vazias.",
+  "it": "Con una connessione lenta, gli elenchi di versioni in Nuova istanza ora dicono che stanno caricando invece di restare vuoti."
+}

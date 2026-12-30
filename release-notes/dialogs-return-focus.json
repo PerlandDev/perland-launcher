@@ -1,0 +1,11 @@
+{
+  "kind": "fixed",
+  "en": "Closing a window such as Rename or Delete puts the keyboard back on the button that opened it, instead of the top of the launcher.",
+  "es": "Al cerrar una ventana como Cambiar nombre o Borrar, el teclado vuelve al botón que la abrió y no al principio del launcher.",
+  "ca": "En tancar una finestra com Canvia el nom o Elimina, el teclat torna al botó que l'ha oberta i no al principi del launcher.",
+  "fr": "Quand tu fermes une fenêtre comme Renommer ou Supprimer, le clavier revient sur le bouton qui l'a ouverte.",
+  "de": "Schließt du ein Fenster wie Umbenennen oder Löschen, ist die Tastatur wieder auf der Schaltfläche, die es geöffnet hat.",
+  "ru": "Когда вы закрываете окно вроде «Переименовать» или «Удалить», фокус клавиатуры возвращается на кнопку, которая его открыла.",
+  "pt": "Ao fechar uma janela como Renomear ou Excluir, o teclado volta ao botão que a abriu, e não ao início do launcher.",
+  "it": "Quando chiudi una finestra come Rinomina o Elimina, la tastiera torna sul pulsante che l'ha aperta."
+}

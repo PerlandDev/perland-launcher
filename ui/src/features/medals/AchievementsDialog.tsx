@@ -22,7 +22,7 @@ export function AchievementsDialog({ server, open, onClose }: { server: ServerSt
     <Dialog
       open={open}
       onClose={onClose}
-      title={t('achievements.title', { server: server.name })}
+      title={t('achievements.title', { server: server.displayName })}
       actions={
         <Button variant="ghost" onClick={onClose}>
           {t('common.close')}

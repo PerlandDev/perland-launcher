@@ -226,6 +226,15 @@ pub struct DropSkipped {
     pub reason: DropSkipReason,
 }
 
+/// What Add mods did: the mods folder after it, and the jars it skipped with why, in the order
+/// they came. It skips by the same rules as a drop.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ModsAdded {
+    pub mods: Vec<LocalMod>,
+    pub skipped: Vec<DropSkipped>,
+}
+
 /// What a drop on the window did, in the order the files came.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -1063,7 +1072,10 @@ pub struct PerlandStats {
 pub struct ServerStatsView {
     pub token: String,
     pub instance: Option<String>,
+    /// The server's own name, which never changes.
     pub name: String,
+    /// The name players see, as its card shows it: the team's display name, else `name`.
+    pub display_name: String,
     pub playtime_seconds: u64,
     pub advancements: u32,
     /// The completed advancements' IDs (`minecraft:story/mine_stone`), sorted.
@@ -1076,6 +1088,7 @@ impl fmt::Debug for ServerStatsView {
         f.debug_struct("ServerStatsView")
             .field("instance", &self.instance)
             .field("name", &self.name)
+            .field("display_name", &self.display_name)
             .field("playtime_seconds", &self.playtime_seconds)
             .field("advancements", &self.advancements)
             .field("advancement_ids", &self.advancement_ids.len())
@@ -1669,7 +1682,8 @@ mod tests {
             servers: vec![ServerStatsView {
                 token: "t".repeat(43),
                 instance: Some("asalith".into()),
-                name: "Asalith".into(),
+                name: "asalith".into(),
+                display_name: "Asalith".into(),
                 playtime_seconds: 60,
                 advancements: 1,
                 advancement_ids: vec!["minecraft:story/root".into()],

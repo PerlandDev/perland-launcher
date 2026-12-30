@@ -31,6 +31,7 @@ import linkCode from './contract/link_code.json';
 import listQueries from './contract/list_queries.json';
 import loaderVersions from './contract/loader_versions.json';
 import localMods from './contract/local_mods.json';
+import modsAddedFx from './contract/mods_added.json';
 import manageChangeResults from './contract/manage_change_results.json';
 import manageConsoleReply from './contract/manage_console_reply.json';
 import manageDetail from './contract/manage_detail.json';
@@ -109,6 +110,7 @@ const cases: [string, ZodType, unknown][] = [
   ['java_overview', s.javaOverview.array(), javaOverview],
   ['loader_versions', s.loaderVersion.array(), loaderVersions],
   ['local_mods', s.localMod.array(), localMods],
+  ['mods_added', s.modsAdded, modsAddedFx],
   ['manual_progress', s.manualProgress, manualProgress],
   ['mc_versions', s.mcVersion.array(), mcVersions],
   ['new_instance', s.newInstance, newInstance],
