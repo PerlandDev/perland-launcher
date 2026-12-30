@@ -226,6 +226,15 @@ pub struct DropSkipped {
     pub reason: DropSkipReason,
 }
 
+/// What Add mods did: the mods folder after it, and the jars it skipped with why, in the order
+/// they came. It skips by the same rules as a drop.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ModsAdded {
+    pub mods: Vec<LocalMod>,
+    pub skipped: Vec<DropSkipped>,
+}
+
 /// What a drop on the window did, in the order the files came.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]

@@ -11,6 +11,7 @@ import type {
   InstanceListing,
   JoinPreview,
   LoaderVersion,
+  ModsAdded,
   ManualProgress,
   PackContents,
   PackStatus,
@@ -318,6 +319,15 @@ describe('mock backend', () => {
     expect((await additions()).map((m) => m.fileName)).toEqual(['lithium.jar', 'zoomify-2.11.2.jar.disabled']);
     await handle('mod_remove', { id: 'sky-islands', file: 'zoomify-2.11.2.jar.disabled' });
     expect((await additions()).map((m) => m.fileName)).toEqual(['lithium.jar']);
+  });
+
+  it('adds mods like the core: a repeat is skipped, the rest go in, and a vanilla instance takes none', async () => {
+    const { handle } = createMockBackend();
+    const added = (await handle('mods_add', { id: 'asalith-fields', paths: ['C:/a/lithium.jar', 'C:/a/sodium-fabric-0.5.8+mc1.20.1.jar', 'C:/a/modmenu.jar'] })) as ModsAdded;
+    expect(added.mods.map((m) => m.fileName)).toEqual(expect.arrayContaining(['lithium.jar', 'modmenu.jar']));
+    expect(added.skipped).toEqual([{ name: 'sodium-fabric-0.5.8+mc1.20.1.jar', kind: 'mod', reason: 'exists' }]);
+    const vanilla = (await handle('mods_add', { id: 'creative-flat', paths: ['C:/a/lithium.jar'] })) as ModsAdded;
+    expect(vanilla).toEqual({ mods: [], skipped: [{ name: 'lithium.jar', kind: 'mod', reason: 'needs_loader' }] });
   });
 
   it('refuses links that are not https or modrinth', async () => {

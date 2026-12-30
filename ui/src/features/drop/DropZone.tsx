@@ -21,6 +21,7 @@ import {
   kindList,
   planDrop,
   skippedUpFront,
+  skipList,
   tabOf,
   type AddedKind,
 } from './dropPlan';
@@ -74,20 +75,10 @@ export function DropZone() {
   const nameOf = (id: string) => listing?.instances.find((i) => i.id === id)?.name ?? id;
   const what = (counts: Record<AddedKind, number>) => kindList(t, i18n.language, counts);
 
-  const skipList = (skipped: DropResult['skipped']) =>
-    t('drop.skipped', {
-      list: skipped
-        .map((s) => {
-          const reason = s.reason === 'needs_loader' ? (s.kind === 'mod' ? 'needs_loader_mod' : 'needs_loader_shader') : s.reason;
-          return t('drop.skipItem', { name: s.name, reason: t(`drop.reasons.${reason}`) });
-        })
-        .join(', '),
-    });
-
   const report = (id: string, result: DropResult) => {
     const name = nameOf(id);
     const first = ADDED_KINDS.find((kind) => result.added.some((file) => file.kind === kind));
-    const body = result.skipped.length > 0 ? skipList(result.skipped) : undefined;
+    const body = result.skipped.length > 0 ? skipList(t, result.skipped) : undefined;
     if (!first) {
       pushNotice({ title: t('drop.addedNothing', { name }), body, tone: 'info' });
       return;
@@ -145,7 +136,7 @@ export function DropZone() {
       return;
     }
     if (!addsAnything(plan.adds)) {
-      pushNotice({ title: t('drop.nothingAdded'), body: skipList(skippedUpFront(files)), tone: 'info' });
+      pushNotice({ title: t('drop.nothingAdded'), body: skipList(t, skippedUpFront(files)), tone: 'info' });
       return;
     }
     const ids = listing?.instances.map((i) => i.id) ?? [];

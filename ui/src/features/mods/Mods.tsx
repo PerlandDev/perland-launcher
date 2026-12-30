@@ -3,10 +3,11 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { commands } from '../../ipc/commands';
-import type { LocalMod } from '../../ipc/schema';
+import type { DropSkipped, LocalMod } from '../../ipc/schema';
 import { useInstances, useModMutations, useMods, usePackContents, usePackOptional, useServerPack } from '../../state/queries';
 import { navigate, type ModsTab } from '../../state/route';
 import { useRun } from '../../state/runStore';
+import { skipList } from '../drop/dropPlan';
 import { isPack, isServer } from '../home/labels';
 import { Button } from '../../ui/Button';
 import { BusyLine } from '../../ui/BusyLine';
@@ -30,7 +31,8 @@ const baseName = (path: string) => path.split(/[\\/]/).pop() ?? path;
 /** A pack mod's jar in `mods/`, or `null` when its path is anywhere else. */
 const packJar = (path: string) => /^mods\/[^/\\]+$/.test(path) ? path.slice('mods/'.length) : null;
 
-type Notice = { kind: 'busy' } | { kind: 'skipped'; names: string[] };
+/** `names` are chosen files that aren't jars; `refused` are jars the core skipped (already there, from the pack). */
+type Notice = { kind: 'busy' } | { kind: 'skipped'; names: string[]; refused: DropSkipped[] };
 
 /** Mods & packs: a tab each for mods, resource packs and shaders. No tab means Mods. */
 export function Mods({ id, tab }: { id: string; tab?: ModsTab }) {
@@ -77,7 +79,7 @@ function ModList({ id }: { id: string }) {
     (paths: string[]) => {
       if (paths.length === 0) return;
       const jars = paths.filter(isJar);
-      const skipped: Notice | null = jars.length < paths.length ? { kind: 'skipped', names: paths.filter((p) => !isJar(p)).map(baseName) } : null;
+      const skipped: Notice | null = jars.length < paths.length ? { kind: 'skipped', names: paths.filter((p) => !isJar(p)).map(baseName), refused: [] } : null;
       if (jars.length === 0) {
         setNotice(skipped);
         return;
@@ -86,6 +88,9 @@ function ModList({ id }: { id: string }) {
         setFailure(null);
         setNotice(skipped);
         addMods(jars, {
+          onSuccess: ({ skipped: refused }) => {
+            if (refused.length > 0) setNotice({ kind: 'skipped', names: skipped?.kind === 'skipped' ? skipped.names : [], refused });
+          },
           onError: fail,
           onSettled: () => {
             setNotice((current) => (current?.kind === 'busy' ? null : current));
@@ -137,6 +142,8 @@ function ModList({ id }: { id: string }) {
   const confirmRemove = (mod: LocalMod) =>
     removeOnce((done) => remove.mutate(mod.fileName, { onSuccess: closeRemove, onSettled: done }));
 
+  // Mods need a loader: a vanilla instance shows how to get one instead of an empty list to fill.
+  const vanilla = instance !== undefined && !pack && !instance.game.loader;
   const own = (listing.isPending ? undefined : pack ? contents.data?.additions : mods.data) ?? [];
   const managed = contents.data?.managed ?? [];
   // Every row this tab can show: the player's jars, and the server's mods or else the pack's.
@@ -173,9 +180,12 @@ function ModList({ id }: { id: string }) {
           <Button icon={<Folder />} disabled={opening} onClick={openFolder}>
             {t('common.openFolder')}
           </Button>
-          <Button variant="primary" icon={<Plus />} disabled={picking || add.isPending} onClick={() => void pick()}>
-            {t('mods.add')}
-          </Button>
+          {/* A vanilla instance can't load mods: the core skips them, as a drop does, so there is nothing to add. */}
+          {instance?.game.loader && (
+            <Button variant="primary" icon={<Plus />} disabled={picking || add.isPending} onClick={() => void pick()}>
+              {t('mods.add')}
+            </Button>
+          )}
         </>
       }
     >
@@ -183,7 +193,7 @@ function ModList({ id }: { id: string }) {
         <ContentTabs id={id} active="mod">
           {showsFilter(total) && <ListFilter kind="mod" total={total} value={query} onChange={setQuery} />}
         </ContentTabs>
-        {instance && !pack && !instance.game.loader && (
+        {vanilla && (
           <div className="note-plate">
             <p className="min-w-0 flex-1">{t('mods.vanillaNote')}</p>
             {/* Two ways forward for a vanilla instance: give it a loader, or start from a modpack, which brings its own. */}
@@ -201,7 +211,11 @@ function ModList({ id }: { id: string }) {
         {failure && <ErrorCard error={failure.error} />}
         {notice && (
           <p role="status" className="note-plate">
-            {notice.kind === 'busy' ? t('mods.busy') : t('mods.skipped', { names: notice.names.join(', ') })}
+            {notice.kind === 'busy'
+              ? t('mods.busy')
+              : [notice.names.length > 0 && t('mods.skipped', { names: notice.names.join(', ') }), notice.refused.length > 0 && skipList(t, notice.refused)]
+                  .filter(Boolean)
+                  .join(' ')}
           </p>
         )}
         {loading && <p className="text-ink-dim">{t('common.loading')}</p>}
@@ -264,7 +278,7 @@ function ModList({ id }: { id: string }) {
               {ownPack ? t('serverPack.localTitle') : t('mods.additionsTitle')}
             </h2>
           )}
-          {!loading && source.isSuccess && list.length === 0 && <p className="empty-slot">{ownPack ? t('serverPack.localEmpty') : pack ? t('mods.noAdditions') : t('mods.empty')}</p>}
+          {!loading && source.isSuccess && list.length === 0 && !vanilla && <p className="empty-slot">{ownPack ? t('serverPack.localEmpty') : pack ? t('mods.noAdditions') : t('mods.empty')}</p>}
           <ul>
             {list.map((mod) => {
               const name = displayName(mod.fileName);

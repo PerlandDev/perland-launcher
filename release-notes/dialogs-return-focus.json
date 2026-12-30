@@ -1,0 +1,5 @@
+{
+  "kind": "fixed",
+  "en": "Closing a window such as Rename or Delete puts the keyboard back on the button that opened it, instead of the top of the launcher.",
+  "es": "Al cerrar una ventana como Cambiar nombre o Borrar, el teclado vuelve al botón que la abrió y no al principio del launcher."
+}
