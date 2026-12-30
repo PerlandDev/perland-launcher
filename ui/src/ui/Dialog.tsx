@@ -64,10 +64,11 @@ export function Dialog({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : describedBy}
       onClose={() => {
-        if (!open) return;
+        // The browser queues this event: StrictMode's second effect run has opened the dialog again by the time it lands.
+        const dialog = ref.current;
+        if (!open || dialog?.open) return;
         if (!dismissible) {
-          const dialog = ref.current;
-          if (dialog && !dialog.open) dialog.showModal();
+          dialog?.showModal();
           return;
         }
         onClose();

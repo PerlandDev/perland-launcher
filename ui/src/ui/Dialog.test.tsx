@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
+import { StrictMode, useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { Dialog } from './Dialog';
 import { DialogGlass } from './dialogGlass';
@@ -36,6 +36,21 @@ it('stays dismissible by default: Escape and a native close both call onClose', 
   expect(onClose).toHaveBeenCalledTimes(1);
   act(() => (dialog as HTMLDialogElement).close());
   expect(onClose).toHaveBeenCalledTimes(2);
+});
+
+it('stays open under StrictMode, whose close event arrives after the dialog opened again', () => {
+  const onClose = vi.fn();
+  render(
+    <StrictMode>
+      <Dialog open onClose={onClose} title="Developer" />
+    </StrictMode>,
+  );
+  const dialog = screen.getByRole('dialog', { name: 'Developer', hidden: true });
+  expect(dialog).toHaveAttribute('open');
+  // A browser queues `close`, so it lands once the second effect run has opened the dialog again.
+  onClose.mockClear();
+  fireEvent(dialog, new Event('close'));
+  expect(onClose).not.toHaveBeenCalled();
 });
 
 it('lays the glass the shell gives behind its panel, and nothing without it', () => {
