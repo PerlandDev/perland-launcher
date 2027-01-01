@@ -35,7 +35,7 @@ describe('FriendsServerDialog', () => {
   it('shows what the server gets and creates it from the instance', async () => {
     const { box, user, calls } = await open();
     expect(await within(box).findByText('14 mods')).toBeInTheDocument();
-    expect(within(box).getByText('Needs 2.5 GB of memory. A free server has 6 GB.')).toBeInTheDocument();
+    expect(within(box).getByText('Needs 2.5 GB of memory. A free server has 6 GB in total for Minecraft and the mods.')).toBeInTheDocument();
     expect(within(box).getByText('52 mod settings files')).toBeInTheDocument();
     expect(within(box).getByText('Worlds, resource packs and shaders stay on your computer.')).toBeInTheDocument();
     expect(within(box).getByText(/^Up to 10 players\./)).toBeInTheDocument();
@@ -68,6 +68,8 @@ describe('FriendsServerDialog', () => {
       friends: 'heavy',
     });
     expect(await within(box).findByText('Your mods need 7.5 GB of memory. Free servers have 6 GB.')).toBeInTheDocument();
+    // The memory line stays above the refusal, so it never says the mods fit.
+    expect(within(box).getByText('Needs 7.5 GB of memory. A free server has 6 GB in total for Minecraft and the mods.')).toBeInTheDocument();
     expect(within(box).getByRole('button', { name: 'Create' })).toBeDisabled();
   });
 
@@ -88,6 +90,9 @@ describe('FriendsServerDialog', () => {
       await within(box).findByText(
         'Los servidores gratis solo usan mods de Modrinth. 2 de tus mods no están ahí: create-tweaks-1.2.jar, my-own-mod.jar.',
       ),
+    ).toBeInTheDocument();
+    expect(
+      within(box).getByText('Necesita 2,5 GB de memoria. Un servidor gratis tiene 6 GB en total para Minecraft y los mods.'),
     ).toBeInTheDocument();
   });
 

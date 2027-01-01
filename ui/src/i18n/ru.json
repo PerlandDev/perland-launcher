@@ -981,7 +981,7 @@
     "modsCount_few": "{{count}} мода",
     "modsCount_many": "{{count}} модов",
     "modsCount_other": "{{count}} мода",
-    "memory": "Нужно {{need}} ГБ памяти. У бесплатного сервера {{have}} ГБ.",
+    "memory": "Нужно {{need}} ГБ памяти. У бесплатного сервера в сумме {{have}} ГБ на Minecraft и моды.",
     "settings": "Настройки",
     "settingsCount_one": "{{count}} файл настроек модов",
     "settingsCount_few": "{{count}} файла настроек модов",
