@@ -919,7 +919,7 @@
     "mods": "Mods",
     "modsCount_one": "{{count}} mod",
     "modsCount_other": "{{count}} mods",
-    "memory": "Necessita {{need}} GB de memòria. Un servidor gratuït en té {{have}} GB.",
+    "memory": "Necessita {{need}} GB de memòria. Un servidor gratuït en té {{have}} GB en total per a Minecraft i els mods.",
     "settings": "Ajustos",
     "settingsCount_one": "{{count}} fitxer d'ajustos de mods",
     "settingsCount_other": "{{count}} fitxers d'ajustos de mods",

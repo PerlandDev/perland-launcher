@@ -898,7 +898,7 @@
     "mods": "Mods",
     "modsCount_one": "{{count}} mod",
     "modsCount_other": "{{count}} mods",
-    "memory": "Needs {{need}} GB of memory. A free server has {{have}} GB.",
+    "memory": "Needs {{need}} GB of memory. A free server has {{have}} GB in total for Minecraft and the mods.",
     "settings": "Settings",
     "settingsCount_one": "{{count}} mod settings file",
     "settingsCount_other": "{{count}} mod settings files",

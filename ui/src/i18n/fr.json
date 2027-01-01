@@ -919,7 +919,7 @@
     "mods": "Mods",
     "modsCount_one": "{{count}} mod",
     "modsCount_other": "{{count}} mods",
-    "memory": "Il faut {{need}} Go de mémoire. Un serveur gratuit a {{have}} Go.",
+    "memory": "Il faut {{need}} Go de mémoire. Un serveur gratuit a {{have}} Go au total pour Minecraft et les mods.",
     "settings": "Paramètres",
     "settingsCount_one": "{{count}} fichier de paramètres de mod",
     "settingsCount_other": "{{count}} fichiers de paramètres de mods",
